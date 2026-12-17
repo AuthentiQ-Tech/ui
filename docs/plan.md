@@ -13,9 +13,9 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | Button | `@authentiq-tech/web` | actions | `ButtonTokens.kt` | `ui/button.tsx` and action buttons | P0 | stable |
 | IconButton | `@authentiq-tech/web` | actions | `IconButtonTokens.kt` | icon-only buttons, `ui/toggle.tsx` | P0 | stable |
 | Ripple | `@authentiq-tech/web` | actions | state layer press | none | P0 | stable |
-| ButtonGroup | `@authentiq-tech/web` | actions | `ButtonGroupTokens.kt` | grouped transport actions | P1 | planned |
-| SegmentedButton | `@authentiq-tech/web` | actions | button group, single and multi | `ui/toggle-group.tsx`, inspector scope, monitor taps | P0 | planned |
-| Fab | `@authentiq-tech/web` | actions | `FabTokens.kt` | none yet | P2 | planned |
+| ButtonGroup | `@authentiq-tech/web` | actions | `ButtonGroupTokens.kt` | grouped transport actions | P1 | stable |
+| SegmentedButton | `@authentiq-tech/web` | actions | button group, single and multi | `ui/toggle-group.tsx`, inspector scope, monitor taps | P0 | stable |
+| Fab | `@authentiq-tech/web` | actions | `FabTokens.kt` | none yet | P2 | stable |
 | SplitButton | `@authentiq-tech/web` | actions | expressive split button | none yet | P2 | planned |
 | TextField | `@authentiq-tech/web` | inputs | filled and outlined text field tokens | `ui/input.tsx`, `ui/label.tsx`, `ui/field.tsx` | P0 | planned |
 | NumberField | `@authentiq-tech/web` | inputs | custom, text field plus unit | numeric inspector fields | P0 | planned |

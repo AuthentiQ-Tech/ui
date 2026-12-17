@@ -18,11 +18,32 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        filled: "bg-primary text-on-primary hover:shadow-level1 data-disabled:bg-on-surface/12 data-disabled:text-on-surface/38 data-disabled:shadow-none",
-        tonal: "bg-secondary-container text-on-secondary-container hover:shadow-level1 data-disabled:bg-on-surface/12 data-disabled:text-on-surface/38 data-disabled:shadow-none",
-        elevated: "bg-surface-container-low text-primary shadow-level1 hover:shadow-level2 data-disabled:bg-on-surface/12 data-disabled:text-on-surface/38 data-disabled:shadow-none",
-        outlined: "border border-outline-variant bg-transparent text-on-surface-variant data-disabled:border-on-surface/12 data-disabled:text-on-surface/38",
-        text: "bg-transparent text-primary data-disabled:text-on-surface/38",
+        filled: [
+          "bg-primary text-on-primary hover:shadow-level1",
+          "data-toggle:bg-surface-container data-toggle:text-on-surface-variant data-toggle:shadow-none",
+          "data-selected:bg-primary data-selected:text-on-primary",
+          "data-disabled:bg-on-surface/12 data-disabled:text-on-surface/38 data-disabled:shadow-none",
+        ],
+        tonal: [
+          "bg-secondary-container text-on-secondary-container hover:shadow-level1",
+          "data-selected:bg-secondary data-selected:text-on-secondary",
+          "data-disabled:bg-on-surface/12 data-disabled:text-on-surface/38 data-disabled:shadow-none",
+        ],
+        elevated: [
+          "bg-surface-container-low text-primary shadow-level1 hover:shadow-level2",
+          "data-selected:bg-primary data-selected:text-on-primary",
+          "data-disabled:bg-on-surface/12 data-disabled:text-on-surface/38 data-disabled:shadow-none",
+        ],
+        outlined: [
+          "border border-outline-variant bg-transparent text-on-surface-variant",
+          "data-selected:border-transparent data-selected:bg-inverse-surface data-selected:text-inverse-on-surface",
+          "data-disabled:border-on-surface/12 data-disabled:text-on-surface/38",
+        ],
+        text: [
+          "bg-transparent text-primary",
+          "data-selected:bg-secondary-container data-selected:text-on-secondary-container",
+          "data-disabled:text-on-surface/38",
+        ],
       },
       size: {
         xs: "h-8 gap-1 px-3 text-label-large [&_svg]:size-5",
@@ -37,12 +58,12 @@ export const buttonVariants = cva(
       },
     },
     compoundVariants: [
-      { shape: "square", size: ["xs", "sm"], className: "rounded-medium active:rounded-small" },
-      { shape: "square", size: "md", className: "rounded-large active:rounded-medium" },
-      { shape: "square", size: ["lg", "xl"], className: "rounded-extra-large active:rounded-large" },
-      { shape: "round", size: ["xs", "sm"], className: "active:rounded-small" },
-      { shape: "round", size: "md", className: "active:rounded-medium" },
-      { shape: "round", size: ["lg", "xl"], className: "active:rounded-large" },
+      { shape: "square", size: ["xs", "sm"], className: "rounded-medium active:rounded-small data-selected:rounded-full" },
+      { shape: "square", size: "md", className: "rounded-large active:rounded-medium data-selected:rounded-full" },
+      { shape: "square", size: ["lg", "xl"], className: "rounded-extra-large active:rounded-large data-selected:rounded-full" },
+      { shape: "round", size: ["xs", "sm"], className: "active:rounded-small data-selected:rounded-medium" },
+      { shape: "round", size: "md", className: "active:rounded-medium data-selected:rounded-large" },
+      { shape: "round", size: ["lg", "xl"], className: "active:rounded-large data-selected:rounded-extra-large" },
     ],
     defaultVariants: { variant: "filled", size: "sm", shape: "round" },
   },
@@ -63,6 +84,8 @@ interface ButtonOwnProps {
   trailingIcon?: ReactNode;
   /** Sets disabled, or aria-disabled when asChild. */
   disabled?: boolean;
+  /** Pass a boolean to make it a toggle button (sets aria-pressed). Leave undefined for a plain action. */
+  selected?: boolean;
 }
 
 export type ButtonProps =
@@ -74,8 +97,9 @@ export type ButtonProps =
       });
 
 export function Button(props: ButtonProps) {
-  const { variant, size, shape, leadingIcon, trailingIcon, disabled = false, className, children, asChild, ...rest } = props;
+  const { variant, size, shape, leadingIcon, trailingIcon, disabled = false, selected, className, children, asChild, ...rest } = props;
   const classes = cn(buttonVariants({ variant, size, shape }), className);
+  const isToggle = selected !== undefined;
 
   if (asChild) {
     return (
@@ -83,6 +107,9 @@ export function Button(props: ButtonProps) {
         {...rest}
         className={classes}
         aria-disabled={disabled || undefined}
+        aria-pressed={isToggle ? selected : undefined}
+        data-toggle={isToggle ? "" : undefined}
+        data-selected={selected ? "" : undefined}
         data-disabled={disabled ? "" : undefined}
         tabIndex={disabled ? -1 : (rest as ComponentPropsWithRef<"a">).tabIndex}
       >
@@ -101,6 +128,9 @@ export function Button(props: ButtonProps) {
       {...buttonRest}
       className={classes}
       disabled={disabled}
+      aria-pressed={isToggle ? selected : undefined}
+      data-toggle={isToggle ? "" : undefined}
+      data-selected={selected ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
     >
       <Ripple disabled={disabled} />

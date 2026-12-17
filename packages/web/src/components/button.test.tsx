@@ -23,16 +23,17 @@ describe("Button", () => {
     expect(button.className).toContain("bg-secondary-container");
     expect(button.className).toContain("h-14");
     expect(button.className).toContain("rounded-large");
-    expect(button.className).not.toContain("rounded-full");
+    expect(button.className.split(/\s+/)).not.toContain("rounded-full");
   });
 
   it("merges token classes without dropping size or color", () => {
     render(<Button className="text-on-error bg-error">Delete</Button>);
     const button = screen.getByRole("button", { name: "Delete" });
-    expect(button.className).toContain("text-label-large");
-    expect(button.className).toContain("text-on-error");
-    expect(button.className).not.toContain("text-on-primary");
-    expect(button.className).not.toContain(" bg-primary ");
+    const tokens = button.className.split(/\s+/);
+    expect(tokens).toContain("text-label-large");
+    expect(tokens).toContain("text-on-error");
+    expect(tokens).not.toContain("text-on-primary");
+    expect(tokens).not.toContain("bg-primary");
   });
 
   it("disabled buttons are not clickable and are marked", async () => {
@@ -70,6 +71,14 @@ describe("Button", () => {
     const link = screen.getByRole("link", { name: "Go" });
     expect(link.getAttribute("aria-disabled")).toBe("true");
     expect(link.getAttribute("tabindex")).toBe("-1");
+  });
+
+  it("selected sets aria-pressed and the selected shape", () => {
+    render(<Button selected>Live</Button>);
+    const button = screen.getByRole("button", { name: "Live" });
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+    expect(button.hasAttribute("data-selected")).toBe(true);
+    expect(button.className).toContain("data-selected:rounded-medium");
   });
 
   it("keyboard activates the button", async () => {

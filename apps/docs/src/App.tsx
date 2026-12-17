@@ -1,4 +1,4 @@
-import { Button, IconButton, themeAttributes, type ThemeAttributeOptions } from "@authentiq-tech/web";
+import { Button, ButtonGroup, Fab, IconButton, SegmentedButton, themeAttributes, type ThemeAttributeOptions } from "@authentiq-tech/web";
 import {
   allColorRoles,
   elevationNames,
@@ -24,6 +24,9 @@ const pages = [
   ["/foundations/theming", "Theming"],
   ["/components/button", "Button"],
   ["/components/icon-button", "Icon button"],
+  ["/components/button-group", "Button group"],
+  ["/components/segmented-button", "Segmented button"],
+  ["/components/fab", "FAB"],
 ] as const;
 
 type Density = NonNullable<ThemeAttributeOptions["density"]>;
@@ -171,6 +174,9 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/theming") return <ThemingPage />;
   if (path === "/components/button") return <ButtonPage />;
   if (path === "/components/icon-button") return <IconButtonPage />;
+  if (path === "/components/button-group") return <ButtonGroupPage />;
+  if (path === "/components/segmented-button") return <SegmentedButtonPage />;
+  if (path === "/components/fab") return <FabPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -355,6 +361,7 @@ function ThemingPage() {
 }
 
 function ButtonPage() {
+  const [on, setOn] = useState(false);
   return (
     <Section title="Button">
       <div className="flex flex-wrap gap-3">
@@ -364,6 +371,72 @@ function ButtonPage() {
         <Button variant="outlined">Outlined</Button>
         <Button variant="text">Text</Button>
         <Button disabled>Disabled</Button>
+        <Button selected={on} onClick={() => setOn((value) => !value)}>
+          {on ? "Live" : "Standby"}
+        </Button>
+      </div>
+    </Section>
+  );
+}
+
+function ButtonGroupPage() {
+  const [selected, setSelected] = useState("play");
+  return (
+    <Section title="Button group">
+      <ButtonGroup aria-label="Transport">
+        {["back", "play", "forward"].map((name) => (
+          <Button key={name} variant="outlined" selected={selected === name} onClick={() => setSelected(name)}>
+            {name}
+          </Button>
+        ))}
+      </ButtonGroup>
+      <ButtonGroup aria-label="Edit" variant="standard">
+        <Button variant="text">Undo</Button>
+        <Button variant="text">Redo</Button>
+      </ButtonGroup>
+    </Section>
+  );
+}
+
+function SegmentedButtonPage() {
+  const [scope, setScope] = useState("input");
+  const [meters, setMeters] = useState<string[]>(["peak"]);
+  return (
+    <Section title="Segmented button">
+      <SegmentedButton
+        aria-label="Scope"
+        selection="single"
+        value={scope}
+        onValueChange={setScope}
+        items={[
+          { value: "input", label: "Input" },
+          { value: "bus", label: "Bus" },
+          { value: "output", label: "Output" },
+        ]}
+      />
+      <SegmentedButton
+        aria-label="Meters"
+        selection="multiple"
+        value={meters}
+        onValueChange={setMeters}
+        items={[
+          { value: "peak", label: "Peak" },
+          { value: "rms", label: "RMS" },
+        ]}
+      />
+    </Section>
+  );
+}
+
+function FabPage() {
+  return (
+    <Section title="FAB">
+      <div className="flex flex-wrap items-center gap-4">
+        <Fab aria-label="Add small" size="sm" icon={<Mark />} />
+        <Fab aria-label="Add" icon={<Mark />} />
+        <Fab aria-label="Add large" size="lg" variant="primary-container" icon={<Mark />} />
+        <Fab aria-label="Add extra large" size="xl" variant="secondary-container" icon={<Mark />} />
+        <Fab aria-label="Add disabled" disabled icon={<Mark />} />
       </div>
     </Section>
   );

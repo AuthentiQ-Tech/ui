@@ -7,7 +7,7 @@ category: actions
 status: stable
 m3: ButtonTokens.kt
 replaces: ui/src/components/ui/button.tsx
-related: IconButton, Fab
+related: IconButton, ButtonGroup, SegmentedButton, Fab
 ---
 
 # Button
@@ -18,6 +18,7 @@ related: IconButton, Fab
 - Use `className="bg-error text-on-error"` for a destructive confirm. Do not use `filled` primary for that.
 - Use IconButton when the control has no visible text.
 - Use SegmentedButton for a set of exclusive choices.
+- Pass `selected` only for a toggle. Leave it undefined for a one-shot action.
 
 ## Import
 
@@ -28,6 +29,7 @@ related: IconButton, Fab
 <!-- example: basic -->
 <!-- example: disabled -->
 <!-- example: destructive -->
+<!-- example: toggle -->
 
 ## Props
 
@@ -35,11 +37,11 @@ related: IconButton, Fab
 
 ## Variants and states
 
-Enabled, hover, focus-visible, pressed, and disabled. Pressed tightens the corner radius. There is no selected state yet.
+Enabled, hover, focus-visible, pressed, disabled, and selected. Pressed tightens the corner radius. A boolean `selected` sets `aria-pressed` and morphs a round button toward a square corner, matching IconButton.
 
 ## Accessibility
 
-Role is `button`. Keyboard focus shows `focus-ring`. Activate with Enter or Space. `disabled` removes the control from interaction. With `asChild`, the link gets `aria-disabled` and `tabIndex={-1}`.
+Role is `button`. Keyboard focus shows `focus-ring`. Activate with Enter or Space. `disabled` removes the control from interaction. With `asChild`, the link gets `aria-disabled` and `tabIndex={-1}`. A boolean `selected` sets `aria-pressed`.
 
 ## Do / Don't
 
