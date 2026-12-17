@@ -1,6 +1,6 @@
 {
   "name": "@authentiq-tech/tokens",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Material 3 Expressive design tokens for AuthentiQ Tech-House products. Internal tooling; no issues or feature requests.",
   "license": "MIT",
   "type": "module",

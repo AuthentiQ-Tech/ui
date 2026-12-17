@@ -1,6 +1,6 @@
 {
   "name": "@authentiq-tech/eslint-plugin",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "ESLint rules that keep AuthentiQ Tech-House products on the @authentiq-tech design system. Internal tooling; no issues or feature requests.",
   "license": "MIT",
   "type": "module",

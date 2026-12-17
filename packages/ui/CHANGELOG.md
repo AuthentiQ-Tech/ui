@@ -1,5 +1,11 @@
 # @authentiq-tech/ui
 
+## 0.1.2
+
+### Patch Changes
+
+- Republish all packages together after correcting the npm trusted-publisher setup.
+
 ## 0.1.1
 
 ### Patch Changes
