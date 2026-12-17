@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <ellipse class="tone-1" cx="12" cy="15.2" rx="6.6" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="feed" d="M12 15.2V8.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" d="M9.4 8.4h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="tone-2" cx="12" cy="6.4" r="1.2" fill="currentColor" stroke="none" />
+</svg>

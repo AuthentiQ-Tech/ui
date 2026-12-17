@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <rect class="tone-2" x="4.2" y="5" width="15.6" height="14" rx="3" fill="currentColor" stroke="none" />
+  <rect class="tone-1" x="4.2" y="5" width="15.6" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" d="M10.2 9 15.4 12 10.2 15Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

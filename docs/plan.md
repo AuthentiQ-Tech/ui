@@ -113,27 +113,27 @@ Herald Mix, batch 8. Shared names are not repeated in the product list.
 
 | Name | Filled | Animations | Used by | Status |
 | --- | --- | --- | --- | --- |
-| play | yes | morph `play-pause` | Transport | planned |
-| pause | no | morph `play-pause` | Transport | planned |
-| stop, seek-back, seek-forward, skip-start | no | none | Transport | planned |
-| record | yes | loop | RecordControls | planned |
-| loop | yes | none | Transport | planned |
-| speaker | no | morph with mute | TransportToggles | planned |
-| mute, solo, bypass | yes | mute morphs with speaker | TransportToggles | planned |
-| link | yes | morph with unlink | TransportToggles | planned |
-| unlink | no | morph with link | TransportToggles | planned |
-| mic | yes | morph with mic-off | channel role | planned |
-| mic-off | no | morph with mic | channel role | planned |
-| speech, vocal, choir, drums, bass, guitar, keys, ambience, playback | no | none | ChannelStrip | planned |
-| fader, knob, eq, compressor, expander, limiter, leveler, gate, ducking, automix | no | none | inspector | planned |
-| meter | no | loop | meters | planned |
-| loudness, spectrum, headphones, stream, broadcast, input, output, routing, bus, scene | no | none | monitor and buses | planned |
-| waveform | no | loop | timeline | planned |
-| radio | no | loop | on-air | planned |
-| marker, marker-lead, marker-bad, marker-good, marker-worship, marker-sermon, marker-prayer, marker-announcements, marker-other, marker-note | no | none | Markers | planned |
-| preset, calibrate, evaluate, compare, ab, tune, timeline, history, license | no | none | shell panels | planned |
-| cloud-sync | no | loop | settings | planned |
-| offline, device, network, disk, tablet, tray, autosave, bug, guide | no | none | shell | planned |
+| play | yes | morph `play-pause` | Transport | shipped |
+| pause | no | morph `play-pause` | Transport | shipped |
+| stop, seek-back, seek-forward, skip-start | no | none | Transport | shipped |
+| record | yes | loop | RecordControls | shipped |
+| loop | yes | none | Transport | shipped |
+| speaker | yes | morph with mute | TransportToggles | shipped |
+| mute, solo, bypass | yes | mute morphs with speaker | TransportToggles | shipped |
+| link | yes | morph with unlink | TransportToggles | shipped |
+| unlink | no | morph with link | TransportToggles | shipped |
+| mic | yes | morph with mic-off | channel role | shipped |
+| mic-off | no | morph with mic | channel role | shipped |
+| speech, vocal, choir, drums, bass, guitar, keys, ambience, playback | no | none | ChannelStrip | shipped |
+| fader, knob, eq, compressor, expander, limiter, leveler, gate, ducking, automix | no | none | inspector | shipped |
+| meter | no | loop | meters | shipped |
+| loudness, spectrum, headphones, stream, broadcast, input, output, routing, bus, scene | no | none | monitor and buses | shipped |
+| waveform | no | loop | timeline | shipped |
+| radio | no | loop | on-air | shipped |
+| marker, marker-lead, marker-bad, marker-good, marker-worship, marker-sermon, marker-prayer, marker-announcements, marker-other, marker-note | no | none | Markers | shipped |
+| preset, calibrate, evaluate, compare, ab, tune, timeline, history, license | no | none | shell panels | shipped |
+| cloud-sync | no | loop | settings | shipped |
+| offline, device, network, disk, tablet, tray, autosave, bug, guide | no | none | shell | shipped |
 
 Upcoming products, batch 9. `prayer`, `sermon`, and `worship` are the marker icons. `settings` and `favorite` are the chrome icons.
 

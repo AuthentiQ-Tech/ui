@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <rect class="tone-2" x="8.2" y="4" width="5.2" height="8.4" rx="2.6" fill="currentColor" stroke="none" />
+  <rect class="tone-1" x="8.2" y="4" width="5.2" height="8.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" d="M6.4 11.2a4.2 4.2 0 0 0 8.4 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" d="M10.8 15.2v3.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="wave" d="M16.6 7.6a3.2 3.2 0 0 1 0 4.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

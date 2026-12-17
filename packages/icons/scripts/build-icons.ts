@@ -160,7 +160,7 @@ function finish() {
     const parts = [...new Set(svgElements(icon.svg).map((element) => element.attributes["data-part"]).filter((part): part is string => part !== undefined))];
     manifest.push({
       name,
-      tags: [iconName(icon.fileName), ...(filled ? ["filled"] : [])],
+      tags: [iconName(icon.fileName), ...(filled ? ["filled"] : []), ...(iconName(icon.fileName) === "network" ? ["dante"] : [])],
       import: `import { ${componentName(icon.fileName)} } from "@authentiq-tech/icons"`,
       filled,
       animations: rootAttrs?.["data-animate"] ? [rootAttrs["data-animate"]] : [],
