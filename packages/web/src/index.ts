@@ -14,7 +14,11 @@ export { LoadingIndicator, type LoadingIndicatorProps } from "./components/loadi
 export { Progress, type ProgressProps } from "./components/progress";
 export { SideSheet, type SideSheetProps } from "./components/side-sheet";
 export { Snackbar, toast, type SnackbarProps, type ToastOptions } from "./components/snackbar";
+export { NavigationRail, type NavigationRailItem, type NavigationRailProps } from "./components/navigation-rail";
 export { SplitButton, type SplitButtonProps } from "./components/split-button";
+export { Stepper, type Step, type StepperProps } from "./components/stepper";
+export { Tabs, type TabItem, type TabsProps } from "./components/tabs";
+export { TopAppBar, type TopAppBarProps } from "./components/top-app-bar";
 export { Combobox, type ComboboxItem, type ComboboxProps } from "./components/combobox";
 export { Select, type SelectItem, type SelectProps } from "./components/select";
 export { Slider, type SliderProps } from "./components/slider";

@@ -16,10 +16,14 @@ import {
   ListItem,
   Menu,
   LoadingIndicator,
+  NavigationRail,
   Progress,
   SideSheet,
   Snackbar,
   SplitButton,
+  Stepper,
+  Tabs,
+  TopAppBar,
   Combobox,
   Divider,
   Fab,
@@ -38,6 +42,8 @@ import {
   toast,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
+import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
+import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
 import {
   allColorRoles,
   elevationNames,
@@ -49,7 +55,7 @@ import {
   type Mode,
   type ThemeName,
 } from "@authentiq-tech/tokens/meta";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const pages = [
   ["/", "Home"],
@@ -95,7 +101,17 @@ const pages = [
   ["/components/bottom-sheet", "Bottom sheet"],
   ["/components/command-palette", "Commands"],
   ["/components/split-button", "Split button"],
+  ["/components/tabs", "Tabs"],
+  ["/components/top-app-bar", "Top app bar"],
+  ["/components/navigation-rail", "Navigation rail"],
+  ["/components/stepper", "Stepper"],
 ] as const;
+
+function sectionFor(path: string): "home" | "foundations" | "components" {
+  if (path.startsWith("/foundations/")) return "foundations";
+  if (path.startsWith("/components/")) return "components";
+  return "home";
+}
 
 type Density = NonNullable<ThemeAttributeOptions["density"]>;
 type Motion = NonNullable<ThemeAttributeOptions["motion"]>;
@@ -137,66 +153,100 @@ function usePath(): [string, (path: string) => void] {
 export function App() {
   const [path, go] = usePath();
   const [theme, setTheme] = useState(readQuery);
+  const [palette, setPalette] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
+  const section = sectionFor(path);
+  useEffect(() => {
+    listRef.current?.querySelector<HTMLElement>("[aria-current='true']")?.scrollIntoView({ block: "nearest" });
+  }, [path]);
+  const visible = pages.filter(([href]) => sectionFor(href) === section);
   return (
-    <div {...themeAttributes(theme)} className="min-h-screen bg-background text-on-background">
-      <header className="flex flex-wrap items-center gap-2 border-b border-outline-variant bg-surface-container px-4 py-3">
-        <p className="text-title-medium pr-2">AuthentiQ UI</p>
-        <Choice
-          label="Theme"
-          value={theme.theme}
-          options={themeNames.map((name) => [name, name])}
-          onChange={(value) => setTheme({ ...theme, theme: value as ThemeName })}
-        />
-        <Choice
-          label="Mode"
-          value={theme.mode}
-          options={[
-            ["light", "light"],
-            ["dark", "dark"],
+    <div {...themeAttributes(theme)} className="flex h-screen flex-col bg-background text-on-background">
+      <TopAppBar
+        title="AuthentiQ UI"
+        trailing={
+          <>
+            <Choice
+              label="Theme"
+              value={theme.theme}
+              options={themeNames.map((name) => [name, name])}
+              onChange={(value) => setTheme({ ...theme, theme: value as ThemeName })}
+            />
+            <Choice
+              label="Mode"
+              value={theme.mode}
+              options={[
+                ["light", "light"],
+                ["dark", "dark"],
+              ]}
+              onChange={(value) => setTheme({ ...theme, mode: value as Mode })}
+            />
+            <Choice
+              label="Contrast"
+              value={theme.contrast ?? "standard"}
+              options={[
+                ["standard", "standard"],
+                ["medium", "medium"],
+                ["high", "high"],
+              ]}
+              onChange={(value) => setTheme({ ...theme, contrast: value as ContrastLevel })}
+            />
+            <Choice
+              label="Motion"
+              value={theme.motion ?? "expressive"}
+              options={[
+                ["expressive", "expressive"],
+                ["standard", "standard"],
+              ]}
+              onChange={(value) => setTheme({ ...theme, motion: value as Motion })}
+            />
+            <Choice
+              label="Density"
+              value={theme.density ?? "default"}
+              options={[
+                ["default", "default"],
+                ["compact", "compact"],
+              ]}
+              onChange={(value) => setTheme({ ...theme, density: value as Density })}
+            />
+            <IconButton aria-label="Search pages" icon={<SearchIcon />} onClick={() => setPalette(true)} />
+          </>
+        }
+      />
+      <div className="flex min-h-0 flex-1">
+        <NavigationRail
+          label="Inventory"
+          value={section}
+          onValueChange={(next) => {
+            if (next === section) return;
+            if (next === "home") go("/");
+            else if (next === "foundations") go("/foundations/color");
+            else go("/components/button");
+          }}
+          items={[
+            { value: "home", label: "Home", icon: <HomeIcon />, selectedIcon: <HomeFilledIcon /> },
+            { value: "foundations", label: "Foundations", icon: <DashboardIcon />, selectedIcon: <DashboardFilledIcon /> },
+            { value: "components", label: "Components", icon: <SettingsIcon />, selectedIcon: <SettingsFilledIcon /> },
           ]}
-          onChange={(value) => setTheme({ ...theme, mode: value as Mode })}
         />
-        <Choice
-          label="Contrast"
-          value={theme.contrast ?? "standard"}
-          options={[
-            ["standard", "standard"],
-            ["medium", "medium"],
-            ["high", "high"],
-          ]}
-          onChange={(value) => setTheme({ ...theme, contrast: value as ContrastLevel })}
-        />
-        <Choice
-          label="Motion"
-          value={theme.motion ?? "expressive"}
-          options={[
-            ["expressive", "expressive"],
-            ["standard", "standard"],
-          ]}
-          onChange={(value) => setTheme({ ...theme, motion: value as Motion })}
-        />
-        <Choice
-          label="Density"
-          value={theme.density ?? "default"}
-          options={[
-            ["default", "default"],
-            ["compact", "compact"],
-          ]}
-          onChange={(value) => setTheme({ ...theme, density: value as Density })}
-        />
-      </header>
-      <div className="flex">
-        <nav className="flex w-64 shrink-0 flex-col gap-1 border-r border-outline-variant bg-surface-container-low p-3">
-          {pages.map(([href, label]) => (
-            <Button key={href} variant={path === href ? "filled" : "text"} onClick={() => go(href)}>
-              {label}
-            </Button>
-          ))}
-        </nav>
-        <main className="flex min-w-0 flex-1 flex-col gap-6 p-6">
+        <div ref={listRef} className="w-56 shrink-0 overflow-auto border-r border-outline-variant bg-surface-container-low p-2">
+          <List>
+            {visible.map(([href, label]) => (
+              <ListItem key={href} headline={label} selected={path === href} onClick={() => go(href)} />
+            ))}
+          </List>
+        </div>
+        <main className="flex min-w-0 flex-1 flex-col gap-6 overflow-auto p-6">
           <Page path={path} themeKey={`${theme.theme}-${theme.mode}-${theme.contrast ?? "standard"}`} />
         </main>
       </div>
+      <CommandPalette
+        open={palette}
+        onOpenChange={setPalette}
+        label="Pages"
+        items={pages.map(([href, label]) => ({ value: href, label }))}
+        onSelect={go}
+      />
     </div>
   );
 }
@@ -274,6 +324,10 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/bottom-sheet") return <BottomSheetPage />;
   if (path === "/components/command-palette") return <CommandPalettePage />;
   if (path === "/components/split-button") return <SplitButtonPage />;
+  if (path === "/components/tabs") return <TabsPage />;
+  if (path === "/components/top-app-bar") return <TopAppBarPage />;
+  if (path === "/components/navigation-rail") return <NavigationRailPage />;
+  if (path === "/components/stepper") return <StepperPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -956,6 +1010,76 @@ function CommandPalettePage() {
           { value: "bounce", label: "Bounce mix" },
         ]}
       />
+    </Section>
+  );
+}
+
+function TabsPage() {
+  const [value, setValue] = useState("mix");
+  return (
+    <Section title="Tabs">
+      <Tabs
+        label="Inspector"
+        value={value}
+        onValueChange={setValue}
+        items={[
+          { value: "mix", label: "Mix" },
+          { value: "takes", label: "Takes" },
+        ]}
+      />
+      <p className="text-body-medium text-on-surface-variant">{value}</p>
+    </Section>
+  );
+}
+
+function TopAppBarPage() {
+  return (
+    <Section title="Top app bar">
+      <TopAppBar title="Rehearsal" subtitle="Sunday" />
+    </Section>
+  );
+}
+
+function NavigationRailPage() {
+  const [value, setValue] = useState("board");
+  return (
+    <Section title="Navigation rail">
+      <NavigationRail
+        label="Sections"
+        value={value}
+        onValueChange={setValue}
+        items={[
+          { value: "board", label: "Board", icon: <HomeIcon />, selectedIcon: <HomeFilledIcon /> },
+          { value: "library", label: "Library", icon: <SettingsIcon />, selectedIcon: <SettingsFilledIcon /> },
+        ]}
+      />
+    </Section>
+  );
+}
+
+function StepperPage() {
+  const [value, setValue] = useState("name");
+  const art =
+    value === "device" ? (
+      <SetupDeviceIllustration className="w-40" />
+    ) : value === "roles" ? (
+      <SetupRolesIllustration className="w-40" />
+    ) : (
+      <SetupNameIllustration className="w-40" />
+    );
+  return (
+    <Section title="Stepper">
+      <Stepper
+        label="Setup"
+        value={value}
+        onValueChange={setValue}
+        steps={[
+          { value: "name", label: "Name" },
+          { value: "device", label: "Device" },
+          { value: "roles", label: "Roles" },
+        ]}
+      />
+      {art}
     </Section>
   );
 }

@@ -13,6 +13,7 @@
     "lint": "eslint src"
   },
   "dependencies": {
+    "@authentiq-tech/icons": "workspace:^",
     "@authentiq-tech/tokens": "workspace:^",
     "@authentiq-tech/web": "workspace:^",
     "react": "^19.3.1",

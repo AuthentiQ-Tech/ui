@@ -44,10 +44,10 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | BottomSheet | `@authentiq-tech/web` | overlays | bottom sheet tokens | none yet | P1 | stable |
 | Menu | `@authentiq-tech/web` | overlays | menu tokens | `marker-menu.tsx`, context menus | P0 | stable |
 | CommandPalette | `@authentiq-tech/web` | overlays | search | `command-palette.tsx` | P0 | stable |
-| Tabs | `@authentiq-tech/web` | navigation | tab tokens | inspector pages, guide sections | P0 | planned |
-| TopAppBar | `@authentiq-tech/web` | navigation | top app bar tokens | `top-bar.tsx` frame | P0 | planned |
-| NavigationRail | `@authentiq-tech/web` | navigation | navigation rail tokens | docs site nav | P2 | planned |
-| Stepper | `@authentiq-tech/web` | navigation | custom | `step-frame.tsx`, `setup-wizard.tsx` | P0 | planned |
+| Tabs | `@authentiq-tech/web` | navigation | tab tokens | inspector pages, guide sections | P0 | stable |
+| TopAppBar | `@authentiq-tech/web` | navigation | top app bar tokens | `top-bar.tsx` frame | P0 | stable |
+| NavigationRail | `@authentiq-tech/web` | navigation | navigation rail tokens | docs site nav | P2 | stable |
+| Stepper | `@authentiq-tech/web` | navigation | custom | `step-frame.tsx`, `setup-wizard.tsx` | P0 | stable |
 | FileDrop | `@authentiq-tech/web` | inputs | custom | calibrate drop target | P1 | stable |
 | LevelMeter | `@authentiq-tech/web/audio` | audio | custom | `level-meter.tsx`, `strip-canvas.ts` | P0 | planned |
 | GainReductionMeter | `@authentiq-tech/web/audio` | audio | custom | GR overlay in `strip-canvas.ts` | P0 | planned |

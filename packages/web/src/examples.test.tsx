@@ -16,7 +16,11 @@ import { BasicLoadingIndicator } from "../examples/loading-indicator/basic";
 import { BasicProgress } from "../examples/progress/basic";
 import { BasicSideSheet } from "../examples/side-sheet/basic";
 import { BasicSnackbar } from "../examples/snackbar/basic";
+import { BasicNavigationRail } from "../examples/navigation-rail/basic";
 import { BasicSplitButton } from "../examples/split-button/basic";
+import { BasicStepper } from "../examples/stepper/basic";
+import { BasicTabs } from "../examples/tabs/basic";
+import { BasicTopAppBar } from "../examples/top-app-bar/basic";
 import { BasicCombobox } from "../examples/combobox/basic";
 import { BasicSelect } from "../examples/select/basic";
 import { BasicSlider } from "../examples/slider/basic";
@@ -87,6 +91,10 @@ describe("doc examples", () => {
         <BasicBottomSheet />
         <BasicCommandPalette />
         <BasicSplitButton />
+        <BasicTabs />
+        <BasicTopAppBar />
+        <BasicNavigationRail />
+        <BasicStepper />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -106,7 +114,7 @@ describe("doc examples", () => {
     expect(screen.getByRole("checkbox", { name: "Archive the take" })).toHaveProperty("checked", false);
     expect(screen.getByRole("radio", { name: "Analog" })).toHaveProperty("checked", true);
     expect(screen.getByRole("switch", { name: "Show meters" })).toHaveProperty("checked", false);
-    expect(screen.getByText("3")).toBeTruthy();
+    expect(screen.getByText("3", { selector: ".bg-error" })).toBeTruthy();
     expect(screen.getByText("Connected")).toBeTruthy();
     expect(screen.getByText("Shift").tagName).toBe("KBD");
     expect(screen.getByRole("textbox", { name: "Session" })).toHaveProperty("value", "");
@@ -132,6 +140,10 @@ describe("doc examples", () => {
     expect(screen.getByRole("button", { name: "Open levels" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Open commands" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Publish" })).toBeTruthy();
+    expect(screen.getByRole("tab", { name: "Mix" }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByText("Rehearsal")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Board" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("button", { name: "Name" }).getAttribute("aria-current")).toBe("step");
     expect(screen.getByLabelText(/Session file/)).toBeTruthy();
   });
 });
