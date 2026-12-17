@@ -11,6 +11,11 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { UiCliError } from "./errors";
+
+export { UiCliError } from "./errors";
+export { loadInstalledCatalog, searchCatalog, showComponent } from "./catalog";
+export { serveMcp } from "./mcp";
 
 export const BEGIN_MARKER = "<!-- BEGIN:authentiq-ui -->";
 export const END_MARKER = "<!-- END:authentiq-ui -->";
@@ -27,8 +32,6 @@ export interface WebPackage {
   block: string;
   skills: string[];
 }
-
-export class UiCliError extends Error {}
 
 /** Locates the installed @authentiq-tech/web relative to the project. */
 export function findWebPackage(cwd: string): WebPackage {

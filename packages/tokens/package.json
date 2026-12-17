@@ -29,7 +29,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup && tsx scripts/build-css.ts",
+    "build": "tsup && tsx scripts/build-css.ts && tsx scripts/build-tokens-json.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"
   },

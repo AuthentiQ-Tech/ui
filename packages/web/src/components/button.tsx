@@ -51,11 +51,17 @@ export const buttonVariants = cva(
 type ButtonVariantProps = VariantProps<typeof buttonVariants>;
 
 interface ButtonOwnProps {
+  /** Emphasis level. */
   variant?: NonNullable<ButtonVariantProps["variant"]>;
+  /** Heights 32, 40, 56, 96, and 136. */
   size?: NonNullable<ButtonVariantProps["size"]>;
+  /** Square corners morph tighter while pressed. */
   shape?: NonNullable<ButtonVariantProps["shape"]>;
+  /** Icon before the label. */
   leadingIcon?: ReactNode;
+  /** Icon after the label. */
   trailingIcon?: ReactNode;
+  /** Sets disabled, or aria-disabled when asChild. */
   disabled?: boolean;
 }
 

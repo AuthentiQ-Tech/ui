@@ -31,15 +31,7 @@ related: IconButton, Fab
 
 ## Props
 
-| Name | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| variant | "filled" \| "tonal" \| "elevated" \| "outlined" \| "text" | no | filled | Emphasis level. |
-| size | "xs" \| "sm" \| "md" \| "lg" \| "xl" | no | sm | Heights 32, 40, 56, 96, and 136. |
-| shape | "round" \| "square" | no | round | Square corners morph tighter while pressed. |
-| leadingIcon | ReactNode | no | | Icon before the label. |
-| trailingIcon | ReactNode | no | | Icon after the label. |
-| disabled | boolean | no | false | Sets disabled, or aria-disabled when asChild. |
-| asChild | true | no | | Renders the single child element with button styles. |
+<!-- props -->
 
 ## Variants and states
 

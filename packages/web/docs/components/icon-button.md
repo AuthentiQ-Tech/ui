@@ -30,15 +30,7 @@ related: Button
 
 ## Props
 
-| Name | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| aria-label | string | yes | | Accessible name. Icon buttons have no visible text. |
-| icon | ReactNode | yes | | Icon shown in the resting state. |
-| variant | "standard" \| "filled" \| "tonal" \| "outlined" | no | standard | Emphasis level. |
-| size | "xs" \| "sm" \| "md" \| "lg" \| "xl" | no | sm | 32, 40, 56, 96, and 136. |
-| shape | "round" \| "square" | no | round | Selected state morphs the corner. |
-| selected | boolean | no | | Makes the button a toggle and sets aria-pressed. |
-| selectedIcon | ReactNode | no | icon | Icon shown while selected. |
+<!-- props -->
 
 ## Variants and states
 

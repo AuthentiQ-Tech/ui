@@ -22,7 +22,7 @@ describe("sizeCanvas", () => {
     vi.stubGlobal("devicePixelRatio", 2);
     const canvas = document.createElement("canvas");
     const setTransform = vi.fn();
-    canvas.getContext = () => ({ setTransform }) as unknown as CanvasRenderingContext2D;
+    canvas.getContext = (() => ({ setTransform })) as unknown as HTMLCanvasElement["getContext"];
     const context = sizeCanvas(canvas, 10, 20);
     expect(canvas.width).toBe(20);
     expect(canvas.height).toBe(40);

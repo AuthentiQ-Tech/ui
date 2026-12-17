@@ -44,7 +44,8 @@ function usePath(): [string, (path: string) => void] {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   const current = () => {
     const path = window.location.pathname.startsWith(base) ? window.location.pathname.slice(base.length) : window.location.pathname;
-    return path === "" ? "/" : path;
+    const trimmed = path.replace(/\/$/, "");
+    return trimmed === "" ? "/" : trimmed;
   };
   const [path, setPath] = useState(current);
   useEffect(() => {

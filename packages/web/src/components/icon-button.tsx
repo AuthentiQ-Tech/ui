@@ -62,15 +62,22 @@ type IconButtonVariantProps = VariantProps<typeof iconButtonVariants>;
 
 export interface IconButtonProps
   extends Omit<ComponentPropsWithRef<"button">, "children" | "aria-label" | "aria-pressed"> {
-  /** Required: icon buttons have no visible text. */
+  /** Accessible name. Icon buttons have no visible text. */
   "aria-label": string;
+  /** Icon shown in the resting state. */
   icon: ReactNode;
+  /** Emphasis level. */
   variant?: NonNullable<IconButtonVariantProps["variant"]>;
+  /** 32, 40, 56, 96, and 136. */
   size?: NonNullable<IconButtonVariantProps["size"]>;
+  /** Selected state morphs the corner. */
   shape?: NonNullable<IconButtonVariantProps["shape"]>;
   /** Pass a boolean to make it a toggle button (sets `aria-pressed`). Leave undefined for a plain action. */
   selected?: boolean;
-  /** Icon shown while selected (M3 uses a filled glyph). Defaults to `icon`. */
+  /**
+   * Icon shown while selected. M3 uses a filled glyph.
+   * @default icon
+   */
   selectedIcon?: ReactNode;
 }
 

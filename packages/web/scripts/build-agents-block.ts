@@ -59,6 +59,7 @@ const lines = [
   "- Anything this product renders is a library component, including audio. Do not hand-roll it here. Load skill `m3-create-component`. Products only compose library components with their own data and layout.",
   "- Layout and flow ideas may come from references (Mobbin, Figma); visual styling always comes from M3 tokens.",
   "- Before calling a screen done, load skill `m3-screen-review`.",
+  "- Lookup: authentiq-ui search <query> and authentiq-ui show <Name>. Files: dist/components.json, dist/tokens.json, dist/llms.txt.",
   "",
   "[Docs]|root: ./node_modules/@authentiq-tech/web/docs",
   `|foundations:{${foundations.join(",")}}`,
@@ -67,6 +68,8 @@ const lines = [
   `|skills:{${skills.join(",")}} in ./node_modules/@authentiq-tech/web/skills (also linked in .cursor/skills and .claude/skills)`,
 ];
 
+const block = `${lines.join("\n")}\n`;
+if (Buffer.byteLength(block) > 8192) throw new Error(`agents block is ${Buffer.byteLength(block)} bytes. The limit is 8192.`);
 mkdirSync(join(root, "dist"), { recursive: true });
-writeFileSync(join(root, "dist", "agents-block.md"), `${lines.join("\n")}\n`);
-console.log(`web: wrote dist/agents-block.md (${components.length} components)`);
+writeFileSync(join(root, "dist", "agents-block.md"), block);
+console.log(`web: wrote dist/agents-block.md (${components.length} components, ${Buffer.byteLength(block)} bytes)`);

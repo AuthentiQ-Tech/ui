@@ -25,3 +25,7 @@ Generates all roles for light/dark and every contrast level from one color. Vali
 
 ## Adding a product theme
 Edit `packages/tokens/src/themes.ts` in AuthentiQ-Tech/ui, add a changeset, release.
+
+## Density
+
+`data-density="compact"` tightens a console. Set it through `themeAttributes({ density: "compact" })`. Tablet controls use `size="touch"` (44px). Density does not change touch targets.

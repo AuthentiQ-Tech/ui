@@ -7,6 +7,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { extractProps, renderPropsTable } from "../packages/web/scripts/props.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const docsDir = join(root, "packages/web/docs/components");
@@ -52,24 +53,6 @@ function headings(source: string): string[] {
   return [...source.matchAll(/^## (.+)$/gm)].map((match) => match[1] ?? "");
 }
 
-function propNamesInTable(source: string): string[] {
-  const section = /## Props\n([\s\S]*?)(?=\n## )/.exec(source);
-  if (!section?.[1]) return [];
-  return [...section[1].matchAll(/^\| ([^|\s]+) \|/gm)].map((match) => match[1] ?? "").filter((name) => name !== "Name" && name !== "---");
-}
-
-function propNamesInSource(source: string): string[] {
-  const names = new Set<string>();
-  const interfaceBodies = [...source.matchAll(/interface \w+Props[^{]*\{([\s\S]*?)\n\}/g)];
-  for (const body of interfaceBodies) {
-    for (const field of body[1]?.matchAll(/^\s+(?:"([^"]+)"|(\w+))\??:/gm) ?? []) {
-      const name = field[1] ?? field[2];
-      if (name) names.add(name);
-    }
-  }
-  return [...names];
-}
-
 function exampleIds(source: string): string[] {
   return [...source.matchAll(/<!-- example: ([\w-]+) -->/g)].map((match) => match[1] ?? "");
 }
@@ -109,20 +92,26 @@ for (const file of readdirSync(docsDir).filter((name) => name.endsWith(".md")).s
     }
   }
 
+  if (!source.includes("<!-- props -->")) fail(`${file}: Props section must contain <!-- props -->`);
+  const propsSection = /## Props\n([\s\S]*?)(?=\n## )/.exec(source);
+  if (propsSection?.[1] && /^\| /m.test(propsSection[1])) fail(`${file}: remove the handwritten Props table and leave <!-- props -->`);
+  for (const fence of source.matchAll(/```[^\n]*\n([\s\S]*?)```/g)) {
+    const lines = (fence[1] ?? "").split("\n").filter((line) => line.trim() !== "");
+    if (lines.length > 1) fail(`${file}: code fence is longer than one line. Move it to an example file.`);
+  }
+
   const componentFile = join(componentsDir, `${slug}.tsx`);
   if (!existsSync(componentFile)) {
     fail(`${file}: no component file at ${componentFile}`);
     continue;
   }
-  const declared = propNamesInSource(readFileSync(componentFile, "utf8"));
-  const documented = new Set(propNamesInTable(source));
-  for (const name of declared) {
-    if (!documented.has(name)) fail(`${file}: prop ${name} is missing from the Props table`);
-  }
-  for (const name of documented) {
-    if (!declared.includes(name) && !readFileSync(componentFile, "utf8").includes(name)) {
-      fail(`${file}: prop ${name} is not declared in the component`);
-    }
+  try {
+    const table = renderPropsTable(extractProps(componentFile, fields.name ?? ""));
+    const generated = join(root, "packages/web/dist/docs/components", file);
+    if (!existsSync(generated)) fail(`${file}: generated doc is missing. Build @authentiq-tech/web.`);
+    else if (!readFileSync(generated, "utf8").includes(table)) fail(`${file}: generated props drifted. Rebuild @authentiq-tech/web.`);
+  } catch (error) {
+    fail(`${file}: ${error instanceof Error ? error.message : "props extraction failed"}`);
   }
 }
 
@@ -151,6 +140,15 @@ function walk(dir: string) {
 
 walk(join(root, "docs"));
 walk(join(root, "packages/web/docs"));
+
+const agentsBlockPath = join(root, "packages/web/dist/agents-block.md");
+if (!existsSync(agentsBlockPath)) fail("packages/web/dist/agents-block.md is missing. Build @authentiq-tech/web.");
+else if (Buffer.byteLength(readFileSync(agentsBlockPath)) > 8192) fail("agents block is over 8 KB");
+
+for (const file of ["components.json", "llms.txt", "llms-full.txt"]) {
+  if (!existsSync(join(root, "packages/web/dist", file))) fail(`packages/web/dist/${file} is missing. Build @authentiq-tech/web.`);
+}
+if (!existsSync(join(root, "packages/tokens/dist/tokens.json"))) fail("packages/tokens/dist/tokens.json is missing. Build @authentiq-tech/tokens.");
 
 if (errors.length > 0) {
   for (const error of errors) console.error(error);
