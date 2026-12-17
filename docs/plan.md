@@ -88,7 +88,7 @@ UI chrome, batch 3:
 
 | Name | Filled | Animations | Used by | Status |
 | --- | --- | --- | --- | --- |
-| chevron-down, chevron-up, chevron-left, chevron-right | no | none | Select, menus | planned |
+| chevron-down, chevron-up, chevron-left, chevron-right | no | none | Select, menus | shipped |
 | check | yes | draw | Checkbox, menus | planned |
 | indeterminate | no | none | Checkbox | planned |
 | close, clear | no | none | Dialog, TextField | planned |

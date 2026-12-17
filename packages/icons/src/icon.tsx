@@ -4,11 +4,11 @@ export type IconAnimation = "draw" | "pop" | "loop" | "morph";
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   /** An M3 color role. Maps to var(--md-sys-color-*). Raw colors are ignored. */
-  tone1?: string;
+  tone1?: string | undefined;
   /** An M3 color role. Ignored when data-contrast is high, because tone-2 collapses to tone-1. */
-  tone2?: string;
+  tone2?: string | undefined;
   /** Draw, pop, loop, or morph. false leaves the icon still. */
-  animate?: IconAnimation | false;
+  animate?: IconAnimation | false | undefined;
   children?: ReactNode;
 }
 

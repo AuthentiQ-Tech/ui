@@ -63,8 +63,10 @@ export function iconIssues(svg: string): string[] {
       issues.push("stroke must be 1.75");
     }
     if (tone === "tone-1") {
-      if (element.attributes.fill !== "none") issues.push("tone-1 must be a stroke");
-      if (element.attributes["stroke-linecap"] !== "round" || element.attributes["stroke-linejoin"] !== "round") {
+      const filled = element.attributes.fill === "currentColor" && element.attributes.stroke === "none";
+      const stroked = element.attributes.fill === "none";
+      if (!filled && !stroked) issues.push("tone-1 must be a 1.75 stroke or a solid fill");
+      if (stroked && (element.attributes["stroke-linecap"] !== "round" || element.attributes["stroke-linejoin"] !== "round")) {
         issues.push("caps and joins must be round");
       }
     }
