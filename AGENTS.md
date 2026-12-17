@@ -11,7 +11,7 @@ This repo is the design system. Product repos consume it; they never fork compon
 ## Adding a component (agents: follow exactly)
 1. Get the M3 spec first: Material Web tokens (`@material/web/tokens/versions`), the M3 Figma kit via Figma MCP, or m3.material.io. Record the spec values you used in the component doc.
 2. Behavior from Radix (use the shadcn source via the shadcn MCP only as a wiring reference). Never copy shadcn styling.
-3. Style only with tokens: color roles (`bg-primary`, `text-on-surface`), type roles (`text-label-large`), shapes (`rounded-medium`), elevation (`shadow-level1`), motion (`ease-spring-*`, `duration-*` token utilities), `state-layer`, `focus-ring`. No raw values. If a value is missing, add it to `packages/tokens` first.
+3. Style only with tokens: color roles (`bg-primary`, `text-on-surface`), type roles (`text-label-large`), shapes (`rounded-medium`), elevation (`shadow-level1`), motion (`motion-fast-spatial`, `motion-default-effects`, ...), `state-layer`, `focus-ring`. No raw values. If a value is missing, add it to `packages/tokens` first.
 4. All states: enabled, hovered, focused (keyboard), pressed, dragged where relevant, disabled, and selected where relevant. Dark mode and high contrast must work without extra code.
 5. Add `docs/components/<name>.md` with frontmatter (`name`, `import`, `summary`, `m3`) — the agents block is generated from it.
 6. Add tests in `src/components/<name>.test.tsx` (render, a11y roles, disabled, keyboard).
