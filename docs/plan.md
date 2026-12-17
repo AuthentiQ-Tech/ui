@@ -36,9 +36,9 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | DataTable | `@authentiq-tech/web` | containment | custom | `ui/table.tsx`, `channel-table.tsx`, evaluate tables | P0 | stable |
 | EmptyState | `@authentiq-tech/web` | containment | custom | `ui/empty.tsx`, inspector empty, crash | P0 | stable |
 | Banner | `@authentiq-tech/web` | communication | banner | `ui/alert.tsx`, license, shadow, autosave | P0 | stable |
-| Snackbar | `@authentiq-tech/web` | communication | snackbar tokens | transient alerts | P1 | planned |
-| Progress | `@authentiq-tech/web` | communication | progress indicator tokens | analysis percent | P1 | planned |
-| LoadingIndicator | `@authentiq-tech/web` | communication | `LoadingIndicatorTokens.kt` | rendering waits | P1 | planned |
+| Snackbar | `@authentiq-tech/web` | communication | snackbar tokens | transient alerts | P1 | stable |
+| Progress | `@authentiq-tech/web` | communication | progress indicator tokens | analysis percent | P1 | stable |
+| LoadingIndicator | `@authentiq-tech/web` | communication | `LoadingIndicatorTokens.kt` | rendering waits | P1 | stable |
 | Dialog | `@authentiq-tech/web` | overlays | dialog tokens | setup frame, evaluate, tune, calibrate, marker menu | P0 | planned |
 | SideSheet | `@authentiq-tech/web` | overlays | navigation drawer / sheet | inspector, settings, guide, versions, license | P0 | planned |
 | BottomSheet | `@authentiq-tech/web` | overlays | bottom sheet tokens | none yet | P1 | planned |

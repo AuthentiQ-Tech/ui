@@ -23,3 +23,33 @@
     color: var(--md-sys-color-on-primary-container);
   }
 }
+
+@keyframes aq-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes aq-progress-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aq-progress-slide {
+  animation: aq-progress-slide var(--md-sys-motion-slow-spatial-duration) linear infinite;
+}
+
+.aq-progress-spin {
+  animation: aq-progress-spin var(--md-sys-motion-slow-spatial-duration) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aq-progress-slide,
+  .aq-progress-spin {
+    animation: none;
+  }
+}

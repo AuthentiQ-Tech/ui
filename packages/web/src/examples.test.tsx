@@ -8,6 +8,9 @@ import { BasicDataTable } from "../examples/data-table/basic";
 import { BasicEmptyState } from "../examples/empty-state/basic";
 import { BasicFileDrop } from "../examples/file-drop/basic";
 import { BasicList } from "../examples/list/basic";
+import { BasicLoadingIndicator } from "../examples/loading-indicator/basic";
+import { BasicProgress } from "../examples/progress/basic";
+import { BasicSnackbar } from "../examples/snackbar/basic";
 import { BasicCombobox } from "../examples/combobox/basic";
 import { BasicSelect } from "../examples/select/basic";
 import { BasicSlider } from "../examples/slider/basic";
@@ -69,6 +72,9 @@ describe("doc examples", () => {
         <BasicEmptyState />
         <BasicBanner />
         <BasicFileDrop />
+        <BasicSnackbar />
+        <BasicProgress />
+        <BasicLoadingIndicator />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -104,7 +110,10 @@ describe("doc examples", () => {
     expect(screen.getByRole("button", { name: /Lead vocal/ }).getAttribute("aria-current")).toBe("true");
     expect(screen.getByRole("cell", { name: "Main" })).toBeTruthy();
     expect(screen.getByText("Nothing recorded")).toBeTruthy();
-    expect(screen.getByRole("status").textContent).toContain("Autosave is off");
+    expect(screen.getByText("Autosave is off")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Save take" })).toBeTruthy();
+    expect(screen.getByRole("progressbar", { name: "Analysis" }).getAttribute("aria-valuenow")).toBe("40");
+    expect(screen.getByRole("status", { name: "Rendering" })).toBeTruthy();
     expect(screen.getByLabelText(/Session file/)).toBeTruthy();
   });
 });

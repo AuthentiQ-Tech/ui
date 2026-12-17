@@ -11,6 +11,9 @@ import {
   FileDrop,
   List,
   ListItem,
+  LoadingIndicator,
+  Progress,
+  Snackbar,
   Combobox,
   Divider,
   Fab,
@@ -26,6 +29,7 @@ import {
   TextField,
   Tooltip,
   themeAttributes,
+  toast,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
 import {
@@ -76,6 +80,9 @@ const pages = [
   ["/components/empty-state", "Empty state"],
   ["/components/banner", "Banner"],
   ["/components/file-drop", "File drop"],
+  ["/components/snackbar", "Snackbar"],
+  ["/components/progress", "Progress"],
+  ["/components/loading-indicator", "Loading"],
 ] as const;
 
 type Density = NonNullable<ThemeAttributeOptions["density"]>;
@@ -246,6 +253,9 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/empty-state") return <EmptyStatePage />;
   if (path === "/components/banner") return <BannerPage />;
   if (path === "/components/file-drop") return <FileDropPage />;
+  if (path === "/components/snackbar") return <SnackbarPage />;
+  if (path === "/components/progress") return <ProgressPage />;
+  if (path === "/components/loading-indicator") return <LoadingIndicatorPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -810,6 +820,41 @@ function FileDropPage() {
         <FileDrop label="Session file" hint="WAV or AIFF" onFiles={(files) => setName(files[0]?.name ?? "No file yet")}>
           <span className="text-body-small text-on-surface-variant">{name}</span>
         </FileDrop>
+      </div>
+    </Section>
+  );
+}
+
+function SnackbarPage() {
+  return (
+    <Section title="Snackbar">
+      <div className="flex flex-col items-start gap-4">
+        <Button onClick={() => toast("Take saved", { label: "Undo", onAction: () => undefined, duration: 0 })}>Save take</Button>
+        <Snackbar />
+      </div>
+    </Section>
+  );
+}
+
+function ProgressPage() {
+  return (
+    <Section title="Progress">
+      <div className="flex max-w-sm flex-col gap-6">
+        <Progress label="Analysis" value={40} />
+        <Progress label="Mixdown" value={55} wavy size="large" />
+        <Progress label="Export" />
+        <Progress label="Bounce" value={70} shape="circular" />
+      </div>
+    </Section>
+  );
+}
+
+function LoadingIndicatorPage() {
+  return (
+    <Section title="Loading">
+      <div className="flex gap-4">
+        <LoadingIndicator label="Rendering" />
+        <LoadingIndicator label="Contained" contained />
       </div>
     </Section>
   );
