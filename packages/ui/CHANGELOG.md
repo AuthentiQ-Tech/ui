@@ -1,5 +1,11 @@
 # @authentiq-tech/ui
 
+## 0.1.1
+
+### Patch Changes
+
+- 2bd1beb: `init` and `check` accept `--package <dir>` for repos whose frontend lives in a subfolder (e.g. `ui/`). Agent files stay at the repo root, and the doc and skill paths in the AGENTS.md block point at the real install.
+
 ## 0.1.0
 
 ### Minor Changes
