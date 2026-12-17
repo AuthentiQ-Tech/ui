@@ -166,7 +166,7 @@ Generic: `welcome` (idle), `success-state`, `maintenance`, `not-found`, `no-acce
 
 ### Do and don't drawings
 
-Batch 2 draws `style-do` and `style-dont` for the style-guide page. They are teaching figures, not product icons.
+Batch 2 draws `style-do` and `style-dont` for the style-guide page. They are teaching figures, not product icons. Status: shipped. `style-do` is `@authentiq-tech/icons` `StyleDoIcon`. `style-dont` is the invalid fixture the pipeline rejects.
 
 ## Dependencies
 

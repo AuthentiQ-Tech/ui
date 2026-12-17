@@ -1,0 +1,81 @@
+/* Tone and motion for @authentiq-tech/icons. Import once. Products that do not use @authentiq-tech/web still get the high-contrast collapse. */
+
+.aq-icon {
+  --aq-icon-tone-1: var(--aq-icon-tone-1-prop, currentColor);
+  --aq-icon-tone-2: var(--aq-icon-tone-2-prop, color-mix(in srgb, currentColor 40%, transparent));
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: visible;
+}
+
+.aq-icon .tone-1 {
+  stroke: var(--aq-icon-tone-1);
+  fill: none;
+}
+
+.aq-icon .tone-2 {
+  fill: var(--aq-icon-tone-2);
+  stroke: none;
+}
+
+[data-contrast="high"] .aq-icon {
+  --aq-icon-tone-2: var(--aq-icon-tone-1);
+}
+
+.aq-icon[data-animate="draw"] .tone-1 {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: aq-icon-draw;
+  animation-duration: var(--md-sys-motion-default-effects-duration, 300ms);
+  animation-timing-function: var(--md-sys-motion-default-effects-easing, ease);
+  animation-fill-mode: forwards;
+}
+
+.aq-icon[data-animate="pop"] {
+  animation-name: aq-icon-pop;
+  animation-duration: var(--md-sys-motion-fast-spatial-duration, 200ms);
+  animation-timing-function: var(--md-sys-motion-fast-spatial-easing, ease);
+  animation-fill-mode: forwards;
+}
+
+.aq-icon[data-animate="loop"] {
+  animation-name: aq-icon-loop;
+  animation-duration: var(--md-sys-motion-slow-effects-duration, 800ms);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.aq-icon[data-animate="morph"] {
+  animation-name: aq-icon-morph;
+  animation-duration: var(--md-sys-motion-fast-spatial-duration, 200ms);
+  animation-timing-function: var(--md-sys-motion-fast-spatial-easing, ease);
+  animation-fill-mode: forwards;
+}
+
+@keyframes aq-icon-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes aq-icon-pop {
+  from { transform: scale(0.92); }
+  to { transform: scale(1); }
+}
+
+@keyframes aq-icon-loop {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes aq-icon-morph {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aq-icon,
+  .aq-icon[data-animate],
+  .aq-icon[data-animate] .tone-1 {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "@authentiq-tech/icons",
+  "version": "0.1.2",
+  "description": "Hand-drawn dual-tone icons and illustrations for AuthentiQ Tech-House products. Internal tooling; no issues or feature requests.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AuthentiQ-Tech/ui.git",
+    "directory": "packages/icons"
+  },
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./illustrations": {
+      "types": "./dist/illustrations.d.ts",
+      "import": "./dist/illustrations.js"
+    },
+    "./icons.css": "./icons.css",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "icons.css", "svg"],
+  "scripts": {
+    "build": "tsx scripts/build-icons.ts prepare && tsup && tsx scripts/build-icons.ts finish",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx scripts/build-icons.ts prepare && vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@testing-library/react": "^16.3.3",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

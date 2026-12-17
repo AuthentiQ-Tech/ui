@@ -60,6 +60,7 @@ const lines = [
   "- Layout and flow ideas may come from references (Mobbin, Figma); visual styling always comes from M3 tokens.",
   "- Before calling a screen done, load skill `m3-screen-review`.",
   "- Lookup: authentiq-ui search <query> and authentiq-ui show <Name>. Files: dist/components.json, dist/tokens.json, dist/llms.txt.",
+  "- Icons come from @authentiq-tech/icons. Do not paste inline SVG or import another icon set.",
   "",
   "[Docs]|root: ./node_modules/@authentiq-tech/web/docs",
   `|foundations:{${foundations.join(",")}}`,

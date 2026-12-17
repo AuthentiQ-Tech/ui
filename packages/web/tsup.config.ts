@@ -5,7 +5,7 @@ const shared = {
   dts: true,
   sourcemap: true,
   target: "es2022",
-  external: ["react", "react-dom", "@authentiq-tech/tokens"],
+  external: ["react", "react-dom", "@authentiq-tech/tokens", "@authentiq-tech/icons"],
 };
 
 export default defineConfig([

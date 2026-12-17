@@ -10,6 +10,7 @@ export default tseslint.config({
   plugins: { "@authentiq-tech": plugin },
   rules: {
     "@authentiq-tech/no-foreign-ui": ["error", { allow: ["@radix-ui/react-slot"] }],
+    "@authentiq-tech/no-inline-svg": "error",
     "@authentiq-tech/no-raw-design-values": "error",
   },
 });

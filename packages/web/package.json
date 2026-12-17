@@ -41,6 +41,7 @@
     "lint": "eslint src"
   },
   "dependencies": {
+    "@authentiq-tech/icons": "workspace:^",
     "@authentiq-tech/tokens": "workspace:^",
     "@radix-ui/react-slot": "^1.5.3",
     "class-variance-authority": "^0.7.1",

@@ -3,7 +3,7 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
-  "linked": [["@authentiq-tech/tokens", "@authentiq-tech/web", "@authentiq-tech/eslint-plugin", "@authentiq-tech/ui"]],
+  "linked": [["@authentiq-tech/tokens", "@authentiq-tech/web", "@authentiq-tech/eslint-plugin", "@authentiq-tech/ui", "@authentiq-tech/icons"]],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",

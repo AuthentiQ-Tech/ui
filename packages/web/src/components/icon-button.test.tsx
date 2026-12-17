@@ -4,8 +4,8 @@ import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import { IconButton } from "./icon-button";
 
-const Icon = () => <svg data-testid="icon" />;
-const FilledIcon = () => <svg data-testid="filled-icon" />;
+const Icon = () => <span data-testid="icon" />;
+const FilledIcon = () => <span data-testid="filled-icon" />;
 
 describe("IconButton", () => {
   it("uses aria-label as the accessible name and is not a toggle by default", () => {

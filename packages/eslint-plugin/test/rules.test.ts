@@ -2,6 +2,7 @@ import { RuleTester } from "eslint";
 import { describe, expect, it } from "vitest";
 import { findViolations } from "../src/classes";
 import { noForeignUi } from "../src/rules/no-foreign-ui";
+import { noInlineSvg } from "../src/rules/no-inline-svg";
 import { noRawDesignValues } from "../src/rules/no-raw-design-values";
 
 RuleTester.describe = describe;
@@ -29,7 +30,14 @@ tester.run("no-foreign-ui", noForeignUi, {
     { code: 'import Button from "@mui/material/Button";', errors: [{ messageId: "foreign" }] },
     { code: 'export { Button } from "@heroui/react";', errors: [{ messageId: "foreign" }] },
     { code: 'const m = import("antd");', errors: [{ messageId: "foreign" }] },
+    { code: 'import { Mic } from "lucide-react";', errors: [{ messageId: "icon" }] },
+    { code: 'import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";', errors: [{ messageId: "icon" }] },
   ],
+});
+
+tester.run("no-inline-svg", noInlineSvg, {
+  valid: ['const icon = <span data-testid="icon" />;', 'import { StyleDoIcon } from "@authentiq-tech/icons";'],
+  invalid: [{ code: "const icon = <svg viewBox=\"0 0 24 24\" />;", errors: [{ messageId: "inline" }] }],
 });
 
 tester.run("no-raw-design-values", noRawDesignValues, {
