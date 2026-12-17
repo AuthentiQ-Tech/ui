@@ -1,0 +1,37 @@
+---
+name: m3-screen-review
+description: Use before declaring any UI screen or component done in a project that uses @authentiq-tech/web. Reviews the screen against M3 Expressive and AuthentiQ rules, fixes violations, and verifies in a browser.
+---
+
+# Review a screen against M3
+
+Work through every check. Fix what fails, then report what you verified and what you could not.
+
+## Structure
+- One primary action (`filled` Button) per view; others tonal/outlined/text.
+- Surfaces layered by tone: page `bg-surface`, cards `bg-surface-container-low`, no shadows on static cards.
+- Max three type roles per card; page title uses a headline role; numbers use `tabular-nums`.
+- Spacing on the 4px grid via gap/padding utilities; consistent gaps between sibling groups (8/12/16/24).
+
+## Tokens
+- No raw colors, hex, Tailwind palette names, arbitrary values, or `dark:` color overrides. `pnpm lint` must pass with `@authentiq-tech/eslint-plugin`.
+- Fills always paired with their `on-*` content color.
+- Status uses success/warning/error roles plus an icon or text.
+
+## States
+For each interactive element and data area: hover, keyboard focus (visible ring), pressed, disabled, loading (skeleton shaped like the content), empty (explains and offers the next action), error (human message + retry).
+
+## Accessibility
+- Every control reachable by Tab in a logical order; icon-only buttons have `aria-label`.
+- Contrast: run the screen in `data-contrast="high"` and confirm nothing breaks.
+- Targets at least 24×24px (48×48 on touch-first screens: use `md`+ sizes).
+- `prefers-reduced-motion`: nothing essential depends on animation.
+
+## Verify in a browser
+1. Open the route. Check light and dark (`data-mode`), and widths 360, 768, 1280.
+2. Tab through the page once.
+3. Console has no errors or hydration warnings.
+4. Compare with the Figma frame if one was given.
+
+## Report
+List: checks passed, fixes made, anything not verified and why.

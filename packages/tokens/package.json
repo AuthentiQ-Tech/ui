@@ -1,0 +1,45 @@
+{
+  "name": "@authentiq-tech/tokens",
+  "version": "0.0.0",
+  "description": "Material 3 Expressive design tokens for AuthentiQ Tech-House products. Internal tooling; no issues or feature requests.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AuthentiQ-Tech/ui.git",
+    "directory": "packages/tokens"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./meta": {
+      "types": "./dist/meta.d.ts",
+      "import": "./dist/meta.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./theme.css": "./dist/theme.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsx scripts/build-css.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@material/material-color-utilities": "0.4.0",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

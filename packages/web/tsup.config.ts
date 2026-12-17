@@ -1,0 +1,24 @@
+import { defineConfig } from "tsup";
+
+const shared = {
+  format: ["esm" as const],
+  dts: true,
+  sourcemap: true,
+  target: "es2022",
+  external: ["react", "react-dom", "@authentiq-tech/tokens"],
+};
+
+export default defineConfig([
+  {
+    ...shared,
+    entry: { index: "src/index.ts" },
+    clean: true,
+    // Components use hooks; mark the client entry for React Server Components.
+    banner: { js: '"use client";' },
+  },
+  {
+    ...shared,
+    entry: { server: "src/server.tsx" },
+    clean: false,
+  },
+]);

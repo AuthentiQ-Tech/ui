@@ -1,0 +1,37 @@
+{
+  "name": "@authentiq-tech/ui",
+  "version": "0.0.0",
+  "description": "Wires a product repo for AI agents: AGENTS.md block, CLAUDE.md import, skills, lint checks. Internal tooling; no issues or feature requests.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AuthentiQ-Tech/ui.git",
+    "directory": "packages/ui"
+  },
+  "bin": {
+    "authentiq-ui": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

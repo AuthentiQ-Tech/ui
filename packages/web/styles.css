@@ -1,0 +1,25 @@
+/*
+ * @authentiq-tech/web styles. In the app's global CSS:
+ *   @import "tailwindcss";
+ *   @import "@authentiq-tech/web/styles.css";
+ */
+@import "@authentiq-tech/tokens/tokens.css";
+@import "@authentiq-tech/tokens/theme.css";
+
+/* Let Tailwind see the classes used inside the compiled components. */
+@source "./dist";
+
+@layer base {
+  body {
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
+    font-family: var(--md-ref-typeface-plain);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+}

@@ -1,0 +1,27 @@
+name: Close external pull requests
+
+# pull_request_target runs with base-repo permissions; this job never checks out PR code.
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    if: >-
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+      && github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pull_number = context.payload.pull_request.number;
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: pull_number,
+              body: "Thanks for your interest. This repository is internal tooling for AuthentiQ Tech-House and does not accept outside contributions. See the README. Closing automatically.",
+            });
+            await github.rest.pulls.update({ owner, repo, pull_number, state: "closed" });
