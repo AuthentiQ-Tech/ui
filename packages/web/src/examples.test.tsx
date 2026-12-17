@@ -3,14 +3,20 @@ import { describe, expect, it } from "vitest";
 import { BasicBadge } from "../examples/badge/basic";
 import { BasicCard } from "../examples/card/basic";
 import { BasicBanner } from "../examples/banner/basic";
+import { BasicBottomSheet } from "../examples/bottom-sheet/basic";
+import { BasicCommandPalette } from "../examples/command-palette/basic";
+import { BasicDialog } from "../examples/dialog/basic";
 import { BasicChip } from "../examples/chip/basic";
 import { BasicDataTable } from "../examples/data-table/basic";
 import { BasicEmptyState } from "../examples/empty-state/basic";
 import { BasicFileDrop } from "../examples/file-drop/basic";
 import { BasicList } from "../examples/list/basic";
+import { BasicMenu } from "../examples/menu/basic";
 import { BasicLoadingIndicator } from "../examples/loading-indicator/basic";
 import { BasicProgress } from "../examples/progress/basic";
+import { BasicSideSheet } from "../examples/side-sheet/basic";
 import { BasicSnackbar } from "../examples/snackbar/basic";
+import { BasicSplitButton } from "../examples/split-button/basic";
 import { BasicCombobox } from "../examples/combobox/basic";
 import { BasicSelect } from "../examples/select/basic";
 import { BasicSlider } from "../examples/slider/basic";
@@ -75,6 +81,12 @@ describe("doc examples", () => {
         <BasicSnackbar />
         <BasicProgress />
         <BasicLoadingIndicator />
+        <BasicDialog />
+        <BasicMenu />
+        <BasicSideSheet />
+        <BasicBottomSheet />
+        <BasicCommandPalette />
+        <BasicSplitButton />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -114,6 +126,12 @@ describe("doc examples", () => {
     expect(screen.getByRole("button", { name: "Save take" })).toBeTruthy();
     expect(screen.getByRole("progressbar", { name: "Analysis" }).getAttribute("aria-valuenow")).toBe("40");
     expect(screen.getByRole("status", { name: "Rendering" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Review take" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Marker menu" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Open inspector" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Open levels" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Open commands" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Publish" })).toBeTruthy();
     expect(screen.getByLabelText(/Session file/)).toBeTruthy();
   });
 });

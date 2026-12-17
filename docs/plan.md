@@ -16,7 +16,7 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | ButtonGroup | `@authentiq-tech/web` | actions | `ButtonGroupTokens.kt` | grouped transport actions | P1 | stable |
 | SegmentedButton | `@authentiq-tech/web` | actions | button group, single and multi | `ui/toggle-group.tsx`, inspector scope, monitor taps | P0 | stable |
 | Fab | `@authentiq-tech/web` | actions | `FabTokens.kt` | none yet | P2 | stable |
-| SplitButton | `@authentiq-tech/web` | actions | expressive split button | none yet | P2 | planned |
+| SplitButton | `@authentiq-tech/web` | actions | expressive split button | none yet | P2 | stable |
 | TextField | `@authentiq-tech/web` | inputs | filled and outlined text field tokens | `ui/input.tsx`, `ui/label.tsx`, `ui/field.tsx` | P0 | stable |
 | NumberField | `@authentiq-tech/web` | inputs | custom, text field plus unit | numeric inspector fields | P0 | stable |
 | Select | `@authentiq-tech/web` | inputs | exposed dropdown menu | `ui/select.tsx`, source and route selects | P0 | stable |
@@ -39,11 +39,11 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | Snackbar | `@authentiq-tech/web` | communication | snackbar tokens | transient alerts | P1 | stable |
 | Progress | `@authentiq-tech/web` | communication | progress indicator tokens | analysis percent | P1 | stable |
 | LoadingIndicator | `@authentiq-tech/web` | communication | `LoadingIndicatorTokens.kt` | rendering waits | P1 | stable |
-| Dialog | `@authentiq-tech/web` | overlays | dialog tokens | setup frame, evaluate, tune, calibrate, marker menu | P0 | planned |
-| SideSheet | `@authentiq-tech/web` | overlays | navigation drawer / sheet | inspector, settings, guide, versions, license | P0 | planned |
-| BottomSheet | `@authentiq-tech/web` | overlays | bottom sheet tokens | none yet | P1 | planned |
-| Menu | `@authentiq-tech/web` | overlays | menu tokens | `marker-menu.tsx`, context menus | P0 | planned |
-| CommandPalette | `@authentiq-tech/web` | overlays | search | `command-palette.tsx` | P0 | planned |
+| Dialog | `@authentiq-tech/web` | overlays | dialog tokens | setup frame, evaluate, tune, calibrate, marker menu | P0 | stable |
+| SideSheet | `@authentiq-tech/web` | overlays | navigation drawer / sheet | inspector, settings, guide, versions, license | P0 | stable |
+| BottomSheet | `@authentiq-tech/web` | overlays | bottom sheet tokens | none yet | P1 | stable |
+| Menu | `@authentiq-tech/web` | overlays | menu tokens | `marker-menu.tsx`, context menus | P0 | stable |
+| CommandPalette | `@authentiq-tech/web` | overlays | search | `command-palette.tsx` | P0 | stable |
 | Tabs | `@authentiq-tech/web` | navigation | tab tokens | inspector pages, guide sections | P0 | planned |
 | TopAppBar | `@authentiq-tech/web` | navigation | top app bar tokens | `top-bar.tsx` frame | P0 | planned |
 | NavigationRail | `@authentiq-tech/web` | navigation | navigation rail tokens | docs site nav | P2 | planned |

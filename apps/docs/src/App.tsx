@@ -5,15 +5,21 @@ import {
   Card,
   Checkbox,
   Banner,
+  BottomSheet,
+  CommandPalette,
   Chip,
   DataTable,
+  Dialog,
   EmptyState,
   FileDrop,
   List,
   ListItem,
+  Menu,
   LoadingIndicator,
   Progress,
+  SideSheet,
   Snackbar,
+  SplitButton,
   Combobox,
   Divider,
   Fab,
@@ -83,6 +89,12 @@ const pages = [
   ["/components/snackbar", "Snackbar"],
   ["/components/progress", "Progress"],
   ["/components/loading-indicator", "Loading"],
+  ["/components/dialog", "Dialog"],
+  ["/components/menu", "Menu"],
+  ["/components/side-sheet", "Side sheet"],
+  ["/components/bottom-sheet", "Bottom sheet"],
+  ["/components/command-palette", "Commands"],
+  ["/components/split-button", "Split button"],
 ] as const;
 
 type Density = NonNullable<ThemeAttributeOptions["density"]>;
@@ -256,6 +268,12 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/snackbar") return <SnackbarPage />;
   if (path === "/components/progress") return <ProgressPage />;
   if (path === "/components/loading-indicator") return <LoadingIndicatorPage />;
+  if (path === "/components/dialog") return <DialogPage />;
+  if (path === "/components/menu") return <MenuPage />;
+  if (path === "/components/side-sheet") return <SideSheetPage />;
+  if (path === "/components/bottom-sheet") return <BottomSheetPage />;
+  if (path === "/components/command-palette") return <CommandPalettePage />;
+  if (path === "/components/split-button") return <SplitButtonPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -856,6 +874,98 @@ function LoadingIndicatorPage() {
         <LoadingIndicator label="Rendering" />
         <LoadingIndicator label="Contained" contained />
       </div>
+    </Section>
+  );
+}
+
+function DialogPage() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Section title="Dialog">
+      <div className="flex">
+        <Button onClick={() => setOpen(true)}>Review take</Button>
+      </div>
+      <Dialog open={open} onOpenChange={setOpen} title="Delete the take" actions={<Button onClick={() => setOpen(false)}>Keep</Button>}>
+        This removes the take.
+      </Dialog>
+    </Section>
+  );
+}
+
+function MenuPage() {
+  const [choice, setChoice] = useState("None");
+  return (
+    <Section title="Menu">
+      <Menu
+        label="Marker menu"
+        onSelect={setChoice}
+        items={[
+          { value: "sermon", label: "Sermon" },
+          { value: "locked", label: "Locked", disabled: true },
+        ]}
+      />
+      <p className="text-body-medium text-on-surface-variant">{choice}</p>
+    </Section>
+  );
+}
+
+function SideSheetPage() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Section title="Side sheet">
+      <div className="flex">
+        <Button onClick={() => setOpen(true)}>Open inspector</Button>
+      </div>
+      <SideSheet open={open} onOpenChange={setOpen} title="Inspector">
+        Channel notes
+      </SideSheet>
+    </Section>
+  );
+}
+
+function BottomSheetPage() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Section title="Bottom sheet">
+      <div className="flex">
+        <Button onClick={() => setOpen(true)}>Open levels</Button>
+      </div>
+      <BottomSheet open={open} onOpenChange={setOpen} title="Levels">
+        Output
+      </BottomSheet>
+    </Section>
+  );
+}
+
+function CommandPalettePage() {
+  const [open, setOpen] = useState(false);
+  const [choice, setChoice] = useState("None");
+  return (
+    <Section title="Commands">
+      <div className="flex">
+        <Button onClick={() => setOpen(true)}>Open commands</Button>
+      </div>
+      <p className="text-body-medium text-on-surface-variant">{choice}</p>
+      <CommandPalette
+        open={open}
+        onOpenChange={setOpen}
+        label="Commands"
+        onSelect={setChoice}
+        items={[
+          { value: "save", label: "Save mix" },
+          { value: "bounce", label: "Bounce mix" },
+        ]}
+      />
+    </Section>
+  );
+}
+
+function SplitButtonPage() {
+  const [choice, setChoice] = useState("Ready");
+  return (
+    <Section title="Split button">
+      <SplitButton label="Publish" onClick={() => setChoice("Published")} onSelect={setChoice} items={[{ value: "Duplicate", label: "Duplicate" }]} />
+      <p className="text-body-medium text-on-surface-variant">{choice}</p>
     </Section>
   );
 }
