@@ -1,4 +1,18 @@
-import { Button, ButtonGroup, Fab, IconButton, SegmentedButton, themeAttributes, type ThemeAttributeOptions } from "@authentiq-tech/web";
+import {
+  Badge,
+  Button,
+  ButtonGroup,
+  Checkbox,
+  Fab,
+  IconButton,
+  Kbd,
+  RadioGroup,
+  SegmentedButton,
+  StatusIndicator,
+  Switch,
+  themeAttributes,
+  type ThemeAttributeOptions,
+} from "@authentiq-tech/web";
 import {
   allColorRoles,
   elevationNames,
@@ -27,6 +41,12 @@ const pages = [
   ["/components/button-group", "Button group"],
   ["/components/segmented-button", "Segmented button"],
   ["/components/fab", "FAB"],
+  ["/components/checkbox", "Checkbox"],
+  ["/components/radio-group", "Radio"],
+  ["/components/switch", "Switch"],
+  ["/components/badge", "Badge"],
+  ["/components/status-indicator", "Status"],
+  ["/components/kbd", "Kbd"],
 ] as const;
 
 type Density = NonNullable<ThemeAttributeOptions["density"]>;
@@ -177,6 +197,12 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/button-group") return <ButtonGroupPage />;
   if (path === "/components/segmented-button") return <SegmentedButtonPage />;
   if (path === "/components/fab") return <FabPage />;
+  if (path === "/components/checkbox") return <CheckboxPage />;
+  if (path === "/components/radio-group") return <RadioGroupPage />;
+  if (path === "/components/switch") return <SwitchPage />;
+  if (path === "/components/badge") return <BadgePage />;
+  if (path === "/components/status-indicator") return <StatusIndicatorPage />;
+  if (path === "/components/kbd") return <KbdPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -438,6 +464,93 @@ function FabPage() {
         <Fab aria-label="Add extra large" size="xl" variant="secondary-container" icon={<Mark />} />
         <Fab aria-label="Add disabled" disabled icon={<Mark />} />
       </div>
+    </Section>
+  );
+}
+
+function CheckboxPage() {
+  const [archive, setArchive] = useState(false);
+  return (
+    <Section title="Checkbox">
+      <Checkbox checked={archive} onChange={(event) => setArchive(event.target.checked)}>
+        Archive the take
+      </Checkbox>
+      <Checkbox indeterminate>All tracks</Checkbox>
+      <Checkbox error>Confirm delete</Checkbox>
+      <Checkbox disabled>Locked</Checkbox>
+    </Section>
+  );
+}
+
+function RadioGroupPage() {
+  const [value, setValue] = useState("analog");
+  return (
+    <Section title="Radio">
+      <RadioGroup
+        aria-label="Input"
+        value={value}
+        onValueChange={setValue}
+        items={[
+          { value: "analog", label: "Analog" },
+          { value: "digital", label: "Digital", disabled: true },
+          { value: "dante", label: "Dante" },
+        ]}
+      />
+    </Section>
+  );
+}
+
+function SwitchPage() {
+  const [meters, setMeters] = useState(false);
+  return (
+    <Section title="Switch">
+      <Switch checked={meters} onChange={(event) => setMeters(event.target.checked)}>
+        Show meters
+      </Switch>
+      <Switch disabled>Locked</Switch>
+    </Section>
+  );
+}
+
+function BadgePage() {
+  return (
+    <Section title="Badge">
+      <span className="inline-flex items-center gap-2 text-body-medium">
+        Unread
+        <Badge />
+      </span>
+      <span className="inline-flex items-center gap-2 text-body-medium">
+        Alerts
+        <Badge count={3} />
+      </span>
+      <span className="inline-flex items-center gap-2 text-body-medium">
+        Overflow
+        <Badge count={1200} />
+      </span>
+    </Section>
+  );
+}
+
+function StatusIndicatorPage() {
+  return (
+    <Section title="Status">
+      <StatusIndicator>Idle</StatusIndicator>
+      <StatusIndicator status="info">Syncing</StatusIndicator>
+      <StatusIndicator status="success">Connected</StatusIndicator>
+      <StatusIndicator status="warning">Hot</StatusIndicator>
+      <StatusIndicator status="error">Clipped</StatusIndicator>
+    </Section>
+  );
+}
+
+function KbdPage() {
+  return (
+    <Section title="Kbd">
+      <span className="inline-flex items-center gap-1 text-body-medium">
+        Mute
+        <Kbd>Shift</Kbd>
+        <Kbd>M</Kbd>
+      </span>
     </Section>
   );
 }

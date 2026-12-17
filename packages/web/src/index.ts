@@ -1,4 +1,10 @@
+export { Badge, badgeVariants, type BadgeProps } from "./components/badge";
 export { Button, buttonVariants, type ButtonProps } from "./components/button";
+export { Checkbox, type CheckboxProps } from "./components/checkbox";
+export { Kbd, type KbdProps } from "./components/kbd";
+export { RadioGroup, type RadioGroupItem, type RadioGroupProps } from "./components/radio-group";
+export { StatusIndicator, type StatusIndicatorProps } from "./components/status-indicator";
+export { Switch, type SwitchProps } from "./components/switch";
 export { ButtonGroup, buttonGroupVariants, type ButtonGroupProps } from "./components/button-group";
 export { Fab, fabVariants, type FabProps } from "./components/fab";
 export { IconButton, iconButtonVariants, type IconButtonProps } from "./components/icon-button";

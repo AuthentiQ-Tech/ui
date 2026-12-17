@@ -1,6 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { BasicBadge } from "../examples/badge/basic";
 import { BasicButton } from "../examples/button/basic";
+import { BasicCheckbox } from "../examples/checkbox/basic";
+import { BasicKbd } from "../examples/kbd/basic";
+import { BasicRadioGroup } from "../examples/radio-group/basic";
+import { BasicStatusIndicator } from "../examples/status-indicator/basic";
+import { BasicSwitch } from "../examples/switch/basic";
 import { DestructiveButton } from "../examples/button/destructive";
 import { DisabledButton } from "../examples/button/disabled";
 import { ToggleButton } from "../examples/button/toggle";
@@ -25,6 +31,12 @@ describe("doc examples", () => {
         <SingleSegmentedButton />
         <MultipleSegmentedButton />
         <BasicFab />
+        <BasicCheckbox />
+        <BasicRadioGroup />
+        <BasicSwitch />
+        <BasicBadge />
+        <BasicStatusIndicator />
+        <BasicKbd />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -41,5 +53,11 @@ describe("doc examples", () => {
     expect(screen.getByRole("button", { name: "Add member" })).toHaveProperty("disabled", false);
     expect(screen.getByRole("button", { name: "Settings" })).toHaveProperty("disabled", false);
     expect(screen.getByRole("button", { name: "Mute" }).getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByRole("checkbox", { name: "Archive the take" })).toHaveProperty("checked", false);
+    expect(screen.getByRole("radio", { name: "Analog" })).toHaveProperty("checked", true);
+    expect(screen.getByRole("switch", { name: "Show meters" })).toHaveProperty("checked", false);
+    expect(screen.getByText("3")).toBeTruthy();
+    expect(screen.getByText("Connected")).toBeTruthy();
+    expect(screen.getByText("Shift").tagName).toBe("KBD");
   });
 });
