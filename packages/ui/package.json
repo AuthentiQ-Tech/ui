@@ -1,6 +1,6 @@
 {
   "name": "@authentiq-tech/ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Wires a product repo for AI agents: AGENTS.md block, CLAUDE.md import, skills, lint checks. Internal tooling; no issues or feature requests.",
   "license": "MIT",
   "type": "module",
