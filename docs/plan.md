@@ -49,10 +49,10 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | NavigationRail | `@authentiq-tech/web` | navigation | navigation rail tokens | docs site nav | P2 | stable |
 | Stepper | `@authentiq-tech/web` | navigation | custom | `step-frame.tsx`, `setup-wizard.tsx` | P0 | stable |
 | FileDrop | `@authentiq-tech/web` | inputs | custom | calibrate drop target | P1 | stable |
-| LevelMeter | `@authentiq-tech/web/audio` | audio | custom | `level-meter.tsx`, `strip-canvas.ts` | P0 | planned |
-| GainReductionMeter | `@authentiq-tech/web/audio` | audio | custom | GR overlay in `strip-canvas.ts` | P0 | planned |
-| LevelerReadout | `@authentiq-tech/web/audio` | audio | custom | `LevelerReadout` in `level-meter.tsx` | P0 | planned |
-| LoudnessMeter | `@authentiq-tech/web/audio` | audio | custom | `bus-canvas.ts`, `bus-readout.tsx`, `tablet-levels.tsx` | P0 | planned |
+| LevelMeter | `@authentiq-tech/web/audio` | audio | custom | `level-meter.tsx`, `strip-canvas.ts` | P0 | stable |
+| GainReductionMeter | `@authentiq-tech/web/audio` | audio | custom | GR overlay in `strip-canvas.ts` | P0 | stable |
+| LevelerReadout | `@authentiq-tech/web/audio` | audio | custom | `LevelerReadout` in `level-meter.tsx` | P0 | stable |
+| LoudnessMeter | `@authentiq-tech/web/audio` | audio | custom | `bus-canvas.ts`, `bus-readout.tsx`, `tablet-levels.tsx` | P0 | stable |
 | Fader | `@authentiq-tech/web/audio` | audio | custom | strip trim slider | P0 | planned |
 | Knob | `@authentiq-tech/web/audio` | audio | custom | trim and gain knobs | P0 | planned |
 | Pan | `@authentiq-tech/web/audio` | audio | custom | strip pan slider | P0 | planned |

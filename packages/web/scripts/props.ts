@@ -13,19 +13,17 @@ export interface PropDoc {
   description: string;
 }
 
-const programs = new Map<string, ts.Program>();
+let shared: ts.Program | undefined;
 
 function programFor(file: string): ts.Program {
-  const cached = programs.get(file);
-  if (cached) return cached;
+  if (shared) return shared;
   const webRoot = join(dirname(file), "..", "..");
   const configPath = join(webRoot, "tsconfig.json");
   const read = ts.readConfigFile(configPath, ts.sys.readFile);
   if (read.error) throw new Error(ts.flattenDiagnosticMessageText(read.error.messageText, "\n"));
   const parsed = ts.parseJsonConfigFileContent(read.config, ts.sys, webRoot);
-  const program = ts.createProgram([file], parsed.options);
-  programs.set(file, program);
-  return program;
+  shared = ts.createProgram(parsed.fileNames, parsed.options);
+  return shared;
 }
 
 function declaredHere(symbol: ts.Symbol, source: ts.SourceFile): boolean {

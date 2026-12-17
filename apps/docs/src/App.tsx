@@ -42,6 +42,7 @@ import {
   toast,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
+import { GainReductionMeter, LevelMeter, LevelerReadout, LoudnessMeter } from "@authentiq-tech/web/audio";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
 import {
@@ -105,6 +106,10 @@ const pages = [
   ["/components/top-app-bar", "Top app bar"],
   ["/components/navigation-rail", "Navigation rail"],
   ["/components/stepper", "Stepper"],
+  ["/components/level-meter", "Level meter"],
+  ["/components/gain-reduction-meter", "Gain reduction"],
+  ["/components/leveler-readout", "Leveler"],
+  ["/components/loudness-meter", "Loudness"],
 ] as const;
 
 function sectionFor(path: string): "home" | "foundations" | "components" {
@@ -328,6 +333,10 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/top-app-bar") return <TopAppBarPage />;
   if (path === "/components/navigation-rail") return <NavigationRailPage />;
   if (path === "/components/stepper") return <StepperPage />;
+  if (path === "/components/level-meter") return <LevelMeterPage />;
+  if (path === "/components/gain-reduction-meter") return <GainReductionPage />;
+  if (path === "/components/leveler-readout") return <LevelerPage />;
+  if (path === "/components/loudness-meter") return <LoudnessPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -1080,6 +1089,41 @@ function StepperPage() {
         ]}
       />
       {art}
+    </Section>
+  );
+}
+
+function LevelMeterPage() {
+  return (
+    <Section title="Level meter">
+      <div className="flex items-end gap-6">
+        <LevelMeter label="Vocal" level={-12} scale />
+        <LevelMeter label="Stereo" level={-18} levelRight={-8} orientation="horizontal" className="w-64" />
+      </div>
+    </Section>
+  );
+}
+
+function GainReductionPage() {
+  return (
+    <Section title="Gain reduction">
+      <GainReductionMeter label="Compressor" reduction={6} />
+    </Section>
+  );
+}
+
+function LevelerPage() {
+  return (
+    <Section title="Leveler">
+      <LevelerReadout label="Leveler" value={-8} />
+    </Section>
+  );
+}
+
+function LoudnessPage() {
+  return (
+    <Section title="Loudness">
+      <LoudnessMeter label="Program" momentary={-14} shortTerm={-16} integrated={-18} />
     </Section>
   );
 }

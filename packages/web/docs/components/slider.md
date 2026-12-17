@@ -41,7 +41,7 @@ Role is `slider`. The label is the name. `aria-valuetext` includes both ends of 
 ## Do / Don't
 
 - Do name the value, such as Trim.
-- Don't use this slider for a live fader. The fader taper is a later control.
+- Don't use a range slider for dB. Range stays linear. Use `taper="fader"` on one value.
 
 ## Spec values used
 
@@ -49,7 +49,7 @@ Role is `slider`. The label is the name. `aria-valuetext` includes both ends of 
 
 ## Design decisions
 
-The value-control hook and the dB taper land with the audio controls. This slider is linear. A range uses one tab stop and moves the thumb closest to the pointer.
+A single value uses `useValueControl`. `taper` is linear, log, or fader. Double-click and Alt+click restore `defaultValue`. A range stays linear and moves the thumb closest to the pointer.
 
 ## Replaces in herald-mix-lab
 

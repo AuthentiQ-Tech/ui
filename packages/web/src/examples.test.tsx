@@ -16,6 +16,10 @@ import { BasicLoadingIndicator } from "../examples/loading-indicator/basic";
 import { BasicProgress } from "../examples/progress/basic";
 import { BasicSideSheet } from "../examples/side-sheet/basic";
 import { BasicSnackbar } from "../examples/snackbar/basic";
+import { BasicGainReductionMeter } from "../examples/gain-reduction-meter/basic";
+import { BasicLevelMeter } from "../examples/level-meter/basic";
+import { BasicLevelerReadout } from "../examples/leveler-readout/basic";
+import { BasicLoudnessMeter } from "../examples/loudness-meter/basic";
 import { BasicNavigationRail } from "../examples/navigation-rail/basic";
 import { BasicSplitButton } from "../examples/split-button/basic";
 import { BasicStepper } from "../examples/stepper/basic";
@@ -95,6 +99,10 @@ describe("doc examples", () => {
         <BasicTopAppBar />
         <BasicNavigationRail />
         <BasicStepper />
+        <BasicLevelMeter />
+        <BasicGainReductionMeter />
+        <BasicLevelerReadout />
+        <BasicLoudnessMeter />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -144,6 +152,10 @@ describe("doc examples", () => {
     expect(screen.getByText("Rehearsal")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Board" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("button", { name: "Name" }).getAttribute("aria-current")).toBe("step");
+    expect(screen.getByRole("meter", { name: "Vocal" }).getAttribute("aria-valuenow")).toBe("-12");
+    expect(screen.getByRole("meter", { name: "Compressor" })).toBeTruthy();
+    expect(screen.getByText("-8 dB")).toBeTruthy();
+    expect(screen.getByText("-18 LUFS")).toBeTruthy();
     expect(screen.getByLabelText(/Session file/)).toBeTruthy();
   });
 });

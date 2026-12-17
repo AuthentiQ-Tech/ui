@@ -1,5 +1,6 @@
 import { useId, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "../lib/cn";
+import { useValueControl, valueToRatio, type Taper } from "../lib/value-control";
 
 /**
  * M3 expressive slider. SliderTokens: 16dp track, 4×44 handle, primary active
@@ -23,6 +24,12 @@ interface SliderBase {
   showValue?: boolean;
   /** Vertical travel. */
   orientation?: "horizontal" | "vertical";
+  /** linear, log for Hz, or fader for dB. Range sliders stay linear. */
+  taper?: Taper;
+  /** Spoken with the value. */
+  unit?: string;
+  /** Double-click and Alt+click restore this value. */
+  defaultValue?: number;
   /** Blocks the pointer and the keyboard. */
   disabled?: boolean;
   className?: string;
@@ -63,6 +70,9 @@ export function Slider(props: SliderProps) {
     centered = false,
     showValue = false,
     orientation = "horizontal",
+    taper = "linear",
+    unit,
+    defaultValue,
     disabled = false,
     className,
   } = props;
@@ -72,11 +82,33 @@ export function Slider(props: SliderProps) {
   const end = range ? props.value[1] : props.value;
   const labelId = useId();
   const [activeThumb, setActiveThumb] = useState<0 | 1>(0);
-  const [dragging, setDragging] = useState(false);
+  const [rangeDragging, setRangeDragging] = useState(false);
+  const control = useValueControl({
+    value: start,
+    min,
+    max,
+    ...(step !== undefined ? { step } : {}),
+    taper: range ? "linear" : taper,
+    ...(unit !== undefined ? { unit } : {}),
+    defaultValue: defaultValue ?? min,
+    disabled,
+    orientation,
+    onLive: (next) => {
+      if (props.range === true) return;
+      props.onValueChange(next);
+    },
+    onCommit: (next) => {
+      if (props.range === true) return;
+      props.onCommit?.(next);
+    },
+  });
 
   function percent(value: number) {
-    if (max === min) return 0;
-    return ((value - min) / (max - min)) * 100;
+    if (range || taper === "linear") {
+      if (max === min) return 0;
+      return ((value - min) / (max - min)) * 100;
+    }
+    return valueToRatio(value, min, max, taper) * 100;
   }
 
   function fromPointer(event: PointerEvent<HTMLDivElement>) {
@@ -113,18 +145,18 @@ export function Slider(props: SliderProps) {
     const next = fromPointer(event);
     const thumb: 0 | 1 = range && Math.abs(next - start) > Math.abs(next - end) ? 1 : 0;
     if (range) setActiveThumb(thumb);
-    setDragging(true);
+    setRangeDragging(true);
     move(next, false, thumb);
   }
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (!dragging || disabled) return;
+    if (!rangeDragging || disabled) return;
     move(fromPointer(event), false);
   }
 
   function onPointerUp(event: PointerEvent<HTMLDivElement>) {
-    if (!dragging) return;
-    setDragging(false);
+    if (!rangeDragging) return;
+    setRangeDragging(false);
     move(fromPointer(event), true);
   }
 
@@ -151,6 +183,7 @@ export function Slider(props: SliderProps) {
   const activeWidth = range ? Math.abs(endPct - startPct) : centered ? Math.abs(startPct - 50) : startPct;
   const stopCount = step && step > 0 ? Math.round((max - min) / step) : 0;
   const shown = range && activeThumb === 1 ? end : start;
+  const dragging = range ? rangeDragging : control.dragging;
 
   return (
     <div className={cn("flex w-full min-w-40 flex-col gap-1", vertical && "h-48 w-11", className)}>
@@ -158,25 +191,29 @@ export function Slider(props: SliderProps) {
         {label}
       </span>
       <div
-        role="slider"
-        tabIndex={disabled ? -1 : 0}
         aria-labelledby={labelId}
-        aria-valuemin={min}
-        aria-valuemax={max}
-        aria-valuenow={shown}
-        aria-valuetext={range ? `${start} to ${end}` : String(shown)}
-        aria-orientation={vertical ? "vertical" : "horizontal"}
-        aria-disabled={disabled || undefined}
         className={cn(
-          "focus-ring relative touch-none",
+          "focus-ring relative touch-none select-none",
           vertical ? "h-full w-11" : "h-11 w-full",
           disabled && "pointer-events-none",
         )}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onKeyDown={onKeyDown}
+        {...(range
+          ? {
+              role: "slider" as const,
+              tabIndex: disabled ? -1 : 0,
+              "aria-valuemin": min,
+              "aria-valuemax": max,
+              "aria-valuenow": shown,
+              "aria-valuetext": `${start} to ${end}`,
+              "aria-orientation": vertical ? ("vertical" as const) : ("horizontal" as const),
+              ...(disabled ? { "aria-disabled": true as const } : {}),
+              onPointerDown,
+              onPointerMove,
+              onPointerUp,
+              onPointerCancel: onPointerUp,
+              onKeyDown,
+            }
+          : control.props)}
       >
         <span
           aria-hidden="true"
