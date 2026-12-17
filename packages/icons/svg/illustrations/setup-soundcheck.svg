@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
+  <path class="tone-1" data-part="ground" d="M48 200H272" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="body" d="M104 88h36l40-28v112l-40-28h-36Z" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="mark" d="M196 96a28 28 0 0 1 0 40" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

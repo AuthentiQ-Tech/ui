@@ -152,7 +152,7 @@ Upcoming products, batch 9. `prayer`, `sermon`, and `worship` are the marker ico
 
 ### Illustrations
 
-Package `@authentiq-tech/icons/illustrations`. Every row has `enter`. Idle is marked. Batch 10. All `planned`.
+Package `@authentiq-tech/icons/illustrations`. Every row has `enter`. Idle is marked. Batch 10. All `shipped`.
 
 Empty: `no-channels`, `no-recordings`, `no-presets`, `no-scenes`, `no-markers`, `no-search-results`, `nothing-to-evaluate`, `no-versions`.
 

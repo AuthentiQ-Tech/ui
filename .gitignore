@@ -1,5 +1,6 @@
 node_modules/
 packages/icons/src/generated.tsx
+packages/icons/src/generated-illustrations.tsx
 dist/
 *.tsbuildinfo
 .DS_Store

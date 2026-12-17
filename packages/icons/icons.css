@@ -83,10 +83,71 @@
   to { opacity: 1; transform: scale(1); }
 }
 
+.aq-illustration {
+  --aq-icon-tone-1: var(--aq-icon-tone-1-prop, currentColor);
+  --aq-icon-tone-2: var(--aq-icon-tone-2-prop, color-mix(in srgb, currentColor 40%, transparent));
+  display: block;
+  width: 20rem;
+  height: auto;
+  overflow: visible;
+}
+
+.aq-illustration .tone-1 {
+  stroke: var(--aq-icon-tone-1);
+  fill: none;
+}
+
+.aq-illustration .tone-1[stroke="none"] {
+  fill: var(--aq-icon-tone-1);
+  stroke: none;
+}
+
+.aq-illustration .tone-2 {
+  fill: var(--aq-icon-tone-2);
+  stroke: none;
+}
+
+[data-contrast="high"] .aq-illustration {
+  --aq-icon-tone-2: var(--aq-icon-tone-1);
+}
+
+.aq-illustration[data-animate="enter"] [data-part] {
+  animation-name: aq-illu-enter;
+  animation-duration: var(--md-sys-motion-slow-spatial-duration, 500ms);
+  animation-timing-function: var(--md-sys-motion-slow-spatial-easing, ease);
+  animation-fill-mode: both;
+}
+
+.aq-illustration[data-animate="enter"] [data-part="ground"] { animation-delay: 0ms; }
+.aq-illustration[data-animate="enter"] [data-part="body"] { animation-delay: 80ms; }
+.aq-illustration[data-animate="enter"] [data-part="mark"] { animation-delay: 160ms; }
+.aq-illustration[data-animate="enter"] [data-part="idle"] { animation-delay: 220ms; }
+
+.aq-illustration[data-idle] [data-part="idle"] {
+  animation-name: aq-illu-idle;
+  animation-duration: var(--md-sys-motion-slow-effects-duration, 2400ms);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes aq-illu-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes aq-illu-idle {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aq-icon,
   .aq-icon[data-animate],
-  .aq-icon[data-animate] .tone-1 {
+  .aq-icon[data-animate] .tone-1,
+  .aq-illustration,
+  .aq-illustration[data-animate],
+  .aq-illustration [data-part] {
     animation: none;
     stroke-dashoffset: 0;
   }

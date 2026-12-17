@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { iconIssues, svgElements } from "../src/validate";
+import { iconIssues, illustrationIssues, svgElements } from "../src/validate";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const teachingDir = join(root, "svg/teaching");
@@ -56,15 +56,24 @@ interface IconMeta {
   file?: string;
 }
 
-function readIcons(dir: string): Array<{ fileName: string; svg: string; issues: string[] }> {
+function readIcons(dir: string, check: (svg: string) => string[] = iconIssues): Array<{ fileName: string; svg: string; issues: string[] }> {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((file) => file.endsWith(".svg"))
     .sort()
     .map((fileName) => {
       const svg = readFileSync(join(dir, fileName), "utf8");
-      return { fileName, svg, issues: iconIssues(svg) };
+      return { fileName, svg, issues: check(svg) };
     });
+}
+
+function illustrationComponentName(fileName: string): string {
+  const pascal = fileName
+    .replace(/\.svg$/, "")
+    .split("-")
+    .map((part) => `${part.slice(0, 1).toUpperCase()}${part.slice(1)}`)
+    .join("");
+  return `${pascal}Illustration`;
 }
 
 function teachingIcons() {
@@ -73,6 +82,10 @@ function teachingIcons() {
 
 function productIcons() {
   return readIcons(join(root, "svg/icons"));
+}
+
+function sceneIllustrations() {
+  return readIcons(join(root, "svg/illustrations"), illustrationIssues);
 }
 
 function prepare() {
@@ -110,6 +123,29 @@ ${jsx(icon.svg)}
     `/** Generated from svg/. Do not edit. */\nimport { Icon, type IconProps } from "./icon";\n\n${components}\n`,
   );
   console.log(`icons: generated ${shipped.length} component(s)`);
+
+  const scenes = sceneIllustrations();
+  const brokenScenes = scenes.filter((scene) => scene.issues.length > 0);
+  if (brokenScenes.length > 0) {
+    throw new Error(brokenScenes.map((scene) => `${scene.fileName}: ${scene.issues.join(", ")}`).join("\n"));
+  }
+  const sceneComponents = scenes
+    .map((scene) => {
+      const name = illustrationComponentName(scene.fileName);
+      return `export function ${name}({ animate = "enter", idle = false, ...props }: IllustrationProps) {
+  return (
+    <Illustration animate={animate} idle={idle} {...props}>
+${jsx(scene.svg)}
+    </Illustration>
+  );
+}`;
+    })
+    .join("\n\n");
+  writeFileSync(
+    join(root, "src/generated-illustrations.tsx"),
+    `/** Generated from svg/illustrations. Do not edit. */\nimport { Illustration, type IllustrationProps } from "./illustration";\n\n${sceneComponents}\n`,
+  );
+  console.log(`icons: generated ${scenes.length} illustration(s)`);
 }
 
 function finish() {
@@ -164,6 +200,18 @@ function finish() {
       import: `import { ${componentName(icon.fileName)} } from "@authentiq-tech/icons"`,
       filled,
       animations: rootAttrs?.["data-animate"] ? [rootAttrs["data-animate"]] : [],
+      parts,
+    });
+  }
+  for (const scene of sceneIllustrations()) {
+    const name = scene.fileName.replace(/\.svg$/, "");
+    const parts = [...new Set(svgElements(scene.svg).map((element) => element.attributes["data-part"]).filter((part): part is string => part !== undefined))];
+    manifest.push({
+      name,
+      tags: ["illustration", name],
+      import: `import { ${illustrationComponentName(scene.fileName)} } from "@authentiq-tech/icons/illustrations"`,
+      filled: false,
+      animations: ["enter", ...(parts.includes("idle") ? ["idle"] : [])],
       parts,
     });
   }
