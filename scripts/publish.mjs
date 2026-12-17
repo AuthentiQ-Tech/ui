@@ -42,7 +42,8 @@ for (const dir of readdirSync(packagesDir)) {
 
   // Provenance needs the CI OIDC token; the very first (manual) publish runs without it.
   const provenance = process.env.GITHUB_ACTIONS === "true" ? ["--provenance"] : [];
-  run("npm", ["publish", tarball, "--access", "public", ...provenance]);
+  // Inherit stdio so a manual publish can answer npm's 2FA / web-login prompt.
+  execFileSync("npm", ["publish", tarball, "--access", "public", ...provenance], { cwd: root, stdio: "inherit" });
   const tag = `${pkg.name}@${pkg.version}`;
   run("git", ["tag", tag]);
   console.log(`New tag: ${tag}`);
