@@ -37,6 +37,7 @@ tester.run("no-raw-design-values", noRawDesignValues, {
     'const a = <div className="bg-surface-container-low text-on-surface rounded-medium p-4 gap-2" />;',
     'const a = <div className={cn("text-body-medium", active && "bg-primary text-on-primary")} />;',
     'const a = <div className="hover:bg-primary-container [&_svg]:size-5 data-[state=open]:shadow-level2" />;',
+    'const a = <div className="rounded-[inherit] transition-[border-radius,background-color]" />;',
     'const a = <div className="bg-on-surface/12 text-on-surface/38 rounded-full shadow-level1" />;',
     'const s = "text-sm bg-blue-500"; // not a class context',
   ],

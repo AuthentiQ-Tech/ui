@@ -54,7 +54,7 @@ const lines = [
   "- Style with tokens only: color roles (bg-primary text-on-primary, bg-surface-container-low, text-on-surface-variant), type roles (text-body-medium, text-title-large-emphasized), shapes (rounded-medium, rounded-full), elevation (shadow-level1), motion (motion-fast-spatial), state-layer, focus-ring.",
   "- Forbidden: hex/rgb colors, Tailwind palette names (bg-blue-500), default sizes (text-sm, rounded-lg, shadow-md — they do not exist here), arbitrary values (p-[13px]), dark: color overrides.",
   "- Missing a general component? Do not hand-roll it in this repo. Load skill `m3-create-component`.",
-  "- Product-specific (domain) components live in this repo under components/<domain>/, composed from library components and tokens.",
+  "- Anything this product renders is a library component, including audio. Do not hand-roll it here. Load skill `m3-create-component`. Products only compose library components with their own data and layout.",
   "- Layout and flow ideas may come from references (Mobbin, Figma); visual styling always comes from M3 tokens.",
   "- Before calling a screen done, load skill `m3-screen-review`.",
   "",

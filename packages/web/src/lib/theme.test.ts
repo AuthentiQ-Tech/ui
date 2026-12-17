@@ -18,6 +18,14 @@ describe("themeAttributes", () => {
       "data-motion": "standard",
     });
   });
+
+  it("emits compact density only when asked", () => {
+    expect(themeAttributes({ theme: "default", mode: "light", density: "compact" })).toEqual({
+      "data-theme": "default",
+      "data-mode": "light",
+      "data-density": "compact",
+    });
+  });
 });
 
 describe("cn", () => {

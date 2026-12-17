@@ -144,6 +144,7 @@ export function renderTailwindThemeCss(): string {
 
   const utilities: string[] = [
     `@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));`,
+    `@custom-variant compact (&:where([data-density="compact"], [data-density="compact"] *));`,
     `@utility state-layer {
   position: relative;
   isolation: isolate;

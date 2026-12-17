@@ -93,5 +93,6 @@ describe("css", () => {
     expect(css).toContain("--color-on-primary: var(--md-sys-color-on-primary);");
     expect(css).toContain("--text-label-large--font-weight: var(--md-sys-typescale-label-large-weight);");
     expect(css).toContain("@utility state-layer");
+    expect(css).toContain('@custom-variant compact (&:where([data-density="compact"], [data-density="compact"] *));');
   });
 });

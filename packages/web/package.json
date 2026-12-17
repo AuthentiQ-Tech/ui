@@ -21,6 +21,10 @@
       "types": "./dist/server.d.ts",
       "import": "./dist/server.js"
     },
+    "./audio": {
+      "types": "./dist/audio.d.ts",
+      "import": "./dist/audio.js"
+    },
     "./styles.css": "./styles.css",
     "./package.json": "./package.json"
   },
@@ -33,7 +37,8 @@
   "scripts": {
     "build": "tsup && tsx scripts/build-agents-block.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lint": "eslint src"
   },
   "dependencies": {
     "@authentiq-tech/tokens": "workspace:^",
@@ -56,7 +61,10 @@
     "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "@authentiq-tech/eslint-plugin": "workspace:^",
+    "eslint": "^10.17.0",
     "tailwindcss": "^4.3.5",
+    "typescript-eslint": "^8.50.0",
     "tsup": "^9.0.0",
     "tsx": "^4.23.16",
     "vitest": "^5.1.2"

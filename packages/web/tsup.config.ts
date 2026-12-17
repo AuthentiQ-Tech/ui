@@ -21,4 +21,10 @@ export default defineConfig([
     entry: { server: "src/server.tsx" },
     clean: false,
   },
+  {
+    ...shared,
+    entry: { audio: "src/audio/index.ts" },
+    clean: false,
+    banner: { js: '"use client";' },
+  },
 ]);

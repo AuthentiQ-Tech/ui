@@ -19,6 +19,10 @@ None. This file is a log.
 
 ## Log
 
+### 2026-12-17 — transition property lists and inherited radius
+
+`transition-[border-radius,color]` and `rounded-[inherit]` are layout mechanics with no token. [packages/eslint-plugin/src/classes.ts](../../packages/eslint-plugin/src/classes.ts) allows those two shapes and still rejects every other arbitrary utility.
+
 ### 2026-12-17 — material-color-utilities extensionless imports
 
 `@material/material-color-utilities@0.4.0` imports files without extensions. Node and tsup do not resolve them. The tokens package bundles the library in [packages/tokens/tsup.config.ts](../../packages/tokens/tsup.config.ts). Do not mark it external.

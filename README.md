@@ -57,3 +57,5 @@ pnpm changeset  # describe a release; merging to main publishes
 ```
 
 Agents working in this repo: read [AGENTS.md](./AGENTS.md).
+
+Inventory site: https://authentiq-tech.github.io/ui/ (GitHub Pages, Actions source).

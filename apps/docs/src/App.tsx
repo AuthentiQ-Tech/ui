@@ -1,0 +1,390 @@
+import { Button, IconButton, themeAttributes, type ThemeAttributeOptions } from "@authentiq-tech/web";
+import {
+  allColorRoles,
+  elevationNames,
+  motionTokens,
+  shapeNames,
+  themeNames,
+  typeRoleNames,
+  type ContrastLevel,
+  type Mode,
+  type ThemeName,
+} from "@authentiq-tech/tokens/meta";
+import { useEffect, useState, type ReactNode } from "react";
+
+const pages = [
+  ["/", "Home"],
+  ["/foundations/color", "Color"],
+  ["/foundations/type", "Type"],
+  ["/foundations/shape", "Shape"],
+  ["/foundations/elevation", "Elevation"],
+  ["/foundations/motion", "Motion"],
+  ["/foundations/state", "State"],
+  ["/foundations/realtime", "Real-time"],
+  ["/foundations/theming", "Theming"],
+  ["/components/button", "Button"],
+  ["/components/icon-button", "Icon button"],
+] as const;
+
+type Density = NonNullable<ThemeAttributeOptions["density"]>;
+type Motion = NonNullable<ThemeAttributeOptions["motion"]>;
+
+function readQuery(): ThemeAttributeOptions {
+  const query = new URLSearchParams(window.location.search);
+  const theme = themeNames.find((name) => name === query.get("theme")) ?? "default";
+  const mode: Mode = query.get("mode") === "dark" ? "dark" : "light";
+  const contrastValue = query.get("contrast");
+  const contrast: ContrastLevel = contrastValue === "medium" || contrastValue === "high" ? contrastValue : "standard";
+  const motion: Motion = query.get("motion") === "standard" ? "standard" : "expressive";
+  const density: Density = query.get("density") === "compact" ? "compact" : "default";
+  return { theme, mode, contrast, motion, density };
+}
+
+function usePath(): [string, (path: string) => void] {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const current = () => {
+    const path = window.location.pathname.startsWith(base) ? window.location.pathname.slice(base.length) : window.location.pathname;
+    return path === "" ? "/" : path;
+  };
+  const [path, setPath] = useState(current);
+  useEffect(() => {
+    const onPop = () => setPath(current());
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [base]);
+  return [
+    path,
+    (next) => {
+      const url = `${base}${next}${window.location.search}`;
+      window.history.pushState({}, "", url);
+      setPath(next);
+    },
+  ];
+}
+
+export function App() {
+  const [path, go] = usePath();
+  const [theme, setTheme] = useState(readQuery);
+  return (
+    <div {...themeAttributes(theme)} className="min-h-screen bg-background text-on-background">
+      <header className="flex flex-wrap items-center gap-2 border-b border-outline-variant bg-surface-container px-4 py-3">
+        <p className="text-title-medium pr-2">AuthentiQ UI</p>
+        <Choice
+          label="Theme"
+          value={theme.theme}
+          options={themeNames.map((name) => [name, name])}
+          onChange={(value) => setTheme({ ...theme, theme: value as ThemeName })}
+        />
+        <Choice
+          label="Mode"
+          value={theme.mode}
+          options={[
+            ["light", "light"],
+            ["dark", "dark"],
+          ]}
+          onChange={(value) => setTheme({ ...theme, mode: value as Mode })}
+        />
+        <Choice
+          label="Contrast"
+          value={theme.contrast ?? "standard"}
+          options={[
+            ["standard", "standard"],
+            ["medium", "medium"],
+            ["high", "high"],
+          ]}
+          onChange={(value) => setTheme({ ...theme, contrast: value as ContrastLevel })}
+        />
+        <Choice
+          label="Motion"
+          value={theme.motion ?? "expressive"}
+          options={[
+            ["expressive", "expressive"],
+            ["standard", "standard"],
+          ]}
+          onChange={(value) => setTheme({ ...theme, motion: value as Motion })}
+        />
+        <Choice
+          label="Density"
+          value={theme.density ?? "default"}
+          options={[
+            ["default", "default"],
+            ["compact", "compact"],
+          ]}
+          onChange={(value) => setTheme({ ...theme, density: value as Density })}
+        />
+      </header>
+      <div className="flex">
+        <nav className="flex w-64 shrink-0 flex-col gap-1 border-r border-outline-variant bg-surface-container-low p-3">
+          {pages.map(([href, label]) => (
+            <Button key={href} variant={path === href ? "filled" : "text"} onClick={() => go(href)}>
+              {label}
+            </Button>
+          ))}
+        </nav>
+        <main className="flex min-w-0 flex-1 flex-col gap-6 p-6">
+          <Page path={path} themeKey={`${theme.theme}-${theme.mode}-${theme.contrast ?? "standard"}`} />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+function Choice({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: ReadonlyArray<readonly [string, string]>;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="flex items-center gap-2 text-label-medium">
+      {label}
+      <select
+        aria-label={label}
+        className="focus-ring rounded-small bg-surface-container-highest px-2 py-1 text-on-surface"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        {options.map(([optionValue, optionLabel]) => (
+          <option key={optionValue} value={optionValue}>
+            {optionLabel}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function Page({ path, themeKey }: { path: string; themeKey: string }) {
+  if (path === "/foundations/color") return <ColorPage themeKey={themeKey} />;
+  if (path === "/foundations/type") return <TypePage />;
+  if (path === "/foundations/shape") return <ShapePage />;
+  if (path === "/foundations/elevation") return <ElevationPage />;
+  if (path === "/foundations/motion") return <MotionPage />;
+  if (path === "/foundations/state") return <StatePage />;
+  if (path === "/foundations/realtime") return <RealtimePage />;
+  if (path === "/foundations/theming") return <ThemingPage />;
+  if (path === "/components/button") return <ButtonPage />;
+  if (path === "/components/icon-button") return <IconButtonPage />;
+  return (
+    <section className="flex flex-col gap-3">
+      <h1 className="text-headline-medium">Inventory</h1>
+      <p className="text-body-large max-w-3xl">
+        Every page mounts real components. Foundations show the current theme. Component pages grow as each batch lands.
+      </p>
+    </section>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4">
+      <h1 className="text-headline-small">{title}</h1>
+      {children}
+    </section>
+  );
+}
+
+function ColorPage({ themeKey }: { themeKey: string }) {
+  const [hex, setHex] = useState<Record<string, string>>({});
+  useEffect(() => {
+    const root = document.querySelector("[data-theme]");
+    if (!root) return;
+    const style = getComputedStyle(root);
+    const next: Record<string, string> = {};
+    for (const role of allColorRoles) next[role] = style.getPropertyValue(`--md-sys-color-${role}`).trim();
+    setHex(next);
+  }, [themeKey]);
+  return (
+    <Section title="Color roles">
+      <ul className="grid grid-cols-2 gap-3">
+        {allColorRoles.map((role) => (
+          <li key={role} className="flex items-center gap-3 rounded-medium bg-surface-container p-3">
+            <span className="size-10 rounded-small border border-outline-variant" style={{ background: `var(--md-sys-color-${role})` }} />
+            <span className="flex flex-col">
+              <span className="text-label-large">{role}</span>
+              <span className="text-body-small text-on-surface-variant">{hex[role] ?? ""}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+const typeClass = {
+  "display-large": "text-display-large",
+  "display-medium": "text-display-medium",
+  "display-small": "text-display-small",
+  "headline-large": "text-headline-large",
+  "headline-medium": "text-headline-medium",
+  "headline-small": "text-headline-small",
+  "title-large": "text-title-large",
+  "title-medium": "text-title-medium",
+  "title-small": "text-title-small",
+  "body-large": "text-body-large",
+  "body-medium": "text-body-medium",
+  "body-small": "text-body-small",
+  "label-large": "text-label-large",
+  "label-medium": "text-label-medium",
+  "label-small": "text-label-small",
+} as const;
+
+function TypePage() {
+  return (
+    <Section title="Type scale">
+      <ul className="flex flex-col gap-2">
+        {typeRoleNames.map((role) => (
+          <li key={role} className={typeClass[role]}>
+            {role}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+const shapeClass = {
+  none: "rounded-none",
+  "extra-small": "rounded-extra-small",
+  small: "rounded-small",
+  medium: "rounded-medium",
+  large: "rounded-large",
+  "large-increased": "rounded-large-increased",
+  "extra-large": "rounded-extra-large",
+  "extra-large-increased": "rounded-extra-large-increased",
+  "extra-extra-large": "rounded-extra-extra-large",
+  full: "rounded-full",
+} as const;
+
+function ShapePage() {
+  return (
+    <Section title="Shape">
+      <ul className="flex flex-wrap gap-4">
+        {shapeNames.map((name) => (
+          <li key={name} className={`flex size-16 items-center justify-center bg-primary-container text-label-small text-on-primary-container ${shapeClass[name]}`}>
+            {name}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+const elevationClass = {
+  level0: "shadow-level0",
+  level1: "shadow-level1",
+  level2: "shadow-level2",
+  level3: "shadow-level3",
+  level4: "shadow-level4",
+  level5: "shadow-level5",
+} as const;
+
+function ElevationPage() {
+  return (
+    <Section title="Elevation">
+      <ul className="flex flex-wrap gap-4">
+        {elevationNames.map((name) => (
+          <li key={name} className={`rounded-medium bg-surface-container-low px-4 py-6 text-label-medium ${elevationClass[name]}`}>
+            {name}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+const motionClass = {
+  "fast-spatial": "motion-fast-spatial",
+  "default-spatial": "motion-default-spatial",
+  "slow-spatial": "motion-slow-spatial",
+  "fast-effects": "motion-fast-effects",
+  "default-effects": "motion-default-effects",
+  "slow-effects": "motion-slow-effects",
+} as const;
+
+function MotionPage() {
+  const [on, setOn] = useState(true);
+  return (
+    <Section title="Motion">
+      <Button onClick={() => setOn((value) => !value)}>Replay</Button>
+      <ul className="flex flex-col gap-3">
+        {motionTokens.map((token) => (
+          <li key={`${token}-${String(on)}`} className={`${motionClass[token]} rounded-medium bg-primary px-4 py-2 text-on-primary`} style={{ translate: on ? "0 0" : "2rem 0" }}>
+            {token}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+function StatePage() {
+  return (
+    <Section title="State layers">
+      <Button>Hover, press, and focus this button</Button>
+      <p className="text-body-medium">The state layer and focus ring come from the token CSS. Disabled content uses on-surface at 38 percent.</p>
+      <Button disabled>Disabled</Button>
+    </Section>
+  );
+}
+
+function RealtimePage() {
+  return (
+    <Section title="Real-time">
+      <p className="text-body-large max-w-3xl">
+        Meters subscribe to a Signal and draw on requestAnimationFrame. Pass a plain value in tests. The contract is exported from @authentiq-tech/web/audio.
+      </p>
+    </Section>
+  );
+}
+
+function ThemingPage() {
+  return (
+    <Section title="Theming">
+      <p className="text-body-large max-w-3xl">
+        Spread themeAttributes on a subtree. data-theme, data-mode, data-contrast, data-motion, and data-density select the generated CSS. The bar above writes those attributes.
+      </p>
+    </Section>
+  );
+}
+
+function ButtonPage() {
+  return (
+    <Section title="Button">
+      <div className="flex flex-wrap gap-3">
+        <Button>Filled</Button>
+        <Button variant="tonal">Tonal</Button>
+        <Button variant="elevated">Elevated</Button>
+        <Button variant="outlined">Outlined</Button>
+        <Button variant="text">Text</Button>
+        <Button disabled>Disabled</Button>
+      </div>
+    </Section>
+  );
+}
+
+function IconButtonPage() {
+  return (
+    <Section title="Icon button">
+      <div className="flex flex-wrap gap-3">
+        <IconButton aria-label="Standard" icon={<Mark />} />
+        <IconButton aria-label="Filled" variant="filled" icon={<Mark />} />
+        <IconButton aria-label="Selected" selected selectedIcon={<Mark />} icon={<Mark />} />
+        <IconButton aria-label="Disabled" disabled icon={<Mark />} />
+      </div>
+    </Section>
+  );
+}
+
+function Mark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="6" fill="currentColor" />
+    </svg>
+  );
+}

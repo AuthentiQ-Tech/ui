@@ -1,25 +1,43 @@
 # Working in authentiq-ui
 
-This repo is the design system. Product repos consume it; they never fork components.
+This repo is the design system. Product repos consume it. They never fork components. Anything a product uses is added here, including audio, icons, and illustrations.
 
 ## Layout
-- `packages/tokens` — single source of truth. `src/*.ts` define values; `scripts/build-css.ts` emits `dist/tokens.css` (CSS variables per theme/mode/contrast) and `dist/theme.css` (Tailwind v4 `@theme`). Themes (seed colors) live in `src/themes.ts`.
-- `packages/web` — React components (`src/components`), `styles.css`, docs (`docs/`), agent skills (`skills/`). `scripts/build-agents-block.ts` generates `dist/agents-block.md` from docs frontmatter.
-- `packages/eslint-plugin` — rules enforced in product repos.
-- `packages/ui` — `authentiq-ui init|check` CLI.
 
-## Adding a component (agents: follow exactly)
-1. Get the M3 spec first: Material Web tokens (`@material/web/tokens/versions`), the M3 Figma kit via Figma MCP, or m3.material.io. Record the spec values you used in the component doc.
-2. Behavior from Radix (use the shadcn source via the shadcn MCP only as a wiring reference). Never copy shadcn styling.
-3. Style only with tokens: color roles (`bg-primary`, `text-on-surface`), type roles (`text-label-large`), shapes (`rounded-medium`), elevation (`shadow-level1`), motion (`motion-fast-spatial`, `motion-default-effects`, ...), `state-layer`, `focus-ring`. No raw values. If a value is missing, add it to `packages/tokens` first.
-4. All states: enabled, hovered, focused (keyboard), pressed, dragged where relevant, disabled, and selected where relevant. Dark mode and high contrast must work without extra code.
-5. Add `docs/components/<name>.md` with frontmatter (`name`, `import`, `summary`, `m3`) — the agents block is generated from it.
-6. Add tests in `src/components/<name>.test.tsx` (render, a11y roles, disabled, keyboard).
-7. Export from `src/index.ts`, add a changeset (`pnpm changeset`), run `pnpm check`.
+- `packages/tokens` — source of truth. `src/*.ts` defines values. `scripts/build-css.ts` emits CSS variables and the Tailwind v4 theme.
+- `packages/web` — React components, `src/audio` (`@authentiq-tech/web/audio`), docs, examples, skills.
+- `packages/icons` — `@authentiq-tech/icons` and `@authentiq-tech/icons/illustrations`. Added in a later batch.
+- `packages/eslint-plugin` — rules for product repos.
+- `packages/ui` — `authentiq-ui` CLI.
+- `apps/docs` — inventory site. Private. Not published.
+- `docs/agents` — how to build components. `docs/decisions` — locked choices. `docs/plan.md` — inventory and batch status.
+
+## Adding a component
+
+1. Read [docs/agents/spec-sources.md](docs/agents/spec-sources.md) and record the token file in the doc.
+2. Wire behavior with Radix. Use shadcn only as a wiring reference. Never copy its styling.
+3. Style only with tokens: color roles, type roles, shapes, elevation, motion, `state-layer`, `focus-ring`. Missing values go in `packages/tokens` first.
+4. Cover enabled, hover, focus-visible, pressed, dragged, disabled, and selected. Light, dark, and high contrast work with no extra code.
+5. Add `packages/web/docs/components/<name>.md` on the template in [docs/agents/conventions.md](docs/agents/conventions.md), plus `packages/web/examples/<name>/`.
+6. Add tests: render, role, disabled, keyboard. Value controls also test live and commit.
+7. Export from `src/index.ts` or `src/audio/index.ts`. Changeset. `pnpm check`.
+
+Live components follow [docs/agents/realtime.md](docs/agents/realtime.md). Value controls follow [docs/agents/value-controls.md](docs/agents/value-controls.md). Icons follow [docs/agents/icons.md](docs/agents/icons.md).
 
 ## Rules
-- TypeScript strict, no `any`, discriminated unions for exclusive modes, `cva` for variants.
-- Every component forwards `ref` (React 19 ref-as-prop), spreads remaining props, supports `className` merged with `cn`.
+
+- TypeScript strict. No `any`. Discriminated unions for exclusive modes. `cva` for variants.
+- React 19 ref-as-prop. Spread remaining props. Merge `className` with `cn`.
+- `data-disabled`, `data-selected`, `data-dragging`. Compact density is `data-density="compact"`.
 - Respect `prefers-reduced-motion`.
-- Public repo: no client names, internal URLs, or secrets anywhere.
-- Commits: no AI/Co-Authored-By attribution.
+- Public repo: no client names, internal URLs, or secrets. Product names such as Herald Mix are fine.
+- Commits: no AI attribution and no `Co-Authored-By` trailer.
+
+## Read before you work
+
+- [docs/plan.md](docs/plan.md) — inventory, batch order, status.
+- [docs/agents/README.md](docs/agents/README.md) — which guide to open.
+- [docs/agents/conventions.md](docs/agents/conventions.md) — file layout, docs template, changesets.
+- [docs/agents/spec-sources.md](docs/agents/spec-sources.md) — where M3 numbers come from.
+- [docs/agents/verification.md](docs/agents/verification.md) — how to call a batch done.
+- [docs/agents/gotchas.md](docs/agents/gotchas.md) — bugs that already cost time.

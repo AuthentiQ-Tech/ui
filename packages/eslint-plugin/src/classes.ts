@@ -29,6 +29,11 @@ const DEFAULT_RADIUS = /^rounded(?:-[trblse]{1,2})?(?:-(?:xs|sm|md|lg|xl|2xl|3xl
 const DEFAULT_SHADOW = /^(?:shadow|inset-shadow|drop-shadow)(?:-(?:2xs|xs|sm|md|lg|xl|2xl))?$/;
 const COLOR_UTILITY = new RegExp(`^(?:${COLOR_PREFIX})-`);
 
+/** Rare layout utilities that have no token: inherited radius, and transition property lists. */
+function isLayoutMechanic(utility: string): boolean {
+  return utility === "rounded-[inherit]" || /^transition-\[[a-z,-]+\]$/.test(utility);
+}
+
 export type Violation =
   | { kind: "arbitrary"; token: string }
   | { kind: "palette"; token: string }
@@ -41,7 +46,7 @@ export function findViolations(classString: string): Violation[] {
   const violations: Violation[] = [];
   for (const token of classString.split(/\s+/).filter(Boolean)) {
     const { variants, utility } = splitClass(token);
-    if (/\[|\(/.test(utility)) violations.push({ kind: "arbitrary", token });
+    if (/\[|\(/.test(utility) && !isLayoutMechanic(utility)) violations.push({ kind: "arbitrary", token });
     else if (PALETTE_COLOR.test(utility)) violations.push({ kind: "palette", token });
     else if (DEFAULT_TEXT_SIZE.test(utility)) violations.push({ kind: "text-size", token });
     else if (DEFAULT_RADIUS.test(utility)) violations.push({ kind: "radius", token });

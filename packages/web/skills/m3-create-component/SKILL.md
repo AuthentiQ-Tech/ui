@@ -9,8 +9,8 @@ The product repo only consumes `@authentiq-tech/web`. New components are built i
 
 ## 0. Confirm it is really missing
 - Check the component index in AGENTS.md and `node_modules/@authentiq-tech/web/docs/components/`.
-- If the need is product-specific (e.g. an audio fader, a sermon timeline), it is a **domain component**: build it in the product under `components/<domain>/`, composed from library components and tokens only. Stop here.
-- If it is a general UI component (chip, text field, dialog, menu, tabs, navigation rail, snackbar, ...), continue.
+- Audio controls (faders, meters, timelines) are library components too. They ship from `@authentiq-tech/web/audio`. Do not build them in the product.
+- If the component is missing, continue. The product only composes library components with its own data and layout.
 
 ## 1. Get the library
 The library is `AuthentiQ-Tech/ui`. Work in a local clone next to the product (e.g. `../authentiq-ui`). If it is not there, clone it. Read its `AGENTS.md` before writing code.
