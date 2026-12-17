@@ -7,12 +7,15 @@ Usage:
   authentiq-ui check    Exit 1 if any of them are missing or stale (use in CI)
 
 Options:
-  --cwd <path>   Project root (default: current directory)
+  --cwd <path>       Repo root where AGENTS.md, CLAUDE.md and skills go (default: current directory)
+  --package <path>   Folder (relative to --cwd) whose node_modules has @authentiq-tech/web,
+                     when the frontend lives in a subfolder, e.g. --package ui
   --quiet        Only print problems
 `;
 
-function parseArgs(argv: string[]): { command: string | undefined; cwd: string; quiet: boolean } {
+function parseArgs(argv: string[]): { command: string | undefined; cwd: string; packageDir: string | undefined; quiet: boolean } {
   let cwd = process.cwd();
+  let packageDir: string | undefined;
   let quiet = false;
   let command: string | undefined;
   for (let i = 0; i < argv.length; i += 1) {
@@ -22,23 +25,29 @@ function parseArgs(argv: string[]): { command: string | undefined; cwd: string; 
       if (!value) throw new UiCliError("--cwd needs a path");
       cwd = value;
       i += 1;
+    } else if (arg === "--package") {
+      const value = argv[i + 1];
+      if (!value) throw new UiCliError("--package needs a path");
+      packageDir = value;
+      i += 1;
     } else if (arg === "--quiet") quiet = true;
     else if (arg === "--help" || arg === "-h") command = "help";
     else if (!command) command = arg;
     else throw new UiCliError(`Unexpected argument: ${arg}`);
   }
-  return { command, cwd, quiet };
+  return { command, cwd, packageDir, quiet };
 }
 
 function main(): number {
-  const { command, cwd, quiet } = parseArgs(process.argv.slice(2));
+  const { command, cwd, packageDir, quiet } = parseArgs(process.argv.slice(2));
+  const options = packageDir ? { packageDir } : {};
   const log = (message: string) => {
     if (!quiet) console.log(message);
   };
 
   switch (command) {
     case "init": {
-      const result = init(cwd);
+      const result = init(cwd, options);
       log(`AGENTS.md: ${result.agentsMd}`);
       log(`CLAUDE.md: ${result.claudeMd}`);
       for (const skill of result.skills) {
@@ -53,7 +62,7 @@ function main(): number {
       return 0;
     }
     case "check": {
-      const issues = check(cwd);
+      const issues = check(cwd, options);
       for (const issue of issues) console[issue.severity === "error" ? "error" : "warn"](`${issue.severity}: ${issue.message}`);
       const errors = issues.filter((i) => i.severity === "error").length;
       if (errors === 0) log("authentiq-ui: agent setup is current.");

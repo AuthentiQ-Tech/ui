@@ -57,11 +57,14 @@ export function findWebPackage(cwd: string): WebPackage {
   return { root, linkRoot, version, block: readFileSync(blockPath, "utf8").trim(), skills };
 }
 
-export function renderBlock(web: WebPackage): string {
+export function renderBlock(web: WebPackage, cwd: string): string {
+  // The packaged block assumes node_modules sits next to AGENTS.md; point it at the real install.
+  const installPath = `./${relative(cwd, web.linkRoot).split("\\").join("/")}`;
+  const body = web.block.split(`./node_modules/${WEB_PACKAGE}`).join(installPath);
   return [
     BEGIN_MARKER,
     `<!-- Managed by \`authentiq-ui init\` for ${WEB_PACKAGE}@${web.version}. Do not edit by hand; re-run init after upgrading. -->`,
-    web.block,
+    body,
     END_MARKER,
   ].join("\n");
 }
@@ -113,9 +116,21 @@ export interface InitResult {
   eslint: "configured" | "missing-plugin" | "no-config";
 }
 
-export function init(cwd: string): InitResult {
-  const web = findWebPackage(cwd);
-  const block = renderBlock(web);
+export interface ProjectOptions {
+  /**
+   * Folder whose node_modules has @authentiq-tech/web, when it differs from the repo root
+   * (e.g. a frontend in `ui/`). Agent files are still written to `cwd`. Relative to `cwd`.
+   */
+  packageDir?: string;
+}
+
+function packageRoot(cwd: string, options: ProjectOptions): string {
+  return options.packageDir ? resolve(cwd, options.packageDir) : cwd;
+}
+
+export function init(cwd: string, options: ProjectOptions = {}): InitResult {
+  const web = findWebPackage(packageRoot(cwd, options));
+  const block = renderBlock(web, cwd);
 
   const agentsPath = join(cwd, "AGENTS.md");
   const agentsBefore = existsSync(agentsPath) ? readFileSync(agentsPath, "utf8") : undefined;
@@ -156,7 +171,7 @@ export function init(cwd: string): InitResult {
     }
   }
 
-  const eslintConfig = findEslintConfig(cwd);
+  const eslintConfig = findEslintConfig(packageRoot(cwd, options)) ?? findEslintConfig(cwd);
   const eslint: InitResult["eslint"] = !eslintConfig
     ? "no-config"
     : readFileSync(eslintConfig, "utf8").includes(ESLINT_PLUGIN)
@@ -184,10 +199,10 @@ export interface CheckIssue {
   message: string;
 }
 
-export function check(cwd: string): CheckIssue[] {
+export function check(cwd: string, options: ProjectOptions = {}): CheckIssue[] {
   const issues: CheckIssue[] = [];
-  const web = findWebPackage(cwd);
-  const expected = renderBlock(web);
+  const web = findWebPackage(packageRoot(cwd, options));
+  const expected = renderBlock(web, cwd);
 
   const agentsPath = join(cwd, "AGENTS.md");
   const actual = existsSync(agentsPath) ? extractBlock(readFileSync(agentsPath, "utf8")) : undefined;
@@ -210,7 +225,7 @@ export function check(cwd: string): CheckIssue[] {
     }
   }
 
-  const eslintConfig = findEslintConfig(cwd);
+  const eslintConfig = findEslintConfig(packageRoot(cwd, options)) ?? findEslintConfig(cwd);
   if (!eslintConfig || !readFileSync(eslintConfig, "utf8").includes(ESLINT_PLUGIN)) {
     issues.push({ severity: "warning", message: `ESLint is not using ${ESLINT_PLUGIN}. Add its recommended config.` });
   }

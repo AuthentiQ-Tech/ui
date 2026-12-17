@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { BEGIN_MARKER, END_MARKER, check, init, upsertBlock } from "../src/index";
 
-function makeProject(version = "1.2.0", block = "## UI rules\n|Button|..."): string {
+function makeProject(version = "1.2.0", block = "## UI rules\n|Button|...\n[Docs]|root: ./node_modules/@authentiq-tech/web/docs"): string {
   const cwd = mkdtempSync(join(tmpdir(), "authentiq-ui-test-"));
   writeFileSync(join(cwd, "package.json"), JSON.stringify({ name: "product", private: true }));
   const web = join(cwd, "node_modules", "@authentiq-tech", "web");
@@ -53,6 +53,7 @@ describe("init and check", () => {
     const agents = readFileSync(join(cwd, "AGENTS.md"), "utf8");
     expect(agents).toContain("@authentiq-tech/web@1.2.0");
     expect(agents).toContain("|Button|...");
+    expect(agents).toContain("[Docs]|root: ./node_modules/@authentiq-tech/web/docs");
     expect(readFileSync(join(cwd, "CLAUDE.md"), "utf8")).toBe("@AGENTS.md\n");
     expect(existsSync(join(cwd, ".cursor/skills/m3-create-component/SKILL.md"))).toBe(true);
     expect(existsSync(join(cwd, ".claude/skills/m3-create-component/SKILL.md"))).toBe(true);
@@ -104,5 +105,22 @@ describe("init and check", () => {
     const empty = mkdtempSync(join(tmpdir(), "authentiq-ui-empty-"));
     writeFileSync(join(empty, "package.json"), "{}");
     expect(() => init(empty)).toThrow(/not installed/);
+  });
+
+  it("supports a frontend in a subfolder with --package", () => {
+    const repo = mkdtempSync(join(tmpdir(), "authentiq-ui-repo-"));
+    const frontend = makeProject();
+    // Move the fake project under repo/ui by pointing packageDir at it.
+    const result = init(repo, { packageDir: frontend });
+    expect(result.agentsMd).toBe("created");
+    expect(existsSync(join(repo, "AGENTS.md"))).toBe(true);
+    expect(existsSync(join(repo, ".claude/skills/m3-create-component/SKILL.md"))).toBe(true);
+    expect(existsSync(join(frontend, "AGENTS.md"))).toBe(false);
+    const docsLine = readFileSync(join(repo, "AGENTS.md"), "utf8").split("\n").find((l) => l.startsWith("[Docs]"));
+    expect(docsLine).toBeDefined();
+    const docsPath = docsLine!.split("root: ")[1]!;
+    expect(existsSync(join(repo, docsPath, ".."))).toBe(true);
+    expect(docsPath).toContain("node_modules/@authentiq-tech/web/docs");
+    expect(check(repo, { packageDir: frontend }).filter((i) => i.severity === "error")).toEqual([]);
   });
 });

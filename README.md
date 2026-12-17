@@ -29,6 +29,8 @@ for color and Radix for accessible behavior.
 pnpm add @authentiq-tech/web
 pnpm add -D @authentiq-tech/eslint-plugin @authentiq-tech/ui
 pnpm exec authentiq-ui init
+# frontend in a subfolder (e.g. ui/)? run from the repo root:
+# npx --prefix ui authentiq-ui init --package ui
 ```
 
 ```css
