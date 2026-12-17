@@ -2,6 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { BasicBadge } from "../examples/badge/basic";
 import { BasicCard } from "../examples/card/basic";
+import { BasicChip } from "../examples/chip/basic";
+import { BasicCombobox } from "../examples/combobox/basic";
+import { BasicSelect } from "../examples/select/basic";
+import { BasicSlider } from "../examples/slider/basic";
 import { BasicDivider } from "../examples/divider/basic";
 import { BasicNumberField } from "../examples/number-field/basic";
 import { BasicTextField } from "../examples/text-field/basic";
@@ -51,6 +55,10 @@ describe("doc examples", () => {
         <RichTooltip />
         <BasicCard />
         <BasicDivider />
+        <BasicSlider />
+        <BasicSelect />
+        <BasicCombobox />
+        <BasicChip />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -79,5 +87,9 @@ describe("doc examples", () => {
     expect(screen.getByRole("button", { name: "Channel" })).toHaveProperty("disabled", false);
     expect(screen.getByText("Sunday mix")).toBeTruthy();
     expect(screen.getByRole("separator")).toBeTruthy();
+    expect(screen.getByRole("slider", { name: "Trim" }).getAttribute("aria-valuenow")).toBe("40");
+    expect(screen.getByRole("button", { name: /Source/ }).textContent).toContain("Mic");
+    expect(screen.getByRole("combobox", { name: "Preset" })).toHaveProperty("value", "Hall");
+    expect(screen.getByRole("button", { name: "Vocal" }).getAttribute("aria-pressed")).toBe("true");
   });
 });

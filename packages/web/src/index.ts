@@ -1,5 +1,9 @@
 export { Badge, badgeVariants, type BadgeProps } from "./components/badge";
 export { Card, cardVariants, type CardProps } from "./components/card";
+export { Chip, chipVariants, type ChipProps } from "./components/chip";
+export { Combobox, type ComboboxItem, type ComboboxProps } from "./components/combobox";
+export { Select, type SelectItem, type SelectProps } from "./components/select";
+export { Slider, type SliderProps } from "./components/slider";
 export { Divider, type DividerProps } from "./components/divider";
 export { NumberField, type NumberFieldProps } from "./components/number-field";
 export { TextField, type TextFieldProps } from "./components/text-field";

@@ -19,13 +19,13 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | SplitButton | `@authentiq-tech/web` | actions | expressive split button | none yet | P2 | planned |
 | TextField | `@authentiq-tech/web` | inputs | filled and outlined text field tokens | `ui/input.tsx`, `ui/label.tsx`, `ui/field.tsx` | P0 | stable |
 | NumberField | `@authentiq-tech/web` | inputs | custom, text field plus unit | numeric inspector fields | P0 | stable |
-| Select | `@authentiq-tech/web` | inputs | exposed dropdown menu | `ui/select.tsx`, source and route selects | P0 | planned |
-| Combobox | `@authentiq-tech/web` | inputs | search view | preset search | P1 | planned |
+| Select | `@authentiq-tech/web` | inputs | exposed dropdown menu | `ui/select.tsx`, source and route selects | P0 | stable |
+| Combobox | `@authentiq-tech/web` | inputs | search view | preset search | P1 | stable |
 | Checkbox | `@authentiq-tech/web` | inputs | `CheckboxTokens.kt` | setup confirm and archive checks | P0 | stable |
 | RadioGroup | `@authentiq-tech/web` | inputs | `RadioButtonTokens.kt` | `setup/done-step.tsx` | P0 | stable |
 | Switch | `@authentiq-tech/web` | inputs | `SwitchTokens.kt` | `ui/switch.tsx` | P0 | stable |
-| Slider | `@authentiq-tech/web` | inputs | `SliderTokens.kt` | `draft-slider.tsx`, `ui/slider.tsx` | P0 | planned |
-| Chip | `@authentiq-tech/web` | selection | chip tokens | role chips | P0 | planned |
+| Slider | `@authentiq-tech/web` | inputs | `SliderTokens.kt` | `draft-slider.tsx`, `ui/slider.tsx` | P0 | stable |
+| Chip | `@authentiq-tech/web` | selection | chip tokens | role chips | P0 | stable |
 | Badge | `@authentiq-tech/web` | selection | badge tokens | `ui/badge.tsx` | P0 | stable |
 | StatusIndicator | `@authentiq-tech/web` | selection | custom | connection and speech lamps | P0 | stable |
 | Tooltip | `@authentiq-tech/web` | selection | plain and rich tooltip | icon hints | P1 | stable |

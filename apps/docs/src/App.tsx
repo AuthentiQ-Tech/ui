@@ -4,6 +4,8 @@ import {
   ButtonGroup,
   Card,
   Checkbox,
+  Chip,
+  Combobox,
   Divider,
   Fab,
   IconButton,
@@ -11,6 +13,8 @@ import {
   NumberField,
   RadioGroup,
   SegmentedButton,
+  Select,
+  Slider,
   StatusIndicator,
   Switch,
   TextField,
@@ -57,6 +61,10 @@ const pages = [
   ["/components/tooltip", "Tooltip"],
   ["/components/card", "Card"],
   ["/components/divider", "Divider"],
+  ["/components/slider", "Slider"],
+  ["/components/select", "Select"],
+  ["/components/combobox", "Combobox"],
+  ["/components/chip", "Chip"],
 ] as const;
 
 type Density = NonNullable<ThemeAttributeOptions["density"]>;
@@ -218,6 +226,10 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/tooltip") return <TooltipPage />;
   if (path === "/components/card") return <CardPage />;
   if (path === "/components/divider") return <DividerPage />;
+  if (path === "/components/slider") return <SliderPage />;
+  if (path === "/components/select") return <SelectPage />;
+  if (path === "/components/combobox") return <ComboboxPage />;
+  if (path === "/components/chip") return <ChipPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -642,6 +654,79 @@ function DividerPage() {
         <span className="text-body-medium">Left</span>
         <Divider orientation="vertical" />
         <span className="text-body-medium">Right</span>
+      </div>
+    </Section>
+  );
+}
+
+function SliderPage() {
+  const [trim, setTrim] = useState(40);
+  const [span, setSpan] = useState<[number, number]>([20, 70]);
+  return (
+    <Section title="Slider">
+      <div className="max-w-sm">
+        <Slider label="Trim" min={0} max={100} value={trim} onValueChange={setTrim} showValue />
+      </div>
+      <div className="max-w-sm">
+        <Slider label="Band" min={0} max={100} step={10} marks range value={span} onValueChange={setSpan} />
+      </div>
+    </Section>
+  );
+}
+
+function SelectPage() {
+  const [source, setSource] = useState("mic");
+  return (
+    <Section title="Select">
+      <div className="max-w-sm">
+        <Select
+          label="Source"
+          value={source}
+          onValueChange={setSource}
+          items={[
+            { value: "mic", label: "Mic" },
+            { value: "line", label: "Line", disabled: true },
+            { value: "dante", label: "Dante" },
+          ]}
+        />
+      </div>
+    </Section>
+  );
+}
+
+function ComboboxPage() {
+  const [preset, setPreset] = useState("hall");
+  return (
+    <Section title="Combobox">
+      <div className="max-w-sm">
+        <Combobox
+          label="Preset"
+          value={preset}
+          onValueChange={setPreset}
+          items={[
+            { value: "hall", label: "Hall" },
+            { value: "room", label: "Room" },
+            { value: "plate", label: "Plate" },
+          ]}
+        />
+      </div>
+    </Section>
+  );
+}
+
+function ChipPage() {
+  const [vocal, setVocal] = useState(true);
+  return (
+    <Section title="Chip">
+      <div className="flex flex-wrap gap-2">
+        <Chip>Share</Chip>
+        <Chip variant="filter" selected={vocal} onClick={() => setVocal((value) => !value)}>
+          Vocal
+        </Chip>
+        <Chip variant="suggestion">Hall</Chip>
+        <Chip variant="input" onRemove={() => undefined}>
+          Plate
+        </Chip>
       </div>
     </Section>
   );
