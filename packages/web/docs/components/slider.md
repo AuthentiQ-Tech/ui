@@ -16,7 +16,7 @@ related: NumberField
 
 - Use Slider for a value the operator sets by dragging a track.
 - Use NumberField when the value is typed.
-- Use a fader when the value is level in dB. That control arrives with the audio batch.
+- Use Fader when the value is level in dB.
 
 ## Import
 

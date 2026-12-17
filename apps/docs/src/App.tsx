@@ -42,7 +42,7 @@ import {
   toast,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
-import { GainReductionMeter, LevelMeter, LevelerReadout, LoudnessMeter } from "@authentiq-tech/web/audio";
+import { Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Pan, ParameterRow, TransportToggles, ValueScrubField } from "@authentiq-tech/web/audio";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
 import {
@@ -110,6 +110,12 @@ const pages = [
   ["/components/gain-reduction-meter", "Gain reduction"],
   ["/components/leveler-readout", "Leveler"],
   ["/components/loudness-meter", "Loudness"],
+  ["/components/fader", "Fader"],
+  ["/components/knob", "Knob"],
+  ["/components/pan", "Pan"],
+  ["/components/value-scrub-field", "Scrub"],
+  ["/components/transport-toggles", "Toggles"],
+  ["/components/parameter-row", "Parameter"],
 ] as const;
 
 function sectionFor(path: string): "home" | "foundations" | "components" {
@@ -337,6 +343,12 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/gain-reduction-meter") return <GainReductionPage />;
   if (path === "/components/leveler-readout") return <LevelerPage />;
   if (path === "/components/loudness-meter") return <LoudnessPage />;
+  if (path === "/components/fader") return <FaderPage />;
+  if (path === "/components/knob") return <KnobPage />;
+  if (path === "/components/pan") return <PanPage />;
+  if (path === "/components/value-scrub-field") return <ScrubPage />;
+  if (path === "/components/transport-toggles") return <TogglesPage />;
+  if (path === "/components/parameter-row") return <ParameterPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -1124,6 +1136,75 @@ function LoudnessPage() {
   return (
     <Section title="Loudness">
       <LoudnessMeter label="Program" momentary={-14} shortTerm={-16} integrated={-18} />
+    </Section>
+  );
+}
+
+function FaderPage() {
+  const [value, setValue] = useState(-12);
+  return (
+    <Section title="Fader">
+      <Fader label="Channel" value={value} onLive={setValue} onCommit={setValue} step={1} ghost={0} />
+    </Section>
+  );
+}
+
+function KnobPage() {
+  const [value, setValue] = useState(-3);
+  return (
+    <Section title="Knob">
+      <Knob label="Makeup" min={-12} max={12} step={1} unit="dB" taper="fader" value={value} onLive={setValue} onCommit={setValue} />
+    </Section>
+  );
+}
+
+function PanPage() {
+  const [value, setValue] = useState(0);
+  return (
+    <Section title="Pan">
+      <Pan label="Pan" value={value} onLive={setValue} onCommit={setValue} step={1} />
+    </Section>
+  );
+}
+
+function ScrubPage() {
+  const [value, setValue] = useState(-6);
+  return (
+    <Section title="Scrub">
+      <ValueScrubField label="Threshold" min={-60} max={0} step={1} unit="dB" taper="fader" value={value} onLive={setValue} onCommit={setValue} />
+    </Section>
+  );
+}
+
+function TogglesPage() {
+  const [mute, setMute] = useState(false);
+  const [solo, setSolo] = useState(false);
+  const [bypass, setBypass] = useState(false);
+  const [linked, setLinked] = useState(true);
+  return (
+    <Section title="Toggles">
+      <TransportToggles
+        label="Vocal channel"
+        mute={mute}
+        solo={solo}
+        bypass={bypass}
+        linked={linked}
+        onMuteChange={setMute}
+        onSoloChange={setSolo}
+        onBypassChange={setBypass}
+        onLinkedChange={setLinked}
+      />
+    </Section>
+  );
+}
+
+function ParameterPage() {
+  const [value, setValue] = useState(-24);
+  return (
+    <Section title="Parameter">
+      <ParameterRow label="Gate" value={`${value} dB`}>
+        <ValueScrubField label="Gate amount" min={-60} max={0} step={1} unit="dB" value={value} onLive={setValue} onCommit={setValue} />
+      </ParameterRow>
     </Section>
   );
 }

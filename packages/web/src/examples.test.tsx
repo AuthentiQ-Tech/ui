@@ -16,10 +16,16 @@ import { BasicLoadingIndicator } from "../examples/loading-indicator/basic";
 import { BasicProgress } from "../examples/progress/basic";
 import { BasicSideSheet } from "../examples/side-sheet/basic";
 import { BasicSnackbar } from "../examples/snackbar/basic";
+import { BasicFader } from "../examples/fader/basic";
 import { BasicGainReductionMeter } from "../examples/gain-reduction-meter/basic";
+import { BasicKnob } from "../examples/knob/basic";
 import { BasicLevelMeter } from "../examples/level-meter/basic";
 import { BasicLevelerReadout } from "../examples/leveler-readout/basic";
 import { BasicLoudnessMeter } from "../examples/loudness-meter/basic";
+import { BasicPan } from "../examples/pan/basic";
+import { BasicParameterRow } from "../examples/parameter-row/basic";
+import { BasicTransportToggles } from "../examples/transport-toggles/basic";
+import { BasicValueScrubField } from "../examples/value-scrub-field/basic";
 import { BasicNavigationRail } from "../examples/navigation-rail/basic";
 import { BasicSplitButton } from "../examples/split-button/basic";
 import { BasicStepper } from "../examples/stepper/basic";
@@ -103,6 +109,12 @@ describe("doc examples", () => {
         <BasicGainReductionMeter />
         <BasicLevelerReadout />
         <BasicLoudnessMeter />
+        <BasicFader />
+        <BasicKnob />
+        <BasicPan />
+        <BasicValueScrubField />
+        <BasicTransportToggles />
+        <BasicParameterRow />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -118,7 +130,8 @@ describe("doc examples", () => {
     expect(screen.getByRole("radio", { name: "Input" }).getAttribute("aria-checked")).toBe("true");
     expect(screen.getByRole("button", { name: "Add member" })).toHaveProperty("disabled", false);
     expect(screen.getByRole("button", { name: "Settings" })).toHaveProperty("disabled", false);
-    expect(screen.getByRole("button", { name: "Mute" }).getAttribute("aria-pressed")).toBe("false");
+    const mute = screen.getAllByRole("button", { name: "Mute" }).find((button) => button.hasAttribute("data-toggle"));
+    expect(mute?.getAttribute("aria-pressed")).toBe("false");
     expect(screen.getByRole("checkbox", { name: "Archive the take" })).toHaveProperty("checked", false);
     expect(screen.getByRole("radio", { name: "Analog" })).toHaveProperty("checked", true);
     expect(screen.getByRole("switch", { name: "Show meters" })).toHaveProperty("checked", false);
@@ -156,6 +169,12 @@ describe("doc examples", () => {
     expect(screen.getByRole("meter", { name: "Compressor" })).toBeTruthy();
     expect(screen.getByText("-8 dB")).toBeTruthy();
     expect(screen.getByText("-18 LUFS")).toBeTruthy();
+    expect(screen.getByRole("slider", { name: "Channel" }).getAttribute("aria-valuenow")).toBe("-12");
+    expect(screen.getByText("-3 dB")).toBeTruthy();
+    expect(screen.getByRole("slider", { name: "Pan" }).getAttribute("aria-valuetext")).toBe("center");
+    expect(screen.getByRole("slider", { name: "Threshold" }).textContent).toBe("-6 dB");
+    expect(screen.getByRole("group", { name: "Vocal channel" })).toBeTruthy();
+    expect(screen.getByText("Gate")).toBeTruthy();
     expect(screen.getByLabelText(/Session file/)).toBeTruthy();
   });
 });

@@ -5,4 +5,10 @@ export { GainReductionMeter, type GainReductionMeterProps } from "../components/
 export { LevelMeter, type LevelMeterProps } from "../components/level-meter";
 export { LevelerReadout, type LevelerReadoutProps } from "../components/leveler-readout";
 export { LoudnessMeter, type LoudnessMeterProps } from "../components/loudness-meter";
+export { Fader, type FaderProps } from "../components/fader";
+export { Knob, type KnobProps } from "../components/knob";
+export { Pan, type PanProps } from "../components/pan";
+export { ParameterRow, type ParameterRowProps } from "../components/parameter-row";
+export { TransportToggles, type TransportTogglesProps } from "../components/transport-toggles";
+export { ValueScrubField, type ValueScrubFieldProps } from "../components/value-scrub-field";
 export { formatValue, ratioToValue, snapValue, useValueControl, valueToRatio, type Taper, type ValueControlOptions } from "../lib/value-control";

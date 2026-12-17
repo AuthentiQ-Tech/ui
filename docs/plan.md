@@ -53,17 +53,17 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | GainReductionMeter | `@authentiq-tech/web/audio` | audio | custom | GR overlay in `strip-canvas.ts` | P0 | stable |
 | LevelerReadout | `@authentiq-tech/web/audio` | audio | custom | `LevelerReadout` in `level-meter.tsx` | P0 | stable |
 | LoudnessMeter | `@authentiq-tech/web/audio` | audio | custom | `bus-canvas.ts`, `bus-readout.tsx`, `tablet-levels.tsx` | P0 | stable |
-| Fader | `@authentiq-tech/web/audio` | audio | custom | strip trim slider | P0 | planned |
-| Knob | `@authentiq-tech/web/audio` | audio | custom | trim and gain knobs | P0 | planned |
-| Pan | `@authentiq-tech/web/audio` | audio | custom | strip pan slider | P0 | planned |
-| ValueScrubField | `@authentiq-tech/web/audio` | audio | custom | `param-row.tsx` number inputs | P0 | planned |
+| Fader | `@authentiq-tech/web/audio` | audio | custom | strip trim slider | P0 | stable |
+| Knob | `@authentiq-tech/web/audio` | audio | custom | trim and gain knobs | P0 | stable |
+| Pan | `@authentiq-tech/web/audio` | audio | custom | strip pan slider | P0 | stable |
+| ValueScrubField | `@authentiq-tech/web/audio` | audio | custom | `param-row.tsx` number inputs | P0 | stable |
 | ChannelStrip | `@authentiq-tech/web/audio` | audio | custom | `strip-column.tsx` | P0 | planned |
 | StripBank | `@authentiq-tech/web/audio` | audio | custom | `strip-bank.tsx` | P0 | planned |
-| TransportToggles | `@authentiq-tech/web/audio` | audio | custom | mute, solo, bypass, link buttons | P0 | planned |
+| TransportToggles | `@authentiq-tech/web/audio` | audio | custom | mute, solo, bypass, link buttons | P0 | stable |
 | EqEditor | `@authentiq-tech/web/audio` | audio | custom | `eq-panel.tsx`, `eq-draw.ts` | P0 | planned |
 | DynamicsEditor | `@authentiq-tech/web/audio` | audio | custom | `dynamics-panel.tsx`, `dynamics-draw.ts` | P0 | planned |
 | SpectrumAnalyzer | `@authentiq-tech/web/audio` | audio | custom | spectrum overlay in `eq-draw.ts` | P0 | planned |
-| ParameterRow | `@authentiq-tech/web/audio` | audio | custom | `param-row.tsx`, `stage-readout.tsx` | P0 | planned |
+| ParameterRow | `@authentiq-tech/web/audio` | audio | custom | `param-row.tsx`, `stage-readout.tsx` | P0 | stable |
 | BusSection | `@authentiq-tech/web/audio` | audio | custom | `bus-section.tsx`, `bus-canvas.ts` | P0 | planned |
 | DecisionReadout | `@authentiq-tech/web/audio` | audio | custom | speech, duck, and ride text in `monitor-bar.tsx` | P0 | planned |
 | Transport | `@authentiq-tech/web/audio` | audio | custom | `transport-card.tsx`, transport row in `top-bar.tsx` | P0 | planned |
