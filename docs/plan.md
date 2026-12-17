@@ -17,8 +17,8 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | SegmentedButton | `@authentiq-tech/web` | actions | button group, single and multi | `ui/toggle-group.tsx`, inspector scope, monitor taps | P0 | stable |
 | Fab | `@authentiq-tech/web` | actions | `FabTokens.kt` | none yet | P2 | stable |
 | SplitButton | `@authentiq-tech/web` | actions | expressive split button | none yet | P2 | planned |
-| TextField | `@authentiq-tech/web` | inputs | filled and outlined text field tokens | `ui/input.tsx`, `ui/label.tsx`, `ui/field.tsx` | P0 | planned |
-| NumberField | `@authentiq-tech/web` | inputs | custom, text field plus unit | numeric inspector fields | P0 | planned |
+| TextField | `@authentiq-tech/web` | inputs | filled and outlined text field tokens | `ui/input.tsx`, `ui/label.tsx`, `ui/field.tsx` | P0 | stable |
+| NumberField | `@authentiq-tech/web` | inputs | custom, text field plus unit | numeric inspector fields | P0 | stable |
 | Select | `@authentiq-tech/web` | inputs | exposed dropdown menu | `ui/select.tsx`, source and route selects | P0 | planned |
 | Combobox | `@authentiq-tech/web` | inputs | search view | preset search | P1 | planned |
 | Checkbox | `@authentiq-tech/web` | inputs | `CheckboxTokens.kt` | setup confirm and archive checks | P0 | stable |
@@ -28,10 +28,10 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | Chip | `@authentiq-tech/web` | selection | chip tokens | role chips | P0 | planned |
 | Badge | `@authentiq-tech/web` | selection | badge tokens | `ui/badge.tsx` | P0 | stable |
 | StatusIndicator | `@authentiq-tech/web` | selection | custom | connection and speech lamps | P0 | stable |
-| Tooltip | `@authentiq-tech/web` | selection | plain and rich tooltip | icon hints | P1 | planned |
+| Tooltip | `@authentiq-tech/web` | selection | plain and rich tooltip | icon hints | P1 | stable |
 | Kbd | `@authentiq-tech/web` | selection | custom | shortcut hints | P1 | stable |
-| Card | `@authentiq-tech/web` | containment | card tokens | `ui/card.tsx` | P0 | planned |
-| Divider | `@authentiq-tech/web` | containment | divider tokens | `ui/separator.tsx` | P0 | planned |
+| Card | `@authentiq-tech/web` | containment | card tokens | `ui/card.tsx` | P0 | stable |
+| Divider | `@authentiq-tech/web` | containment | divider tokens | `ui/separator.tsx` | P0 | stable |
 | List | `@authentiq-tech/web` | containment | list tokens | marker, preset, and version lists | P0 | planned |
 | DataTable | `@authentiq-tech/web` | containment | custom | `ui/table.tsx`, `channel-table.tsx`, evaluate tables | P0 | planned |
 | EmptyState | `@authentiq-tech/web` | containment | custom | `ui/empty.tsx`, inspector empty, crash | P0 | planned |

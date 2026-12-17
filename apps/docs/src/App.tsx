@@ -2,14 +2,19 @@ import {
   Badge,
   Button,
   ButtonGroup,
+  Card,
   Checkbox,
+  Divider,
   Fab,
   IconButton,
   Kbd,
+  NumberField,
   RadioGroup,
   SegmentedButton,
   StatusIndicator,
   Switch,
+  TextField,
+  Tooltip,
   themeAttributes,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
@@ -47,6 +52,11 @@ const pages = [
   ["/components/badge", "Badge"],
   ["/components/status-indicator", "Status"],
   ["/components/kbd", "Kbd"],
+  ["/components/text-field", "Text field"],
+  ["/components/number-field", "Number field"],
+  ["/components/tooltip", "Tooltip"],
+  ["/components/card", "Card"],
+  ["/components/divider", "Divider"],
 ] as const;
 
 type Density = NonNullable<ThemeAttributeOptions["density"]>;
@@ -203,6 +213,11 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/badge") return <BadgePage />;
   if (path === "/components/status-indicator") return <StatusIndicatorPage />;
   if (path === "/components/kbd") return <KbdPage />;
+  if (path === "/components/text-field") return <TextFieldPage />;
+  if (path === "/components/number-field") return <NumberFieldPage />;
+  if (path === "/components/tooltip") return <TooltipPage />;
+  if (path === "/components/card") return <CardPage />;
+  if (path === "/components/divider") return <DividerPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -551,6 +566,83 @@ function KbdPage() {
         <Kbd>Shift</Kbd>
         <Kbd>M</Kbd>
       </span>
+    </Section>
+  );
+}
+
+function TextFieldPage() {
+  const [session, setSession] = useState("");
+  return (
+    <Section title="Text field">
+      <div className="flex max-w-sm flex-col gap-6">
+      <TextField label="Session" supportingText="Shown on the slate" value={session} onChange={(event) => setSession(event.target.value)} clearable />
+      <TextField label="Notes" variant="filled" />
+      <TextField label="Take" error errorText="Name the session" />
+      <TextField label="Secret" type="password" />
+      <TextField label="Locked" disabled supportingText="Read only" />
+      </div>
+    </Section>
+  );
+}
+
+function NumberFieldPage() {
+  const [gain, setGain] = useState<number | null>(0);
+  return (
+    <Section title="Number field">
+      <div className="max-w-sm">
+        <NumberField label="Gain" unit="dB" value={gain} onValueChange={setGain} />
+      </div>
+    </Section>
+  );
+}
+
+function TooltipPage() {
+  return (
+    <Section title="Tooltip">
+      <Tooltip content="Mute the channel">
+        <Button>Channel</Button>
+      </Tooltip>
+      <Tooltip variant="rich" title="On air" content="The bus is live." action={<Button variant="text">Dismiss</Button>}>
+        <Button variant="outlined">Live</Button>
+      </Tooltip>
+    </Section>
+  );
+}
+
+function CardPage() {
+  return (
+    <Section title="Card">
+      <div className="grid max-w-3xl grid-cols-3 gap-4">
+        <Card>
+          <p className="text-title-medium">Filled</p>
+          <p className="text-body-medium text-on-surface-variant">Sunday mix</p>
+        </Card>
+        <Card variant="elevated">
+          <p className="text-title-medium">Elevated</p>
+          <p className="text-body-medium text-on-surface-variant">Sunday mix</p>
+        </Card>
+        <Card variant="outlined">
+          <p className="text-title-medium">Outlined</p>
+          <p className="text-body-medium text-on-surface-variant">Sunday mix</p>
+        </Card>
+      </div>
+    </Section>
+  );
+}
+
+function DividerPage() {
+  return (
+    <Section title="Divider">
+      <div className="flex w-80 flex-col gap-3">
+        <p className="text-body-medium">Inputs</p>
+        <Divider />
+        <p className="text-body-medium">Buses</p>
+      </div>
+      <div className="flex h-10 items-center gap-3">
+        <span className="text-body-medium">Left</span>
+        <Divider orientation="vertical" />
+        <span className="text-body-medium">Right</span>
+      </div>
     </Section>
   );
 }

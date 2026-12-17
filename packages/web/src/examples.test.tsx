@@ -1,6 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { BasicBadge } from "../examples/badge/basic";
+import { BasicCard } from "../examples/card/basic";
+import { BasicDivider } from "../examples/divider/basic";
+import { BasicNumberField } from "../examples/number-field/basic";
+import { BasicTextField } from "../examples/text-field/basic";
+import { ErrorTextField } from "../examples/text-field/error";
+import { PlainTooltip } from "../examples/tooltip/plain";
+import { RichTooltip } from "../examples/tooltip/rich";
 import { BasicButton } from "../examples/button/basic";
 import { BasicCheckbox } from "../examples/checkbox/basic";
 import { BasicKbd } from "../examples/kbd/basic";
@@ -37,6 +44,13 @@ describe("doc examples", () => {
         <BasicBadge />
         <BasicStatusIndicator />
         <BasicKbd />
+        <BasicTextField />
+        <ErrorTextField />
+        <BasicNumberField />
+        <PlainTooltip />
+        <RichTooltip />
+        <BasicCard />
+        <BasicDivider />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -59,5 +73,11 @@ describe("doc examples", () => {
     expect(screen.getByText("3")).toBeTruthy();
     expect(screen.getByText("Connected")).toBeTruthy();
     expect(screen.getByText("Shift").tagName).toBe("KBD");
+    expect(screen.getByRole("textbox", { name: "Session" })).toHaveProperty("value", "");
+    expect(screen.getByText("Name the session")).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Gain" })).toHaveProperty("value", "0");
+    expect(screen.getByRole("button", { name: "Channel" })).toHaveProperty("disabled", false);
+    expect(screen.getByText("Sunday mix")).toBeTruthy();
+    expect(screen.getByRole("separator")).toBeTruthy();
   });
 });
