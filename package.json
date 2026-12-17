@@ -10,7 +10,8 @@
     "build": "pnpm -r run build",
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
-    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm --filter @authentiq-tech/web lint && pnpm --filter @authentiq-tech/docs lint",
+    "docs:lint": "pnpm --filter @authentiq-tech/web exec tsx ../../scripts/docs-lint.ts",
+    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm docs:lint && pnpm --filter @authentiq-tech/web lint && pnpm --filter @authentiq-tech/docs lint",
     "test:e2e": "pnpm --filter @authentiq-tech/docs test:e2e",
     "changeset": "changeset",
     "release": "pnpm build && changeset publish"

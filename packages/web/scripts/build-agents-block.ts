@@ -14,7 +14,7 @@ interface ComponentDoc {
   file: string;
   name: string;
   importLine: string;
-  summary: string;
+  when: string;
 }
 
 function parseFrontmatter(source: string, file: string): Record<string, string> {
@@ -35,10 +35,12 @@ const components: ComponentDoc[] = readdirSync(componentsDir)
   .sort()
   .map((file) => {
     const fm = parseFrontmatter(readFileSync(join(componentsDir, file), "utf8"), file);
-    const { name, import: importLine, summary } = fm;
-    if (!name || !importLine || !summary) throw new Error(`${file}: frontmatter needs name, import, summary`);
-    if (summary.includes("|")) throw new Error(`${file}: summary must not contain "|" (it is the index delimiter)`);
-    return { file, name, importLine, summary };
+    const { name, import: importLine, summary, when } = fm;
+    if (!name || !importLine || !summary || !when) throw new Error(`${file}: frontmatter needs name, import, summary, when`);
+    if (summary.includes("|") || when.includes("|")) throw new Error(`${file}: summary and when must not contain "|"`);
+    if (summary.length > 160) throw new Error(`${file}: summary is longer than 160 characters`);
+    if (when.length > 48) throw new Error(`${file}: when is longer than 48 characters`);
+    return { file, name, importLine, when };
   });
 
 const foundations = readdirSync(join(root, "docs", "foundations"))
@@ -60,8 +62,8 @@ const lines = [
   "",
   "[Docs]|root: ./node_modules/@authentiq-tech/web/docs",
   `|foundations:{${foundations.join(",")}}`,
-  "|components (name|import|summary|doc):",
-  ...components.map((c) => `|${c.name}|${c.importLine}|${c.summary}|components/${c.file}`),
+  "|components (name|import|when|doc):",
+  ...components.map((c) => `|${c.name}|${c.importLine}|${c.when}|components/${c.file}`),
   `|skills:{${skills.join(",")}} in ./node_modules/@authentiq-tech/web/skills (also linked in .cursor/skills and .claude/skills)`,
 ];
 

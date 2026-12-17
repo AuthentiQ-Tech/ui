@@ -1,45 +1,67 @@
 ---
 name: Button
 import: import { Button } from "@authentiq-tech/web"
-summary: M3 Expressive common button; variant filled/tonal/elevated/outlined/text, size xs/sm/md/lg/xl, shape round/square, leadingIcon/trailingIcon, asChild for links
-m3: https://m3.material.io/components/buttons/specs
+summary: Common button with five emphasis levels, five sizes, and a press shape morph.
+when: The main action in a view
+category: actions
+status: stable
+m3: ButtonTokens.kt
+replaces: ui/src/components/ui/button.tsx
+related: IconButton, Fab
 ---
 
 # Button
 
-```tsx
-<Button>Save</Button>
-<Button variant="tonal" leadingIcon={<PlusIcon />}>Add channel</Button>
-<Button variant="outlined" size="md" shape="square">Cancel</Button>
-<Button asChild variant="text"><Link href="/help">Help</Link></Button>
-<Button disabled>Sending…</Button>
-```
+## When to use / when not to use
 
-## Choosing a variant
-- `filled`: the single most important action in a view.
-- `tonal`: important but secondary (e.g. "Add" next to a list).
-- `elevated`: needs separation from a patterned or image background. Rare.
-- `outlined`: medium emphasis, alternative to the main action (Cancel, Back).
-- `text`: lowest emphasis, inline actions, dialog actions.
+- Use Button for a labeled action. One `filled` button per view.
+- Use `className="bg-error text-on-error"` for a destructive confirm. Do not use `filled` primary for that.
+- Use IconButton when the control has no visible text.
+- Use SegmentedButton for a set of exclusive choices.
 
-One `filled` button per view. Destructive confirmations: `className="bg-error text-on-error"`.
+## Import
 
-## Sizes (M3 Expressive)
-| size | height | label | icon |
-|---|---|---|---|
-| `xs` | 32 | label-large | 20 |
-| `sm` (default) | 40 | label-large | 20 |
-| `md` | 56 | title-medium | 24 |
-| `lg` | 96 | headline-small | 32 |
-| `xl` | 136 | headline-large | 40 |
+`import { Button } from "@authentiq-tech/web"`
 
-`lg`/`xl` are for hero actions and touch-first surfaces (kiosks, tablets, Herald Mix override screen).
+## Examples
 
-## Behavior
-- Corners tighten while pressed (shape morph) using `motion-fast-spatial`.
-- Ripple on press, state layer on hover/focus. Focus ring on keyboard focus.
-- `disabled` sets `disabled` on buttons; with `asChild` it sets `aria-disabled` and removes the link from tab order.
-- Icons: pass any SVG; the size is set by the button.
+<!-- example: basic -->
+<!-- example: disabled -->
+<!-- example: destructive -->
+
+## Props
+
+| Name | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| variant | "filled" \| "tonal" \| "elevated" \| "outlined" \| "text" | no | filled | Emphasis level. |
+| size | "xs" \| "sm" \| "md" \| "lg" \| "xl" | no | sm | Heights 32, 40, 56, 96, and 136. |
+| shape | "round" \| "square" | no | round | Square corners morph tighter while pressed. |
+| leadingIcon | ReactNode | no | | Icon before the label. |
+| trailingIcon | ReactNode | no | | Icon after the label. |
+| disabled | boolean | no | false | Sets disabled, or aria-disabled when asChild. |
+| asChild | true | no | | Renders the single child element with button styles. |
+
+## Variants and states
+
+Enabled, hover, focus-visible, pressed, and disabled. Pressed tightens the corner radius. There is no selected state yet.
+
+## Accessibility
+
+Role is `button`. Keyboard focus shows `focus-ring`. Activate with Enter or Space. `disabled` removes the control from interaction. With `asChild`, the link gets `aria-disabled` and `tabIndex={-1}`.
+
+## Do / Don't
+
+- Do keep one filled button as the primary action.
+- Don't use a filled primary button for a destructive confirm. Use `bg-error text-on-error`.
 
 ## Spec values used
-Heights 32/40/56/96/136dp; horizontal padding 12/16/24/48/64dp; square radius 12/12/16/28/28dp; pressed radius 8/8/12/16/16dp; outlined uses `outline-variant`; disabled container on-surface 12%, content 38%.
+
+`ButtonTokens` heights map to xs–xl: 32, 40, 56, 96, 136. Square radii: medium, medium, large, extra-large, extra-large. Pressed radii step one size tighter. Outlined border is `outline-variant`. Disabled container is on-surface at 12 percent. Disabled content is on-surface at 38 percent.
+
+## Design decisions
+
+Pressed shape morph uses `motion-fast-spatial`. `asChild` exists so a router link can look like a button without a nested button.
+
+## Replaces in herald-mix-lab
+
+`ui/src/components/ui/button.tsx`, and the action buttons in the console, setup wizard, record bar, and evaluate panel.
