@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <path class="tone-1" data-part="arc" d="M7.4 8.2A5.2 5.2 0 0 1 16.6 10.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="head" d="M14.2 8.6 16.6 10.4 16.2 13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="arc" d="M16.6 15.8A5.2 5.2 0 0 1 7.4 13.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="head" d="M9.8 15.4 7.4 13.6 7.8 11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

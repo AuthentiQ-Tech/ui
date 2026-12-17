@@ -139,16 +139,16 @@ Upcoming products, batch 9. `prayer`, `sermon`, and `worship` are the marker ico
 
 | Name | Filled | Animations | Used by | Status |
 | --- | --- | --- | --- | --- |
-| church, pulpit, bible, offering, people, group, family | no | none | church products | planned |
-| event, ticket, qr, attendance, announcement | no | none | events | planned |
-| notification | yes | none | shell | planned |
-| message, email, phone, location, video, camera | no | none | comms | planned |
-| live | no | loop | broadcast | planned |
-| schedule, report, chart, finance, receipt, document, folder, archive | no | none | records | planned |
-| barcode, scan, translate | no | none | capture | planned |
-| user, account, sign-in, sign-out, shield, role | no | none | account | planned |
-| home, dashboard | yes | none | nav | planned |
-| globe | no | none | locale | planned |
+| church, pulpit, bible, offering, people, group, family | no | none | church products | shipped |
+| event, ticket, qr, attendance, announcement | no | none | events | shipped |
+| notification | yes | none | shell | shipped |
+| message, email, phone, location, video, camera | no | none | comms | shipped |
+| live | no | loop | broadcast | shipped |
+| schedule, report, chart, finance, receipt, document, folder, archive | no | none | records | shipped |
+| barcode, scan, translate | no | none | capture | shipped |
+| user, account, sign-in, sign-out, shield, role | no | none | account | shipped |
+| home, dashboard | yes | none | nav | shipped |
+| globe | no | none | locale | shipped |
 
 ### Illustrations
 

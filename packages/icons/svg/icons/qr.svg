@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <rect class="tone-1" x="4.2" y="4.2" width="5.2" height="5.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <rect class="tone-1" x="14.6" y="4.2" width="5.2" height="5.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <rect class="tone-1" x="4.2" y="14.6" width="5.2" height="5.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <rect class="tone-2" x="15.4" y="15.4" width="3.4" height="3.4" rx="0.8" fill="currentColor" stroke="none" />
+</svg>

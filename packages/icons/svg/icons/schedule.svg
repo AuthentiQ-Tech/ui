@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <path class="tone-1" d="M8.2 7.4h10.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" d="M8.2 12h10.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" d="M8.2 16.6h7.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="tone-1" cx="5.4" cy="7.4" r="1.1" fill="currentColor" stroke="none" />
+  <circle class="tone-2" cx="5.4" cy="12" r="1.1" fill="currentColor" stroke="none" />
+  <circle class="tone-1" cx="5.4" cy="16.6" r="1.1" fill="currentColor" stroke="none" />
+</svg>
