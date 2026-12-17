@@ -4,7 +4,13 @@ import {
   ButtonGroup,
   Card,
   Checkbox,
+  Banner,
   Chip,
+  DataTable,
+  EmptyState,
+  FileDrop,
+  List,
+  ListItem,
   Combobox,
   Divider,
   Fab,
@@ -65,6 +71,11 @@ const pages = [
   ["/components/select", "Select"],
   ["/components/combobox", "Combobox"],
   ["/components/chip", "Chip"],
+  ["/components/list", "List"],
+  ["/components/data-table", "Data table"],
+  ["/components/empty-state", "Empty state"],
+  ["/components/banner", "Banner"],
+  ["/components/file-drop", "File drop"],
 ] as const;
 
 type Density = NonNullable<ThemeAttributeOptions["density"]>;
@@ -230,6 +241,11 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/select") return <SelectPage />;
   if (path === "/components/combobox") return <ComboboxPage />;
   if (path === "/components/chip") return <ChipPage />;
+  if (path === "/components/list") return <ListPage />;
+  if (path === "/components/data-table") return <DataTablePage />;
+  if (path === "/components/empty-state") return <EmptyStatePage />;
+  if (path === "/components/banner") return <BannerPage />;
+  if (path === "/components/file-drop") return <FileDropPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -727,6 +743,73 @@ function ChipPage() {
         <Chip variant="input" onRemove={() => undefined}>
           Plate
         </Chip>
+      </div>
+    </Section>
+  );
+}
+
+function ListPage() {
+  const [selected, setSelected] = useState("lead");
+  return (
+    <Section title="List">
+      <div className="max-w-sm">
+        <List>
+          <ListItem headline="Lead vocal" supporting="Take 2" selected={selected === "lead"} onClick={() => setSelected("lead")} />
+          <ListItem headline="Room" supporting="Plate" selected={selected === "room"} onClick={() => setSelected("room")} />
+        </List>
+      </div>
+    </Section>
+  );
+}
+
+function DataTablePage() {
+  const [direction, setDirection] = useState<"ascending" | "descending">("ascending");
+  const rows = [
+    { id: "main", name: "Main" },
+    { id: "fold", name: "Foldback" },
+  ].sort((left, right) => (direction === "ascending" ? left.name.localeCompare(right.name) : right.name.localeCompare(left.name)));
+  return (
+    <Section title="Data table">
+      <DataTable
+        label="Buses"
+        sort={{ column: "name", direction }}
+        onSort={() => setDirection((value) => (value === "ascending" ? "descending" : "ascending"))}
+        rows={rows}
+        columns={[{ id: "name", header: "Bus", cell: (row) => row.name }]}
+      />
+    </Section>
+  );
+}
+
+function EmptyStatePage() {
+  return (
+    <Section title="Empty state">
+      <EmptyState title="Nothing recorded" supporting="Arm a channel to start." action={<Button>Arm</Button>} />
+    </Section>
+  );
+}
+
+function BannerPage() {
+  return (
+    <Section title="Banner">
+      <div className="flex max-w-xl flex-col gap-3">
+        <Banner>The engine is connected.</Banner>
+        <Banner tone="success">The take was saved.</Banner>
+        <Banner tone="warning">Autosave is off</Banner>
+        <Banner tone="error">The license has expired.</Banner>
+      </div>
+    </Section>
+  );
+}
+
+function FileDropPage() {
+  const [name, setName] = useState("No file yet");
+  return (
+    <Section title="File drop">
+      <div className="max-w-sm">
+        <FileDrop label="Session file" hint="WAV or AIFF" onFiles={(files) => setName(files[0]?.name ?? "No file yet")}>
+          <span className="text-body-small text-on-surface-variant">{name}</span>
+        </FileDrop>
       </div>
     </Section>
   );

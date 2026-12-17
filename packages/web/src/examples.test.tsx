@@ -2,7 +2,12 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { BasicBadge } from "../examples/badge/basic";
 import { BasicCard } from "../examples/card/basic";
+import { BasicBanner } from "../examples/banner/basic";
 import { BasicChip } from "../examples/chip/basic";
+import { BasicDataTable } from "../examples/data-table/basic";
+import { BasicEmptyState } from "../examples/empty-state/basic";
+import { BasicFileDrop } from "../examples/file-drop/basic";
+import { BasicList } from "../examples/list/basic";
 import { BasicCombobox } from "../examples/combobox/basic";
 import { BasicSelect } from "../examples/select/basic";
 import { BasicSlider } from "../examples/slider/basic";
@@ -59,6 +64,11 @@ describe("doc examples", () => {
         <BasicSelect />
         <BasicCombobox />
         <BasicChip />
+        <BasicList />
+        <BasicDataTable />
+        <BasicEmptyState />
+        <BasicBanner />
+        <BasicFileDrop />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -91,5 +101,10 @@ describe("doc examples", () => {
     expect(screen.getByRole("button", { name: /Source/ }).textContent).toContain("Mic");
     expect(screen.getByRole("combobox", { name: "Preset" })).toHaveProperty("value", "Hall");
     expect(screen.getByRole("button", { name: "Vocal" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: /Lead vocal/ }).getAttribute("aria-current")).toBe("true");
+    expect(screen.getByRole("cell", { name: "Main" })).toBeTruthy();
+    expect(screen.getByText("Nothing recorded")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toContain("Autosave is off");
+    expect(screen.getByLabelText(/Session file/)).toBeTruthy();
   });
 });

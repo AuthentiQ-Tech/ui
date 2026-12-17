@@ -32,10 +32,10 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | Kbd | `@authentiq-tech/web` | selection | custom | shortcut hints | P1 | stable |
 | Card | `@authentiq-tech/web` | containment | card tokens | `ui/card.tsx` | P0 | stable |
 | Divider | `@authentiq-tech/web` | containment | divider tokens | `ui/separator.tsx` | P0 | stable |
-| List | `@authentiq-tech/web` | containment | list tokens | marker, preset, and version lists | P0 | planned |
-| DataTable | `@authentiq-tech/web` | containment | custom | `ui/table.tsx`, `channel-table.tsx`, evaluate tables | P0 | planned |
-| EmptyState | `@authentiq-tech/web` | containment | custom | `ui/empty.tsx`, inspector empty, crash | P0 | planned |
-| Banner | `@authentiq-tech/web` | communication | banner | `ui/alert.tsx`, license, shadow, autosave | P0 | planned |
+| List | `@authentiq-tech/web` | containment | list tokens | marker, preset, and version lists | P0 | stable |
+| DataTable | `@authentiq-tech/web` | containment | custom | `ui/table.tsx`, `channel-table.tsx`, evaluate tables | P0 | stable |
+| EmptyState | `@authentiq-tech/web` | containment | custom | `ui/empty.tsx`, inspector empty, crash | P0 | stable |
+| Banner | `@authentiq-tech/web` | communication | banner | `ui/alert.tsx`, license, shadow, autosave | P0 | stable |
 | Snackbar | `@authentiq-tech/web` | communication | snackbar tokens | transient alerts | P1 | planned |
 | Progress | `@authentiq-tech/web` | communication | progress indicator tokens | analysis percent | P1 | planned |
 | LoadingIndicator | `@authentiq-tech/web` | communication | `LoadingIndicatorTokens.kt` | rendering waits | P1 | planned |
@@ -48,7 +48,7 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | TopAppBar | `@authentiq-tech/web` | navigation | top app bar tokens | `top-bar.tsx` frame | P0 | planned |
 | NavigationRail | `@authentiq-tech/web` | navigation | navigation rail tokens | docs site nav | P2 | planned |
 | Stepper | `@authentiq-tech/web` | navigation | custom | `step-frame.tsx`, `setup-wizard.tsx` | P0 | planned |
-| FileDrop | `@authentiq-tech/web` | inputs | custom | calibrate drop target | P1 | planned |
+| FileDrop | `@authentiq-tech/web` | inputs | custom | calibrate drop target | P1 | stable |
 | LevelMeter | `@authentiq-tech/web/audio` | audio | custom | `level-meter.tsx`, `strip-canvas.ts` | P0 | planned |
 | GainReductionMeter | `@authentiq-tech/web/audio` | audio | custom | GR overlay in `strip-canvas.ts` | P0 | planned |
 | LevelerReadout | `@authentiq-tech/web/audio` | audio | custom | `LevelerReadout` in `level-meter.tsx` | P0 | planned |

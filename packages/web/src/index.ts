@@ -1,6 +1,11 @@
 export { Badge, badgeVariants, type BadgeProps } from "./components/badge";
 export { Card, cardVariants, type CardProps } from "./components/card";
+export { Banner, type BannerProps } from "./components/banner";
 export { Chip, chipVariants, type ChipProps } from "./components/chip";
+export { DataTable, type DataTableColumn, type DataTableProps } from "./components/data-table";
+export { EmptyState, type EmptyStateProps } from "./components/empty-state";
+export { FileDrop, type FileDropProps } from "./components/file-drop";
+export { List, ListItem, type ListItemProps, type ListProps } from "./components/list";
 export { Combobox, type ComboboxItem, type ComboboxProps } from "./components/combobox";
 export { Select, type SelectItem, type SelectProps } from "./components/select";
 export { Slider, type SliderProps } from "./components/slider";
