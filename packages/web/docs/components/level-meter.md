@@ -32,7 +32,7 @@ related: GainReductionMeter, LevelerReadout
 
 ## Variants and states
 
-Vertical or horizontal. Mono or stereo. Peak, RMS, or both. Hold falls after the peak. The clip latch stays at 0 dBFS until the meter is clicked.
+Vertical or horizontal. Mono or stereo. Peak, RMS, or both. Hold falls after the peak. The clip latch stays at 0 dBFS until the meter is clicked. `size="touch"` is 44 wide and 256 tall.
 
 ## Accessibility
 

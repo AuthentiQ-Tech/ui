@@ -16,6 +16,7 @@ import { BasicLoadingIndicator } from "../examples/loading-indicator/basic";
 import { BasicProgress } from "../examples/progress/basic";
 import { BasicSideSheet } from "../examples/side-sheet/basic";
 import { BasicSnackbar } from "../examples/snackbar/basic";
+import { BasicChannelStrip } from "../examples/channel-strip/basic";
 import { BasicFader } from "../examples/fader/basic";
 import { BasicGainReductionMeter } from "../examples/gain-reduction-meter/basic";
 import { BasicKnob } from "../examples/knob/basic";
@@ -29,6 +30,7 @@ import { BasicValueScrubField } from "../examples/value-scrub-field/basic";
 import { BasicNavigationRail } from "../examples/navigation-rail/basic";
 import { BasicSplitButton } from "../examples/split-button/basic";
 import { BasicStepper } from "../examples/stepper/basic";
+import { BasicStripBank } from "../examples/strip-bank/basic";
 import { BasicTabs } from "../examples/tabs/basic";
 import { BasicTopAppBar } from "../examples/top-app-bar/basic";
 import { BasicCombobox } from "../examples/combobox/basic";
@@ -115,6 +117,8 @@ describe("doc examples", () => {
         <BasicValueScrubField />
         <BasicTransportToggles />
         <BasicParameterRow />
+        <BasicChannelStrip />
+        <BasicStripBank />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -175,6 +179,8 @@ describe("doc examples", () => {
     expect(screen.getByRole("slider", { name: "Threshold" }).textContent).toBe("-6 dB");
     expect(screen.getByRole("group", { name: "Vocal channel" })).toBeTruthy();
     expect(screen.getByText("Gate")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Pulpit" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Aisle" })).toBeTruthy();
     expect(screen.getByLabelText(/Session file/)).toBeTruthy();
   });
 });

@@ -23,6 +23,8 @@ export interface FaderProps {
   ghost?: number;
   unit?: string;
   taper?: Taper;
+  /** Touch makes the travel 44 wide. */
+  size?: "default" | "touch";
   disabled?: boolean;
   className?: string;
 }
@@ -39,6 +41,7 @@ export function Fader({
   ghost,
   unit = "dB",
   taper = "fader",
+  size = "default",
   disabled = false,
   className,
 }: FaderProps) {
@@ -63,7 +66,11 @@ export function Fader({
       <div
         {...control.props}
         aria-labelledby={labelId}
-        className={cn("focus-ring relative h-48 w-11 touch-none select-none", disabled && "pointer-events-none")}
+        className={cn(
+          "focus-ring relative touch-none select-none",
+          size === "touch" ? "h-64 w-14" : "h-48 w-11",
+          disabled && "pointer-events-none",
+        )}
       >
         <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-4 -translate-x-1/2 rounded-full bg-surface-container-highest">
           <span

@@ -57,8 +57,8 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | Knob | `@authentiq-tech/web/audio` | audio | custom | trim and gain knobs | P0 | stable |
 | Pan | `@authentiq-tech/web/audio` | audio | custom | strip pan slider | P0 | stable |
 | ValueScrubField | `@authentiq-tech/web/audio` | audio | custom | `param-row.tsx` number inputs | P0 | stable |
-| ChannelStrip | `@authentiq-tech/web/audio` | audio | custom | `strip-column.tsx` | P0 | planned |
-| StripBank | `@authentiq-tech/web/audio` | audio | custom | `strip-bank.tsx` | P0 | planned |
+| ChannelStrip | `@authentiq-tech/web/audio` | audio | custom | `strip-column.tsx` | P0 | stable |
+| StripBank | `@authentiq-tech/web/audio` | audio | custom | `strip-bank.tsx` | P0 | stable |
 | TransportToggles | `@authentiq-tech/web/audio` | audio | custom | mute, solo, bypass, link buttons | P0 | stable |
 | EqEditor | `@authentiq-tech/web/audio` | audio | custom | `eq-panel.tsx`, `eq-draw.ts` | P0 | planned |
 | DynamicsEditor | `@authentiq-tech/web/audio` | audio | custom | `dynamics-panel.tsx`, `dynamics-draw.ts` | P0 | planned |

@@ -42,7 +42,7 @@ import {
   toast,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
-import { Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Pan, ParameterRow, TransportToggles, ValueScrubField } from "@authentiq-tech/web/audio";
+import { ChannelStrip, createSignal, Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Pan, ParameterRow, StripBank, TransportToggles, ValueScrubField, type StripChannel } from "@authentiq-tech/web/audio";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
 import {
@@ -56,7 +56,7 @@ import {
   type Mode,
   type ThemeName,
 } from "@authentiq-tech/tokens/meta";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 const pages = [
   ["/", "Home"],
@@ -116,6 +116,9 @@ const pages = [
   ["/components/value-scrub-field", "Scrub"],
   ["/components/transport-toggles", "Toggles"],
   ["/components/parameter-row", "Parameter"],
+  ["/components/channel-strip", "Channel"],
+  ["/components/strip-bank", "Strip bank"],
+  ["/components/benchmark", "Benchmark"],
 ] as const;
 
 function sectionFor(path: string): "home" | "foundations" | "components" {
@@ -349,6 +352,9 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/value-scrub-field") return <ScrubPage />;
   if (path === "/components/transport-toggles") return <TogglesPage />;
   if (path === "/components/parameter-row") return <ParameterPage />;
+  if (path === "/components/channel-strip") return <ChannelPage />;
+  if (path === "/components/strip-bank") return <StripBankPage />;
+  if (path === "/components/benchmark") return <BenchmarkPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -1193,6 +1199,104 @@ function TogglesPage() {
         onSoloChange={setSolo}
         onBypassChange={setBypass}
         onLinkedChange={setLinked}
+      />
+    </Section>
+  );
+}
+
+function ChannelPage() {
+  const [fader, setFader] = useState(-6);
+  const [pan, setPan] = useState(0);
+  const [mute, setMute] = useState(false);
+  const [solo, setSolo] = useState(false);
+  return (
+    <Section title="Channel">
+      <ChannelStrip
+        name="Pulpit"
+        level={-12}
+        fader={fader}
+        pan={pan}
+        mute={mute}
+        solo={solo}
+        onFaderLive={setFader}
+        onFaderCommit={setFader}
+        onPanLive={setPan}
+        onPanCommit={setPan}
+        onMuteChange={setMute}
+        onSoloChange={setSolo}
+      />
+    </Section>
+  );
+}
+
+function StripBankPage() {
+  const [channels, setChannels] = useState<StripChannel[]>([
+    { id: "aisle", name: "Aisle", level: -18, fader: -6, pan: -20, mute: false, solo: false },
+    { id: "boom", name: "Boom", level: -12, fader: -3, pan: 20, mute: false, solo: false },
+  ]);
+  function patch(id: string, next: Partial<StripChannel>) {
+    setChannels((current) => current.map((channel) => (channel.id === id ? { ...channel, ...next } : channel)));
+  }
+  return (
+    <Section title="Strip bank">
+      <StripBank
+        label="Channels"
+        groups={[{ id: "room", label: "Room", channels }]}
+        onFaderLive={(id, value) => patch(id, { fader: value })}
+        onFaderCommit={(id, value) => patch(id, { fader: value })}
+        onPanLive={(id, value) => patch(id, { pan: value })}
+        onPanCommit={(id, value) => patch(id, { pan: value })}
+        onMuteChange={(id, value) => patch(id, { mute: value })}
+        onSoloChange={(id, value) => patch(id, { solo: value })}
+      />
+    </Section>
+  );
+}
+
+function BenchmarkPage() {
+  const signals = useMemo(() => Array.from({ length: 48 }, () => createSignal(-18)), []);
+  const [median, setMedian] = useState(0);
+  const samples = useRef<number[]>([]);
+  const channels = useMemo<StripChannel[]>(
+    () =>
+      signals.map((level, index) => ({
+        id: `ch-${index}`,
+        name: `Ch ${index + 1}`,
+        level,
+        fader: -6,
+        pan: 0,
+        mute: false,
+        solo: false,
+      })),
+    [signals],
+  );
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const tick = Date.now() / 40;
+      signals.forEach((signal, index) => signal.set(-10 - ((tick + index) % 40)));
+    }, 33);
+    return () => window.clearInterval(id);
+  }, [signals]);
+  return (
+    <Section title="Benchmark">
+      <p className="text-body-medium text-on-surface-variant">Median paint {median.toFixed(2)} ms across 48 strips.</p>
+      <StripBank
+        label="Benchmark"
+        groups={[{ id: "all", label: "All", channels }]}
+        onFaderLive={() => undefined}
+        onFaderCommit={() => undefined}
+        onPanLive={() => undefined}
+        onPanCommit={() => undefined}
+        onMuteChange={() => undefined}
+        onSoloChange={() => undefined}
+        onFrame={(ms) => {
+          samples.current.push(ms);
+          if (samples.current.length < 30) return;
+          const sorted = [...samples.current].sort((a, b) => a - b);
+          const mid = sorted[Math.floor(sorted.length / 2)] ?? 0;
+          samples.current = [];
+          setMedian(mid);
+        }}
       />
     </Section>
   );

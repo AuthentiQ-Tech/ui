@@ -32,7 +32,7 @@ related: Knob, LevelMeter
 
 ## Variants and states
 
-Enabled, hover, focus-visible, dragged, and disabled. The cap follows the fader taper. The ghost mark stays at the value you pass, usually 0 dB.
+Enabled, hover, focus-visible, dragged, and disabled. The cap follows the fader taper. The ghost mark stays at the value you pass, usually 0 dB. `size="touch"` makes the travel 56 wide and 256 tall.
 
 ## Accessibility
 

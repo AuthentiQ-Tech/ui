@@ -29,6 +29,8 @@ export interface LevelMeterProps {
   scale?: boolean;
   /** Gain reduction in dB, drawn in tertiary over the bar. */
   reduction?: LevelSource;
+  /** Touch makes the vertical meter 44 wide. */
+  size?: "default" | "touch";
   className?: string;
 }
 
@@ -46,6 +48,7 @@ export function LevelMeter({
   hold = true,
   scale = false,
   reduction,
+  size = "default",
   className,
 }: LevelMeterProps) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -78,7 +81,7 @@ export function LevelMeter({
       }
       if (Math.max(...levels, peakValue) >= 0) clipRef.current = true;
       const reductionValue = props.reduction ? readSignal(props.reduction) : 0;
-      paintMeter(context, box.width, box.height, {
+      paintLevelMeter(context, box.width, box.height, {
         levels,
         peak: peakValue,
         ...(props.hold ? { hold: holdRef.current } : {}),
@@ -139,7 +142,7 @@ export function LevelMeter({
       aria-valuemax={METER_MAX}
       aria-valuenow={Math.round(readSignal(level))}
       aria-valuetext={`${Math.round(readSignal(level))} dB`}
-      className={cn(vertical ? "h-48 w-8" : "h-8 w-full", className)}
+      className={cn(vertical ? (size === "touch" ? "h-64 w-11" : "h-48 w-8") : "h-8 w-full", className)}
       onClick={() => {
         clipRef.current = false;
       }}
@@ -149,7 +152,7 @@ export function LevelMeter({
   );
 }
 
-function paintMeter(
+export function paintLevelMeter(
   context: CanvasRenderingContext2D,
   width: number,
   height: number,
@@ -162,10 +165,11 @@ function paintMeter(
     mode: "rms" | "peak" | "both";
     scale: boolean;
     clip: boolean;
+    clear?: boolean;
     colors: { track: string; success: string; warning: string; error: string; tertiary: string; scale: string };
   },
 ) {
-  context.clearRect(0, 0, width, height);
+  if (frame.clear !== false) context.clearRect(0, 0, width, height);
   const vertical = frame.orientation === "vertical";
   const count = frame.levels.length;
   const gap = 2;
