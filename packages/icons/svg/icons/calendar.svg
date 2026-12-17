@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <rect class="tone-1" data-part="page" x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="header" d="M4 10h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="rings" d="M8 3.8v3.2M16 3.8v3.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="tone-1" cx="8" cy="13.4" r="0.95" fill="currentColor" stroke="none" />
+  <circle class="tone-1" cx="12" cy="13.4" r="0.95" fill="currentColor" stroke="none" />
+  <circle class="tone-1" cx="16" cy="13.4" r="0.95" fill="currentColor" stroke="none" />
+  <circle class="tone-1" cx="8" cy="16.6" r="0.95" fill="currentColor" stroke="none" />
+  <circle class="tone-1" cx="12" cy="16.6" r="0.95" fill="currentColor" stroke="none" />
+</svg>

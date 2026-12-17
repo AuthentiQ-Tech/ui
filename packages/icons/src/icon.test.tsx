@@ -23,5 +23,7 @@ describe("StyleDoIcon", () => {
     expect(css).toContain('[data-contrast="high"] .aq-icon');
     expect(css).toContain("--aq-icon-tone-2: var(--aq-icon-tone-1)");
     expect(css).toContain("prefers-reduced-motion: reduce");
+    expect(css).toContain('.tone-1[stroke="none"]');
+    expect(css).toContain("transform-origin: center");
   });
 });

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <rect class="tone-1" data-part="body" x="3.5" y="6.5" width="17" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="tone-1" cx="7.2" cy="10" r="0.95" fill="currentColor" stroke="none" />
+  <circle class="tone-1" cx="12" cy="10" r="0.95" fill="currentColor" stroke="none" />
+  <circle class="tone-1" cx="16.8" cy="10" r="0.95" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="space" d="M7.2 14.4h9.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

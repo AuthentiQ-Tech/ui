@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <circle class="tone-1" data-part="badge" cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="mark" d="M9.1 9.4C9.1 7.2 10.4 5.8 12.2 5.8 14.1 5.8 15.4 7.1 15.4 8.8 15.4 10.6 14.2 11.3 12.6 12.4 12.1 12.8 12 13.2 12 13.8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="tone-1" data-part="mark" cx="12" cy="16.6" r="0.95" fill="currentColor" stroke="none" />
+</svg>

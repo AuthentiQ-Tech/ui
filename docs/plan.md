@@ -89,25 +89,25 @@ UI chrome, batch 3:
 | Name | Filled | Animations | Used by | Status |
 | --- | --- | --- | --- | --- |
 | chevron-down, chevron-up, chevron-left, chevron-right | no | none | Select, menus | shipped |
-| check | yes | draw | Checkbox, menus | planned |
-| indeterminate | no | none | Checkbox | planned |
-| close, clear | no | none | Dialog, TextField | planned |
-| menu, more, search | no | none | TopAppBar, CommandPalette | planned |
-| add, remove, edit, delete | no | none | lists, FAB examples | planned |
-| drag-handle, sort-up, sort-down | no | none | DataTable | planned |
-| info, warning, error, success | no | pop | Banner, StatusIndicator | planned |
-| help, external-link, copy | no | none | tooltips, docs | planned |
-| settings, filter | yes | none | nav, chips | planned |
-| visibility, visibility-off | visibility yes | morph | TextField | planned |
-| lock | yes | none | license | planned |
-| calendar, clock | no | none | schedule fields | planned |
-| upload, download, refresh | no | none | file and reload actions | planned |
-| undo, redo | no | none | history actions | planned |
-| expand, collapse | no | morph | disclosures | planned |
-| fullscreen, fullscreen-exit | no | morph | dialog | planned |
-| keyboard | no | none | Kbd hints | planned |
-| favorite | yes | none | selected nav | planned |
-| spinner | no | loop | LoadingIndicator | planned |
+| check | yes | draw | Checkbox, menus | shipped |
+| indeterminate | no | none | Checkbox | shipped |
+| close, clear | no | none | Dialog, TextField | shipped |
+| menu, more, search | no | none | TopAppBar, CommandPalette | shipped |
+| add, remove, edit, delete | no | none | lists, FAB examples | shipped |
+| drag-handle, sort-up, sort-down | no | none | DataTable | shipped |
+| info, warning, error, success | no | pop | Banner, StatusIndicator | shipped |
+| help, external-link, copy | no | none | tooltips, docs | shipped |
+| settings, filter | yes | none | nav, chips | shipped |
+| visibility, visibility-off | visibility yes | morph | TextField | shipped |
+| lock | yes | none | license | shipped |
+| calendar, clock | no | none | schedule fields | shipped |
+| upload, download, refresh | no | none | file and reload actions | shipped |
+| undo, redo | no | none | history actions | shipped |
+| expand, collapse | no | morph | disclosures | shipped |
+| fullscreen, fullscreen-exit | no | morph | dialog | shipped |
+| keyboard | no | none | Kbd hints | shipped |
+| favorite | yes | none | selected nav | shipped |
+| spinner | no | loop | LoadingIndicator | shipped |
 
 Herald Mix, batch 8. Shared names are not repeated in the product list.
 

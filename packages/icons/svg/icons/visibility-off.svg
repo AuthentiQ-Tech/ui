@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" data-animate="morph">
+  <path class="tone-1" data-part="eye" d="M3.2 12C6.2 7.2 8.8 5.2 12 5.2 15.2 5.2 17.8 7.2 20.8 12 17.8 16.8 15.2 18.8 12 18.8 8.8 18.8 6.2 16.8 3.2 12Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="tone-1" data-part="pupil" cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="slash" d="M4.8 18.4 19.2 5.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
