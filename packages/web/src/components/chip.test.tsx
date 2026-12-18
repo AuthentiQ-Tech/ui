@@ -31,3 +31,39 @@ describe("Chip", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 });
+it("keeps assist and suggestion as ordinary actions", async () => {
+  const onClick = vi.fn();
+  const user = userEvent.setup();
+  render(<><Chip onClick={onClick}>Copy</Chip><Chip variant="suggestion" elevated onClick={onClick}>Try</Chip></>);
+  await user.tab();
+  await user.keyboard("{Enter}");
+  await user.tab();
+  await user.keyboard(" ");
+  expect(onClick).toHaveBeenCalledTimes(2);
+  expect(screen.getByRole("button",{name:"Try"}).hasAttribute("aria-pressed")).toBe(false);
+});
+
+it("removes with Delete or Backspace and respects cancellation", async () => {
+  const user = userEvent.setup();
+  const onRemove = vi.fn();
+  const {rerender} = render(<Chip variant="input" onRemove={onRemove}>Hall</Chip>);
+  await user.tab();
+  await user.keyboard("{Delete}{Backspace}");
+  expect(onRemove).toHaveBeenCalledTimes(2);
+  rerender(<Chip variant="input" onRemove={onRemove} onKeyDown={e=>e.preventDefault()}>Hall</Chip>);
+  await user.keyboard("{Delete}");
+  rerender(<Chip variant="input" onRemove={onRemove} disabled>Hall</Chip>);
+  await user.click(screen.getByRole("button"));
+  expect(onRemove).toHaveBeenCalledTimes(2);
+});
+
+it("preserves the filter button on selection and icon changes", () => {
+  const {rerender} = render(<Chip variant="filter">Room</Chip>);
+  const filter = screen.getByRole("button",{name:"Room"});
+  filter.focus();
+  expect(filter.getAttribute("aria-pressed")).toBe("false");
+  rerender(<Chip variant="filter" leadingIcon="+" selected size="touch">Room</Chip>);
+  expect(document.activeElement).toBe(filter);
+  expect(filter.getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByRole("button",{name:"Room"})).toBe(filter);
+});

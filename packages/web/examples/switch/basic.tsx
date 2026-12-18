@@ -4,7 +4,7 @@ import { Switch } from "../../src/components/switch";
 export function BasicSwitch() {
   const [on, setOn] = useState(false);
   return (
-    <Switch checked={on} onChange={(event) => setOn(event.target.checked)}>
+    <Switch icons="selected" checked={on} onCheckedChange={setOn}>
       Show meters
     </Switch>
   );

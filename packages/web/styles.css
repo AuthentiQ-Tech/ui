@@ -403,3 +403,133 @@
   .aq-choice input:disabled ~ * { --aq-choice-on: Canvas; color: GrayText; }
   .aq-choice input:focus-visible ~ .aq-choice-halo { outline-color: Highlight; }
 }
+
+/* Switch and Chip share spatial timing with the selection controls. */
+@layer components {
+  .aq-switch, .aq-chip {
+    --aq-change: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    --aq-ink: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+    --aq-muted: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity) * 100%), transparent);
+    --aq-muted-fill: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-container-opacity) * 100%), transparent);
+  }
+  .aq-switch {
+    cursor: pointer;
+    transition: gap var(--aq-change), color var(--aq-ink);
+  }
+  .aq-switch-target {
+    width: var(--aq-switch-width);
+    transition: width var(--aq-change), height var(--aq-change);
+  }
+  .aq-switch-track {
+    height: var(--aq-switch-height);
+    border: 2px solid var(--md-sys-color-outline);
+    background-color: var(--md-sys-color-surface-container-highest);
+    background-clip: padding-box;
+    transition: height var(--aq-change), border-color var(--aq-ink), background-color var(--aq-ink);
+  }
+  .aq-switch input:checked ~ .aq-switch-track {
+    border-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-primary);
+  }
+  .aq-switch-slide {
+    width: var(--aq-switch-height);
+    height: var(--aq-switch-height);
+    inset-inline-start: 0;
+    color: var(--md-sys-color-on-surface);
+    transition: inset-inline-start var(--aq-change), width var(--aq-change), height var(--aq-change), color var(--aq-ink);
+  }
+  .aq-switch input:checked ~ .aq-switch-slide {
+    inset-inline-start: calc(100% - var(--aq-switch-height));
+    color: var(--md-sys-color-primary);
+  }
+  .aq-switch-thumb {
+    --aq-diameter: var(--aq-switch-off);
+    width: var(--aq-diameter);
+    height: var(--aq-diameter);
+    background-color: var(--md-sys-color-outline);
+    color: var(--md-sys-color-surface-container-highest);
+    transition: width var(--aq-change), height var(--aq-change), background-color var(--aq-ink), color var(--aq-ink);
+  }
+  .aq-switch[data-icons="both"] .aq-switch-thumb,
+  .aq-switch input:checked ~ .aq-switch-slide .aq-switch-thumb { --aq-diameter: var(--aq-switch-on); }
+  .aq-switch input:checked ~ .aq-switch-slide .aq-switch-thumb {
+    background-color: var(--md-sys-color-on-primary);
+    color: var(--md-sys-color-primary);
+  }
+  .aq-switch-thumb svg {
+    width: var(--aq-switch-icon);
+    height: var(--aq-switch-icon);
+    opacity: 0;
+    scale: 0;
+    transition: opacity var(--aq-ink), scale var(--aq-change);
+  }
+  .aq-switch[data-icons="both"] input:not(:checked) ~ .aq-switch-slide .aq-switch-off,
+  .aq-switch:not([data-icons="none"]) input:checked ~ .aq-switch-slide .aq-switch-on {
+    opacity: 1;
+    scale: 1;
+  }
+  .aq-switch:hover input:enabled ~ .aq-switch-slide .aq-switch-halo::before { opacity: var(--md-sys-state-hover-opacity); }
+  .aq-switch input:focus-visible ~ .aq-switch-track {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+  .aq-switch input:focus-visible ~ .aq-switch-slide .aq-switch-halo::before { opacity: var(--md-sys-state-focus-opacity); }
+  .aq-switch:is(:active,[data-ripple]) input:enabled ~ .aq-switch-slide .aq-switch-thumb {
+    --aq-diameter: var(--aq-switch-pressed);
+  }
+  .aq-switch:is(:active,[data-ripple]) input:enabled ~ .aq-switch-slide .aq-switch-halo::before {
+    opacity: var(--md-sys-state-pressed-opacity);
+  }
+  .aq-switch input:disabled ~ .aq-switch-track {
+    background-color: var(--aq-muted-fill);
+    border-color: var(--aq-muted-fill);
+  }
+  .aq-switch input:disabled ~ .aq-switch-slide .aq-switch-thumb {
+    color: var(--md-sys-color-surface);
+    background-color: var(--aq-muted);
+  }
+  .aq-switch input:disabled:checked ~ .aq-switch-slide .aq-switch-thumb {
+    color: var(--aq-muted);
+    background-color: var(--md-sys-color-surface);
+  }
+  .aq-chip {
+    height: var(--aq-chip-height);
+    transition: height var(--aq-change), border-radius var(--aq-change), background-color var(--aq-ink),
+      border-color var(--aq-ink), box-shadow var(--aq-ink), color var(--aq-ink);
+  }
+  .aq-chip-touch { height: var(--aq-chip-touch); }
+  .aq-chip-raised { box-shadow: var(--aq-paper-contact); }
+  .aq-chip-raised:enabled:hover { box-shadow: var(--aq-paper-shadow); }
+  .aq-chip:enabled:active { border-radius: var(--md-sys-shape-corner-extra-small); box-shadow: none; }
+  .aq-chip-icon > * {
+    grid-area: 1 / 1;
+    transition: opacity var(--aq-ink), scale var(--aq-change);
+  }
+  .aq-chip:not([data-selected]) .aq-chip-check,
+  .aq-chip[data-selected] .aq-chip-icon > :not(.aq-chip-check) { opacity: 0; scale: 0; }
+  .aq-chip-label { transition: translate var(--aq-change); }
+  .aq-chip[data-reserved]:not([data-selected]) .aq-chip-label { translate: calc(-1 * var(--aq-chip-shift)); }
+  .aq-chip[data-reserved]:not([data-selected]):dir(rtl) .aq-chip-label { translate: var(--aq-chip-shift); }
+}
+@layer utilities {
+  .aq-switch:has(input:disabled) { color: var(--aq-muted); cursor: default; }
+  .aq-switch input:disabled ~ .aq-switch-slide .aq-switch-halo::before { opacity: 0; }
+  .aq-chip:disabled { color: var(--aq-muted); border-color: var(--aq-muted-fill); box-shadow: none; }
+  .aq-chip:disabled:is([data-selected], [data-variant="input"], .aq-chip-raised) {
+    background-color: var(--aq-muted-fill);
+    border-color: transparent;
+    background-clip: padding-box;
+  }
+  [data-mode="dark"] .aq-chip-raised:enabled:not([data-selected]) { background-color: var(--md-sys-color-surface-container-high); }
+  [data-contrast] .aq-chip.aq-chip-raised:enabled { box-shadow: none; }
+  @media (forced-colors: active) {
+    .aq-switch-target { forced-color-adjust: none; }
+    .aq-switch input ~ .aq-switch-track { border-color: ButtonText; background-color: Canvas; }
+    .aq-switch input ~ .aq-switch-slide .aq-switch-thumb { background-color: ButtonText; color: Canvas; }
+    .aq-switch input:checked ~ .aq-switch-track { border-color: Highlight; background-color: Highlight; }
+    .aq-switch input:checked ~ .aq-switch-slide .aq-switch-thumb { background-color: HighlightText; color: Highlight; }
+    .aq-switch input:disabled ~ .aq-switch-track { border-color: GrayText; background-color: Canvas; }
+    .aq-switch input:disabled ~ .aq-switch-slide .aq-switch-thumb { background-color: GrayText; color: Canvas; }
+    .aq-switch input:focus-visible ~ .aq-switch-track { outline-color: Highlight; }
+  }
+}
