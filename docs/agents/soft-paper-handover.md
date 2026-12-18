@@ -1,14 +1,14 @@
 # Soft paper handover
 
-**Awaiting approval · Pair 30 · Transport and RecordControls**. Last approved pair 29, BusSection and MonitorControls. Stop for explicit approval before pair 31.
+**Awaiting approval · Pair 31 · Timeline and Markers**. Last approved pair 30, Transport and RecordControls. Stop for explicit approval before pair 32.
 
-- Review [Transport](http://127.0.0.1:4192/ui/components/transport/) and [RecordControls](http://127.0.0.1:4192/ui/components/record-controls/) on index-Dma5mV09.js. Captures in /private/tmp/{transport,record-controls}-{review30,small30,settings30}.png.
-- 4a8f5f0 separates commands from toggles and groups file cues. aa9a6c8 covers [Lab 5209d94](herald-mix-lab-mapping.md), [playback studies](../../apps/docs/src/PlaybackStudy.tsx) and [regression tests](../../apps/docs/e2e/playback.spec.ts). 632fce8 adds [return and remote settings checks](../../packages/web/docs/review/layout.md#check-both-directions) for all components and artwork.
-- Author and independent Chromium reviews passed after fixing offscreen switch results at 320×300. Focus stays on the switch. Rejected stop and interrupted requests preserve the confirmed take. File controls wrap 3+3 → 6 at 412 px or 392 compact with 3 px focus clearance. Standalone at 144–300 px, state changes moved the next action 0 px.
-- pnpm check, 185 layout checks and 16 playback checks passed. Full suite 1,183 of 1,184 passed. WebKit CommandPalette backdrop timed out twice under load and passed three isolated reruns. 48-strip medians 0.4 and 0 ms.
-- Simulated clock and recorder. Live engine, physical touch and screen readers untested. WebKit uses explicit focus before Space for the recording test.
+- Review [Timeline](http://127.0.0.1:4193/ui/components/timeline/) and [Markers](http://127.0.0.1:4193/ui/components/markers/) on index-moTuFdzV.js. Captures in /private/tmp/{timeline,markers}{,locked,darkstandard,lighthigh,states}31.png.
+- ff61108 adds full clip targets, signal positions, timestamps and shared cue locks. 889c066 covers [Lab 5209d94](herald-mix-lab-mapping.md), [cue studies](../../apps/docs/src/CueStudy.tsx) and [browser tests](../../apps/docs/e2e/cues.spec.ts).
+- Author and independent reviews passed both after fixing offscreen lock feedback and extra marker lines. At 320×300 press L on a focused cue. Space stays blocked at 0:07. L then jump to 0:16 and replay at zero. Next switch moved 0 px. Compact marker at 391→392 px stays two lines and shrinks 72→56 px.
+- pnpm check, 189 layout and 8 cue checks passed. Final full run 1,207/1,208 passed. WebKit strip gain preview timed out and passed three isolated reruns. Earlier calibration and four foundations failures cleared. 48-strip medians 0.5 and 1 ms.
+- Simulated synchronous file seeks. No delayed reply or failed return in this path. Live engine, physical touch and screen readers untested.
 
-After approval review **pair 31 · Timeline and Markers** using the [procedure](soft-paper.md) and [six checks](../../packages/web/docs/review/checklist.md). Open approved images and gallery, trace Lab and request fresh independent review.
-Preserve Transport’s bounded file seeks and ListItem’s readable trailing time beside a long name. At 320×300 switch from file to live input while a late marker has focus. Check that seeking is blocked and the next action remains reachable, then restore file playback.
+After approval review **pair 32 · RoutingMatrix and integrated console** using the [procedure](soft-paper.md) and [six checks](../../packages/web/docs/review/checklist.md). Open approved images and gallery, trace Lab, check inventory for additions and request fresh independent review.
+Preserve Checkbox’s full label target and StripBank’s stable channel identity during scroll. At 320×300 focus the farthest destination, change a route and interrupt the connection during recall. Check the restored route, channel label and next command.
 
-Commit focused changes locally. Replace this file with status, evidence, blockers and a short next-pair brief. Retain this instruction and commit the handover separately. Stop for explicit approval before advancing.
+Commit focused changes locally. Replace this file with status, evidence, blockers and a short next-pair brief if needed. Retain this instruction and commit the handover separately. Stop for explicit approval before advancing.
