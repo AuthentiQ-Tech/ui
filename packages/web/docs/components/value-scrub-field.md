@@ -34,7 +34,9 @@ related: Knob, ParameterRow, NumberField
 
 Enabled, hover, focus-visible, dragged, and disabled. `taper` is linear, log, or fader.
 
-Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The new number fades to full emphasis without counting through intermediate values. Direct input and reduced motion remain immediate.
+Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). Direct input and reduced motion remain immediate.
+
+Increases roll up and decreases roll down. The reading tracks a drag directly. See [rolling digits](../foundations/value-controls.md#rolling-digits).
 
 ## Accessibility
 

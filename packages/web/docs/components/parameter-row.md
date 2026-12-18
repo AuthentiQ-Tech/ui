@@ -34,6 +34,8 @@ related: ValueScrubField, Knob
 
 The row is presentational. The child control owns enabled, hover, focus, drag, and disabled.
 
+Numeric values roll on a discrete change. A captured scrub inside the row keeps both readings immediate. See [rolling digits](../foundations/value-controls.md#rolling-digits).
+
 ## Accessibility
 
 The label is text. The child control keeps its own name. Pass a value string only as a visible readout, not as the accessible name.

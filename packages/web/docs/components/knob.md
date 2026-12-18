@@ -42,6 +42,8 @@ The parent echoes each `onLive` value immediately. Release sends the final previ
 
 Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The arc and tick turn together while the number shows the destination. Direct input and reduced motion remain immediate.
 
+On a preset or keyboard step, changed digits roll while the needle and arc share the same position. See [rolling digits](../foundations/value-controls.md#rolling-digits).
+
 ## Accessibility
 
 Role is `slider`. Drag vertically from anywhere on the dial. One diameter covers the range. Home and End reach limits. Page Up and Page Down take ten steps. Arrow keys step. Double-click and Alt+click restore `defaultValue`. Shift-drag scales the move by 0.1.

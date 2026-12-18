@@ -1,3 +1,4 @@
+import { Scene } from "./StudySamples";
 import { GainStudy } from "./GainStudy";
 import { ReadingStudy } from "./ReadingStudy";
 import { ScrollView, Select } from "@authentiq-tech/web";
@@ -27,6 +28,8 @@ import { PaperPage } from "./PaperPage";
 import manifest from "@authentiq-tech/icons/manifest.json";
 import {
   Button,
+  Switch,
+  RollingNumber,
   CommandPalette,
   List,
   ListItem,
@@ -603,10 +606,47 @@ function PanPage() {
 
 function ScrubPage() {
   const [value, setValue] = useState(-6);
+  const [sample, choose] = useState(9.9);
+  const [slow, slowDown] = useState(false);
+  const [still, reduce] = useState(false);
   return (
     <Section title="Scrub">
-      <ValueScrubField label="Threshold" min={-60} max={0} step={1} unit="dB" taper="fader" value={value} onLive={setValue} onCommit={setValue} />
-      <Button variant="tonal" onClick={() => setValue(value < -12 ? -6 : -30)}>Recall threshold</Button>
+      <div className="grid min-w-0 gap-7 lg:grid-cols-2" data-slow={slow || undefined} data-still={still || undefined}>
+        <Scene>
+          <span className="text-label-large text-on-surface-variant">Gate threshold</span>
+          <ValueScrubField label="Threshold" min={-60} max={0} step={1} unit="dB" taper="linear"
+            value={value} onLive={setValue} onCommit={setValue} />
+        </Scene>
+        <div className="grid min-w-0 content-center justify-items-start gap-4">
+          <h2 className="text-title-large">Rolling digits</h2>
+          <p className="text-body-medium text-on-surface-variant">Increase the threshold to roll up. Decrease it to roll down. Drag the reading for immediate control.</p>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="tonal" onClick={() => setValue(n => Math.max(-60, n - 1))}>Decrease</Button>
+            <Button variant="tonal" onClick={() => setValue(n => Math.min(0, n + 1))}>Increase</Button>
+            <Button variant="text" onClick={() => setValue(value < -12 ? -6 : -30)}>Recall threshold</Button>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <Switch checked={slow} onCheckedChange={slowDown}>Quarter speed</Switch>
+            <Switch checked={still} onCheckedChange={reduce}>Reduced motion</Switch>
+          </div>
+        </div>
+      </div>
+      <section aria-label="Decimal places" data-slow={slow || undefined} data-still={still || undefined}
+        className="mt-4 grid gap-4 rounded-extra-large bg-surface-container-low p-6">
+        <h2 className="text-title-large">Across zero and ten</h2>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <output className="min-w-36 text-end text-headline-medium tabular-nums text-primary">
+            <RollingNumber>{(sample > 0 ? "+" : "") + sample.toFixed(1).replace("-", "−") + " dB"}</RollingNumber>
+          </output>
+          <div className="flex flex-wrap gap-2">
+            {[-9.9, 0, 9.9, 10, 10.1].map(n => (
+              <Button key={n} variant="tonal" selected={n === sample} onClick={() => choose(n)}>
+                {n.toFixed(1).replace("-", "−")}
+              </Button>
+            ))}
+          </div>
+        </div>
+      </section>
     </Section>
   );
 }
@@ -1063,6 +1103,7 @@ function ParameterPage() {
       <ParameterRow label="Gate" value={`${value} dB`}>
         <ValueScrubField label="Gate amount" min={-60} max={0} step={1} unit="dB" value={value} onLive={setValue} onCommit={setValue} />
       </ParameterRow>
+      <Button variant="tonal" onClick={() => setValue(value < -12 ? -6 : -24)}>Recall gate</Button>
     </Section>
   );
 }

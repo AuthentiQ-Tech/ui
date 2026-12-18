@@ -1,4 +1,4 @@
-import { Button, Switch } from "@authentiq-tech/web";
+import { Button, RollingNumber, Switch } from "@authentiq-tech/web";
 import { Fader, Knob } from "@authentiq-tech/web/audio";
 import { useEffect, useState } from "react";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
@@ -24,13 +24,13 @@ function Sample({ fader, size = "default", taper, label }: {
   const [value, set] = useState<number>(initial);
   const props = { label, min, max, step, unit, taper, defaultValue: initial, value, onLive: set, onCommit: set };
   return (
-    <div className="grid min-w-0 justify-items-center gap-2">
+    <div data-value-host="" className="grid min-w-0 justify-items-center gap-2">
       {fader ? (
         <>
           <Fader {...props} size={size === "touch" ? "touch" : "default"}
             {...(taper === "fader" ? { ghost: 0 } : {})} />
           <bdi dir="ltr" className="text-center text-title-small tabular-nums text-primary">
-            {unit === "dB" ? db(value) : value + " " + unit}
+            <RollingNumber>{unit === "dB" ? db(value) : value + " " + unit}</RollingNumber>
           </bdi>
         </>
       ) : <Knob {...props} size={size} />}
@@ -141,7 +141,7 @@ export function GainStudy({ fader, ...props }: StudyProps & { fader: boolean }) 
     <div data-density={compact ? "compact" : "default"} data-still={still || undefined} className="grid min-w-0 gap-9">
       <section aria-label="Playground" className="grid min-w-0 gap-7 lg:grid-cols-2">
         <Scene>
-          <div role="group" aria-label="Channel" data-slow={slowRecall || undefined} className="gain-channel grid w-full max-w-sm items-center gap-6 py-6 compact:gap-4">
+          <div role="group" aria-label="Channel" data-value-host="" data-slow={slowRecall || undefined} className="gain-channel grid w-full max-w-sm items-center gap-6 py-6 compact:gap-4">
             {fader
               ? <Fader {...shared} label={label} size={touch ? "touch" : "default"} min={-24} step={0.5} taper="linear" {...(ghost ? { ghost: 0 } : {})}/>
               : <Knob {...shared} size={size} label={label} min={-12} step={0.1}/>}
@@ -152,7 +152,7 @@ export function GainStudy({ fader, ...props }: StudyProps & { fader: boolean }) 
                   <span aria-hidden="true" className="invisible col-start-1 row-start-1">Preview</span>
                   <span className="col-start-1 row-start-1">{title}</span>
                 </span>
-                <bdi dir="ltr" className={"ms-auto min-w-18 text-end tabular-nums " + (i ? "text-title-small text-on-surface" : "text-title-small text-primary")}>{db(i ? saved : live)}</bdi>
+                <bdi dir="ltr" className={"ms-auto min-w-18 text-end tabular-nums " + (i ? "text-title-small text-on-surface" : "text-title-small text-primary")}><RollingNumber>{db(i ? saved : live)}</RollingNumber></bdi>
               </p>)}
               <p className="text-body-medium">Commits · {count}</p>
             </div>

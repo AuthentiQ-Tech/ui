@@ -36,6 +36,8 @@ Linear and circular. Determinate when `value` is set. Indeterminate when it is o
 
 Values clamp to 0–100. Nonfinite samples show an unknown wait. The percentage and aria-valuenow update immediately. The first reading after an unknown wait paints immediately. The waiting arc occupies 35% of the ring and carries no measured value. Only subsequent readings ease the fill and track gap with slow-effects. Interrupting the transition starts the next one at the current painted value. In wavy mode the crests move inside the filled area, pausing at zero and completion. Unknown lines shuttle a third of the width and rings turn continuously over two slow-spatial durations. Reduced motion snaps to the reported value, freezes the crests and centers the waiting segment or holds the open arc. The host owns cancellation and errors. Hover, focus, press, drag, selection and disabled states belong to surrounding controls.
 
+The linear percentage rolls changed digits and reserves space for 100%. See [rolling digits](../foundations/value-controls.md#rolling-digits).
+
 ## Accessibility
 
 Role is `progressbar`. The label names it. Determinate sets `aria-valuenow`. Indeterminate omits it. The motion stops when the operator prefers reduced motion.

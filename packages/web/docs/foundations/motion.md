@@ -18,3 +18,5 @@ Spatial = position, size, shape (can overshoot). Effects = color, opacity (never
 Rules: animate `transform` and `opacity`; avoid animating layout properties on lists. No CSS `ease-in-out`, no custom durations.
 
 Ripple plays expansion and release at ¼ speed. This rate is independent of the spatial and effects durations on its parent. Reduced motion skips waves.
+
+For discrete numeric changes use [rolling digits](value-controls.md#rolling-digits). Apply the slow-effects spring to the changed places only. Keep readouts driven by a live signal immediate.

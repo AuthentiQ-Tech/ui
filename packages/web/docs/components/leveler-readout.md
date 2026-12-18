@@ -34,13 +34,15 @@ related: LevelMeter
 
 The unit defaults to dB. Positive dB gains show a plus. Values round to tenths with a neutral zero. Nonfinite samples show “No signal”. Pass LUFS or dBTP for other readings. Only signed dB gain adds a plus sign. Compact density tightens the gap. This passive reading has no disabled, pointer, focus, drag or selection states.
 
+Plain numeric presets roll. Live signal samples bypass decorative motion. See [rolling digits](../foundations/value-controls.md#rolling-digits).
+
 ## Accessibility
 
 The label and the value are text in one paragraph. The signed value and unit stay together in left-to-right order. No live region or keyboard stop.
 
 ## Data and real-time
 
-Pass signed gain directly. A signal writes the latest text once per animation frame. There is no smoothing or transition in either motion setting.
+Pass signed gain directly. A signal writes the latest text once per animation frame. Signal updates have no smoothing or transition in either motion setting.
 
 ## Do / Don't
 

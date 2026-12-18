@@ -36,6 +36,8 @@ Continuous, discrete (`step` and `marks`), centered, range, and vertical. The tr
 
 Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). Both thumbs, the active fill and the indicator move together. Direct input and reduced motion remain immediate.
 
+The value bubble reserves room for both ends of the range. Changed digits roll on discrete updates. See [rolling digits](../foundations/value-controls.md#rolling-digits).
+
 ## Accessibility
 
 A scalar has role `slider`. A range groups two sliders named minimum and maximum. Tab between them. Each announces its own value and unit and stops at the other endpoint. Arrow keys step, PageUp and PageDown take a larger step, Home and End go to the ends.

@@ -5,7 +5,6 @@ const cases = [
   ["knob", "Maximum", ".gain-channel [data-needle]", "transform"],
   ["slider", "Recall mix", '[aria-label="Motion"] .aq-handle', "left"],
   ["pan", "Recall pan", '[role="slider"] > span[style]', "left"],
-  ["value-scrub-field", "Recall threshold", '[role="slider"] > span', "opacity"],
   ["eq-editor", "Invert gains", '[aria-label="Low"]', "top"],
   ["dynamics-editor", "Recall dynamics", '[aria-label="Threshold"]', "left"],
 ] as const;

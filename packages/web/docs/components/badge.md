@@ -38,7 +38,9 @@ related: StatusIndicator
 | Count | 16 px tall | Any count including zero selects large. Above 999 the display reads 999+. |
 | Text | 20 px tall | Pass a short string as children. Omit count and size. |
 
-Use `error` (notification default), `primary` or `neutral` (text default). Empty neutral marks use on-surface-variant for contrast. The badge fades and scales in place with `visible`. A count change adds one wash of color. Set `animate={false}` for telemetry. Reduced motion skips transitions and the wash.
+Use `error` (notification default), `primary` or `neutral` (text default). Empty neutral marks use on-surface-variant for contrast. The badge fades and scales in place with `visible`. Set `animate={false}` for telemetry. Reduced motion skips transitions and digit motion.
+
+Numeric counts roll once when the count changes. Text badges stay exact. See [rolling digits](../foundations/value-controls.md#rolling-digits).
 
 ## Accessibility
 

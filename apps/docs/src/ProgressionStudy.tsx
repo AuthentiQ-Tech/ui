@@ -1,6 +1,6 @@
 import { RefreshIcon } from "@authentiq-tech/icons";
 import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
-import { ScrollView, Button, Card, Slider, Stepper, Switch } from "@authentiq-tech/web";
+import { ScrollView, Button, Card, RollingNumber, Slider, Stepper, Switch } from "@authentiq-tech/web";
 import { useEffect, useState } from "react";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
 import { Choose, Scene, Usage } from "./StudySamples";
@@ -52,13 +52,13 @@ export function SliderStudy(props: StudyProps) {
     <Header slider/>
     <section aria-label="Playground" className="grid gap-7 lg:grid-cols-2">
       <Scene>
-        <div className="relative w-full min-w-0" data-density={density}>
+        <div data-value-host="" className="relative w-full min-w-0" data-density={density}>
           {mode === "range" ?
             <Slider {...common} range label="Playback window" value={band} step={5} marks unit="s" onValueChange={setBand}/> :
             <Slider {...common} {...config} taper={mode === "log" || mode === "fader" ? mode : "linear"}
               value={values[mode]} onValueChange={v => setValues({...values, [mode]:v})}/>}
-        <output className={axis==="horizontal" ? "absolute end-0 top-0 text-label-large text-primary tabular-nums" : "mt-3 block text-center text-title-medium tabular-nums"}>{mode === "range" ? band.join(" – ") + " s" :
-          Number(values[mode].toFixed(3)) + " " + (config.unit ?? "")}</output>
+        <output className={axis==="horizontal" ? "absolute end-0 top-0 text-label-large text-primary tabular-nums" : "mt-3 block text-center text-title-medium tabular-nums"}>{mode === "range" ? <><RollingNumber>{String(band[0])}</RollingNumber> – <RollingNumber>{band[1] + " s"}</RollingNumber></> :
+          <RollingNumber>{Number(values[mode].toFixed(3)) + " " + (config.unit ?? "")}</RollingNumber>}</output>
         </div>
       </Scene>
       <div className={grid}>
@@ -91,7 +91,7 @@ export function SliderStudy(props: StudyProps) {
       </Card>
     </section>
     <SliderGallery/>
-    <section className={grid} aria-label="Monitor">
+    <section data-value-host="" className={grid} aria-label="Monitor">
       <h2 className={heading}>Herald Mix · Monitor level</h2>
       <p className={note}>Drag to preview. Release to commit. Hold Shift for fine adjustment or Alt-click to reset to −20 dB. This example runs locally.</p>
       <Card className={sample}>
@@ -100,7 +100,7 @@ export function SliderStudy(props: StudyProps) {
             value={level} onValueChange={setLevel} onCommit={setSaved}/>
         </div>
         <div className={row}>
-          <output className="text-label-large tabular-nums">Live {level} dB · Committed {saved} dB</output>
+          <output className="text-label-large tabular-nums">Live <RollingNumber>{level + " dB"}</RollingNumber> · Committed <RollingNumber>{saved + " dB"}</RollingNumber></output>
         </div>
       </Card>
       <Slider label="Main auditorium ambient microphone return level" disabled value={35} onValueChange={()=>{}}/>

@@ -38,3 +38,9 @@ A preset, scene, external prop change or reset should move the control from its 
 - Keep pointer tracking, fine adjustments, keyboard steps, cancellation, initial render, reduced motion and live signals immediate. A live playhead, meter or analyzer must never trail incoming samples. Keep text entry and the actual numeric or accessible reading exact. A readout may soften the change without counting through fictitious values.
 - Never emit intermediate edits. A recall does not call the control's callbacks. A reset keeps the existing commit contract. A user can take over before travel settles.
 - Test a large change, reversal, takeover and reduced motion. Record intermediate geometry, exact target, neighboring bounds and callback count. Include a real preset button in the docs. See [browser checks](../../apps/docs/e2e/recall.spec.ts).
+
+## Rolling digits
+
+Use [RollingNumber](../../packages/web/docs/foundations/value-controls.md#rolling-digits) for discrete readouts, including keyboard changes. Keep the semantic value immediate and use one bounded roll per change. Leave typing, capture and real-time signals alone. Match digits by decimal place and direction by signed value. Keep the sign upright. Use the same precision on both sides of a transition.
+
+Check 9.9 → 10.0 → 10.1, a negative increase, a reversal and loss of a leading digit. Pause mid-roll at 320 px. Check the old ink as well as the final string. A centered count can spill beyond a shrinking badge, and 100 → 0 can paint outside a slider bubble. Reserve the largest reading or contain the drawing at its own surface. Check a stationary neighbor and test reduced motion during a roll. See [browser tests](../../apps/docs/e2e/rolling.spec.ts).

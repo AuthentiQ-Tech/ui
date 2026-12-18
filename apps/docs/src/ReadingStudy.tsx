@@ -24,6 +24,7 @@ const note = "text-body-medium text-on-surface-variant";
 
 export function ReadingStudy({ bus, ...props }: StudyProps & { bus: boolean }) {
   const [sample, select] = useState<Sample>("Mix");
+  const [preset, setPreset] = useState(4.8);
   const [compact, pack] = useState(false);
   const [still, reduce] = useState(false);
   const [long, extend] = useState(false);
@@ -121,9 +122,11 @@ export function ReadingStudy({ bus, ...props }: StudyProps & { bus: boolean }) {
           <section className="grid min-w-0 gap-4">
             <h2 className="text-headline-small">Units</h2>
             <div className="grid w-full max-w-md gap-3">
-              <LevelerReadout label="Applied gain" value={4.8} />
+              <LevelerReadout label="Applied gain" value={preset} />
               <LevelerReadout label="Momentary" value={-15.4} unit="LUFS" />
               <LevelerReadout label="True peak" value={-1.2} unit="dBTP" />
+              <p className={note}>A recalled number rolls once. Live signals above always show the latest reading.</p>
+              <Button variant="tonal" onClick={() => setPreset(preset > 0 ? -2.5 : 4.8)}>Recall gain</Button>
             </div>
           </section>
         )}
