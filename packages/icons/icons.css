@@ -707,3 +707,7 @@
 /* Steepen the quiet end of the expansion curve. */
 [data-artwork="expander"] > [data-part="axes"] { --aq-ink: .94; }
 [data-artwork="expander"] > [data-part="transfer"] { --aq-pose: scaleX(.56); --aq-origin: right; }
+
+/* Drive the gain curve toward the fixed limit. */
+[data-artwork="limiter"] > [data-part="ceiling"] { --aq-pose: translateY(1.2px); --aq-step: 0.1; --aq-rebound: translateY(-.25px); }
+[data-artwork="limiter"] > [data-part="transfer"] { --aq-pose: scaleY(1.15); --aq-origin: bottom; }
