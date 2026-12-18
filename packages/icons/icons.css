@@ -545,3 +545,10 @@
 [data-artwork="hero"] > [data-part="c"] { --aq-pose: scaleY(.52); --aq-step: 0.2; --aq-origin: bottom; }
 [data-artwork="hero"] > [data-part="d"] { --aq-pose: scaleY(1.24); --aq-step: 0.26; --aq-origin: bottom; }
 [data-artwork="hero"] > [data-part="idle"] { --aq-pose: translateX(-7px) translateY(-6px); --aq-rebound: translateX(3px) translateY(3px); --aq-idle-pose: translateX(-6px) translateY(-5px); }
+
+/* Fan the design swatches around their shared rivet. */
+[data-artwork="foundations"] > [data-part="ground"] { --aq-ink: .92; }
+[data-artwork="foundations"] > [data-part="body"]:nth-child(2) { --aq-pose: rotate(-9deg); --aq-step: 0.07; --aq-box: view-box; --aq-origin: 96px 173px; --aq-rebound: rotate(2deg); }
+[data-artwork="foundations"] > [data-part="body"]:nth-child(3) { --aq-step: 0.16; --aq-ink: .67; }
+[data-artwork="foundations"] > [data-part="body"]:nth-child(4) { --aq-ink: .95; }
+[data-artwork="foundations"] > [data-part="mark"] { --aq-pose: scale(.7); --aq-step: 0.05; --aq-rebound: scale(1.1); }
