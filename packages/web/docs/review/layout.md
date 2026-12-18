@@ -35,6 +35,8 @@ test("gain keeps neighboring tracks aligned", async ({ page }) => {
 
 ## Test both sides of a change
 
+Compare adjacent widths as well as changes at each width. Record line counts, where words break and the next action’s position. A wider panel can accidentally squeeze a two-line label into a six-line column when a control joins it. Check for stranded punctuation, narrow columns and added height before accepting a wrap.
+
 A fixed outer box can hide a lost gap, a merged stroke or a clipped cue. Pick the point where two parts come closest. At the smallest real size, capture just before it, at it and just after it. Reverse there. Keep the same instance and the same focus. Check one internal distance or distinguishing detail and one external neighbor.
 
 | Item | Try | Evidence |

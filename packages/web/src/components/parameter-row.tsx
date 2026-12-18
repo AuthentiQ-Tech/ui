@@ -21,7 +21,7 @@ export interface ParameterRowProps {
 export function ParameterRow({ label, value, valueLabel, valueMeasure, children, className }: ParameterRowProps) {
   return (
     <div data-value-host="" className={cn("flex min-h-12 w-full max-w-sm flex-wrap items-center gap-3 compact:gap-2", className)}>
-      <span className="min-w-0 grow basis-24 wrap-anywhere text-label-large text-on-surface">{label}</span>
+      <span className="min-w-24 grow text-balance wrap-anywhere text-label-large text-on-surface">{label}</span>
       <div className="ms-auto flex max-w-full flex-wrap items-center justify-end gap-3 compact:gap-2">
         {children}
         {value !== undefined ? (

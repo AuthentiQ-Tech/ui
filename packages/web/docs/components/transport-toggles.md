@@ -53,4 +53,4 @@ Mute toggles `active` on `SpeakerMuteMorph`. Link keeps `LinkUnlinkMorph` mounte
 
 ## Replaces in herald-mix-lab
 
-The strip has Mute, Solo and Bypass. Link is an optional library action. Supply only the callbacks available to the operator.
+The strip has Mute, Solo and Bypass. Link is an optional library action. Supply only the callbacks available to the operator. In a linked strip, reserve space for the longest localized channel status. Toggle from mixed channels to both enabled and back. Verify the next action stays still alongside Solo. See the [paired example](../review/gallery.md).

@@ -144,14 +144,14 @@ test("guard detects a moved neighbor even with the same right edge", async ({ pa
   })).rejects.toThrow(/350px.*zero.*top changed/);
 });
 
-test("corrections · all five pairs load and lead to real examples", async ({ page }) => {
+test("corrections · all six pairs load and lead to real examples", async ({ page }) => {
   await page.goto("./foundations/paper/#corrections");
   const gallery = page.getByRole("region", { name: "Before and after" });
-  await expect(gallery.getByRole("article")).toHaveCount(5);
+  await expect(gallery.getByRole("article")).toHaveCount(6);
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 760 });
     const pictures = gallery.getByRole("img");
-    await expect(pictures).toHaveCount(10);
+    await expect(pictures).toHaveCount(12);
     for (const image of await pictures.all()) {
       await image.scrollIntoViewIfNeeded();
       const matches = await image.evaluate(async (img: HTMLImageElement) => {
@@ -163,7 +163,7 @@ test("corrections · all five pairs load and lead to real examples", async ({ pa
     }
     expect(await gallery.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
-  for (const slug of ["level-meter", "leveler-readout", "top-app-bar", "empty-state", "pan"]) {
+  for (const slug of ["level-meter", "leveler-readout", "top-app-bar", "empty-state", "pan", "transport-toggles"]) {
     await expect(gallery.locator('a[href$="/components/' + slug + '/"]')).toHaveCount(1);
   }
 });
@@ -247,8 +247,11 @@ test.describe("Strip controls", () => {
     const saved = scene.locator("bdi");
     const recall = scene.getByRole("button");
     await page.evaluate(() => document.fonts.ready.then(() => true));
-    for (const width of [320, 411, 412, 413]) {
+    for (const width of [320, 411, 412, 413, 420, 500]) {
       await page.setViewportSize({ width, height: 840 });
+      const name = scene.locator("[data-value-host] > span").first();
+      const lines = await name.evaluate(el => el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+      expect(lines, "Widening the host must not squeeze the name beside the field").toBeLessThanOrEqual(2);
       await slider.focus();
       const before = await recall.boundingBox();
       for (const key of ["ArrowUp", "ArrowDown"]) {
@@ -301,4 +304,66 @@ test.describe("Strip controls", () => {
     await page.getByText("Restore pair").click();
     await expect(page.getByText("Ch 2 · Muted · Bypassed")).toBeVisible();
   });
+});
+
+test("parameter results keep the next example and frequency recall in place", async ({ page }) => {
+  await page.goto("./components/parameter-row/");
+  const missing = page.getByText("Load missing value");
+  const wide = page.getByRole("region", { name: "Wide reading" });
+  const recall = wide.getByRole("button");
+  const status = page.locator("[data-strip-study] [role=status]");
+  const cutoff = wide.locator("[data-value-host]");
+  const positions = () => page.locator("[data-strip-study]").evaluate(host =>
+    [...host.querySelectorAll("section h2, [aria-label='Wide reading'] button")].map(el => {
+      const rect = el.getBoundingClientRect();
+      return [rect.x, rect.y - host.getBoundingClientRect().y];
+    }));
+  await expect(cutoff).toBeVisible();
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  // Resize the same row across its independent wrap point inside the section.
+  for (const width of [320, 368, 369, 412, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    await cutoff.evaluate((el, size) => { el.style.width = size; },
+      width === 368 ? "274px" : width === 369 ? "275px" : "");
+    const before = await positions();
+    await missing.click();
+    await expect(status).toHaveText("Fallback · −60.0 dB");
+    expect(await positions()).toEqual(before);
+    await page.locator(".paper-scene [role=slider]").press("ArrowUp");
+    await expect(status).toHaveText("Stored value");
+    for (const result of ["10000.0 Hz", "9999.9 Hz"]) {
+      await recall.press("Space");
+      await expect(wide.locator("bdi")).toHaveText(result);
+      expect(await positions()).toEqual(before);
+    }
+  }
+});
+
+test("linked status changes leave Restore and the following section in place", async ({ page }) => {
+  await page.goto("./components/transport-toggles/");
+  const pair = page.locator("[data-linked-strip]");
+  const restore = pair.getByText("Restore pair");
+  await expect(restore).toBeVisible();
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const measure = () => pair.evaluate(el => {
+    const origin = el.getBoundingClientRect();
+    const action = el.querySelector(":scope > button")!.getBoundingClientRect();
+    return [action.x - origin.x, action.y - origin.y, origin.height];
+  });
+  for (const width of [320, 446, 447, 448, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    const before = await measure();
+    for (const [action, result] of [
+      ["Mute", "Ch 2 · On · Bypassed"], ["Bypass", "Ch 2 · On · Processing"],
+      ["Mute", "Ch 2 · Muted · Processing"], ["Solo", "Monitor · Channel 1"],
+      ["Restore pair", "Ch 2 · Muted · Bypassed"],
+    ] as const) {
+      await pair.getByRole("button", { name: action }).press("Space");
+      await expect(pair.getByText(result)).toBeVisible();
+      expect(await measure()).toEqual(before);
+    }
+  }
+  const focus = page.locator('[data-strip-frame="Focus"] button');
+  await expect(focus).toHaveCount(4);
+  expect(await focus.evaluateAll(nodes => nodes.filter(n => getComputedStyle(n).outlineStyle !== "none").length)).toBe(1);
 });
