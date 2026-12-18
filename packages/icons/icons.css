@@ -1353,3 +1353,7 @@
 [data-artwork="globe"] > [data-part="world"] { --aq-ink: .92; }
 [data-artwork="globe"] > [data-part="equator"] { --aq-ink: .79; }
 [data-artwork="globe"] > [data-part="meridian"] { --aq-pose: scaleX(.28); --aq-rebound: scaleX(1.09); }
+
+/* Bring a second member alongside the group lead. */
+[data-artwork="group"] > [data-part="lead"] { --aq-pose: translateX(.82px); }
+[data-artwork="group"] > [data-part="member"] { --aq-pose: translateX(-1.14px); --aq-step: 0.1; }
