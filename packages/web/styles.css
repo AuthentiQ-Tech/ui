@@ -1343,7 +1343,7 @@
     --nav-effects: var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
     transition: color var(--nav-effects);
   }
-  .aq-tab-line { height: var(--aq-tab-indicator); }
+  .aq-tab-line { height: var(--aq-tab-indicator); transition-property: none; }
   .aq-tab-line[data-travel] {
     transition-property: left, width;
     transition-duration: var(--md-sys-motion-default-spatial-duration);

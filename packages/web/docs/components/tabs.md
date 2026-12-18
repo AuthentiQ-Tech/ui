@@ -34,7 +34,7 @@ related: NavigationRail, SideSheet
 
 Primary tabs stay 48 px tall. Compact density reduces horizontal padding. Optional decorative icons stay beside labels. The strip scrolls horizontally. A label wider than the strip truncates but retains its accessible name.
 
-Hover changes the state layer with fast-effects. Keyboard focus adds a ring. Press starts a bounded quarter-speed ripple. Release fades it. The controlled value sets selection immediately. The underline expands from the center with default-spatial and contracts on deselection. Color uses fast-effects. Reduced motion snaps to the final state and skips the wave. Disabled buttons skip interaction. There is no drag or error state.
+Hover changes the state layer with fast-effects. Keyboard focus adds a ring. Press starts a bounded quarter-speed ripple. Release fades it. The controlled value sets selection immediately. A single rounded underline moves and changes width with default-spatial. Reverse midway to see it continue from its current position. Resizing the host or changing density realigns the line immediately. Color uses fast-effects. Reduced motion snaps to the final state and skips the wave. Disabled buttons skip interaction. There is no drag or error state.
 
 ## Accessibility
 
@@ -47,11 +47,11 @@ The container is a tablist. Each item is a tab with `aria-selected`. Only one en
 
 ## Spec values used
 
-`PrimaryNavigationTabTokens` (41.1.19): container surface, height 48, label title-small, active icon and label primary, inactive on-surface-variant, indicator primary. The token indicator is 3dp with a 3dp corner. The spacing scale has no 3 step, so the indicator is 4 tall.
+`PrimaryNavigationTabTokens` (41.1.19): container surface, height 48, label title-small, active icon and label primary, inactive on-surface-variant, indicator primary. The 3dp indicator uses the 3 px equivalent at the default root size, with fully rounded ends. See --aq-tab-indicator in packages/tokens/src/css.ts.
 
 ## Design decisions
 
-Keep the host surface visible between controls. Supply panelId on each item and give its panel the matching id and accessible name. Keep inactive panels hidden. Use stable unique values and choose an enabled value when the set changes. With a missing or disabled value the first enabled tab remains reachable without firing a change. Compact spacing, motion and disabled handling are AuthentiQ extensions.
+Keep the host surface visible between controls. Supply panelId on each item and give its panel the matching id and accessible name. Keep inactive panels hidden. Use stable unique values and choose an enabled value when the set changes. With a missing or disabled value no tab claims selection. The first enabled tab remains reachable without firing a change. The strip reveals the active tab after a resize or label reflow. Unrelated renders preserve manual scrolling. Compact spacing, motion and disabled handling are AuthentiQ extensions.
 
 ## Replaces in herald-mix-lab
 

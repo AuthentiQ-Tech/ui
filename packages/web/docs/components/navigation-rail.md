@@ -32,7 +32,7 @@ related: TopAppBar, Tabs
 
 ## Variants and states
 
-The collapsed rail stays 96 px wide. Compact density reduces the icon-to-label gap. An optional header precedes the destinations. The current page has a secondary-container pill. The icon switches immediately to selectedIcon if supplied and otherwise keeps icon.
+The collapsed rail stays 96 px wide. Compact density reduces the icon-to-label gap. An optional header precedes the destinations. The current page has a secondary-container pill. When selectedIcon is supplied, both glyphs share a 24 px slot and crossfade with fast-effects. A single supplied icon stays mounted through selection. Use decorative artwork with matching optical centers.
 
 Hover changes the state layer with fast-effects. Keyboard focus adds a ring. Press starts a bounded quarter-speed ripple. Release fades it. The controlled value sets selection immediately. The pill expands from the center with default-spatial and contracts on deselection. Color uses fast-effects. Reduced motion snaps to the final state and skips the wave. Disabled buttons skip interaction. There is no drag or error state.
 
@@ -51,7 +51,7 @@ The element is a navigation landmark named by `label`. The selected destination 
 
 ## Design decisions
 
-Keep the rail on an opaque page or inside a single paper host. The button owns input across its entire label and the icon pill bounds the ripple, halo and focus ring. Long labels truncate. Keep destination names distinct at this width. Compact spacing, motion and disabled handling are AuthentiQ extensions.
+Keep the rail on an opaque page or inside a single paper host. The button owns input across its entire label and the icon pill bounds the ripple, halo and focus ring. Short containers scroll vertically. The header and 64 px destinations keep their size. The rail reveals a newly selected destination and protects keyboard focus during resize. Try Short rail with Search header, then use Replay selection. Long labels truncate. Keep destination names distinct at this width. Compact spacing, motion and disabled handling are AuthentiQ extensions.
 
 ## Replaces in herald-mix-lab
 

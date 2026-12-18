@@ -26,18 +26,20 @@ export function NavigationStudy({rail, ...props}: StudyProps & {rail:boolean}) {
   const [open, setOpen] = useState(true);
   const [icons, setIcons] = useState(rail);
   const [header, setHeader] = useState(false);
+  const [short, setShort] = useState(false);
+  const [slow, setSlow] = useState(false);
   const [long, setLong] = useState(false);
   const [locked, setLocked] = useState(false);
   const [rtl, setRtl] = useState(false);
   const [plain, setPlain] = useState(false);
   const [compact, setCompact] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const destination = destinations.find(item => item.value === page) ?? destinations[0]!;
   const tabs = topics.map((item,i) => ({...item, icon:icons ? item.icon : undefined,
     panelId:"guide-" + item.value, disabled:locked && i === 1,
     label:long && i === 1 ? "Set up your first recording session" : item.label}));
   const sections = destinations.map((item,i) => ({...item, selectedIcon:icons ? item.selectedIcon : undefined,
     disabled:locked && i === 1, label:long && i === 1 ? "Design foundations" : item.label}));
+  const destination = sections.find(item => item.value === page) ?? sections[0]!;
   function advance() {
     const enabled = (rail ? sections : tabs).filter(item => !item.disabled);
     const index = enabled.findIndex(item => item.value === (rail ? page : topic));
@@ -46,18 +48,18 @@ export function NavigationStudy({rail, ...props}: StudyProps & {rail:boolean}) {
   }
   return <StudyLayout slug={rail ? "navigation-rail" : "tabs"} {...props}>
     <header className="grid gap-2">
-      <h1 className="text-display-small">{name}</h1>
+      <h1 className="wrap-anywhere text-display-small">{name}</h1>
       <p className="text-body-large">{rail ? "Switch sections in the docs inventory." : "Choose a topic in the Herald Mix guide."}</p>
     </header>
     <section className="grid min-w-0 gap-4">
       <div className={plain ? "" : "paper-scene rounded-extra-large p-3 sm:p-8"}>
-        <div data-nav-live="" data-density={compact ? "compact" : "default"} data-still={reduced || undefined}
+        <div data-nav-live="" data-nav-slow={slow || undefined} data-density={compact ? "compact" : "default"} data-still={reduced || undefined}
           dir={rtl ? "rtl" : "ltr"} className={(plain ? "" : "aq-paper rounded-large ") + "mx-auto flex min-h-64 max-w-3xl items-start pb-4"}>
           {rail ? <>
-            <NavigationRail label="Inventory" items={sections} value={page} onValueChange={setPage}
+            <NavigationRail label="Inventory" className={short ? "h-48" : ""} items={sections} value={page} onValueChange={setPage}
               header={header && <IconButton aria-label="Search pages in inventory" icon={<SearchIcon/>} onClick={props.search}/>}/>
             <div className="grid min-w-0 gap-4 px-2 py-12 sm:px-8">
-              <h2 className="break-words text-title-large">{destination.label}</h2>
+              <h2 className="wrap-anywhere text-title-large">{destination.label}</h2>
               <p className={note}><bdi>{destination.copy}</bdi></p>
               <a className="focus-ring text-label-large text-primary underline" href={import.meta.env.BASE_URL + destination.path.slice(1)}>Open page</a>
             </div>
@@ -75,6 +77,7 @@ export function NavigationStudy({rail, ...props}: StudyProps & {rail:boolean}) {
         {!rail && <Button variant="tonal" onClick={()=>setOpen(!open)}>{open ? "Close guide" : "Reopen guide"}</Button>}
         <Switch checked={icons} onCheckedChange={setIcons}>{rail ? "Filled selection" : "Icons"}</Switch>
         {rail && <Switch checked={header} onCheckedChange={setHeader}>Search header</Switch>}
+        {rail && <Switch checked={short} onCheckedChange={setShort}>Short rail</Switch>}
         <Switch checked={locked} onCheckedChange={v=>{
           if (v && page === "foundations") setPage("home");
           if (v && topic === "onboarding") setTopic("install");
@@ -84,11 +87,12 @@ export function NavigationStudy({rail, ...props}: StudyProps & {rail:boolean}) {
         <Switch checked={compact} onCheckedChange={setCompact}>Compact</Switch>
         <Switch checked={rtl} onCheckedChange={setRtl}>Right to left</Switch>
         <Switch checked={plain} onCheckedChange={setPlain}>Plain surface</Switch>
+        <Switch checked={slow} disabled={reduced} onCheckedChange={setSlow}>Quarter speed</Switch>
         <Switch checked={reduced} onCheckedChange={setReduced}>Reduced motion</Switch>
       </div>
       <p className={note}>{rail
-        ? "Local preview of the docs routes. Tab between destinations and press Space or Enter. Open page follows the selected route."
-        : "Local simulation with sample articles. Use arrows, Home and End. Close and reopen to keep your topic."}</p>
+        ? "Use Tab and Enter to preview a destination. Open page follows its route. Try Short rail with Search header to check scrolling."
+        : "Try the arrows, Home and End. Watch the underline follow each label. Reopen the sample guide to return to your topic."}</p>
     </section>
     <section className="grid gap-4">
       <h2 className="text-headline-small">{rail ? "Collapsed rail · 96 px" : "Primary tabs · 48 px"}</h2>
@@ -105,7 +109,7 @@ export function NavigationStudy({rail, ...props}: StudyProps & {rail:boolean}) {
         })}
       </div>
     </section>
-    <Usage lines={[rail ? '<NavigationRail label="Inventory" items={sections}' : '<Tabs label="Guide" items={topics}',
+    <Usage lines={[rail ? '<NavigationRail label="Inventory" items={sections}' : '<Tabs label="Guide" items={tabs}',
       '  value={value} onValueChange={setValue} />']}/>
   </StudyLayout>;
 }
