@@ -680,3 +680,9 @@
 [data-artwork="spectrum"] > [data-part="low-two"] { --aq-pose: scaleY(.61); --aq-step: 0.06; --aq-origin: bottom; --aq-rebound: scaleY(1.05); }
 [data-artwork="spectrum"] > [data-part="mid-two"] { --aq-pose: scaleY(1.32); --aq-step: 0.17; --aq-origin: bottom; --aq-rebound: scaleY(.59); }
 [data-artwork="spectrum"] > [data-part="high-one"] { --aq-pose: scaleY(.65); --aq-step: 0.28; --aq-origin: bottom; --aq-rebound: scaleY(1.16); }
+
+/* Ride the fader while the rail follows the cap edges. */
+[data-artwork="fader"] > [data-part="top"] { --aq-pose: scaleY(1.45); --aq-origin: top; }
+[data-artwork="fader"] > [data-part="bottom"] { --aq-pose: scaleY(.73); --aq-origin: bottom; }
+[data-artwork="fader"] > [data-part="marks"] { --aq-step: 0.12; --aq-ink: .8; }
+[data-artwork="fader"] > [data-part="handle"] { --aq-pose: translateY(1.9px); --aq-rebound: translateY(-.5px); }
