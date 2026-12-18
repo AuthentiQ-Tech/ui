@@ -825,3 +825,9 @@
 [data-artwork="guitar"] > [data-part="body"] { --aq-pose: rotate(5deg); --aq-box: view-box; --aq-origin: 11px 13px; }
 [data-artwork="guitar"] > [data-part="neck"] { --aq-pose: rotate(5deg); --aq-box: view-box; --aq-origin: 11px 13px; }
 [data-artwork="guitar"] > [data-part="hole"] { --aq-pose: scale(1.16); --aq-step: 0.09; }
+
+/* Play two raised keys in succession. */
+[data-artwork="keys"] > [data-part="keyboard"] { --aq-ink: .94; }
+[data-artwork="keys"] > [data-part="first"] { --aq-pose: scaleY(1.2); --aq-origin: top; }
+[data-artwork="keys"] > [data-part="second"] { --aq-pose: scaleY(1.18); --aq-step: 0.17; --aq-origin: top; }
+[data-artwork="keys"] > [data-part="dividers"] { --aq-ink: .88; }
