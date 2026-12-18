@@ -1000,3 +1000,9 @@
 /* Wind both history hands backward within the return arc. */
 [data-artwork="history"] > [data-part="rewind"] { --aq-pose: rotate(-24deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(4deg); }
 [data-artwork="history"] > [data-part="clock"] { --aq-pose: rotate(-64deg); --aq-step: 0.06; --aq-box: view-box; --aq-origin: 12px 12px; }
+
+/* Detect an input at the socket and wake two levels. */
+[data-artwork="device"] > [data-part="case"] { --aq-ink: .94; }
+[data-artwork="device"] > [data-part="socket"] { --aq-pose: scale(.64); }
+[data-artwork="device"] > [data-part="short"] { --aq-pose: scaleY(1.42); --aq-step: 0.13; --aq-origin: bottom; }
+[data-artwork="device"] > [data-part="long"] { --aq-pose: scaleY(.43); --aq-step: 0.22; --aq-origin: bottom; }
