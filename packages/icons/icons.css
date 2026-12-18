@@ -811,3 +811,7 @@
 [data-artwork="vocal"] > [data-part="head"] { --aq-pose: translateY(-.78px); --aq-step: 0.03; }
 [data-artwork="vocal"] > [data-part="singer"] { --aq-pose: scaleY(1.1); --aq-origin: bottom; }
 [data-artwork="vocal"] > [data-part="note"] { --aq-pose: translateX(.15px) translateY(-2px); --aq-step: 0.14; --aq-rebound: rotate(7deg); }
+
+/* Breathe in together above the choir robes. */
+[data-artwork="choir"] > [data-part="singers"] { --aq-pose: translateY(-.75px); --aq-step: 0.05; }
+[data-artwork="choir"] > [data-part="robes"] { --aq-pose: scaleY(1.1); --aq-origin: bottom; }
