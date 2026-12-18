@@ -29,3 +29,5 @@ Edit `packages/tokens/src/themes.ts` in AuthentiQ-Tech/ui, add a changeset, rele
 ## Density
 
 `data-density="compact"` tightens a console. Set it through `themeAttributes({ density: "compact" })`. Tablet controls use `size="touch"` (44px). Density does not change touch targets.
+
+Recolor an icon by setting tone1 to a color role, for example `<MicIcon tone1="primary" />`.

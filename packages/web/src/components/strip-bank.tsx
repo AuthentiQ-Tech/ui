@@ -71,8 +71,8 @@ export function StripBank({
     if (!canvas || !root) return;
     const theme = createCanvasTheme(canvas);
     let frame = 0;
+    let alive = true;
     const draw = () => {
-      const started = performance.now();
       const box = root.getBoundingClientRect();
       const context = sizeCanvas(canvas, box.width, box.height);
       if (!context || box.width === 0 || box.height === 0) return;
@@ -109,15 +109,21 @@ export function StripBank({
           slot.setAttribute("aria-valuetext", `${Math.round(level)} dB`);
         }
       }
-      onFrameRef.current?.(performance.now() - started);
     };
     const tick = () => {
-      draw();
-      frame = requestAnimationFrame(tick);
+      if (!alive) return;
+      const started = performance.now();
+      try {
+        draw();
+      } finally {
+        onFrameRef.current?.(performance.now() - started);
+        if (alive) frame = requestAnimationFrame(tick);
+      }
     };
     frame = requestAnimationFrame(tick);
     const stop = observeCanvasSize(root, () => draw());
     return () => {
+      alive = false;
       cancelAnimationFrame(frame);
       theme.destroy();
       stop();

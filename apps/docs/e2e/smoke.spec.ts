@@ -12,6 +12,10 @@ const pages = [
   "foundations/theming",
   "components/button",
   "components/icon-button",
+  "icons",
+  "illustrations",
+  "showcase",
+  "inventory",
 ];
 
 const themes = [

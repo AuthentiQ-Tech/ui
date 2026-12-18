@@ -40,7 +40,7 @@ Role is `slider`. The label is the name. `aria-valuetext` includes both ends of 
 
 ## Do / Don't
 
-- Do name the value, such as Trim.
+- Do name the value, such as Trim. Do replace the lab draft slider with Slider.
 - Don't use a range slider for dB. Range stays linear. Use `taper="fader"` on one value.
 
 ## Spec values used

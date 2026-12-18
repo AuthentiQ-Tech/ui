@@ -180,3 +180,39 @@ const llmsFull = [
 writeFileSync(join(webRoot, "dist/llms.txt"), llms);
 writeFileSync(join(webRoot, "dist/llms-full.txt"), llmsFull);
 console.log(`docs: wrote components.json (${components.length} components) and ${pages.length} pages`);
+
+interface ManifestEntry {
+  name: string;
+  filled: boolean;
+  animations: string[];
+  import: string;
+}
+const manifest = JSON.parse(readFileSync(join(root, "packages/icons/dist/manifest.json"), "utf8")) as { icons: ManifestEntry[] };
+const iconRows = manifest.icons.filter((entry) => !entry.import.includes("/illustrations"));
+const illustrationRows = manifest.icons.filter((entry) => entry.import.includes("/illustrations"));
+const inventory = [
+  "# Inventory",
+  "",
+  "Generated from `packages/web/dist/components.json` and `packages/icons/dist/manifest.json`. Do not edit by hand.",
+  "",
+  "## Components",
+  "",
+  "| Name | Category | When |",
+  "| --- | --- | --- |",
+  ...components.map((component) => `| ${component.name} | ${component.category} | ${component.when} |`),
+  "",
+  "## Icons",
+  "",
+  "| Name | Filled | Animations |",
+  "| --- | --- | --- |",
+  ...iconRows.map((entry) => `| ${entry.name} | ${entry.filled ? "yes" : "no"} | ${entry.animations.join(", ") || "none"} |`),
+  "",
+  "## Illustrations",
+  "",
+  "| Name | Animations |",
+  "| --- | --- |",
+  ...illustrationRows.map((entry) => `| ${entry.name} | ${entry.animations.join(", ") || "none"} |`),
+  "",
+].join("\n");
+writeFileSync(join(root, "docs/INVENTORY.md"), inventory);
+console.log(`docs: wrote INVENTORY.md (${components.length} components, ${iconRows.length} icons, ${illustrationRows.length} illustrations)`);

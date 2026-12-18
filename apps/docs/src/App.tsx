@@ -43,7 +43,9 @@ import {
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
 import { BusSection, ChannelStrip, createSignal, DecisionReadout, DynamicsEditor, EqEditor, Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Markers, MonitorControls, Pan, ParameterRow, RecordControls, RoutingMatrix, SceneBar, SpectrumAnalyzer, StripBank, Timeline, Transport, TransportToggles, ValueScrubField, type EqBand, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
+import * as iconModule from "@authentiq-tech/icons";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
+import * as illustrationModule from "@authentiq-tech/icons/illustrations";
 import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
 import {
   allColorRoles,
@@ -57,9 +59,14 @@ import {
   type ThemeName,
 } from "@authentiq-tech/tokens/meta";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import inventory from "../../../docs/INVENTORY.md?raw";
 
 const pages = [
   ["/", "Home"],
+  ["/icons", "Icons"],
+  ["/illustrations", "Illustrations"],
+  ["/showcase", "Showcase"],
+  ["/inventory", "Inventory"],
   ["/foundations/color", "Color"],
   ["/foundations/type", "Type"],
   ["/foundations/shape", "Shape"],
@@ -308,6 +315,10 @@ function Choice({
 }
 
 function Page({ path, themeKey }: { path: string; themeKey: string }) {
+  if (path === "/icons") return <IconsPage />;
+  if (path === "/illustrations") return <IllustrationsPage />;
+  if (path === "/showcase") return <ShowcasePage />;
+  if (path === "/inventory") return <InventoryPage />;
   if (path === "/foundations/color") return <ColorPage themeKey={themeKey} />;
   if (path === "/foundations/type") return <TypePage />;
   if (path === "/foundations/shape") return <ShapePage />;
@@ -1437,6 +1448,98 @@ function ScenesPage() {
           { id: "message", label: "Message" },
         ]}
       />
+    </Section>
+  );
+}
+
+type Glyph = (props: { className?: string; animate?: false }) => ReactNode;
+
+function glyphs(module: Record<string, unknown>, suffix: string): [string, Glyph][] {
+  return Object.entries(module)
+    .filter(([name, value]) => name.endsWith(suffix) && name !== suffix && name !== `Animated${suffix}` && typeof value === "function")
+    .sort(([left], [right]) => left.localeCompare(right)) as [string, Glyph][];
+}
+
+function IconsPage() {
+  const icons = glyphs(iconModule as unknown as Record<string, unknown>, "Icon");
+  return (
+    <Section title="Icons">
+      <div className="flex max-w-3xl flex-wrap gap-2">
+        {icons.map(([name, Icon]) => (
+          <span key={name} title={name} className="inline-flex size-10 items-center justify-center rounded-small bg-surface-container text-on-surface">
+            <Icon className="size-6" animate={false} />
+          </span>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function IllustrationsPage() {
+  const pictures = glyphs(illustrationModule as unknown as Record<string, unknown>, "Illustration");
+  return (
+    <Section title="Illustrations">
+      <div className="flex max-w-3xl flex-wrap gap-3">
+        {pictures.map(([name, Picture]) => (
+          <figure key={name} className="flex w-40 flex-col gap-1">
+            <Picture className="w-40" animate={false} />
+            <figcaption className="text-label-small text-on-surface-variant">{name.replace(/Illustration$/, "")}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function ShowcasePage() {
+  const signals = useMemo(() => [createSignal(-14), createSignal(-20), createSignal(-8), createSignal(-28)], []);
+  const [scene, setScene] = useState("welcome");
+  const [playing, setPlaying] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const channels = signals.map((level, index) => ({
+    id: `ch-${index + 1}`,
+    name: ["Pulpit", "Aisle", "Boom", "Stream"][index] ?? "Channel",
+    level,
+    fader: -6,
+    pan: 0,
+    mute: false,
+    solo: false,
+  }));
+  return (
+    <Section title="Herald Mix">
+      <SceneBar
+        label="Service"
+        selected={scene}
+        onSelect={setScene}
+        scenes={[
+          { id: "welcome", label: "Welcome" },
+          { id: "message", label: "Message" },
+        ]}
+      />
+      <div className="flex flex-wrap items-center gap-3">
+        <Transport label="Session transport" playing={playing} onPlayChange={setPlaying} onStop={() => setPlaying(false)} />
+        <RecordControls label="Take" recording={recording} onRecordChange={setRecording} />
+      </div>
+      <StripBank
+        label="Channels"
+        groups={[{ id: "room", label: "Room", channels }]}
+        onFaderLive={() => undefined}
+        onFaderCommit={() => undefined}
+        onPanLive={() => undefined}
+        onPanCommit={() => undefined}
+        onMuteChange={() => undefined}
+        onSoloChange={() => undefined}
+      />
+      <DecisionReadout label="Decisions" speech="open" duck="music" ride="vocal" />
+      <Timeline label="Session timeline" playhead={0.3} clips={[{ id: "talk", lane: "Talk", label: "Message", start: 0.2, end: 0.7 }]} />
+    </Section>
+  );
+}
+
+function InventoryPage() {
+  return (
+    <Section title="Inventory">
+      <pre className="max-w-3xl whitespace-pre-wrap text-body-small text-on-surface">{inventory}</pre>
     </Section>
   );
 }

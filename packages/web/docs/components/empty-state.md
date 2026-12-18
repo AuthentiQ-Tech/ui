@@ -14,7 +14,7 @@ related: Banner
 
 ## When to use / when not to use
 
-- Use EmptyState when a list, search, or panel has no rows.
+- Use EmptyState when a list, search, or panel has no rows, including when there are no recordings. Pair it with NoRecordingsIllustration.
 - Use Banner when the page has a problem the operator must see beside other content.
 - Use a dialog when the operator must answer before continuing.
 
@@ -40,7 +40,7 @@ The title is text, not a live region. Put the next action in `action` so it stay
 
 ## Do / Don't
 
-- Do say what is missing and what to do next.
+- Do say what is missing and what to do next. When there are no recordings, use EmptyState with NoRecordingsIllustration.
 - Don't use an empty state as an error banner. Use Banner.
 
 ## Spec values used

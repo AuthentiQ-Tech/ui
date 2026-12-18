@@ -1,6 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
@@ -35,6 +35,21 @@ function prerenderDocs(): Plugin {
         writeFileSync(resolve(directory, "index.html"), html);
         writeFileSync(resolve(directory, "index.md"), page.markdown);
       }
+      const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+      copyFileSync(resolve(repo, "packages/web/dist/llms.txt"), resolve(dist, "llms.txt"));
+      copyFileSync(resolve(repo, "packages/web/dist/llms-full.txt"), resolve(dist, "llms-full.txt"));
+      copyFileSync(resolve(repo, "packages/web/dist/components.json"), resolve(dist, "components.json"));
+      copyFileSync(resolve(repo, "packages/tokens/dist/tokens.json"), resolve(dist, "tokens.json"));
+      const inventory = readFileSync(resolve(repo, "docs/INVENTORY.md"), "utf8");
+      copyFileSync(resolve(repo, "docs/INVENTORY.md"), resolve(dist, "INVENTORY.md"));
+      const escaped = inventory.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+      const inventoryDir = resolve(dist, "inventory");
+      mkdirSync(inventoryDir, { recursive: true });
+      writeFileSync(resolve(inventoryDir, "index.md"), inventory);
+      writeFileSync(
+        resolve(inventoryDir, "index.html"),
+        shell.replace('<div id="root"></div>', `<main id="prerender"><pre>${escaped}</pre></main>\n    <div id="root"></div>`),
+      );
     },
   };
 }
