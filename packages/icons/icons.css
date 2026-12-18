@@ -1397,3 +1397,9 @@
 [data-artwork="message"] > [data-part="bubble"] { --aq-pose: scaleX(.94); --aq-origin: bottom left; }
 [data-artwork="message"] > [data-part="first"] { --aq-pose: none; --aq-step: 0.07; --aq-trace: .75; stroke-dasharray: 1; }
 [data-artwork="message"] > [data-part="second"] { --aq-pose: none; --aq-step: 0.22; --aq-trace: .64; stroke-dasharray: 1; }
+
+/* Discover the two audio endpoints from the root node. */
+[data-artwork="network"] > [data-part="host"] { --aq-pose: scale(.73); }
+[data-artwork="network"] > [data-part="left"] { --aq-pose: scale(.67); --aq-step: 0.18; }
+[data-artwork="network"] > [data-part="right"] { --aq-pose: scale(.67); --aq-step: 0.25; }
+[data-artwork="network"] > [data-part="routes"] { --aq-step: 0.06; --aq-ink: .6; }
