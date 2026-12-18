@@ -776,3 +776,8 @@
 [data-artwork="input"] > [data-part="wave"] { --aq-pose: scaleY(.5); --aq-step: 0.13; --aq-rebound: scaleY(1.12); }
 [data-artwork="input"] > [data-part="flow"] { --aq-pose: translateY(1.3px); }
 [data-artwork="input"] > [data-part="arrow"] { --aq-pose: translateY(1.3px); }
+
+/* Launch the output arrow away from the source. */
+[data-artwork="output"] > [data-part="wave"] { --aq-pose: scaleY(.65); }
+[data-artwork="output"] > [data-part="flow"] { --aq-pose: scaleY(1.2); --aq-step: 0.07; --aq-origin: bottom; }
+[data-artwork="output"] > [data-part="arrow"] { --aq-pose: translateY(-1.45px); --aq-step: 0.07; }
