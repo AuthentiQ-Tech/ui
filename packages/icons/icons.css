@@ -1344,3 +1344,7 @@
 /* Gather the adults around the rising child. */
 [data-artwork="family"] > [data-part="adults"] { --aq-pose: scaleX(.94); --aq-origin: bottom; }
 [data-artwork="family"] > [data-part="child"] { --aq-pose: translateY(-.82px); --aq-step: 0.13; --aq-rebound: scale(1.04); }
+
+/* Open the wallet clasp toward its contents. */
+[data-artwork="finance"] > [data-part="ledger"] { --aq-pose: scaleY(.94); --aq-origin: bottom; }
+[data-artwork="finance"] > [data-part="pocket"] { --aq-pose: translateX(-1.5px); --aq-step: 0.07; --aq-rebound: translateX(.27px); }
