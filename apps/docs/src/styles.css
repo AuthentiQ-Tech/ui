@@ -213,3 +213,6 @@
 
 [data-still] :is(.aq-progress-flow, .aq-progress-ripple, .aq-progress-slide, .aq-progress-spin, .aq-snack, .aq-banner svg) { animation: none !important; }
 .action-study [data-frame="Focus"] :is(.aq-snack, .aq-banner) .aq-action { outline-color: currentColor; }
+
+/* Show the closed native elements in flow without entering the top layer. */
+.modal-sample[data-ready] dialog { display: block; position: static; translate: none; }

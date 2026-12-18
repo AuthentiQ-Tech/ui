@@ -32,7 +32,9 @@ related: Dialog, Menu
 
 ## Variants and states
 
-Open and closed. The field filters the list. The highlighted row uses secondary-container. Choosing an item closes the palette.
+Opening focuses search and starts with a fresh query and highlight. Supply unique nonempty values, readable labels and optional disabled flags. Search matches labels. Hover or arrows preview an enabled command immediately. Enter or click passes its value once before requesting close. Escape, Close and the backdrop cancel. No matches and disabled rows cannot commit.
+
+Use Dialog paper or solid. The same responsive width, compact insets, default-spatial lift, slow-effects shadow and reduced-motion endpoint apply. Search keeps its focus ring and position as the list filters. Rows use state layers and quarter-speed Ripple on press. There is no persistent selection, dragging or validation state.
 
 ## Accessibility
 
@@ -45,7 +47,7 @@ The shell is a dialog named by `label`. The field is a combobox. Each command is
 
 ## Spec values used
 
-There is no command-palette token. The shell uses DialogTokens. Rows are 48 tall, body-large, and the active row is secondary-container.
+There is no command-palette token. The shell uses DialogTokens.kt. AuthentiQ rows are 48 px tall (40 compact), body-large, and the active row is secondary-container.
 
 ## Design decisions
 
@@ -53,4 +55,4 @@ Filtering and the arrow keys come from cmdk. The dialog around it is ours.
 
 ## Replaces in herald-mix-lab
 
-`command-palette.tsx`.
+Lab 5209d94, ui/src/components/shell/command-palette.tsx and ui/src/components/mix-console.tsx. The session store owns palette visibility. Enter runs the first substring match, then closes. Settings calls setSettingsOpen(true). Escape drops the query. The study reports the selected ID locally. Fuzzy matching, arrow preview, unavailable rows and the empty message are library extensions.

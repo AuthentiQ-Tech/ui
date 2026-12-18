@@ -32,7 +32,11 @@ related: Menu, SideSheet
 
 ## Variants and states
 
-Open and closed. Escape, the backdrop, and Close dismiss it. Actions sit at the end.
+Keep the controlled dialog mounted. Escape, the backdrop and Close request false. The host owns drafts, validation, disabled actions and errors. Actions wrap at the logical end. The dialog itself has no selection or drag state.
+
+Use paper over still content and solid over moving content. Increased contrast and reduced transparency select solid automatically. One responsive size caps at 36 rem with a 1 rem viewport inset. Compact density reduces padding from 24 to 16 px and gaps from 16 to 12 px.
+
+Opening lifts the panel 8 px with default-spatial and builds the shadow with slow-effects. Closing returns focus immediately. Browsers with discrete display and overlay transitions can finish the exit in the top layer. Reopen to reverse the lift. Reduced motion snaps to the endpoint. Close uses IconButton hover, focus ring, fast-spatial press and quarter-speed Ripple.
 
 ## Accessibility
 
@@ -45,12 +49,12 @@ The element is a native dialog. `showModal` traps focus. The title names it. Clo
 
 ## Spec values used
 
-`DialogTokens` (41.1.19): container surface-container-high, shape corner extra-large, headline headline-small, supporting text body-medium on-surface-variant, icon 24, elevation level 3. The scrim is scrim at 32 percent.
+`DialogTokens.kt` (41.1.19): container surface-container-high, shape corner extra-large, headline headline-small, supporting text body-medium on-surface-variant, icon 24, elevation level 3. The scrim is scrim at 32 percent.
 
 ## Design decisions
 
-The dialog is the native element, so focus and Escape come from the browser.
+AuthentiQ replaces the container fill and elevation with one raised paper layer. The 40 px Close target surrounds a 24 px glyph. Keep the opener mounted so the native dialog can restore focus.
 
 ## Replaces in herald-mix-lab
 
-The setup frame and the evaluate, tune, and calibrate dialogs.
+Lab 5209d94, ui/src/components/shell/settings-panel.tsx. Settings is a side panel in Lab. The local study isolates Launch at login in a modal. Save submits launchAtLogin as a boolean with the other settings. A successful reply applies returned settings. Failure alerts and preserves the draft. The simulation echoes the requested value on acceptance, displays failures inline and cancels pending work on dismissal.

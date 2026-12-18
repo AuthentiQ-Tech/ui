@@ -7,8 +7,8 @@ export function BasicDialog() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Review take</Button>
-      <Dialog open={open} onOpenChange={setOpen} title="Delete the take" actions={<Button onClick={() => setOpen(false)}>Keep</Button>}>
-        This removes the take.
+      <Dialog open={open} onOpenChange={setOpen} title="Review take" actions={<Button onClick={() => setOpen(false)}>Done</Button>}>
+        The original recording stays in your library.
       </Dialog>
     </>
   );

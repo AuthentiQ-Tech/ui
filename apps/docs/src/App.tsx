@@ -1,3 +1,4 @@
+import { ModalStudy } from "./ModalStudy";
 import { WaitStudy } from "./WaitStudy";
 import { MessageStudy } from "./MessageStudy";
 import { IntakeStudy } from "./IntakeStudy";
@@ -20,7 +21,6 @@ import {
   Button,
   BottomSheet,
   CommandPalette,
-  Dialog,
   List,
   ListItem,
   NavigationRail,
@@ -200,11 +200,12 @@ export function App() {
   const table = path === "/components/data-table";
   const intake = path === "/components/empty-state" || path === "/components/file-drop";
   const messages = path === "/components/banner" || path === "/components/snackbar";
+  const modals = path === "/components/dialog" || path === "/components/command-palette";
   const waits = path === "/components/progress" || path === "/components/loading-indicator";
-  if (waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  if (modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -354,10 +355,8 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/dialog") return <DialogPage />;
   if (path === "/components/side-sheet") return <SideSheetPage />;
   if (path === "/components/bottom-sheet") return <BottomSheetPage />;
-  if (path === "/components/command-palette") return <CommandPalettePage />;
   if (path === "/components/tabs") return <TabsPage />;
   if (path === "/components/top-app-bar") return <TopAppBarPage />;
   if (path === "/components/navigation-rail") return <NavigationRailPage />;
@@ -598,20 +597,6 @@ function ThemingPage() {
 }
 
 
-function DialogPage() {
-  const [open, setOpen] = useState(false);
-  return (
-    <Section title="Dialog">
-      <div className="flex">
-        <Button onClick={() => setOpen(true)}>Review take</Button>
-      </div>
-      <Dialog open={open} onOpenChange={setOpen} title="Delete the take" actions={<Button onClick={() => setOpen(false)}>Keep</Button>}>
-        This removes the take.
-      </Dialog>
-    </Section>
-  );
-}
-
 function SideSheetPage() {
   const [open, setOpen] = useState(false);
   return (
@@ -636,29 +621,6 @@ function BottomSheetPage() {
       <BottomSheet open={open} onOpenChange={setOpen} title="Levels">
         Output
       </BottomSheet>
-    </Section>
-  );
-}
-
-function CommandPalettePage() {
-  const [open, setOpen] = useState(false);
-  const [choice, setChoice] = useState("None");
-  return (
-    <Section title="Commands">
-      <div className="flex">
-        <Button onClick={() => setOpen(true)}>Open commands</Button>
-      </div>
-      <p className="text-body-medium text-on-surface-variant">{choice}</p>
-      <CommandPalette
-        open={open}
-        onOpenChange={setOpen}
-        label="Commands"
-        onSelect={setChoice}
-        items={[
-          { value: "save", label: "Save mix" },
-          { value: "bounce", label: "Bounce mix" },
-        ]}
-      />
     </Section>
   );
 }
