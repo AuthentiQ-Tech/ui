@@ -869,3 +869,8 @@
 /* Hand the mix comparison from A to B. */
 [data-artwork="ab"] > [data-part="a"] { --aq-pose: translateY(-1.3px); --aq-ink: .59; --aq-rebound: translateY(.45px); }
 [data-artwork="ab"] > [data-part="b"] { --aq-pose: translateY(1.3px); --aq-step: 0.09; --aq-rebound: translateY(-.45px); }
+
+/* Bring each change toward the comparison divider. */
+[data-artwork="compare"] > [data-part="versions"] { --aq-pose: scaleX(1.06); }
+[data-artwork="compare"] > [data-part="left-change"] { --aq-pose: translateX(1.38px); }
+[data-artwork="compare"] > [data-part="right-change"] { --aq-pose: translateX(-1.38px); --aq-step: 0.12; }
