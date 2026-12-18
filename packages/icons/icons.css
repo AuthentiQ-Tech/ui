@@ -1049,3 +1049,8 @@
 /* Pull the arrowhead left while the tail holds. */
 [data-artwork="back"] > [data-part="edge"] { --aq-pose: translateX(-1.4px); --aq-rebound: translateX(.3px); }
 [data-artwork="back"] > [data-part="frame"] { --aq-pose: scaleX(1.08); --aq-origin: right; }
+
+/* Trade the menu line lengths along a common margin. */
+[data-artwork="menu"] > [data-part="top"] { --aq-pose: scaleX(.86); --aq-origin: left; }
+[data-artwork="menu"] > [data-part="center"] { --aq-pose: scaleX(1.24); --aq-step: 0.05; --aq-origin: left; }
+[data-artwork="menu"] > [data-part="bottom"] { --aq-pose: scaleX(.74); --aq-step: 0.1; --aq-origin: left; }
