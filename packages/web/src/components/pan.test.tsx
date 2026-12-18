@@ -19,3 +19,10 @@ describe("Pan", () => {
     expect(slider.getAttribute("aria-valuetext")).toBe("right 1");
   });
 });
+
+it("preserves hundredths visually and speaks the physical side in RTL", () => {
+  render(<div dir="rtl"><Pan label="Choir" min={-1} max={1} value={-0.1} step={0.01}
+    onLive={() => {}} onCommit={() => {}} /></div>);
+  expect(screen.getByText("−0.10")).toBeTruthy();
+  expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("left 0.1");
+});

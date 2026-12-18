@@ -1,7 +1,8 @@
 import { SliderTrack } from "./slider-track";
 import { formatValue, useValueControl, valueToRatio } from "../lib/value-control";
 import { useDisplayValues } from "../lib/value-motion";
-import { useId } from "react";
+import { RollingNumber, stepReading } from "../lib/rolling-number";
+import { useId, useRef } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -42,6 +43,8 @@ export function Pan({
   className,
 }: PanProps) {
   const labelId = useId();
+  const handlePress = useRef(false);
+  const firstOnHandle = useRef(false);
   const control = useValueControl({
     value,
     onLive,
@@ -60,6 +63,8 @@ export function Pan({
     [control.ratio], control.dragging, [min, max].join("/"),
   );
 
+  const magnitude = stepReading(Math.abs(value), min, max, step);
+  const reading = (Number(magnitude) === 0 ? "" : value < 0 ? "−" : "+") + magnitude;
   const startPct = position * 100;
   const origin = valueToRatio(0, min, max, "linear") * 100;
   return (
@@ -70,7 +75,16 @@ export function Pan({
       <div
         {...motion}
         {...control.props}
-        onDoubleClick={value === defaultValue ? undefined : control.props.onDoubleClick}
+        onPointerDownCapture={event => {
+          handlePress.current = event.target instanceof Element && !!event.target.closest("[data-cap]");
+        }}
+        onClick={event => {
+          if (event.detail === 1) firstOnHandle.current = handlePress.current;
+        }}
+        onDoubleClick={() => {
+          // A rail seek moves the handle under the second click.
+          if (firstOnHandle.current && value !== defaultValue) control.props.onDoubleClick();
+        }}
         data-disabled={disabled || undefined}
         data-dragging={control.dragging || undefined}
         aria-labelledby={labelId}
@@ -84,10 +98,13 @@ export function Pan({
         <SliderTrack startPct={startPct} origin={origin}
           activeLeft={Math.min(startPct, origin)} activeRight={Math.max(startPct, origin)} />
       </div>
-      <div aria-hidden="true" dir="ltr" className={cn("flex justify-between text-label-small", disabled ? "text-on-surface/38" : "text-on-surface-variant")}>
-        <span>L</span>
-        <span className={cn("tabular-nums capitalize", !disabled && "text-primary")}>{panText(value)}</span>
-        <span>R</span>
+      <div aria-hidden="true" dir="ltr" className={cn("flex items-baseline justify-between gap-1 text-label-small", disabled ? "text-on-surface/38" : "text-on-surface-variant")}>
+        <span className="flex-1">L</span>
+        <span className={cn("aq-reading-slot tabular-nums", !disabled && "text-primary")}
+          data-measure={step ? "+" + stepReading(Math.max(Math.abs(min), Math.abs(max)), min, max, step) : ""}>
+          <RollingNumber key={control.dragging ? "live" : "saved"} animate={!control.dragging}>{reading}</RollingNumber>
+        </span>
+        <span className="flex-1 text-end">R</span>
       </div>
     </div>
   );

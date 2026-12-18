@@ -1,12 +1,12 @@
 # Value controls
 
-Sliders, and the later faders and knobs, share `useValueControl` from `@authentiq-tech/web` and `@authentiq-tech/web/audio`.
+Slider, Fader, Knob, Pan and ValueScrubField share `useValueControl` from `@authentiq-tech/web` and `@authentiq-tech/web/audio`.
 
 Pass `value`, `onLive`, and `onCommit`. `onLive` runs while the pointer is down. `onCommit` runs on release and on a keyboard change. `defaultValue` returns on a double-click or Alt+click. Shift-drag scales the travel by 0.1.
 
 Tapers are `linear`, `log` for hertz, and `fader` for dB. The fader taper puts 0 dB at 75 percent of the travel and uses −60 dB as the floor.
 
-The slider role includes `aria-valuetext` with the unit.
+Compare the raw value delivered to the host with the visible and spoken readings. For example, the next step below 0 dB on a −60 to 0 dB range with 0.1 dB steps must send exactly −0.1. A key that leaves the slider at the same limit does not create another edit. Pan speaks the physical side and magnitude. Other sliders include the unit in `aria-valuetext`.
 
 ## Presets and resets
 

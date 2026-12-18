@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
-import { ratioToValue, useValueControl, valueToRatio } from "./value-control";
+import { ratioToValue, snapValue, useValueControl, valueToRatio } from "./value-control";
 
 describe("tapers", () => {
   it("puts 0 dB at 75 percent of a fader and the floor at the bottom", () => {
@@ -46,4 +46,13 @@ describe("useValueControl", () => {
     fireEvent.doubleClick(slider);
     expect(slider.getAttribute("aria-valuenow")).toBe("0");
   });
+});
+
+
+it("snaps around zero at the precision of the step and range origin", () => {
+  expect(snapValue(-0.1, -60, 0, 0.1)).toBe(-0.1);
+  expect(snapValue(0.01, -1, 1, 0.01)).toBe(0.01);
+  expect(snapValue(0.15, 0.05, 1.05, 0.1)).toBe(0.15);
+  expect(snapValue(1e-7, -1, 1, 1e-7)).toBe(1e-7);
+  expect(snapValue(0, -0.9, 0.9, 0.1)).toBe(0);
 });

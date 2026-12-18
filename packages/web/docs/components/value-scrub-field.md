@@ -32,7 +32,7 @@ related: Knob, ParameterRow, NumberField
 
 ## Variants and states
 
-Press anywhere on the field and drag horizontally from the current value. A stationary click leaves it alone. One field width spans the linear, log or fader taper. Release commits once. Fractional steps reserve matching decimal places.
+Press anywhere on the field and drag horizontally from the current value. A stationary click leaves it alone. One field width spans the linear, log or fader taper. Release commits once. The step and limits determine the reserved precision. A range starting at 0.05 with a 0.1 step displays 0.05, 0.15 and 0.25. Drag beyond either limit and reverse. The first full step back changes the value immediately.
 
 Hover, keyboard focus, press and drag change the state layer with fast-effects. Keyboard focus also adds an outline. Discrete increases roll up and decreases roll down with slow-effects. See [rolling digits](../foundations/value-controls.md#rolling-digits). Dragging updates directly.
 

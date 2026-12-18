@@ -1,9 +1,19 @@
 import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
 
-// Size a host for the widest formatted value, including a possible minus sign.
-export function readingWidth(min: number, max: number, step?: number, unit?: string) {
-  const precision = !step ? 3 : [0, 1, 2, 3].find(digits =>
+function stepPrecision(min: number, max: number, step?: number) {
+  return !step ? 3 : [0, 1, 2, 3].find(digits =>
     [step, min, max].every(n => Number(n.toFixed(digits)) === n)) ?? 3;
+}
+
+export function stepReading(value: number, min: number, max: number, step?: number) {
+  const fixed = value.toFixed(stepPrecision(min, max, step));
+  if (step && step > 0 && Number(fixed) === value) return fixed;
+  return String(Math.round(value * 1000) / 1000);
+}
+
+// Reserve the same precision we actually render, including a possible minus sign.
+export function readingWidth(min: number, max: number, step?: number, unit?: string) {
+  const precision = stepPrecision(min, max, step);
   return (min < 0 ? "-" : "") + Math.ceil(Math.max(Math.abs(min), Math.abs(max))).toFixed(precision)
     + (unit ? " " + unit : "");
 }

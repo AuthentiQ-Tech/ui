@@ -27,11 +27,20 @@ export interface ValueControlOptions {
   orientation?: "horizontal" | "vertical";
 }
 
+function decimalPlaces(value: number) {
+  const [mantissa = "", exponent = "0"] = String(value).split("e");
+  const places = mantissa.split(".")[1]?.length ?? 0;
+  return Math.max(0, places - Number(exponent));
+}
+
 export function snapValue(value: number, min: number, max: number, step: number | undefined): number {
   const clamped = Math.min(max, Math.max(min, value));
   if (step === undefined || step <= 0) return clamped;
   const steps = Math.round((clamped - min) / step);
-  return Math.min(max, Math.max(min, Number((min + steps * step).toPrecision(14))));
+  // Rounding significant figures leaves cancellation noise near zero, e.g. −60 + 599 × 0.1.
+  const places = Math.min(100, Math.max(decimalPlaces(min), decimalPlaces(step)));
+  const snapped = Number((min + steps * step).toFixed(places));
+  return Math.min(max, Math.max(min, snapped === 0 ? 0 : snapped));
 }
 
 function faderFloor(min: number): number {
@@ -141,7 +150,9 @@ export function useValueControl(options: ValueControlOptions) {
     const ratio = drag.ratio + delta * (event.shiftKey ? 0.1 : 1);
     // Releasing Shift must not rescale distance already previewed.
     if (current.gesture) {
-      drag.ratio = ratio;
+      // A relative control must respond on the first movement back from a limit.
+      // An absolute seek still tracks the actual pointer outside its rail.
+      drag.ratio = drag.relative ? Math.max(0, Math.min(1, ratio)) : ratio;
       drag.position = position;
     }
     const next = snapValue(ratioToValue(ratio, current.min, current.max, current.taper), current.min, current.max, current.step);
@@ -233,6 +244,7 @@ export function useValueControl(options: ValueControlOptions) {
         else return;
         event.preventDefault();
         const snapped = snapValue(next, current.min, current.max, current.step);
+        if (snapped === current.value) return;
         current.onLive(snapped);
         current.onCommit(snapped);
       },

@@ -19,3 +19,12 @@ describe("ValueScrubField", () => {
     expect(slider.textContent).toBe("-5 dB");
   });
 });
+
+it("matches decimal places to the range origin as well as the step", () => {
+  render(<ValueScrubField label="Gain" min={0.05} max={1.05} step={0.1} unit="dB"
+    value={0.15} onLive={() => {}} onCommit={() => {}} />);
+  const slider = screen.getByRole("slider");
+  expect(slider.textContent).toBe("0.15 dB");
+  expect(slider.getAttribute("aria-valuetext")).toBe("0.15 dB");
+  expect(slider.querySelector("[data-measure]")?.getAttribute("data-measure")).toBe("2.00 dB");
+});

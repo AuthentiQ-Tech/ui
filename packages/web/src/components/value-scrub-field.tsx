@@ -1,7 +1,7 @@
 import { DragHandleIcon } from "@authentiq-tech/icons";
-import { readingWidth, RollingNumber } from "../lib/rolling-number";
+import { readingWidth, RollingNumber, stepReading } from "../lib/rolling-number";
 import { cn } from "../lib/cn";
-import { formatValue, useValueControl, type Taper } from "../lib/value-control";
+import { useValueControl, type Taper } from "../lib/value-control";
 
 /**
  * A number you drag. Horizontal drag changes it. The field shows the value.
@@ -53,11 +53,7 @@ export function ValueScrubField({
     ...(onCancel ? { onCancel } : {}),
     orientation: "horizontal",
   });
-  // Keep decimal places aligned when a fractional step lands on a whole number.
-  const precision = step && step > 0 ? [0, 1, 2, 3].find(n => Number(step.toFixed(n)) === step) : undefined;
-  const reading = precision && Number(value.toFixed(precision)) === value
-    ? value.toFixed(precision) + (unit ? " " + unit : "")
-    : formatValue(value, unit);
+  const reading = stepReading(value, min, max, step) + (unit ? " " + unit : "");
   return (
     <div
       data-disabled={disabled || undefined}

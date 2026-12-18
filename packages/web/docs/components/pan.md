@@ -32,15 +32,15 @@ related: Fader, Slider
 
 ## Variants and states
 
-The Slider rail fills from zero toward the handle. Keep L and R in physical order in both writing directions. The middle reading gives the exact side even when the fill is shorter than the handle gap.
+The Slider rail fills from zero toward the handle. Keep L and R in physical order in both writing directions. The signed reading keeps the step precision. Negative means left and positive means right. Focus leaves an 8 px gap from the handle center to each rail even when the active span disappears inside that gap.
 
-Hover adds a halo. Press or keyboard focus narrows the handle with fast-spatial and focus adds a ring. Grab the handle for relative motion or press the rail to seek. Shift starts fine movement from the current position. Release commits once. [Preset motion](../foundations/value-controls.md#presets-and-resets) uses slow-effects for the handle and both gaps. The reading updates immediately.
+Hover adds a halo. Press or keyboard focus narrows the handle with fast-spatial and focus adds a ring. Grab the handle for relative motion or press the rail to seek. Shift starts fine movement from the current position. Release commits once. [Preset motion](../foundations/value-controls.md#presets-and-resets) uses slow-effects for the handle and both gaps. The accessible value updates immediately. [Rolling digits](../foundations/value-controls.md#rolling-digits) follow discrete changes. Drag and cancellation bypass the roll.
 
 Release Shift to resume normal speed from the last preview. Escape, lost capture, blur or disabling during a drag restores the initial value through `onLive`, then calls `onCancel` without committing. Disabled controls dim and skip focus. Reduced motion shows the final state immediately. Selection and errors belong to the host.
 
 ## Accessibility
 
-Role is `slider`. `aria-valuetext` is `center`, `left N`, or `right N`. Arrows step, Page keys move ten steps and Home or End selects a limit. Double-click the handle or Alt-click anywhere to restore `defaultValue` (center by default). A click elsewhere on the rail seeks immediately.
+Role is `slider`. `aria-valuetext` is `center`, `left N`, or `right N`. Arrows step, Page keys move ten steps and Home or End selects a limit. Double-click the handle or Alt-click anywhere to restore `defaultValue` (center by default). A click elsewhere on the rail seeks immediately. A double press that starts on the rail stays a seek, even if the handle moves under the second press.
 
 ## Do / Don't
 
