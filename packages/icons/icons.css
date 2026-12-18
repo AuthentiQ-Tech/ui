@@ -1340,3 +1340,7 @@
 [data-artwork="failover"] > [data-part="primary-light"] { --aq-ink: .62; }
 [data-artwork="failover"] > [data-part="standby-light"] { --aq-pose: scale(1.36); --aq-step: 0.19; }
 [data-artwork="failover"] > [data-part="switch"] { --aq-pose: none; --aq-step: 0.07; --aq-trace: .53; stroke-dasharray: 1; }
+
+/* Gather the adults around the rising child. */
+[data-artwork="family"] > [data-part="adults"] { --aq-pose: scaleX(.94); --aq-origin: bottom; }
+[data-artwork="family"] > [data-part="child"] { --aq-pose: translateY(-.82px); --aq-step: 0.13; --aq-rebound: scale(1.04); }
