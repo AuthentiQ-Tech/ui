@@ -28,7 +28,7 @@ export interface DialogProps {
 
 export function Dialog({ open, onOpenChange, title, children, actions, solid, className }: DialogProps) {
   const titleId = useId();
-  const modal = useModal(open, onOpenChange, { fade: true });
+  const modal = useModal(open, onOpenChange, "opacity");
   return (
     <dialog
       ref={modal.ref}

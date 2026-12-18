@@ -1234,8 +1234,8 @@
   }
 }
 
-/* Keep the paper blur steady. The scrim and panel fade together, while
-   only the panel moves. Native close retains the top layer where supported. */
+/* Keep the paper blur steady. Dialogs fade with the scrim. Sheets slide
+   their full extent and retain their surface tint. Native close retains the top layer where supported. */
 @layer components {
   html:has(.aq-dialog:modal) { overflow: hidden; }
   .aq-command-list { max-height: var(--aq-command-max); }
@@ -1251,15 +1251,16 @@
     /* A spatial spring overshoots the viewport seam. Settle with the fade. */
     --aq-modal-travel: var(--aq-modal-fade);
     --aq-edge-scale: 1;
+    --aq-modal-offset: 0 100%;
     max-inline-size: 100%;
     max-block-size: 100dvh;
   }
   .aq-dialog[data-edge="end"] {
     max-inline-size: min(var(--aq-side-sheet-width), 100%);
-    --aq-modal-offset: var(--aq-dialog-travel) 0;
+    --aq-modal-offset: 100% 0;
   }
   .aq-dialog[data-edge="end"]:dir(rtl) {
-    --aq-modal-offset: calc(-1 * var(--aq-dialog-travel)) 0;
+    --aq-modal-offset: -100% 0;
   }
   .aq-dialog::backdrop {
     background-color: color-mix(in srgb, var(--md-sys-color-scrim) var(--aq-scrim-opacity), transparent);
@@ -1298,9 +1299,30 @@
     opacity: 1;
     pointer-events: auto;
   }
+  .aq-dialog[data-edge] { opacity: 1; }
   .aq-dialog[open]:not([data-closing]) { translate: 0; scale: 1; }
+  .aq-dialog[data-edge][data-dragging][open], .aq-dialog[data-edge][data-dragging][open]::backdrop {
+    transition: none;
+  }
+  .aq-dialog[data-edge][data-dragging][open]::backdrop { opacity: calc(1 - var(--aq-sheet-progress)); }
+  .aq-dialog[data-edge="bottom"][data-dragging][open] { translate: 0 calc(100% * var(--aq-sheet-progress)); }
+  .aq-dialog[data-edge="end"][data-dragging][open] { translate: calc(100% * var(--aq-sheet-progress)) 0; }
+  .aq-dialog[data-edge="end"][data-dragging][open]:dir(rtl) { translate: calc(-100% * var(--aq-sheet-progress)) 0; }
+
+  .aq-sheet-handle { cursor: grab; }
+  .aq-sheet-handle:active { cursor: grabbing; }
+  .aq-sheet-handle > span:last-child {
+    opacity: 0.4;
+    transition: opacity var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
+  }
+  .aq-sheet-handle:is(:hover, :focus-visible, :active) > span:last-child { opacity: 1; }
+  .aq-sheet-handle:focus-visible { outline: none; }
+  .aq-sheet-handle:focus-visible > span:last-child {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
   @starting-style {
-    .aq-dialog[open]:not([data-closing]), .aq-dialog[open]:not([data-closing])::backdrop { opacity: 0; }
+    .aq-dialog[open]:not([data-closing], [data-edge]), .aq-dialog[open]:not([data-closing])::backdrop { opacity: 0; }
     .aq-dialog[open]:not([data-closing]) {
       translate: var(--aq-modal-offset, 0 var(--aq-dialog-travel));
       scale: var(--aq-edge-scale, var(--aq-dialog-scale));

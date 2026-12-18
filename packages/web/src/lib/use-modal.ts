@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type SyntheticEvent, type PointerEvent } from "react";
 
 /** Keeps a native dialog in sync with `open`. jsdom has no showModal, so the attribute is the fallback. */
-export function useModal(open: boolean, onOpenChange: (open: boolean) => void, { fade = false } = {}) {
+export function useModal(open: boolean, onOpenChange: (open: boolean) => void, exitProperty: "opacity" | "translate") {
   const ref = useRef<HTMLDialogElement>(null);
 
   const outside = useRef(false);
@@ -9,7 +9,7 @@ export function useModal(open: boolean, onOpenChange: (open: boolean) => void, {
   useLayoutEffect(() => {
     const node = ref.current;
     if (!node) return;
-    if (open && node.open && fade && !node.contains(document.activeElement)) {
+    if (open && node.open && !node.contains(document.activeElement)) {
       // A controlled reopen interrupted the inert phase before native close.
       node.querySelector("button")?.focus();
     } else if (open && !node.open) {
@@ -20,9 +20,9 @@ export function useModal(open: boolean, onOpenChange: (open: boolean) => void, {
       }
     } else if (!open && node.open) {
       // Without discrete overlay transitions, close() tears down both layers
-      // immediately. Keep the inert dialog until the actual fade settles.
-      const exit = fade && !globalThis.CSS?.supports?.("(overlay: auto) and (transition-behavior: allow-discrete)")
-        ? node.getAnimations?.().find(a => (a as CSSTransition).transitionProperty === "opacity")
+      // immediately. Keep the inert dialog until the actual transition settles.
+      const exit = !globalThis.CSS?.supports?.("(overlay: auto) and (transition-behavior: allow-discrete)")
+        ? node.getAnimations?.().find(a => (a as CSSTransition).transitionProperty === exitProperty)
         : undefined;
       if (exit) {
         let current = true;
@@ -33,7 +33,7 @@ export function useModal(open: boolean, onOpenChange: (open: boolean) => void, {
       if (node.close) node.close();
       else node.removeAttribute("open");
     }
-  }, [open, fade]);
+  }, [open, exitProperty]);
 
   return {
     ref,
@@ -49,7 +49,7 @@ export function useModal(open: boolean, onOpenChange: (open: boolean) => void, {
       outside.current = event.target === event.currentTarget;
     },
     onClick: (event: SyntheticEvent<HTMLDialogElement>) => {
-      if (open && (!fade || outside.current) && event.target === event.currentTarget) onOpenChange(false);
+      if (open && outside.current && event.target === event.currentTarget) onOpenChange(false);
       outside.current = false;
     },
   };
