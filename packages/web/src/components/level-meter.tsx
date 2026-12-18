@@ -21,6 +21,8 @@ export interface LevelMeterProps {
   levelRight?: LevelSource;
   /** Left peak marker. Falls back to `level` in peak mode. */
   peak?: LevelSource;
+  /** Right peak marker for stereo. Defaults to levelRight. */
+  peakRight?: LevelSource;
   orientation?: "horizontal" | "vertical";
   /** Fill with RMS, peak, or RMS with a separate peak line. */
   mode?: "rms" | "peak" | "both";
@@ -55,6 +57,7 @@ export function MeterCanvas({
   level,
   levelRight,
   peak,
+  peakRight,
   orientation = "vertical",
   mode = "both",
   hold = true,
@@ -67,7 +70,7 @@ export function MeterCanvas({
 }: LevelMeterProps & { reductionOnly?: boolean }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const history = useRef<{ value: number; until: number; clipped: boolean }[]>([]);
+  const history = useRef<{ source: LevelSource; value: number; until: number; clipped: boolean }[]>([]);
   const clear = () => {
     for (const lane of history.current) lane.clipped = false;
   };
@@ -78,10 +81,15 @@ export function MeterCanvas({
     if (levelRight !== undefined) levels.push(readSignal(levelRight));
     const peaks = [...levels];
     if (peak !== undefined) peaks[0] = readSignal(peak);
-    const gr = clamp(readSignal(reduction), 0, GR_MAX);
-    const db = Math.max(...(mode === "peak" ? peaks : levels).map((v) => clamp(v, METER_MIN, 0)));
+    if (levelRight !== undefined && peakRight !== undefined) peaks[1] = readSignal(peakRight);
+    const raw = readSignal(reduction);
+    const gr = clamp(raw, 0, GR_MAX);
+    const fills = mode === "peak" ? peaks : levels;
+    const missing = reductionOnly ? !Number.isFinite(raw) : !fills.some(Number.isFinite);
+    const db = Math.max(...fills.map((v) => clamp(v, METER_MIN, 0)));
     const value = Number((reductionOnly ? gr : db).toFixed(1));
-    return { levels, peaks, gr, value, text: reductionOnly ? value + " dB reduction" : value + " dBFS" };
+    const text = missing ? "No signal" : value + (reductionOnly ? " dB reduction" : " dBFS");
+    return { levels, peaks, gr, value, text };
   }
 
   useEffect(() => {
@@ -90,24 +98,40 @@ export function MeterCanvas({
     if (!canvas || !host) return;
     let frame = 0;
     let expiry = 0;
-    function sample() {
-      const { peaks } = reading();
-      const now = performance.now();
-      history.current = peaks.map((v, i) => {
-        const db = clamp(v, METER_MIN, 0);
-        const prior = history.current[i];
-        const clipped = db >= 0 || !!prior?.clipped;
-        if (hold && prior && prior.value > db) {
-          const until = prior.until === Infinity ? now + HOLD_MS : prior.until;
-          if (until > now) return { value: prior.value, until, clipped };
+    // Only peak events can latch a clip. Repainting a stationary zero after
+    // reset, changing presentation or updating another lane is not an event.
+    const sources = [peak ?? level];
+    if (levelRight !== undefined) sources.push(peakRight ?? levelRight);
+    history.current.length = sources.length;
+    function sample(source: LevelSource, index: number) {
+      const raw = readSignal(source);
+      const db = clamp(raw, METER_MIN, 0);
+      const prior = history.current[index];
+      const clipped = db >= 0 || !!prior?.clipped;
+      if (hold && Number.isFinite(raw) && prior && prior.value > db) {
+        const now = performance.now();
+        const until = prior.until === Infinity ? now + HOLD_MS : prior.until;
+        if (until > now) {
+          history.current[index] = { source, value: prior.value, until, clipped };
+          return;
         }
-        return { value: db, until: Infinity, clipped };
-      });
+      }
+      history.current[index] = { source, value: db, until: Infinity, clipped };
     }
+    sources.forEach((source, index) => {
+      const lane = history.current[index];
+      if (!lane || !Object.is(lane.source, source)) sample(source, index);
+      else if (!hold) {
+        lane.value = clamp(readSignal(source), METER_MIN, 0);
+        lane.until = Infinity;
+      }
+    });
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(draw);
     };
     const theme = createCanvasTheme(canvas, schedule);
+    const style = getComputedStyle(canvas);
+    const scaleFont = style.fontSize + " " + style.fontFamily;
     function draw() {
       frame = 0;
       if (!canvas || !host) return;
@@ -133,6 +157,8 @@ export function MeterCanvas({
       paintLevelMeter(context, width, height, {
         levels,
         peak: peaks[0] ?? METER_MIN,
+        peakRight: peaks[1] ?? METER_MIN,
+        scaleFont,
         lanes: lanes.map((l) => ({
           clip: l.clipped,
           held: hold && l.until > now ? l.value : METER_MIN,
@@ -155,13 +181,15 @@ export function MeterCanvas({
       host.setAttribute("aria-valuenow", String(value));
       host.setAttribute("aria-valuetext", text + (lanes.some((l) => l.clipped) ? ", clip latched" : ""));
     }
-    const update = () => {
-      sample();
-      schedule();
-    };
-    const stops = [level, levelRight, peak, reduction].map((source) =>
-      typeof source === "object" ? source.subscribe(update) : undefined,
-    );
+    const stops = [...new Set([level, levelRight, ...sources, reduction])].map((source) => {
+      if (typeof source !== "object") return;
+      return source.subscribe(() => {
+        sources.forEach((input, index) => {
+          if (source === input) sample(source, index);
+        });
+        schedule();
+      });
+    });
     const stopSize = observeCanvasSize(canvas, schedule);
     window.addEventListener("resize", schedule);
     const reset = () => {
@@ -169,7 +197,7 @@ export function MeterCanvas({
       schedule();
     };
     if (!reductionOnly) host.addEventListener("click", reset);
-    update();
+    schedule();
     return () => {
       stops.forEach((stop) => stop?.());
       window.removeEventListener("resize", schedule);
@@ -179,7 +207,7 @@ export function MeterCanvas({
       theme.destroy();
       stopSize();
     };
-  }, [level, levelRight, peak, reduction, orientation, mode, scale, hold, reductionOnly, resetKey]);
+  }, [level, levelRight, peak, peakRight, reduction, orientation, mode, scale, hold, reductionOnly, resetKey]);
 
   const initial = reading();
   return (
@@ -196,7 +224,7 @@ export function MeterCanvas({
         className,
       )}
     >
-      <canvas ref={canvasRef} aria-hidden="true" className="block h-full w-full" />
+      <canvas ref={canvasRef} aria-hidden="true" className="block h-full w-full text-label-small" />
     </div>
   );
 }
@@ -208,6 +236,8 @@ export function paintLevelMeter(
   frame: {
     levels: number[];
     peak: number;
+    peakRight?: number;
+    scaleFont?: string;
     lanes?: { clip: boolean; held: number }[];
     reductionOnly?: boolean;
     reduction: number;
@@ -223,9 +253,12 @@ export function paintLevelMeter(
   const vertical = frame.orientation === "vertical";
   const length = vertical ? height : width;
   const breadth = vertical ? width : height;
-  const gutter = frame.scale && breadth >= 28 ? (vertical ? 20 : 14) : 0;
   const count = frame.levels.length;
+  // Reserve room for a true minus and two digits, plus separation from the ink.
+  const minBreadth = vertical && count > 1 ? 36 : 28;
+  const gutter = frame.scale && breadth >= minBreadth && length >= 48 ? (vertical ? 24 : 14) : 0;
   const size = (breadth - gutter - (count - 1) * 2) / count;
+  if (size <= 0 || length <= 0) return;
   const colors = frame.colors;
   frame.levels.forEach((level, index) => {
     const origin = index * (size + 2);
@@ -237,7 +270,7 @@ export function paintLevelMeter(
       else context.fillRect(start, origin + offset, end - start, span);
     }
     const lane = frame.lanes?.[index];
-    const peak = index === 0 ? frame.peak : level;
+    const peak = index === 0 ? frame.peak : (frame.peakRight ?? level);
     const at = (db: number) => Math.round(length * ratio(clamp(db, METER_MIN, 0)));
     const top = at(frame.mode === "peak" ? peak : level);
     if (frame.clear !== false) {
@@ -262,26 +295,31 @@ export function paintLevelMeter(
       band(end - 2, end, colors.scale);
     };
     if (frame.mode !== "rms" && at(peak) > 0) mark(peak);
-    if (at(held) > at(peak)) mark(held);
+    if (frame.mode !== "rms" && at(held) > at(peak)) mark(held);
     if (lane?.clip || frame.clip) {
       // Leave the other half of the zero line visible until hold expires.
-      band(length - 4, length, colors.error, 0, lane ? size / 2 : size);
+      band(length - 4, length, colors.error, 0, lane ? Math.max(1, Math.floor(size / 2)) : size);
     }
     const gr = (length * clamp(frame.reduction, 0, GR_MAX)) / GR_MAX;
     if (frame.reductionOnly) band(length - gr, length, colors.tertiary);
-    else if (gr) band(length - gr, length, colors.tertiary, size - 3, 3);
+    else if (gr) {
+      // Keep the cap, zero marker and reduction distinct even in scaled stereo.
+      const edge = Math.min(3, Math.max(1, Math.floor(size / 3)));
+      band(length - gr, length, colors.tertiary, size - edge, edge);
+    }
     if (frame.clear !== false) context.restore();
   });
   if (gutter) {
     context.save();
     context.fillStyle = colors.scale;
-    context.font = "10px sans-serif";
+    if (frame.scaleFont) context.font = frame.scaleFont;
     context.textBaseline = "middle";
     context.textAlign = vertical ? "right" : "center";
-    for (const tick of length < 120 ? [-60, 0] : [-60, -48, -36, -24, -12, 0]) {
+    for (const tick of length < (vertical ? 120 : 150) ? [-60, 0] : [-60, -48, -36, -24, -12, 0]) {
       const pos = ratio(tick) * length;
-      if (vertical) context.fillText(String(tick), width, Math.max(6, Math.min(height - 6, height - pos)));
-      else context.fillText(String(tick), Math.max(9, Math.min(width - 9, pos)), height - 6);
+      const label = String(tick).replace("-", "−");
+      if (vertical) context.fillText(label, width, Math.max(6, Math.min(height - 6, height - pos)));
+      else context.fillText(label, Math.max(11, Math.min(width - 11, pos)), height - 6);
     }
     context.restore();
   }

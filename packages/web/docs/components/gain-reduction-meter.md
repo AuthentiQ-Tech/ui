@@ -32,7 +32,7 @@ related: LevelMeter
 
 ## Variants and states
 
-Vertical fills down from the top. Horizontal fills left from the right edge. Zero leaves an empty track. The meter follows every step and release without hold, latch, spring or easing, including reduced motion. Density changes only the surrounding layout.
+Vertical fills down from the top at 32 × 192. Horizontal fills left from the right edge at full width and 32 px high. The study also shows 20 px wide strips and 12 px high rows using className. Zero leaves an empty track. The meter follows every step and release without hold, latch, spring or easing, including reduced motion. Density changes only the surrounding layout.
 
 This passive readout has no focus, hover, press, selection, drag, disabled or error state. Put keyboard actions on the host.
 
@@ -42,7 +42,7 @@ The meter reports positive dB of reduction to a tenth, named by `label`. A signe
 
 ## Data and real-time
 
-`reduction` accepts a number or a `Signal`. The next frame paints the latest sample. Missing updates preserve the reading. Send zero to release. Negative and nonfinite values clear the bar.
+`reduction` accepts a number or a `Signal`. The next frame paints the latest sample. Missing updates preserve the reading. Send zero to release. Negative values clamp to zero. A nonfinite sample clears the bar and reports “No signal” instead of a measured 0 dB.
 
 ## Do / Don't
 
@@ -55,7 +55,7 @@ AuthentiQ extension. Opaque tertiary over surface-container-highest. Positive ma
 
 ## Design decisions
 
-Both meters share a painter. Standalone reduction uses the whole width of the lane. On LevelMeter it occupies a 3 px edge.
+Both meters share a painter. Standalone reduction uses the whole width of the lane. On LevelMeter it occupies an edge up to 3 px wide to leave room for the peak and clip.
 
 ## Replaces in herald-mix-lab
 
