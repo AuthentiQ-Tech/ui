@@ -1465,3 +1465,26 @@
     }
   }
 }
+
+@layer components {
+  /* Press feedback changes the grip, never the measured travel or pointer angle. */
+  .aq-dial-face { inset: 15.625%; }
+  .aq-dial-tick { top: 9%; height: 30%; }
+  .aq-knob .aq-dial-face { scale: var(--aq-face-scale, 1); }
+  .aq-fader .aq-fader-grip { scale: var(--aq-grip-scale, 1) 1; }
+  :is(.aq-knob,.aq-fader):not([data-disabled]):is(:active,[data-dragging]) {
+    --aq-face-scale: .93;
+    --aq-grip-scale: .75;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .aq-dial-face, .aq-fader-grip {
+      transition: scale var(--md-sys-motion-fast-spatial-duration) var(--md-sys-motion-fast-spatial-easing);
+    }
+  }
+  @media (forced-colors: active) {
+    .aq-knob svg { color: Highlight; }
+    .aq-knob svg path:first-child { color: GrayText; }
+    .aq-dial-face, .aq-fader [data-cap] { background-color: ButtonText; }
+    .aq-dial-tick, .aq-fader-grip { background-color: ButtonFace; }
+  }
+}

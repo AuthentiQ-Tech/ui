@@ -150,8 +150,11 @@ export function useValueControl(options: ValueControlOptions) {
 
   function reset() {
     const current = optionsRef.current;
-    current.onLive(current.defaultValue);
-    current.onCommit(current.defaultValue);
+    const value = current.gesture
+      ? snapValue(current.defaultValue, current.min, current.max, current.step)
+      : current.defaultValue;
+    current.onLive(value);
+    current.onCommit(value);
   }
 
   return {

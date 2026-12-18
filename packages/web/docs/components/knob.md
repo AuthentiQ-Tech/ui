@@ -32,9 +32,11 @@ related: Fader, ValueScrubField
 
 ## Variants and states
 
-Enabled, hover, focus-visible, dragged, and disabled. `taper` is linear, log, or fader. The readout under the dial includes the unit.
+Choose small (48 px), default (64 px) or touch (80 px). Press anywhere on the face to begin a relative drag. During capture the face scales to 93% with fast-spatial motion. The arc and tick follow the same value immediately. The tabular readout reserves room for the range and shows a plus sign for positive dB.
 
-The state layer fades with fast-effects on hover, keyboard focus, press and drag. Reduced motion removes the fade. Compact spacing keeps the ring clear of the label. Disabled controls leave the tab order. Selection and errors belong to the host.
+Try linear travel for mix, log for frequency (positive minimum), or fader for a send spanning −60 to +12 dB. Set a useful `defaultValue` for reset. The control clamps it to the range and snaps it to the step.
+
+The state layer fades with fast-effects on hover, keyboard focus, press and drag. Reduced motion removes the fade and scaling transition. Compact spacing keeps the ring clear of the label. Disabled controls leave the tab order. Selection and errors belong to the host.
 
 The parent echoes each `onLive` value immediately. Release sends the final preview then one `onCommit`. Escape, lost capture, blur and disabling during a drag restore the starting preview then call `onCancel` if supplied. Discard the open edit in that callback. A later release does nothing.
 
@@ -49,7 +51,7 @@ Role is `slider`. Drag vertically from anywhere on the dial. One diameter covers
 
 ## Spec values used
 
-Custom. Dial is 64, fully round, primary with level 1 shadow. Tick is on-primary, 16 by 4. The sweep is 270 degrees, from −135 to 135.
+Custom. At default size the round primary face is 44 px across with level 1 shadow. The on-primary tick is 4 px wide and 30% of face height. The 4 px arc has rounded ends and a secondary-container track. The sweep is 270 degrees, from −135 to 135.
 
 ## Design decisions
 

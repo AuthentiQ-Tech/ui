@@ -1,3 +1,4 @@
+import { cva } from "class-variance-authority";
 import { useId } from "react";
 import { cn } from "../lib/cn";
 import { formatValue, useValueControl, type Taper } from "../lib/value-control";
@@ -18,9 +19,21 @@ export interface KnobProps {
   defaultValue?: number;
   unit?: string;
   taper?: Taper;
+  /** Diameter of the target, 48, 64 or 80 px. */
+  size?: "small" | "default" | "touch";
   disabled?: boolean;
   className?: string;
 }
+
+const dial = cva("aq-knob state-layer focus-ring relative cursor-ns-resize touch-none select-none rounded-full", {
+  variants: {
+    size: { small: "size-12", default: "size-16", touch: "size-20" },
+    disabled: { true: "pointer-events-none text-on-surface/38", false: "text-primary" },
+  },
+});
+
+// A 270° sweep from lower left to lower right. Both marks use the same ratio.
+const sweep = "M 11.494 52.506 A 29 29 0 1 1 52.506 52.506";
 
 export function Knob({
   label,
@@ -34,6 +47,7 @@ export function Knob({
   defaultValue = 0,
   unit,
   taper = "linear",
+  size = "default",
   disabled = false,
   className,
 }: KnobProps) {
@@ -53,6 +67,7 @@ export function Knob({
     ...(onCancel ? { onCancel } : {}),
     orientation: "vertical",
   });
+  const integers = Number.isInteger(step) && Number.isInteger(min) && Number.isInteger(max);
   const angle = -135 + control.ratio * 270;
 
   return (
@@ -62,13 +77,24 @@ export function Knob({
         data-dragging={control.dragging || undefined}
         data-disabled={disabled || undefined}
         aria-labelledby={labelId}
-        className={cn(
-          "state-layer focus-ring relative cursor-ns-resize text-on-primary size-16 touch-none select-none rounded-full shadow-level1",
-          disabled ? "pointer-events-none bg-surface-container-highest" : "bg-primary",
-        )}
+        className={dial({ size, disabled })}
       >
-        <span aria-hidden="true" className="absolute inset-1" style={{ transform: `rotate(${angle}deg)` }}>
-          <span className={cn("absolute left-1/2 top-0 h-4 w-1 -translate-x-1/2 rounded-full", disabled ? "bg-on-surface/38" : "bg-on-primary")} />
+        {/* eslint-disable-next-line @authentiq-tech/no-inline-svg -- Live value plot with a fractional stroke, like Progress. */}
+        <svg aria-hidden="true" viewBox="0 0 64 64" className="absolute inset-0 size-full"
+          fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
+          <path d={sweep} className={disabled ? "text-on-surface/12" : "text-secondary-container"} />
+          {control.ratio > 0 && (
+            <path data-sweep="" d={sweep} pathLength="1" strokeDasharray={`${control.ratio} 1`} />
+          )}
+        </svg>
+        <span aria-hidden="true" className={cn(
+          "aq-dial-face absolute rounded-full",
+          disabled ? "bg-surface-container-highest" : "bg-primary shadow-level1",
+        )}>
+          <span data-needle="" className="absolute inset-0" style={{ transform: `rotate(${angle}deg)` }}>
+            <span className={cn("aq-dial-tick absolute left-1/2 w-1 -translate-x-1/2 rounded-full",
+              disabled ? "bg-on-surface/38" : "bg-on-primary")} />
+          </span>
         </span>
       </div>
       <span id={labelId} className="max-w-full wrap-anywhere text-label-medium text-on-surface">
@@ -76,9 +102,11 @@ export function Knob({
       </span>
       <bdi dir="ltr" className="grid max-w-full wrap-anywhere text-title-small tabular-nums text-primary">
         <span aria-hidden="true" className="invisible col-start-1 row-start-1">
-          {-Math.ceil(Math.max(Math.abs(min), Math.abs(max)))}.000 {unit}
+          {unit === "dB" ? "+" : min < 0 ? "−" : ""}{Math.ceil(Math.max(Math.abs(min), Math.abs(max)))}{integers ? "" : ".000"} {unit}
         </span>
-        <span className="col-start-1 row-start-1">{formatValue(value, unit)}</span>
+        <span className="col-start-1 row-start-1">
+          {unit === "dB" && value > 0 && Math.round(value * 1000) > 0 ? "+" : ""}{formatValue(value, unit)}
+        </span>
       </bdi>
     </div>
   );

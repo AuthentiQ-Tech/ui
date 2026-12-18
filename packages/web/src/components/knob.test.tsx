@@ -36,3 +36,15 @@ it("restores makeup before closing a cancelled preview and ignores the late rele
   fireEvent.pointerUp(dial, { pointerId: 1, clientY: 28 });
   expect(events).toEqual(["live 5", "live 3.2", "cancel 3.2"]);
 });
+
+it("keeps reset inside a positive log range and snaps to the step", () => {
+  const saved: number[] = [];
+  const props = { label: "Frequency", value: 1000, taper: "log" as const, min: 20, max: 20000,
+    step: 5, onLive: () => {}, onCommit: (value: number) => saved.push(value) };
+  const { rerender } = render(<Knob {...props} />);
+  const dial = screen.getByRole("slider");
+  fireEvent.doubleClick(dial);
+  rerender(<Knob {...props} defaultValue={441} />);
+  fireEvent.doubleClick(dial);
+  expect(saved).toEqual([20, 440]);
+});

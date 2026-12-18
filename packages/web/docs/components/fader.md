@@ -32,9 +32,11 @@ related: Knob, LevelMeter
 
 ## Variants and states
 
-Enabled, hover, focus-visible, dragged, and disabled. The cap follows the fader taper. The ghost mark stays at the value you pass, usually 0 dB. `size="touch"` makes the travel 56 wide and 256 tall.
+Choose default (44 × 192 px) or touch (56 × 256 px). Press the rail to set an absolute level. Drag the cap from either edge without jumping to its center. During capture the grip shortens to 75% with fast-spatial motion. The cap itself tracks the value immediately. Pass `ghost={0}` for two fixed dots at unity or omit it for an unmarked rail.
 
-The state layer fades with fast-effects on hover, keyboard focus, press and drag. Reduced motion removes the fade. Compact spacing keeps the ring clear of the label. Disabled controls leave the tab order. Selection and errors belong to the host.
+Try linear travel for mix, log for frequency (positive minimum), or fader for a send spanning −60 to +12 dB. Set a useful `defaultValue` for reset. The control clamps it to the range and snaps it to the step.
+
+The state layer fades with fast-effects on hover, keyboard focus, press and drag. Reduced motion removes the fade and scaling transition. Compact spacing keeps the ring clear of the label. Disabled controls leave the tab order. Selection and errors belong to the host.
 
 The parent echoes each `onLive` value immediately. Release sends the final preview then one `onCommit`. Escape, lost capture, blur and disabling during a drag restore the starting preview then call `onCancel` if supplied. Discard the open edit in that callback. A later release does nothing.
 
@@ -49,7 +51,7 @@ Role is `slider`. The visible label names it. `aria-valuetext` includes dB. Arro
 
 ## Spec values used
 
-Custom. The default target is 44 × 192. Travel is inset 12 at each end. The 16 wide rail uses secondary-container above and primary below with a 4 gap at the cap. Cap is primary, 32 by 24, small corners, level 1. Ghost marks are on-surface-variant, 4 tall. Disabled cap is on-surface at 0.38.
+Custom. The default target is 44 × 192. Travel is inset 12 at each end. The 16 wide rail uses secondary-container above and primary below with a 4 gap at the cap. Cap is primary, 32 by 24, small corners, level 1. Ghost marks are 4 px on-surface-variant dots. Disabled cap is on-surface at 0.38.
 
 ## Design decisions
 

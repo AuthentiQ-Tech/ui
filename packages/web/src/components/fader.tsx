@@ -72,7 +72,7 @@ export function Fader({
         data-disabled={disabled || undefined}
         aria-labelledby={labelId}
         className={cn(
-          "state-layer focus-ring relative cursor-ns-resize text-primary touch-none select-none rounded-medium",
+          "aq-fader state-layer focus-ring relative cursor-ns-resize text-primary touch-none select-none rounded-medium",
           size === "touch" ? "h-64 w-14" : "h-48 w-11",
           disabled && "pointer-events-none",
         )}
@@ -87,17 +87,17 @@ export function Fader({
             </span>
           </span>
           {ghostRatio !== undefined && (
-            <span className="absolute left-1/2 h-1 flex w-10 -translate-x-1/2 translate-y-1/2 justify-between"
-              style={{ bottom: `${ghostRatio * 100}%` }}>
-              <span className="w-2 rounded-full bg-on-surface-variant" />
-              <span className="w-2 rounded-full bg-on-surface-variant" />
+            <span className="absolute left-1/2 h-1 flex w-11 -translate-x-1/2 translate-y-1/2 justify-between"
+              data-ghost="" style={{ bottom: `${ghostRatio * 100}%` }}>
+              <span className="w-1 rounded-full bg-on-surface-variant" />
+              <span className="w-1 rounded-full bg-on-surface-variant" />
             </span>
           )}
           <span data-cap="" className={cn(
             "absolute left-1/2 grid h-6 w-8 -translate-x-1/2 translate-y-1/2 place-items-center rounded-small shadow-level1",
             disabled ? "bg-on-surface/38" : "bg-primary",
           )} style={{ bottom: `${control.ratio * 100}%` }}>
-            <span className="h-1 w-5 rounded-full bg-on-primary" />
+            <span className="aq-fader-grip h-1 w-5 rounded-full bg-on-primary" />
           </span>
         </span>
       </div>
