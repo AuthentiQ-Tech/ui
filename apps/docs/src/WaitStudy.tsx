@@ -102,7 +102,7 @@ export function WaitStudy({loading,...props}:StudyProps & {loading:boolean}) {
     <header className="grid gap-2">
       <p className="text-label-large text-primary">Communication</p>
       <h1 className="wrap-anywhere text-headline-large sm:text-display-large">{name}</h1>
-      <p className={note}>{loading?"Name the wait and clear it when the result arrives.":"The percentage updates immediately. The fill catches up as the wave travels through it."}</p>
+      <p className={note}>{loading?"Name the wait and clear it when the result arrives.":"The crests travel between two steady, rounded ends. Change the percentage to move the fill."}</p>
     </header>
     <div className="grid min-w-0 gap-9" data-still={still||undefined} data-density={compact?"compact":"default"}>
       <section aria-label="Playground" className="grid min-w-0 gap-7 lg:grid-cols-2">

@@ -38,7 +38,7 @@ Use the [stylesheet order](foundations/theming.md) from the consuming app and ch
 
 Before coding, describe one transition in a sentence. Name the trigger, the moving part, what stays fixed and the interruption outcome. Then verify it at a specific frame.
 
-- **Component.** Separate the user request, the reply and the painted response. Try cancellation before the reply. Check the first real value after a placeholder, then reverse a later change. Verify both ends of the track in RTL, including its stop and gap.
+- **Component.** Separate the user request, the reply and the painted response. Try cancellation before the reply. Check the first real value after a placeholder, then reverse a later change. For moving paths, compare both endpoint coordinates across the loop. A fixed clipping box can hide a wandering tip or cut a round cap flat. Verify both ends of the track in RTL, including its stop and gap.
 - **Icon.** Pause a loop at a quarter turn. Switch the container or theme. Confirm the intended path moves, the slot stays put and the loop keeps its phase. Check both sides of the loop seam.
 - **Illustration.** Pause the identifying detail halfway through entry, including its delay. Turn reduced motion on mid-entry. Check that the final cue appears immediately, the action retains focus and the layout stays fixed in the smallest host.
 

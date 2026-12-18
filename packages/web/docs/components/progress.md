@@ -51,7 +51,7 @@ Role is `progressbar`. The label names it. Determinate sets `aria-valuenow`. Ind
 
 ## Design decisions
 
-The straight large bar thickens to 10 px. Both wave sizes keep a 4 px stroke within 10 px. Repeat the line in user space. Fit seven periods around the ring to close the seam. The large ring scales as a unit. The gap reveals the parent. Mirror the line once in RTL. The stop stays at the far end, on the left in RTL, while the number keeps its percent sign. Circular travel stays clockwise. Reserve blur for a floating parent. These are AuthentiQ rendering choices.
+The straight large bar thickens to 10 px. Both wave sizes keep a 4 px stroke within 10 px. Pin each tip to the smooth track centerline. Taper the wave amplitude to zero over the outer 40% of a wavelength at each end. Round caps extend 2 px beyond the line path, so inset each endpoint by 2 px. On a ring, match the start and end angles of the smooth arc. Fit seven periods around the full circle. During an unknown wait the entire segment travels with its round caps. Only visible waves redraw, using the CSS phase and the current measured span. The large ring scales as a unit. The gap reveals the parent. Mirror the line once in RTL. The stop stays at the far end, on the left in RTL, while the number keeps its percent sign. Circular travel stays clockwise. Reserve blur for a floating parent. These are AuthentiQ rendering choices.
 
 ## Replaces in herald-mix-lab
 
