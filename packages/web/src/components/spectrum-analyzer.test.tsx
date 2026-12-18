@@ -8,3 +8,22 @@ describe("SpectrumAnalyzer", () => {
     expect(screen.getByRole("img", { name: "Vocal spectrum" })).toBeTruthy();
   });
 });
+
+it("releases an old signal on source change and on unmount", () => {
+  const listeners = new Set<() => void>();
+  const bins = {
+    getSnapshot: () => [-6],
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+  };
+  const view = render(<SpectrumAnalyzer label="Input" bins={bins} />);
+  expect(listeners.size).toBe(1);
+  view.rerender(<SpectrumAnalyzer label="Input" bins={[]} />);
+  expect(listeners.size).toBe(0);
+  view.rerender(<SpectrumAnalyzer label="Input" bins={bins} />);
+  expect(listeners.size).toBe(1);
+  view.unmount();
+  expect(listeners.size).toBe(0);
+});

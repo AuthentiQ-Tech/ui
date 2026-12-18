@@ -40,7 +40,7 @@ The host is an image with `label` as its name. The canvas is hidden from assisti
 
 ## Data and real-time
 
-`bins` may be an array or a `Signal` of an array. The paint loop reads the snapshot once per frame and does not call setState.
+`bins` may be an array or a `Signal` of an array. Publish a new snapshot for each change. Multiple publications within a frame share one paint of the latest snapshot. Theme and size changes repaint even while the stream rests. Idle plots schedule no recurring frames.
 
 ## Do / Don't
 
@@ -49,11 +49,11 @@ The host is an image with `label` as its name. The canvas is hidden from assisti
 
 ## Spec values used
 
-Custom. The plot is 192 tall, rounded medium, on surface-container. Bars use the primary role, with a 2 px gap and 12 px inset. Group adjacent bins when bars would be narrower than 3 px. Paint the highest finite magnitude in each group, including the final bin.
+Custom. The plot is 192 tall, rounded medium, on surface-container. Bars use the primary role, with a 2 px gap and 12 px inset. Round both ends by at most the extra-small corner token, half the width or half the height, whichever is smallest. Keep the exact peak and floor. Group adjacent bins when bars would be narrower than 3 px. Paint the highest finite magnitude in each group, including the final bin.
 
 ## Design decisions
 
-One canvas and one animation frame, the same budget as the strip bank. Theme colors come from `createCanvasTheme`.
+Use one canvas with at most one pending animation frame. Theme colors come from `createCanvasTheme`.
 
 ## Replaces in herald-mix-lab
 

@@ -1,5 +1,6 @@
+import { shapeScale } from "@authentiq-tech/tokens";
 import { useEffect, useRef, type HTMLAttributes } from "react";
-import { createCanvasTheme, sizeCanvas, type CanvasTheme } from "../audio/canvas-theme";
+import { createCanvasTheme, observeCanvasSize, sizeCanvas, type CanvasTheme } from "../audio/canvas-theme";
 import type { Signal } from "../audio/signal";
 import { cn } from "../lib/cn";
 
@@ -20,27 +21,34 @@ export interface SpectrumAnalyzerProps extends Omit<HTMLAttributes<HTMLDivElemen
 export function SpectrumAnalyzer({ label, bins, className, ...props }: SpectrumAnalyzerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const binsRef = useRef(bins);
-  binsRef.current = bins;
 
   useEffect(() => {
     const host = hostRef.current;
     const canvas = canvasRef.current;
     if (!host || !canvas) return;
-    const theme = createCanvasTheme(host);
     let frame = 0;
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    const theme = createCanvasTheme(host, schedule);
     const paint = () => {
+      frame = 0;
       const box = host.getBoundingClientRect();
       const context = sizeCanvas(canvas, box.width, box.height);
-      if (context && box.height > 0) drawSpectrum(context, box.width, box.height, readBins(binsRef.current), theme);
-      frame = requestAnimationFrame(paint);
+      if (context && box.height > 0) drawSpectrum(context, box.width, box.height, readBins(bins), theme);
     };
-    frame = requestAnimationFrame(paint);
+    const stop = "subscribe" in bins ? bins.subscribe(schedule) : undefined;
+    const stopSize = observeCanvasSize(canvas, schedule);
+    window.addEventListener("resize", schedule);
+    schedule();
     return () => {
+      stop?.();
+      stopSize();
+      window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       theme.destroy();
     };
-  }, []);
+  }, [bins]);
 
   return (
     <div
@@ -58,11 +66,12 @@ export function SpectrumAnalyzer({ label, bins, className, ...props }: SpectrumA
 function drawSpectrum(context: CanvasRenderingContext2D, width: number, height: number, bins: readonly number[], theme: CanvasTheme) {
   context.clearRect(0, 0, width, height);
   if (bins.length === 0) return;
-  context.fillStyle = theme.color("primary") || "#6750a4";
+  context.fillStyle = theme.color("primary");
   // Keep both ends inside the rounded corners, including single-bin peaks.
   const span = Math.round(width) - 24;
   if (span < 1) return;
   const count = Math.min(bins.length, Math.max(1, Math.floor((span + 2) / 5)));
+  context.beginPath();
   for (let i = 0; i < count; i++) {
     let peak = -60;
     const end = Math.floor((i + 1) * bins.length / count);
@@ -73,6 +82,9 @@ function drawSpectrum(context: CanvasRenderingContext2D, width: number, height: 
     const x = Math.round(i * (span + 2) / count);
     const right = Math.round((i + 1) * (span + 2) / count) - 2;
     const barHeight = ((Math.min(0, peak) + 60) / 60) * (height - 24);
-    context.fillRect(12 + x, height - 12 - barHeight, right - x, barHeight);
+    if (barHeight <= 0) continue;
+    const radius = Math.min(shapeScale["extra-small"], (right - x) / 2, barHeight / 2);
+    context.roundRect(12 + x, height - 12 - barHeight, right - x, barHeight, radius);
   }
+  context.fill();
 }
