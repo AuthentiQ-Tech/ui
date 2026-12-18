@@ -781,3 +781,9 @@
 [data-artwork="output"] > [data-part="wave"] { --aq-pose: scaleY(.65); }
 [data-artwork="output"] > [data-part="flow"] { --aq-pose: scaleY(1.2); --aq-step: 0.07; --aq-origin: bottom; }
 [data-artwork="output"] > [data-part="arrow"] { --aq-pose: translateY(-1.45px); --aq-step: 0.07; }
+
+/* Settle the live capsule into the cradle. */
+[data-artwork="mic"] > [data-part="capsule"] { --aq-pose: scaleY(.81); --aq-origin: bottom; }
+[data-artwork="mic"] > [data-part="cradle"] { --aq-pose: scaleX(1.08); --aq-step: 0.07; }
+[data-artwork="mic"] > [data-part="stem"] { --aq-pose: scaleY(.72); --aq-step: 0.12; --aq-origin: bottom; }
+[data-artwork="mic"] > [data-part="slash"] { --aq-pose: none; }
