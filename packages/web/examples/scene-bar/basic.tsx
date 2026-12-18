@@ -10,6 +10,7 @@ export function BasicSceneBar() {
       onSelect={setSelected}
       scenes={[
         { id: "welcome", label: "Welcome" },
+        { id: "break", label: "Break", disabled: true },
         { id: "message", label: "Message" },
       ]}
     />

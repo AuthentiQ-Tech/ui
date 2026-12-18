@@ -26,7 +26,7 @@ Lab `MixDecision` maps to `DecisionReadout`: `speechActive`, `duckDepth`, `vocal
 
 `TakeMarker` `{ frame, kind, channel, note }` maps to `Markers` items `{ id, frame, kind, channel, note }`. Kind colors come from a `kindRoles` map the product passes.
 
-`Scene` `{ name, overrides }` maps to `SceneBar` items `{ id, name, active, modified }`. Recall, store, rename, and clear are callbacks.
+At 5209d94, use scene.name for both id and label. Map null activeScene to Base. onSelect requests recall or clear. Store is separate and never recalls. See [SceneBar](../../packages/web/docs/components/scene-bar.md).
 
 ### Value edits
 

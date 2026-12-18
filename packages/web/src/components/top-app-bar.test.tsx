@@ -10,3 +10,12 @@ describe("TopAppBar", () => {
     expect(container.querySelector("header")?.className.split(" ").includes("shadow-level2")).toBe(true);
   });
 });
+
+it("keeps the action mounted when the bar rises", () => {
+  const action = <button disabled>Play</button>;
+  const { rerender } = render(<TopAppBar title="Mix" trailing={action} />);
+  const play = screen.getByRole("button", { name: "Play" });
+  rerender(<TopAppBar title="Mix" trailing={action} scrolled />);
+  expect(screen.getByRole("button", { name: "Play" })).toBe(play);
+  expect(play.hasAttribute("disabled")).toBe(true);
+});

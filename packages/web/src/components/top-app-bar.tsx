@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -6,7 +6,7 @@ import { cn } from "../lib/cn";
  * AppBarTokens: surface, corner none, elevation 0. Scrolled uses surface-container and level 2.
  */
 
-export interface TopAppBarProps {
+export interface TopAppBarProps extends Omit<ComponentPropsWithRef<"header">, "children" | "title"> {
   title: string;
   subtitle?: string;
   /** A navigation icon button. */
@@ -18,21 +18,25 @@ export interface TopAppBarProps {
   className?: string;
 }
 
-export function TopAppBar({ title, subtitle, leading, trailing, scrolled = false, className }: TopAppBarProps) {
+export function TopAppBar({ title, subtitle, leading, trailing, scrolled = false, className, ...props }: TopAppBarProps) {
   return (
     <header
+      {...props}
+      data-scrolled={scrolled || undefined}
       className={cn(
-        "flex min-h-16 flex-nowrap items-start gap-2 px-1 py-2 text-on-surface",
+        "aq-app-bar flex min-h-16 flex-wrap items-center gap-2 px-1 py-2 text-on-surface",
         scrolled ? "bg-surface-container shadow-level2" : "bg-surface",
         className,
       )}
     >
-      {leading}
-      <div className="flex shrink-0 flex-col px-3">
-        <p className="truncate text-title-large">{title}</p>
-        {subtitle ? <p className="truncate text-label-medium text-on-surface-variant">{subtitle}</p> : null}
+      <div className="flex min-w-0 max-w-full items-center">
+        {leading}
+        <div className="flex min-w-0 flex-col px-3">
+          <p dir="auto" title={title} className="truncate text-title-large">{title}</p>
+          {subtitle ? <p dir="auto" title={subtitle} className="truncate text-label-medium text-on-surface-variant">{subtitle}</p> : null}
+        </div>
       </div>
-      {trailing ? <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">{trailing}</div> : null}
+      {trailing ? <div className="flex min-w-0 max-w-full grow flex-wrap items-center justify-end gap-2">{trailing}</div> : null}
     </header>
   );
 }

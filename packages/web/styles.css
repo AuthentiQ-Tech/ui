@@ -1387,3 +1387,21 @@
   }
 }
 .aq-tab:focus-visible { outline-offset: -3px; }
+
+@layer components {
+  [data-density="compact"] .aq-app-bar { @apply gap-1; }
+  [data-density="compact"] .aq-scene { @apply gap-1 px-3; }
+  .aq-scene:not([data-selected]) > svg { transform: scale(0); opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .aq-app-bar, .aq-scene {
+      transition-property: background-color, box-shadow, color;
+      transition-duration: var(--md-sys-motion-default-effects-duration);
+      transition-timing-function: var(--md-sys-motion-default-effects-easing);
+    }
+    .aq-scene > svg {
+      transition: transform var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing),
+                  opacity var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
+    }
+  }
+}
+.aq-scene:focus-visible { outline-offset: -3px; }

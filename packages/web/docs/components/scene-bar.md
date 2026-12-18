@@ -32,11 +32,13 @@ related: Tabs, Stepper
 
 ## Variants and states
 
-One scene is selected. The others are enabled.
+Pass unique IDs and the last confirmed ID. Each item has id, label and optional disabled. A check and tonal fill mark selection. Compact density tightens horizontal spacing. Long labels truncate inside the scrollable row.
+
+Hover, keyboard focus and press use the shared state layer. Press adds quarter-speed Ripple. A confirmed change scales the check in its reserved slot with default-spatial and fades it with fast-effects. The fill uses default-effects. Reverse from the current frame. Reduced motion shows the final state immediately. Disabled buttons skip activation. The host reports errors and keeps the previous selection. Scrolling never recalls a scene.
 
 ## Accessibility
 
-The bar is a tablist. Each scene is a tab with `aria-selected`.
+Use the named group and buttons with `aria-pressed` in place of the old tablist and tab queries. Tab moves focus without recalling a scene. Enter or Space sends its ID, including a repeat of the current scene. Focus stays on the button and the ring sits inside the edge.
 
 ## Do / Don't
 
@@ -49,8 +51,12 @@ Custom. The bar is surface-container, padding 4, fully round. A selected scene i
 
 ## Design decisions
 
-Scenes are tabs because one is current and the rest are available. The bar does not own the scene content.
+Recall changes the mix. No tab panel opens. Keep the row opaque over live audio and place editing controls outside the group.
 
 ## Replaces in herald-mix-lab
 
-The scene bar above the console.
+Lab 5209d94, `ui/src/components/scenes/scene-bar.tsx`, reads session.scenes and activeScene from the session store. Use scene.name as ID and label. Map null to Base with a reserved empty ID. Send protocol 2 scene actions through actions.send. Recall includes name and clear omits it. Selection follows the session reply.
+
+Store trims Scene name on Enter or Store, ignores blanks and clears the draft on send. In `engine/src/control/server.rs` and `session.rs`, a name of 1–64 characters creates or replaces a snapshot without recalling it. Invalid input reports an alert. Scene crossfade ms defaults to 2000, range 0–10000, step 100. Each change calls setParam("sceneCrossfadeMs", Number(value)) through `ui/src/lib/engine.ts` and `edit-param.ts`. No drag, meter cadence, reset modifier or permission gate applies. Versions opens separate session UI.
+
+The local study simulates replies with Confirm and Reject and keeps only the latest request. It uses NumberField for numeric drafts. It does not run DSP, persist overrides or open version history.

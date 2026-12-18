@@ -32,7 +32,9 @@ related: NavigationRail, IconButton
 
 ## Variants and states
 
-Resting and scrolled. Scrolled swaps the container to surface-container and adds level 2 elevation. The bar grows past 64 when the trailing actions wrap.
+Resting and scrolled. Scrolled swaps the container to surface-container and adds level 2 elevation. The bar grows past 64 when actions wrap. Compact density tightens the row gap. A long title truncates and keeps its full accessible text.
+
+The host supplies scrolled from its own scroll region. Background and shadow use default-effects and reverse in place. Reduced motion settles immediately. The opaque header protects the title over moving content. Only the slotted controls receive hover, focus, press, Ripple, selection or disabled states. The header has no drag or error state.
 
 ## Accessibility
 
@@ -53,4 +55,4 @@ The bar is a header, not a toolbar widget. Search and other actions are passed i
 
 ## Replaces in herald-mix-lab
 
-The frame of `top-bar.tsx`.
+Lab 5209d94, `ui/src/components/shell/top-bar.tsx` and `ui/src/lib/engine.ts`. The engine store supplies connected and transport.playing. Play and Pause update playing immediately and send a version 2 transport action named play or pause. Offline disables the action. The local study simulates playback. Sticky notes and docs search demonstrate layout. The product owns source, recording and live telemetry.

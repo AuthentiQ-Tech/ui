@@ -213,7 +213,7 @@ describe("doc examples", () => {
     expect(screen.getByRole("group", { name: "Session transport" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Record" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Sermon start" })).toBeTruthy();
-    expect(screen.getByRole("tab", { name: "Welcome" }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("button", { name: "Welcome" }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("group", { name: "Session timeline" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Calibrate" })).toBeTruthy();
     expect(screen.getByRole("checkbox", { name: "Pulpit to House" })).toBeTruthy();

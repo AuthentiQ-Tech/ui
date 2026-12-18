@@ -1,35 +1,46 @@
-import type { HTMLAttributes } from "react";
+import { CheckIcon } from "@authentiq-tech/icons";
+import { useImperativeHandle, type ComponentPropsWithRef } from "react";
 import { cn } from "../lib/cn";
+import { useNavigationLayout } from "../lib/use-navigation-layout";
+import { Ripple } from "./ripple";
 
 export interface SceneItem {
   id: string;
   label: string;
+  disabled?: boolean;
 }
 
-export interface SceneBarProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "onSelect"> {
+export interface SceneBarProps extends Omit<ComponentPropsWithRef<"div">, "children" | "onSelect"> {
   /** Names the bar. */
   label: string;
   scenes: readonly SceneItem[];
+  /** Last confirmed scene. */
   selected: string;
+  /** Request recall, including another recall of the current scene. */
   onSelect?: (id: string) => void;
 }
 
-/** The scenes of a service. One is selected. */
-export function SceneBar({ label, scenes, selected, onSelect, className, ...props }: SceneBarProps) {
+export function SceneBar({ label, scenes, selected, onSelect, className, ref, ...props }: SceneBarProps) {
+  const host = useNavigationLayout<HTMLDivElement>("horizontal", ".aq-scene[data-selected]");
+  useImperativeHandle(ref, () => host.current!, [host]);
   return (
-    <div role="tablist" aria-label={label} className={cn("inline-flex max-w-xl items-center gap-1 self-start rounded-full bg-surface-container p-1", className)} {...props}>
+    <div ref={host} role="group" aria-label={label} className={cn("relative inline-flex min-w-0 max-w-full items-center gap-1 self-start overflow-x-auto rounded-full bg-surface-container p-1", className)} {...props}>
       {scenes.map((scene) => {
         const active = scene.id === selected;
         return (
           <button
             key={scene.id}
             type="button"
-            role="tab"
-            aria-selected={active}
+            aria-pressed={active}
+            data-selected={active ? "" : undefined}
+            disabled={scene.disabled}
+            data-disabled={scene.disabled ? "" : undefined}
             onClick={() => onSelect?.(scene.id)}
-            className="state-layer focus-ring inline-flex h-10 items-center rounded-full px-4 text-label-large text-on-surface-variant aria-selected:bg-secondary-container aria-selected:text-on-secondary-container"
+            className="aq-scene state-layer focus-ring inline-flex h-10 max-w-full shrink-0 scroll-mx-1 cursor-pointer items-center gap-2 rounded-full px-4 text-label-large text-on-surface-variant aria-pressed:bg-secondary-container aria-pressed:text-on-secondary-container disabled:cursor-default disabled:text-on-surface/38!"
           >
-            {scene.label}
+            <Ripple disabled={!!scene.disabled}/>
+            <CheckIcon aria-hidden="true" animate={false} className="size-4 shrink-0"/>
+            <span dir="auto" title={scene.label} className="truncate">{scene.label}</span>
           </button>
         );
       })}

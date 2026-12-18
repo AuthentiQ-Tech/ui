@@ -13,13 +13,18 @@ describe("SceneBar", () => {
         selected="welcome"
         scenes={[
           { id: "welcome", label: "Welcome" },
+          { id: "locked", label: "Locked", disabled: true },
           { id: "message", label: "Message" },
         ]}
         onSelect={onSelect}
       />,
     );
-    expect(screen.getByRole("tab", { name: "Welcome" }).getAttribute("aria-selected")).toBe("true");
-    await user.click(screen.getByRole("tab", { name: "Message" }));
+    expect(screen.getByRole("button", { name: "Welcome" }).getAttribute("aria-pressed")).toBe("true");
+    await user.click(screen.getByRole("button", { name: "Locked" }));
+    await user.tab();
+    await user.tab();
+    await user.keyboard("{Enter}");
+    expect(onSelect).toHaveBeenCalledTimes(1);
     expect(onSelect).toHaveBeenCalledWith("message");
   });
 });
