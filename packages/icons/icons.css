@@ -1312,3 +1312,7 @@
 /* Advance the clock hands one division. */
 [data-artwork="clock"] > [data-part="dial"] { --aq-ink: .92; }
 [data-artwork="clock"] > [data-part="hands"] { --aq-pose: rotate(30deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+
+/* Rotate the sync arrows beneath a lifting cloud. */
+[data-artwork="cloud-sync"] > [data-part="cloud"] { --aq-pose: translateY(-.66px); }
+[data-artwork="cloud-sync"] > [data-part="sync"] { --aq-pose: rotate(134deg); --aq-box: view-box; --aq-origin: 12px 15.5px; }
