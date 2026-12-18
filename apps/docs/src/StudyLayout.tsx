@@ -2,8 +2,7 @@ import { BackIcon, ChevronRightIcon, SearchIcon } from "@authentiq-tech/icons";
 import { Button, IconButton, Switch, themeAttributes, type ThemeAttributeOptions } from "@authentiq-tech/web";
 import type { ReactNode } from "react";
 
-const labels = {"empty-state":"EmptyState", "file-drop":"FileDrop", list:"List", "data-table":"DataTable", slider: "Slider", stepper: "Stepper", select: "Select", combobox: "Combobox", "text-field": "TextField", "number-field": "NumberField", tooltip: "Tooltip", kbd: "Kbd", badge: "Badge", "status-indicator": "StatusIndicator", switch: "Switch", chip: "Chip", checkbox: "Checkbox", "radio-group": "RadioGroup", card: "Card", divider: "Divider", "split-button": "SplitButton", menu: "Menu", button: "Button", "icon-button": "IconButton", ripple: "Ripple", fab: "FAB", "button-group": "ButtonGroup", "segmented-button": "SegmentedButton"};
-const peers = {"empty-state":"file-drop", "file-drop":"empty-state", list:"data-table", "data-table":"list", slider: "stepper", stepper: "slider", select: "combobox", combobox: "select", "text-field": "number-field", "number-field": "text-field", tooltip: "kbd", kbd: "tooltip", badge: "status-indicator", "status-indicator": "badge", switch: "chip", chip: "switch", checkbox: "radio-group", "radio-group": "checkbox", card: "divider", divider: "card", "split-button": "menu", menu: "split-button", button: "icon-button", "icon-button": "button", ripple: "fab", fab: "ripple", "button-group": "segmented-button", "segmented-button": "button-group"} as const;
+import { studies } from "./studyCatalog";
 
 export interface StudyProps {
   theme: ThemeAttributeOptions;
@@ -13,11 +12,10 @@ export interface StudyProps {
 }
 
 export function StudyLayout({ slug, theme, setTheme, go, search, children }: StudyProps & {
-  slug: keyof typeof labels;
+  slug: keyof typeof studies;
   children: ReactNode;
 }) {
-  const name = labels[slug];
-  const peer = peers[slug];
+  const { label: name, peer, peerLabel } = studies[slug];
   const navigate = (path: string) => () => { go(path); window.scrollTo(0, 0); };
   return (
     <div {...themeAttributes(theme)} className="action-study min-h-screen bg-surface text-on-surface">
@@ -27,7 +25,7 @@ export function StudyLayout({ slug, theme, setTheme, go, search, children }: Stu
             <Button variant="text" leadingIcon={<BackIcon/>} onClick={navigate("/")}>AuthentiQ UI</Button>
             <Button variant="text" onClick={navigate("/foundations/paper")}>Soft paper</Button>
             <Button variant="tonal" trailingIcon={<ChevronRightIcon/>} onClick={navigate("/components/" + peer)}>
-              {labels[peer]}
+              {peerLabel}
             </Button>
             <IconButton icon={<SearchIcon/>} aria-label="Search pages" onClick={search}/>
           </div>

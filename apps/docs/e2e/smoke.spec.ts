@@ -1,3 +1,4 @@
+import { studies } from "../src/studyCatalog";
 import { expect, test } from "@playwright/test";
 
 const pages = [
@@ -11,30 +12,7 @@ const pages = [
   "foundations/state",
   "foundations/realtime",
   "foundations/theming",
-  "components/button",
-  "components/icon-button",
-  "components/ripple",
-  "components/fab",
-  "components/button-group",
-  "components/segmented-button",
-  "components/split-button",
-  "components/menu",
-  "components/card",
-  "components/divider",
-  "components/checkbox",
-  "components/radio-group",
-  "components/switch",
-  "components/chip",
-  "components/badge",
-  "components/status-indicator",
-  "components/tooltip",
-  "components/kbd",
-  "components/text-field",
-  "components/number-field",
-  "components/select",
-  "components/combobox",
-  "components/list",
-  "components/data-table",
+  ...Object.keys(studies).map(slug => "components/" + slug),
   "icons",
   "illustrations",
   "showcase",
@@ -56,6 +34,9 @@ for (const path of pages) {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(path === "" ? "./" : `./${path}`);
     await expect(page.getByRole("navigation")).toBeVisible();
+    if (path.startsWith("components/")) {
+      await expect(page.getByRole("navigation", { name: "Component review" })).toBeVisible();
+    }
     expect(errors).toEqual([]);
   });
 }

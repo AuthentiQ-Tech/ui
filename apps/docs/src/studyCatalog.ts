@@ -1,0 +1,24 @@
+// The review layout and browser coverage share this list.
+function pair<A extends string, B extends string>(a: A, first: string, b: B, second: string) {
+  return {
+    [a]: { label: first, peer: b, peerLabel: second },
+    [b]: { label: second, peer: a, peerLabel: first },
+  } as Record<A | B, { label: string; peer: A | B; peerLabel: string }>;
+}
+
+export const studies = {
+  ...pair("empty-state", "EmptyState", "file-drop", "FileDrop"),
+  ...pair("list", "List", "data-table", "DataTable"),
+  ...pair("slider", "Slider", "stepper", "Stepper"),
+  ...pair("select", "Select", "combobox", "Combobox"),
+  ...pair("text-field", "TextField", "number-field", "NumberField"),
+  ...pair("tooltip", "Tooltip", "kbd", "Kbd"),
+  ...pair("badge", "Badge", "status-indicator", "StatusIndicator"),
+  ...pair("switch", "Switch", "chip", "Chip"),
+  ...pair("checkbox", "Checkbox", "radio-group", "RadioGroup"),
+  ...pair("card", "Card", "divider", "Divider"),
+  ...pair("split-button", "SplitButton", "menu", "Menu"),
+  ...pair("button", "Button", "icon-button", "IconButton"),
+  ...pair("ripple", "Ripple", "fab", "FAB"),
+  ...pair("button-group", "ButtonGroup", "segmented-button", "SegmentedButton"),
+};
