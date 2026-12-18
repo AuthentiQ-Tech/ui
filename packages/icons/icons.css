@@ -435,3 +435,11 @@
 [data-artwork="no-search-results"] > [data-part="body"]:nth-child(1) { --aq-pose: translateX(-13px); --aq-rebound: translateX(8px); }
 [data-artwork="no-search-results"] > [data-part="body"]:nth-child(2) { --aq-pose: translateX(-13px); --aq-rebound: translateX(8px); }
 [data-artwork="no-search-results"] > [data-part="mark"] { --aq-pose: scaleX(.55); --aq-step: 0.23; --aq-rebound: scaleX(1.06); }
+
+/* Listen for the two missing comparison lanes in turn. */
+[data-artwork="nothing-to-evaluate"] > [data-part="body"]:nth-child(1) { --aq-step: 0.05; --aq-ink: .55; }
+[data-artwork="nothing-to-evaluate"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="nothing-to-evaluate"] > [data-part="a-left"] { --aq-pose: translateX(8px); --aq-step: 0.06; }
+[data-artwork="nothing-to-evaluate"] > [data-part="a-right"] { --aq-pose: translateX(-8px); --aq-step: 0.06; }
+[data-artwork="nothing-to-evaluate"] > [data-part="b-left"] { --aq-pose: translateX(8px); --aq-step: 0.24; }
+[data-artwork="nothing-to-evaluate"] > [data-part="b-right"] { --aq-pose: translateX(-8px); --aq-step: 0.24; }
