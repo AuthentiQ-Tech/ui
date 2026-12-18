@@ -1210,3 +1210,9 @@
 
 /* Shorten the selected funnel toward its inlet. */
 [data-artwork="filter.filled"] > [data-part="body"] { --aq-pose: scaleY(.77); --aq-origin: top; --aq-rebound: scaleY(1.05); }
+
+/* Sort the rows upward from the longest entry. */
+[data-artwork="sort-up"] > [data-part="short"] { --aq-pose: scaleX(1.4); --aq-step: 0.18; --aq-origin: left; }
+[data-artwork="sort-up"] > [data-part="medium"] { --aq-pose: scaleX(.78); --aq-step: 0.09; --aq-origin: left; }
+[data-artwork="sort-up"] > [data-part="long"] { --aq-pose: scaleX(.54); --aq-origin: left; }
+[data-artwork="sort-up"] > [data-part="arrow"] { --aq-pose: translateY(-1.6px); }
