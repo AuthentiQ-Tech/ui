@@ -721,3 +721,7 @@
 [data-artwork="leveler"] > [data-part="second"] { --aq-pose: scaleY(1.27); --aq-step: 0.06; }
 [data-artwork="leveler"] > [data-part="third"] { --aq-pose: scaleY(.47); --aq-step: 0.12; }
 [data-artwork="leveler"] > [data-part="target"] { --aq-pose: scaleY(1.15); --aq-step: 0.19; --aq-rebound: scaleY(.94); }
+
+/* Trigger the duck before the envelope recovers. */
+[data-artwork="ducking"] > [data-part="envelope"] { --aq-pose: scaleY(.58); --aq-step: 0.13; --aq-origin: top; }
+[data-artwork="ducking"] > [data-part="trigger"] { --aq-pose: translateY(2px); --aq-rebound: translateY(-.5px); }
