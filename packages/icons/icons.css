@@ -582,3 +582,6 @@
 /* Light the center before the recording ring expands. */
 [data-artwork="record"] > [data-part="frame"] { --aq-pose: scale(1.06); --aq-step: 0.08; }
 [data-artwork="record"] > [data-part="center"] { --aq-pose: scale(.58); --aq-rebound: scale(1.09); }
+
+/* Pulse the active record light. */
+[data-artwork="record.filled"] > [data-part="body"] { --aq-pose: scale(.84); --aq-ink: .74; --aq-rebound: scale(1.07); }
