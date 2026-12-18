@@ -34,6 +34,8 @@ related: EqEditor, GainReductionMeter
 
 Both handles are enabled and focused from the keyboard. Threshold runs from −60 to 0 dBFS. Ratio runs from 1 to 20.
 
+Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The curve and both handles share one frame. Direct input and reduced motion remain immediate.
+
 ## Accessibility
 
 The editor is a group. Threshold is a slider in dB. Arrow Left and Arrow Right step it. Ratio is a slider read as `4:1`. Arrow Up and Arrow Down step it.

@@ -116,6 +116,7 @@ export function GainStudy({ fader, ...props }: StudyProps & { fader: boolean }) 
   const [disabled, lock] = useState(false);
   const [touch, enlarge] = useState(false);
   const [size, setSize] = useState<Size>("default");
+  const [slowRecall, slow] = useState(false);
   const [ghost, mark] = useState(true);
   const [still, reduce] = useState(false);
   const name = fader ? "Fader" : "Knob";
@@ -140,7 +141,7 @@ export function GainStudy({ fader, ...props }: StudyProps & { fader: boolean }) 
     <div data-density={compact ? "compact" : "default"} data-still={still || undefined} className="grid min-w-0 gap-9">
       <section aria-label="Playground" className="grid min-w-0 gap-7 lg:grid-cols-2">
         <Scene>
-          <div role="group" aria-label="Channel" className="gain-channel grid w-full max-w-sm items-center gap-6 py-6 compact:gap-4">
+          <div role="group" aria-label="Channel" data-slow={slowRecall || undefined} className="gain-channel grid w-full max-w-sm items-center gap-6 py-6 compact:gap-4">
             {fader
               ? <Fader {...shared} label={label} size={touch ? "touch" : "default"} min={-24} step={0.5} taper="linear" {...(ghost ? { ghost: 0 } : {})}/>
               : <Knob {...shared} size={size} label={label} min={-12} step={0.1}/>}
@@ -176,11 +177,12 @@ export function GainStudy({ fader, ...props }: StudyProps & { fader: boolean }) 
             <Switch checked={long} onChange={e => extend(e.target.checked)}>Long label</Switch>
             <Switch checked={compact} onChange={e => pack(e.target.checked)}>Compact</Switch>
             <Switch checked={disabled} onChange={e => lock(e.target.checked)}>Disabled</Switch>
+            <Switch checked={slowRecall} onChange={e => slow(e.target.checked)}>Slow recall</Switch>
             <Switch checked={still} onChange={e => reduce(e.target.checked)}>Reduced motion</Switch>
           </div>
           <p className={note}>Drag up to increase. Hold Shift for fine movement. Press Escape before release to cancel.
             Use the arrow keys for {fader ? "0.5" : "0.1"} dB steps, Page Up or Down for ten steps and Home or End for the limits.
-            Alt-click or double-click to reset. Replay restores the opening mix.</p>
+            Alt-click or double-click to reset. Replay restores the opening mix. Try Minimum then Maximum. Slow recall stretches the move to four times its duration.</p>
         </div>
       </section>
       <Comparisons fader={fader} />

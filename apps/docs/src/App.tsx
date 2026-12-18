@@ -596,6 +596,7 @@ function PanPage() {
   return (
     <Section title="Pan">
       <Pan label="Pan" value={value} onLive={setValue} onCommit={setValue} step={1} />
+      <Button variant="tonal" onClick={() => setValue(value > 0 ? -75 : 75)}>Recall pan</Button>
     </Section>
   );
 }
@@ -605,6 +606,7 @@ function ScrubPage() {
   return (
     <Section title="Scrub">
       <ValueScrubField label="Threshold" min={-60} max={0} step={1} unit="dB" taper="fader" value={value} onLive={setValue} onCommit={setValue} />
+      <Button variant="tonal" onClick={() => setValue(value < -12 ? -6 : -30)}>Recall threshold</Button>
     </Section>
   );
 }
@@ -752,6 +754,7 @@ function EqPage() {
         onBandLive={(id, gain) => setBands((current) => current.map((band) => (band.id === id ? { ...band, gain } : band)))}
         onBandCommit={(id, gain) => setBands((current) => current.map((band) => (band.id === id ? { ...band, gain } : band)))}
       />
+      <Button variant="tonal" onClick={() => setBands(current => current.map(band => ({ ...band, gain: -band.gain })))}>Invert gains</Button>
     </Section>
   );
 }
@@ -770,6 +773,7 @@ function DynamicsPage() {
         onRatioLive={setRatio}
         onRatioCommit={setRatio}
       />
+      <Button variant="tonal" onClick={() => { setThreshold(threshold < -25 ? -18 : -36); setRatio(ratio > 4 ? 4 : 8); }}>Recall dynamics</Button>
     </Section>
   );
 }

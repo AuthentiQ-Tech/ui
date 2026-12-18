@@ -104,12 +104,31 @@ for (const slug of ["fader", "knob"]) {
     await speed.click();
     const button = motion.getByRole("button");
     await button.hover();
-    const position = await speed.boundingBox();
-    await button.click();
-    for (const pose of ["Press", "Drag", "Release", "Rest"]) {
-      await motion.locator(`[data-frame="${pose}"]`).waitFor();
-      expect(await speed.boundingBox()).toEqual(position);
-    }
+    // Record each state at the mutation. Polling can skip a short pose on WebKit.
+    const poses = await motion.evaluate(root => {
+      const frame = root.querySelector("[data-frame]")!;
+      const toggle = root.querySelector('[role="switch"]')!;
+      const position = () => {
+        const { x, y, width, height } = toggle.getBoundingClientRect();
+        return [x, y, width, height];
+      };
+      const initial = position();
+      const states: string[] = [];
+      return new Promise<string[]>((resolve, reject) => {
+        const observer = new MutationObserver(() => {
+          const pose = frame.getAttribute("data-frame")!;
+          states.push(pose);
+          if (position().some((v, i) => v !== initial[i])) reject(new Error("Switch moved at " + pose));
+          if (pose === "Rest") {
+            observer.disconnect();
+            resolve(states);
+          }
+        });
+        observer.observe(frame, { attributes: true, attributeFilter: ["data-frame"] });
+        root.querySelector("button")!.click();
+      });
+    });
+    expect(poses).toEqual(["Hover", "Press", "Drag", "Release", "Rest"]);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect.poll(duration).toBe(0);
   });

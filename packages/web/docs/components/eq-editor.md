@@ -34,6 +34,8 @@ related: SpectrumAnalyzer, DynamicsEditor
 
 Each handle is enabled, hovered, focused, and dragged. Gain stays between −12 and 12 dB. Frequency is placed on a log scale from 20 Hz to 20 kHz.
 
+Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The curve and handles use the same frame for each band. Keep the band IDs stable. Direct input and reduced motion remain immediate.
+
 ## Accessibility
 
 The editor is a group. Each band is a slider named by its id, with `aria-valuetext` in dB. Arrow Up and Arrow Down step the gain by 1 dB and commit.

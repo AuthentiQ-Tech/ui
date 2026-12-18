@@ -32,7 +32,9 @@ related: NumberField
 
 ## Variants and states
 
-Continuous, discrete (`step` and `marks`), centered, range, and vertical. The track stays 16 px and the target 44 px across default and compact density. Compact reduces the label gap. Vertical travel increases upwards. The active segment shows the selection immediately. The handle travels between the centers of the end caps. A transparent gap separates each handle from the track. Hover adds a state layer. Press or keyboard focus narrows the handle with fast-spatial motion. With `showValue`, the unit label scales and fades in below the track or beside a vertical track on drag or keyboard focus using fast-spatial and fast-effects. Release or blur reverses the cue. Reduced motion snaps to the result. Disabled controls skip focus and feedback. Keep error text with the surrounding field.
+Continuous, discrete (`step` and `marks`), centered, range, and vertical. The track stays 16 px and the target 44 px across default and compact density. Compact reduces the label gap. Vertical travel increases upwards. The active segment follows the drag immediately. The handle travels between the centers of the end caps. A transparent gap separates each handle from the track. Hover adds a state layer. Press or keyboard focus narrows the handle with fast-spatial motion. With `showValue`, the unit label scales and fades in below the track or beside a vertical track on drag or keyboard focus using fast-spatial and fast-effects. Release or blur reverses the cue. Reduced motion snaps to the result. Disabled controls skip focus and feedback. Keep error text with the surrounding field.
+
+Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). Both thumbs, the active fill and the indicator move together. Direct input and reduced motion remain immediate.
 
 ## Accessibility
 

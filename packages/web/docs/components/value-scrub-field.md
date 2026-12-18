@@ -34,6 +34,8 @@ related: Knob, ParameterRow, NumberField
 
 Enabled, hover, focus-visible, dragged, and disabled. `taper` is linear, log, or fader.
 
+Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The new number fades to full emphasis without counting through intermediate values. Direct input and reduced motion remain immediate.
+
 ## Accessibility
 
 Role is `slider`, named by `label`. The visible text is the value. Arrow keys step. Double-click and Alt+click restore `defaultValue`. Shift-drag scales the move by 0.1.

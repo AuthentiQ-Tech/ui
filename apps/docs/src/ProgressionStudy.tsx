@@ -65,6 +65,7 @@ export function SliderStudy(props: StudyProps) {
         <h2 className={heading}>Track and scale</h2>
         <div className="track-options"><Choose label="Variant" values={modes} value={mode} change={setMode}/></div>
         <Choose label="Orientation" values={axes} value={axis} change={setAxis}/>
+        {mode === "range" && <Button variant="tonal" onClick={() => setBand(band[0] < 30 ? [40, 95] : [20, 80])}>Recall window</Button>}
         <h3 className="text-title-medium">Spacing and feedback</h3>
         <Choose label="Density" values={densities} value={density} change={setDensity}/>
         <div className={row}>
@@ -76,13 +77,14 @@ export function SliderStudy(props: StudyProps) {
     </section>
     <section aria-label="Motion" className={grid}>
       <h2 className={heading}>Press, adjust and release</h2>
-      <p className={note}>The handle narrows and the value appears. Drag to move both together. The track follows your pointer directly.</p>
+      <p className={note}>The handle narrows and the value appears. Drag to move both together. The track follows your pointer directly. Recall mix moves the handle and fill together.</p>
       <Card className={sample}>
         <div className="mx-auto w-full max-w-xl" data-still={reduced || undefined} data-progress-frame={playing ? "Pressed" : undefined}>
           <Slider label="Preview mix" value={mix} unit="%" showValue
             onValueChange={setMix}/>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-4">
+          <Button variant="tonal" onClick={() => setMix(mix < 50 ? 85 : 15)}>Recall mix</Button>
           <Button leadingIcon={<RefreshIcon/>} disabled={playing} onClick={() => play(true)}>Replay press</Button>
           <Switch checked={reduced} onCheckedChange={reduce}>Reduced motion</Switch>
         </div>

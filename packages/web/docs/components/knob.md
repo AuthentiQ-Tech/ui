@@ -32,13 +32,15 @@ related: Fader, ValueScrubField
 
 ## Variants and states
 
-Choose small (48 px), default (64 px) or touch (80 px). Press anywhere on the face to begin a relative drag. During capture the face scales to 93% with fast-spatial motion. The arc and tick follow the same value immediately. The tabular readout reserves room for the range and shows a plus sign for positive dB.
+Choose small (48 px), default (64 px) or touch (80 px). Press anywhere on the face to begin a relative drag. During capture the face scales to 93% with fast-spatial motion. The arc and tick follow a drag immediately. The tabular readout reserves room for the range and shows a plus sign for positive dB.
 
 Try linear travel for mix, log for frequency (positive minimum), or fader for a send spanning −60 to +12 dB. Set a useful `defaultValue` for reset. The control clamps it to the range and snaps it to the step.
 
 The state layer fades with fast-effects on hover, keyboard focus, press and drag. Reduced motion removes the fade and scaling transition. Compact spacing keeps the ring clear of the label. Disabled controls leave the tab order. Selection and errors belong to the host.
 
 The parent echoes each `onLive` value immediately. Release sends the final preview then one `onCommit`. Escape, lost capture, blur and disabling during a drag restore the starting preview then call `onCancel` if supplied. Discard the open edit in that callback. A later release does nothing.
+
+Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The arc and tick turn together while the number shows the destination. Direct input and reduced motion remain immediate.
 
 ## Accessibility
 

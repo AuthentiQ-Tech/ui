@@ -32,7 +32,9 @@ related: Fader, Slider
 
 ## Variants and states
 
-Enabled, hover, focus-visible, dragged, and disabled. The track is centered. L and R label the ends.
+Enabled, hover, focus-visible, dragged, and disabled. The track is centered. L and R share a separate row below the focus ring. Keep their physical order in both writing directions.
+
+Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The handle crosses the fixed center mark. Direct input and reduced motion remain immediate.
 
 ## Accessibility
 

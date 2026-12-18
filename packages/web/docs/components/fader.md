@@ -32,13 +32,15 @@ related: Knob, LevelMeter
 
 ## Variants and states
 
-Choose default (44 × 192 px) or touch (56 × 256 px). Press the rail to set an absolute level. Drag the cap from either edge without jumping to its center. During capture the grip shortens to 75% with fast-spatial motion. The cap itself tracks the value immediately. Pass `ghost={0}` for two fixed dots at unity or omit it for an unmarked rail.
+Choose default (44 × 192 px) or touch (56 × 256 px). Press the rail to set an absolute level. Drag the cap from either edge without jumping to its center. During capture the grip shortens to 75% with fast-spatial motion. The cap follows the pointer immediately. Pass `ghost={0}` for two fixed dots at unity or omit it for an unmarked rail.
 
 Try linear travel for mix, log for frequency (positive minimum), or fader for a send spanning −60 to +12 dB. Set a useful `defaultValue` for reset. The control clamps it to the range and snaps it to the step.
 
 The state layer fades with fast-effects on hover, keyboard focus, press and drag. Reduced motion removes the fade and scaling transition. Compact spacing keeps the ring clear of the label. Disabled controls leave the tab order. Selection and errors belong to the host.
 
 The parent echoes each `onLive` value immediately. Release sends the final preview then one `onCommit`. Escape, lost capture, blur and disabling during a drag restore the starting preview then call `onCancel` if supplied. Discard the open edit in that callback. A later release does nothing.
+
+Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The cap and the rail gaps travel together while the unity marks stay fixed. Direct input and reduced motion remain immediate.
 
 ## Accessibility
 

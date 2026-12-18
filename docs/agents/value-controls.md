@@ -29,3 +29,12 @@ Consumer instructions ship in `packages/web/docs/foundations/value-controls.md` 
 
 - [../decisions/0013-value-control-contract.md](../decisions/0013-value-control-contract.md)
 - [realtime.md](realtime.md)
+
+## Programmatic value changes
+
+A preset, scene, external prop change or reset should move the control from its current painted position to the new target. Use the shared [value motion helper](../../packages/web/src/lib/value-motion.ts) for discrete changes. Use the slow-effects spring in normalized travel space so log and fader scales stay correct. Reversing direction starts at the visible position. No overshoot, entry sweep or queued changes.
+
+- Move dependent parts together. A cap owns both rail gaps. A dial owns its arc and needle. Both range endpoints share a clock. Canvas editors sample the same positions for their curve and focusable handles in one paint loop.
+- Keep pointer tracking, fine adjustments, keyboard steps, cancellation, initial render, reduced motion and live signals immediate. A live playhead, meter or analyzer must never trail incoming samples. Keep text entry and the actual numeric or accessible reading exact. A readout may soften the change without counting through fictitious values.
+- Never emit intermediate edits. A recall does not call the control's callbacks. A reset keeps the existing commit contract. A user can take over before travel settles.
+- Test a large change, reversal, takeover and reduced motion. Record intermediate geometry, exact target, neighboring bounds and callback count. Include a real preset button in the docs. See [browser checks](../../apps/docs/e2e/recall.spec.ts).
