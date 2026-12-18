@@ -174,16 +174,16 @@ test("LUFS uses the measured half span, keeps zero averages and clears only the 
   await expect(stage.getByText("0.0 LUFS", { exact: true })).toHaveCount(2);
   const track = await ink(stream, 0.9, 0.5);
   expect(track[3]).toBe(255);
+  await expect.poll(() => ink(stream, 0.51, 0.5)).toEqual(track);
   expect(await ink(stream, 0.49, 0.5)).not.toEqual(track);
-  expect(await ink(stream, 0.51, 0.5)).toEqual(track);
   const peer = await ink(radio, 0.5, 0.5);
   const replay = page.getByRole("button", { name: "Replay dropout" });
   await replay.press("Space");
   await expect(replay).toBeFocused();
   await expect(stream).toHaveAttribute("aria-valuetext", "No signal");
   await expect(stage.getByText("No signal")).toHaveCount(3);
-  await expect(page.getByText("+1.5 dB")).toBeVisible();
-  expect(await ink(stream, 0.1, 0.5)).toEqual(track);
+  await expect(page.getByText("+1.5 dB", { exact: true })).toBeVisible();
+  await expect.poll(() => ink(stream, 0.1, 0.5)).toEqual(track);
   expect(await ink(radio, 0.5, 0.5)).toEqual(peer);
   await page.getByRole("button", { name: "Restore stream" }).click();
   await expect(stream).toHaveAttribute("aria-valuetext", "-15.4 LUFS");
@@ -198,7 +198,7 @@ test("signed gain keeps the same end through zero and a narrow label wrap", asyn
   await expect(value).toHaveText("−3.2 dB");
   await page.evaluate(() => document.fonts.ready.then(() => true));
   const right = await end();
-  for (const [name, text] of [["Half", "0.0 dB"], ["Missing", "+1.5 dB"], ["Mix", "−3.2 dB"]] as const) {
+  for (const [name, text] of [["Neutral", "0.0 dB"], ["Missing", "No signal"], ["Boost", "+4.8 dB"], ["Mix", "−3.2 dB"]] as const) {
     await page.getByRole("button", { name, exact: true }).press("Enter");
     await expect(value).toHaveText(text);
     expect(await end()).toBe(right);
@@ -211,5 +211,65 @@ test("signed gain keeps the same end through zero and a narrow label wrap", asyn
     await page.setViewportSize({ width, height: 480 });
     expect(await end()).toBe(await stage.locator("bdi").last().evaluate((el) => el.getBoundingClientRect().right));
     expect(await stage.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+});
+
+test("LUFS saturates without inheriting a clip cap, reset or stale value", async ({ page }) => {
+  await page.goto("./components/loudness-meter/");
+  const stage = page.getByRole("region", { name: "Playground" });
+  const meter = stage.getByRole("meter");
+  const choose = (name: string) => stage.getByRole("button", { name: new RegExp("^" + name + "$", "i") }).click();
+  await choose("Zero");
+  await expect(meter).toHaveAttribute("aria-valuetext", "0.0 LUFS");
+  const fill = await ink(meter, 0.5, 0.5);
+  await expect.poll(() => ink(meter, 0.995, 0.5)).toEqual(fill);
+  await choose("Above");
+  await expect(meter).toHaveAttribute("aria-valuenow", "0");
+  await expect(meter).toHaveAttribute("aria-valuetext", "1.2 LUFS");
+  await expect(stage.getByText("1.2 LUFS", { exact: true })).toBeVisible();
+  await choose("Missing");
+  await expect(meter).toHaveAttribute("aria-valuetext", "No signal");
+  await expect.poll(() => ink(meter, 0.5, 0.5)).not.toEqual(fill);
+  const track = await ink(meter, 0.5, 0.5);
+  expect(await ink(meter, 0.995, 0.5)).toEqual(track);
+  await choose("Below");
+  await expect(meter).toHaveAttribute("aria-valuetext", "-72.0 LUFS");
+  await expect(meter).toHaveAttribute("aria-valuenow", "-60");
+  await choose("Mix");
+  await expect(meter).toHaveAttribute("aria-valuetext", "-15.4 LUFS");
+  expect(await ink(meter, 0.995, 0.5)).toEqual(track);
+  for (const name of ["Short-term", "Integrated", "Short-term"]) {
+    await stage.getByRole("switch", { name }).click();
+  }
+  await expect(stage.getByText("−16.2 LUFS")).toBeVisible();
+  await expect(stage.getByText("−16.0 LUFS")).toHaveCount(0);
+});
+
+test("signed gain cannot rewrap its label or move adjacent rows at the wrap threshold", async ({ page }) => {
+  await page.goto("./components/leveler-readout/");
+  await page.getByText("Long label", { exact: true }).click();
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const stage = page.locator(".paper-scene");
+  for (const width of [350, 362, 320]) {
+    await page.setViewportSize({ width, height: 740 });
+    const rows = () => stage.locator("bdi").evaluateAll(els =>
+      els.map(el => el.getBoundingClientRect().top - el.closest(".paper-scene")!.getBoundingClientRect().top));
+    const initial = await rows();
+    for (const [name, text] of [["Neutral", "0.0 dB"], ["Near Zero", "0.0 dB"], ["Missing", "No signal"], ["Mix", "−3.2 dB"]] as const) {
+      await page.getByRole("button", { name: new RegExp("^" + name + "$", "i") }).click();
+      await expect(stage.locator("bdi").first()).toHaveText(text);
+      expect(await rows()).toEqual(initial);
+    }
+  }
+});
+
+test("docs search finds both reading exports by their complete names", async ({ page }) => {
+  await page.goto("./components/loudness-meter/");
+  for (const name of ["LevelerReadout", "LoudnessMeter"]) {
+    await page.getByRole("button", { name: "Search pages" }).click();
+    const search = page.getByRole("combobox");
+    await search.fill(name);
+    await search.press("Enter");
+    await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   }
 });
