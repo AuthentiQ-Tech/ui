@@ -1491,3 +1491,7 @@
 [data-artwork="ticket"] > [data-part="top"] { --aq-pose: rotate(-4deg); --aq-box: view-box; --aq-origin: 6px 12px; }
 [data-artwork="ticket"] > [data-part="middle"] { --aq-pose: rotate(-4deg); --aq-box: view-box; --aq-origin: 6px 12px; --aq-ink: .53; }
 [data-artwork="ticket"] > [data-part="bottom"] { --aq-pose: rotate(-4deg); --aq-box: view-box; --aq-origin: 6px 12px; --aq-ink: .48; }
+
+/* Hand the phrase from one script to the next. */
+[data-artwork="translate"] > [data-part="language"] { --aq-pose: translateX(-.55px); --aq-ink: .6; }
+[data-artwork="translate"] > [data-part="letter"] { --aq-pose: translateX(.63px); --aq-step: 0.13; }
