@@ -468,3 +468,10 @@
 [data-artwork="device-not-found"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
 [data-artwork="device-not-found"] > [data-part="mark"]:nth-child(3) { --aq-step: 0.11; --aq-ink: .55; }
 [data-artwork="device-not-found"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateX(-13px) translateY(-4px); --aq-rebound: translateX(6px); }
+
+/* Advance the expiry clock while audio continues. */
+[data-artwork="license-expired"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleX(.72); --aq-step: 0.19; --aq-origin: left; }
+[data-artwork="license-expired"] > [data-part="body"]:nth-child(2) { --aq-ink: .96; }
+[data-artwork="license-expired"] > [data-part="mark"] { --aq-pose: scaleY(.6); --aq-step: 0.14; --aq-rebound: scaleY(1.1); }
+[data-artwork="license-expired"] > [data-part="clock"] { --aq-ink: .94; }
+[data-artwork="license-expired"] > [data-part="hands"] { --aq-pose: rotate(38deg); --aq-box: view-box; --aq-origin: 228px 159px; }

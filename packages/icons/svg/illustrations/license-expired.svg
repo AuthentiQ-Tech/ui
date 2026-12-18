@@ -2,5 +2,6 @@
   <path class="tone-2" data-part="body" d="M40 76 H249 V99 H40 Z" fill="currentColor" stroke="none" />
   <path class="tone-1" data-part="body" d="M157 192 H69 Q40 192 40 163 V75 Q40 46 69 46 H220 Q249 46 249 75 V94" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="mark" d="M66 144 H83 L94 122 Q97 116 101 131 L110 160 Q113 168 118 155 L127 134 L135 144 H153" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M228 106 a53 53 0 1 1 0 106 a53 53 0 1 1 0 -106 Z M228 128 V159 L250 173" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="clock" d="M228 106 a53 53 0 1 1 0 106 a53 53 0 1 1 0 -106 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="hands" d="M228 128 V159 L250 173" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
