@@ -767,3 +767,7 @@
 [data-artwork="routing"] > [data-part="paths"] { --aq-pose: none; --aq-step: 0.07; --aq-trace: .53; stroke-dasharray: 1; }
 [data-artwork="routing"] > [data-part="top"] { --aq-pose: scale(.7); --aq-step: 0.17; --aq-rebound: scale(1.09); }
 [data-artwork="routing"] > [data-part="bottom"] { --aq-pose: scale(.7); --aq-step: 0.27; --aq-rebound: scale(1.09); }
+
+/* Flash the calibration cue and follow it with the beep. */
+[data-artwork="calibrate"] > [data-part="flash"] { --aq-pose: scale(.51); --aq-rebound: rotate(12deg); }
+[data-artwork="calibrate"] > [data-part="beep"] { --aq-pose: scaleY(.48); --aq-step: 0.13; --aq-origin: bottom; --aq-rebound: scaleY(1.04); }
