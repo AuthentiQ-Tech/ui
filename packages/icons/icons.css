@@ -282,7 +282,7 @@
     animation-duration: var(--aq-beat);
     animation-delay: calc(var(--aq-beat) * var(--aq-step, 0));
     animation-timing-function: var(--md-sys-motion-default-spatial-easing, ease);
-    animation-fill-mode: backwards, none;
+    animation-fill-mode: both, none;
   }
 
   [data-artwork][data-animate="draw"] > .tone-1 {
