@@ -574,3 +574,7 @@
 
 /* Press the filled play wedge forward. */
 [data-artwork="play.filled"] > [data-part="body"] { --aq-pose: translateX(1.4px) scaleX(.93); --aq-rebound: translateX(-.25px); }
+
+/* Brake by bringing both pause bars inward. */
+[data-artwork="pause"] > [data-part="tail"] { --aq-pose: translateX(.9px); --aq-rebound: translateX(-.35px); }
+[data-artwork="pause"] > [data-part="tip"] { --aq-pose: translateX(-.9px); --aq-rebound: translateX(.35px); }
