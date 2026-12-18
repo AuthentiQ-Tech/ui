@@ -4,6 +4,8 @@ Read this when you are about to call a batch done, or when a check failed and yo
 
 ## Rules
 
+For any UI change use the [required checklist](../../packages/web/docs/review/checklist.md). Run `pnpm review:layout` after building, or run the full browser suite which includes it. Add cases in [layout.spec.ts](../../apps/docs/e2e/layout.spec.ts) or a focused spec included in the CI command. Check a failure before accepting the fix. Record the independent verdict per changed item. A CI pass verifies only the encoded checks.
+
 A batch is done only when all of these are true:
 
 - `pnpm check` exits 0. That builds every package, type-checks, runs unit tests, builds `apps/docs` once it exists, and runs `pnpm docs:lint` once it exists.

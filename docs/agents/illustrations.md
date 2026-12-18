@@ -2,7 +2,7 @@
 
 Read this when you draw or change an illustration. Read [icons.md](icons.md) first. Illustrations use the same tone language at a larger canvas.
 
-Follow the [shared visual review](../../packages/web/docs/creation.md#visual-review-for-every-change) even for one-off changes. View the approved images before editing and critique the result in its real host after implementation.
+Use the [six required checks](../../packages/web/docs/review/checklist.md) including layout tests and independent review for every change, even a one-off product request.
 
 ## Rules
 

@@ -4,6 +4,8 @@ Read this for any new or changed UI, including standalone components, icons and 
 
 Use the [shared creation guide](../../packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
 
+Start with the [required checklist](../../packages/web/docs/review/checklist.md). Inspect the [mistake gallery](../../packages/web/docs/review/gallery.md) or open `/ui/foundations/paper/#corrections` to compare the actual frames.
+
 ## Approved frames
 
 Open these PNGs in an image viewer at actual size. A text reader only shows their names. These are Chromium captures of the default study stages at revision `85094a8`, 680 CSS px viewport, 1×, default theme, standard contrast. Progress and TopAppBar use dark mode. The live reference tracks current code. These images preserve what the user approved even if shared styles drift. Change them only after explicit visual approval.

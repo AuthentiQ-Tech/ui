@@ -6,10 +6,7 @@ Read this before extending a screen, a control or artwork. This guide ships with
 
 Apply this to standalone work, additions to existing controls, product screens, audio UI, icons, morphs and illustrations. The same standard applies inside and outside a redesign. Only a scheduled sweep uses its pair order, rolling handover and approval between pairs.
 
-1. **Before editing, open the four images below in an image viewer.** Resolve the paths relative to this guide. Then inspect two close live examples at the intended size. Tell the user briefly which detail to keep from each and where this task differs. Proceed with the work.
-2. **Render the default first.** Inspect the export alone on a plain surface and inside the smallest real slot with neighboring content. For a screen, inspect the primary task in a realistic populated layout and its fallback. Use one borderless paper layer for meaningful overlap. Keep the actual task clearer than its surround.
-3. **Take a second look as a reviewer.** Set the code aside. View the candidate and relatives at 1× in matching conditions. What reads first? Check optical center, gaps, clipped edges and the smallest distinguishing mark. Compare narrow, dark and high-contrast renders. Watch what stays fixed at the midpoint and during interruption. Try a failure from the tables below. Fix visible defects at their source and inspect the same views again.
-4. **Show the result.** Include a final screenshot in context and a working preview link when available. For artwork show the smallest size alongside its nearest alternative. For motion include replay instructions. Name the comparison, the stress case and the outcome. If you cannot inspect the render, finish the available checks and report the visual review as incomplete. Never infer visual approval from a test pass.
+Start with the [six required checks](review/checklist.md). Use the [mistake gallery](review/gallery.md), [layout helper](review/layout.md) and [independent reviewer brief](review/independent.md). These are the completion requirements. Use the sections below as references for the particular work. For the first comparison, name what carries over and what differs in a brief update before editing.
 
 ### Approved images included in this package
 

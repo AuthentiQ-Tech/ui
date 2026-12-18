@@ -5,7 +5,7 @@ description: Use before declaring any UI screen or component done in a project t
 
 # Review a screen against M3
 
-Follow the visual review in [creation.md](../../docs/creation.md) for every request. Open the approved images before editing. Compare the main task and recovery path with two live screens or component examples. Inspect the final screen again after fixes. Show screenshots or report the visual review as incomplete. Use the installed docs root in AGENTS.md if opening this skill through a symlink.
+Use the [mandatory checklist](../../docs/review/checklist.md) from [creation.md](../../docs/creation.md) for every request. Run the layout test and get an independent verdict. Mark missing review as pending. Open the approved images before editing. Compare the main task and recovery path with two live screens or component examples. Inspect the final screen again after fixes. Show screenshots or report the visual review as incomplete. Use the installed docs root in AGENTS.md if opening this skill through a symlink.
 
 Work through every check. Fix what fails, then report what you verified and what you could not.
 

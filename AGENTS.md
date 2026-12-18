@@ -4,7 +4,7 @@ This repo is the design system. Product repos consume it. They never fork compon
 
 ## Visual review for all UI work
 
-For any new or changed screen, component, icon, illustration or motion, follow the [shared visual review](packages/web/docs/creation.md#visual-review-for-every-change), including one-off product requests. Open the pinned images before editing, inspect two live relatives, then critique, fix and recheck the actual render. Show visual evidence. Outside a sweep, skip pair sequencing, handover edits and sweep approval.
+Use the [six required checks](packages/web/docs/review/checklist.md) for every screen, component, icon, illustration or motion, including one-off product requests. Open the approved images and mistake gallery. Add a state and neighbor check for the real host. Run `pnpm review:layout` after building. For independent review, delegate the [read-only brief](packages/web/docs/review/independent.md) to a fresh agent with no inherited conversation when available. Otherwise request a separate reviewer and mark the review pending. Show the verdict and rendered evidence. Outside a sweep, skip pair sequencing, handover edits and sweep approval.
 
 ## Layout
 
@@ -18,7 +18,7 @@ For any new or changed screen, component, icon, illustration or motion, follow t
 
 ## Soft paper sweep
 
-Start with the [handover](docs/agents/soft-paper-handover.md) and [one-pair procedure](docs/agents/soft-paper.md). Apply the visual review above to each item. Show both screenshots and both live links. If you cannot inspect the renders, leave the pair at **resume**. Commit locally, rewrite and commit the handover separately, then stop.
+Start with the [handover](docs/agents/soft-paper-handover.md) and [one-pair procedure](docs/agents/soft-paper.md). Apply the visual review above to each item. Show both screenshots and both live links. If rendered or independent review is incomplete, leave the pair at **resume**. Commit locally, rewrite and commit the handover separately, then stop.
 
 ## Adding a component
 

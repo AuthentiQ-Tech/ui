@@ -149,6 +149,15 @@ for (const folder of ["docs", "skills", "dist"]) {
 }
 const guide = join(web, "docs/creation.md");
 if (!existsSync(guide)) fail("Missing product creation guide");
+const checklist = join(web, "docs/review/checklist.md");
+if (!existsSync(checklist) || readFileSync(checklist, "utf8").trim().split(/\s+/).length > 250) {
+  fail("Keep the required review checklist available and under 250 words");
+}
+for (const entry of ["AGENTS.md", "packages/web/docs/creation.md", "docs/agents/soft-paper.md"]) {
+  if (!readFileSync(join(root, entry), "utf8").includes("review/checklist.md")) {
+    fail(entry + " must link to the visual review checklist");
+  }
+}
 for (const skill of ["m3-create-component", "m3-create-icon", "m3-screen-review"]) {
   const file = join(web, "skills", skill, "SKILL.md");
   if (!existsSync(file) || !readFileSync(file, "utf8").includes("](../../docs/creation.md)")) {
