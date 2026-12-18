@@ -1514,3 +1514,9 @@
 [data-artwork="warning"] > [data-part="triangle"] { --aq-pose: scale(.96); --aq-origin: bottom; }
 [data-artwork="warning"] > [data-part="stroke"] { --aq-pose: translateY(-1.05px); --aq-rebound: translateY(.43px); }
 [data-artwork="warning"] > [data-part="dot"] { --aq-pose: scale(1.45); --aq-step: 0.12; }
+
+/* Demonstrate capsule travel above the teaching microphone base. */
+[data-artwork="style-do"] > [data-part="capsule"] { --aq-pose: scaleY(.84); --aq-origin: bottom; }
+[data-artwork="style-do"] > [data-part="cradle"] { --aq-pose: scaleX(1.07); --aq-step: 0.08; }
+[data-artwork="style-do"] > [data-part="stem"] { --aq-pose: scaleY(.84); --aq-step: 0.13; --aq-origin: bottom; }
+[data-artwork="style-do"] > [data-part="slash"] { --aq-pose: none; }
