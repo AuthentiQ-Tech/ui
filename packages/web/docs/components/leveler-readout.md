@@ -32,7 +32,7 @@ related: LevelMeter
 
 ## Variants and states
 
-The unit defaults to dB. Positive dB gains show a plus. Values round to tenths with a neutral zero. Nonfinite samples show “No signal”. Compact density tightens the gap. This passive reading has no disabled, pointer, focus, drag or selection states.
+The unit defaults to dB. Positive dB gains show a plus. Values round to tenths with a neutral zero. Nonfinite samples show “No signal”. Pass LUFS or dBTP for other readings. Only signed dB gain adds a plus sign. Compact density tightens the gap. This passive reading has no disabled, pointer, focus, drag or selection states.
 
 ## Accessibility
 
@@ -53,7 +53,7 @@ AuthentiQ extension with no AndroidX token file. Use label-medium on-surface-var
 
 ## Design decisions
 
-Keep the number at the end while longer names wrap. The host owns announcements.
+Reserve space for the sign, digits, unit and missing label before wrapping the channel name. The value aligns to the end in both writing directions. Step through −3.2, 0.0, +4.8 and missing gain with a long name. Check the next channel stays on its baseline. The host owns announcements.
 
 ## Replaces in herald-mix-lab
 

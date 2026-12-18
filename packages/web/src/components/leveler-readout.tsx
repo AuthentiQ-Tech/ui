@@ -48,9 +48,15 @@ export function LevelerReadout({ label, value, unit = "dB", className }: Leveler
   return (
     <p className={cn("flex min-w-0 items-baseline justify-between gap-3 compact:gap-2", className)}>
       <span className="wrap-anywhere text-label-medium text-on-surface-variant">{label}</span>
-      <bdi ref={number} dir="ltr" className="whitespace-nowrap text-title-small text-on-surface tabular-nums">
-        {format(readSignal(value), unit)}
-      </bdi>
+      {/* Reserve the sign, digits and loss message before the label wraps. */}
+      <span className={cn(
+        "shrink-0 text-end text-title-small text-on-surface tabular-nums",
+        unit === "LUFS" ? "min-w-24" : "min-w-18",
+      )}>
+        <bdi ref={number} dir="ltr" className="whitespace-nowrap">
+          {format(readSignal(value), unit)}
+        </bdi>
+      </span>
     </p>
   );
 }

@@ -89,7 +89,11 @@ export function MeterCanvas({
     const missing = reductionOnly ? !Number.isFinite(raw) : !fills.some(Number.isFinite);
     const db = Math.max(...fills.map((v) => clamp(v, METER_MIN, 0)));
     const value = Number((reductionOnly ? gr : db).toFixed(1));
-    const text = missing ? "No signal" : loudness ? levels[0]!.toFixed(1) + " LUFS" : value + (reductionOnly ? " dB reduction" : " dBFS");
+    const text = missing
+      ? "No signal"
+      : loudness
+        ? Number(levels[0]!.toFixed(1)).toFixed(1) + " LUFS"
+        : value + (reductionOnly ? " dB reduction" : " dBFS");
     return { levels, peaks, gr, value, text };
   }
 
@@ -101,7 +105,8 @@ export function MeterCanvas({
     let expiry = 0;
     // Only peak events can latch a clip. Repainting a stationary zero after
     // reset, changing presentation or updating another lane is not an event.
-    const sources = [peak ?? level];
+    // LUFS and compressor readings have no peak history or reset gesture.
+    const sources = loudness || reductionOnly ? [] : [peak ?? level];
     if (levelRight !== undefined) sources.push(peakRight ?? levelRight);
     history.current.length = sources.length;
     function sample(source: LevelSource, index: number) {
@@ -155,31 +160,45 @@ export function MeterCanvas({
       if (hold && active.length) {
         expiry = window.setTimeout(schedule, Math.ceil(Math.min(...active.map((l) => l.until)) - now));
       }
-      paintLevelMeter(context, width, height, {
-        levels,
-        peak: peaks[0] ?? METER_MIN,
-        peakRight: peaks[1] ?? METER_MIN,
-        scaleFont,
-        lanes: lanes.map((l) => ({
-          clip: l.clipped,
-          held: hold && l.until > now ? l.value : METER_MIN,
-        })),
-        reduction: gr,
-        reductionRail: reduction !== undefined && !reductionOnly,
-        reductionOnly,
-        orientation,
-        mode,
-        scale,
-        clip: false,
-        colors: {
-          track: theme.color("surface-container-highest"),
-          success: theme.color(loudness ? "primary" : "success"),
-          warning: theme.color(loudness ? "primary" : "warning"),
-          error: theme.color(loudness ? "primary" : "error"),
-          tertiary: theme.color("tertiary"),
-          scale: theme.color("on-surface"),
-        },
-      });
+      if (loudness) {
+        // One continuous scale. Peak zones and clip indicators belong to dBFS.
+        context.clearRect(0, 0, width, height);
+        const bar = (span: number, role: string) => {
+          if (span <= 0) return;
+          context.fillStyle = theme.color(role);
+          context.beginPath();
+          context.roundRect(0, 0, span, height, shapeScale["extra-small"]);
+          context.fill();
+        };
+        bar(width, "surface-container-highest");
+        bar(width * ratio(clamp(levels[0]!, METER_MIN, 0)), "primary");
+      } else {
+        paintLevelMeter(context, width, height, {
+          levels,
+          peak: peaks[0] ?? METER_MIN,
+          peakRight: peaks[1] ?? METER_MIN,
+          scaleFont,
+          lanes: lanes.map((l) => ({
+            clip: l.clipped,
+            held: hold && l.until > now ? l.value : METER_MIN,
+          })),
+          reduction: gr,
+          reductionRail: reduction !== undefined && !reductionOnly,
+          reductionOnly,
+          orientation,
+          mode,
+          scale,
+          clip: false,
+          colors: {
+            track: theme.color("surface-container-highest"),
+            success: theme.color("success"),
+            warning: theme.color("warning"),
+            error: theme.color("error"),
+            tertiary: theme.color("tertiary"),
+            scale: theme.color("on-surface"),
+          },
+        });
+      }
       host.setAttribute("aria-valuenow", String(value));
       host.setAttribute("aria-valuetext", text + (lanes.some((l) => l.clipped) ? ", clip latched" : ""));
     }
@@ -198,7 +217,7 @@ export function MeterCanvas({
       clear();
       schedule();
     };
-    if (!reductionOnly) host.addEventListener("click", reset);
+    if (sources.length) host.addEventListener("click", reset);
     schedule();
     return () => {
       stops.forEach((stop) => stop?.());

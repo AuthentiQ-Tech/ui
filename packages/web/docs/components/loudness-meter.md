@@ -32,7 +32,7 @@ related: LevelMeter, LevelerReadout
 
 ## Variants and states
 
-The bar is the momentary value on the level scale. Optional short-term and integrated readings keep real zeroes. Nonfinite samples show “No signal”. Compact density reduces spacing. Passive readings have no disabled, pointer, focus, selection or drag states.
+The rounded rail follows momentary loudness. Supply short-term and integrated readings independently, together or neither. Both keep real zeroes. Nonfinite samples show “No signal”. Compact density reduces spacing. Passive readings have no disabled, pointer, focus, selection or drag states.
 
 ## Accessibility
 
@@ -40,7 +40,7 @@ The bar is a meter named by `label`. The spoken value uses LUFS or “No signal�
 
 ## Data and real-time
 
-Each value accepts a number or a `Signal`. Bar and numbers sample the latest values on animation frames. Neither motion setting adds easing or holds. Leave history and announcement cadence to the host.
+Each value accepts a number or a `Signal`. Bar and numbers sample the latest values on animation frames. Neither motion setting adds easing or holds. Crossing 0 LUFS fills the rail without triggering a peak warning. A subsequent missing sample clears the entire rail, including its right end. Leave history and announcement cadence to the host.
 
 ## Do / Don't
 
@@ -53,7 +53,7 @@ AuthentiQ extension with no AndroidX token file. The primary fill spans −60 to
 
 ## Design decisions
 
-Loudness reuses the level meter and the readout instead of a third painter.
+Loudness shares canvas sizing and signal subscriptions with LevelMeter. It draws one continuous primary fill. Only the geometry and numeric ARIA range clamp to −60…0. Text and spoken readings retain values beyond either end and round near zero to 0.0 LUFS.
 
 ## Replaces in herald-mix-lab
 
