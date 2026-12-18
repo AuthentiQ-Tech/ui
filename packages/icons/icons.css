@@ -850,3 +850,9 @@
 /* Spread the room sound toward its boundaries. */
 [data-artwork="ambience"] > [data-part="room"] { --aq-pose: scaleX(.92); --aq-step: 0.13; }
 [data-artwork="ambience"] > [data-part="sound"] { --aq-pose: scale(1.21); --aq-ink: .6; }
+
+/* Read two track samples into the playback wedge. */
+[data-artwork="playback"] > [data-part="track"] { --aq-ink: .9; }
+[data-artwork="playback"] > [data-part="sample"] { --aq-pose: scaleY(.58); }
+[data-artwork="playback"] > [data-part="peak"] { --aq-pose: scaleY(1.21); --aq-step: 0.09; }
+[data-artwork="playback"] > [data-part="play"] { --aq-pose: translateX(.82px); --aq-step: 0.18; }
