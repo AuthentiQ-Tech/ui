@@ -12,11 +12,14 @@ interface SitePage {
 }
 
 function prerenderDocs(): Plugin {
+  let dist: string;
   return {
     name: "prerender-docs",
     apply: "build",
+    configResolved(config) {
+      dist = resolve(config.root, config.build.outDir);
+    },
     closeBundle() {
-      const dist = resolve("dist");
       const shell = readFileSync(resolve(dist, "index.html"), "utf8");
       writeFileSync(resolve(dist, "404.html"), shell);
       const sitePath = resolve(dirname(fileURLToPath(import.meta.url)), "../../packages/web/dist/docs/site.json");
