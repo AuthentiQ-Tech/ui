@@ -62,3 +62,30 @@ it("holds a keyboard action until focus leaves, then restarts the interval", () 
     vi.useRealTimers();
   }
 });
+
+it("waits for a visible tab and restarts the full interval on return", () => {
+  vi.useFakeTimers();
+  const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+  try {
+    render(<Snackbar />);
+    act(() => { toast("Saved", { duration: 500 }); });
+    const setHidden = (value: boolean) => {
+      hidden.mockReturnValue(value);
+      act(() => { document.dispatchEvent(new Event("visibilitychange")); });
+    };
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByRole("status").textContent).toBe("Saved");
+    setHidden(false);
+    act(() => vi.advanceTimersByTime(400));
+    setHidden(true);
+    act(() => vi.advanceTimersByTime(1000));
+    setHidden(false);
+    act(() => vi.advanceTimersByTime(499));
+    expect(screen.getByRole("status").textContent).toBe("Saved");
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.getByRole("status").textContent).toBe("");
+  } finally {
+    hidden.mockRestore();
+    vi.useRealTimers();
+  }
+});

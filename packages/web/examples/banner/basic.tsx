@@ -6,6 +6,6 @@ export function BasicBanner() {
   const [enabled, setEnabled] = useState(false);
   return enabled ? <Banner tone="success">Autosave is on.</Banner> :
     <Banner tone="warning" action={
-      <Button variant="text" size="xs" className="text-current" onClick={() => setEnabled(true)}>Enable</Button>
+      <Button variant="text" size="xs" onClick={() => setEnabled(true)}>Enable</Button>
     }>Autosave is off</Banner>;
 }

@@ -7,7 +7,8 @@ describe("Banner", () => {
     render(<Banner tone="warning">Autosave is off</Banner>);
     const status = screen.getByRole("status");
     expect(status.textContent).toContain("Autosave is off");
-    expect(status.className).toContain("bg-warning-container");
+    expect(status.querySelector(".aq-banner-mark")?.className).toContain("bg-warning-container");
+    expect(status.className).toContain("bg-surface-container");
   });
 });
 

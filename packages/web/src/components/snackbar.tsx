@@ -4,8 +4,8 @@ import { cn } from "../lib/cn";
 
 /**
  * M3 snackbar. SnackbarTokens: inverse-surface, inverse-on-surface,
- * inverse-primary action, body-medium, height 48, elevation level 3,
- * corner extra-small. One snack shows at a time. The rest wait.
+ * inverse-primary action, body-medium, height 48. Soft paper adapts the
+ * corners and shadow. One snack shows at a time. The rest wait.
  */
 
 interface SnackAction {
@@ -76,24 +76,37 @@ export function toast(message: string, options?: ToastOptions) {
 // Each visible message owns its clock. Waiting messages never run a timer.
 function Message({ snack }: { snack: Snack }) {
   const [hover, setHover] = useState(false);
-  const [focus, setFocus] = useState(false);
-  const paused = hover || focus;
+  const [focusedId, setFocusedId] = useState<number>();
+  const paused = hover || focusedId === snack.id;
   useEffect(() => {
     if (paused || snack.duration <= 0) return;
-    const timer = window.setTimeout(() => dismiss(snack.id), snack.duration);
-    return () => window.clearTimeout(timer);
+    let timer: number | undefined;
+    function syncVisibility() {
+      window.clearTimeout(timer);
+      if (!document.hidden) timer = window.setTimeout(() => dismiss(snack.id), snack.duration);
+    }
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", syncVisibility);
+    };
   }, [paused, snack]);
 
   return (
-    <div className="aq-snack" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-      onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}>
-      <p dir="auto" className="min-w-0 flex-1 basis-40 wrap-anywhere">{snack.message}</p>
-      {snack.action && (
-        <Button variant="text" size="xs" onClick={() => {
-          snack.action?.onClick();
-          dismiss(snack.id);
-        }}>{snack.action.label}</Button>
-      )}
+    <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <div key={snack.id} className="aq-snack" onFocus={() => setFocusedId(snack.id)} onBlur={() => setFocusedId(undefined)}>
+        <p dir="auto" className="min-w-0 flex-1 basis-40 wrap-anywhere">{snack.message}</p>
+        {snack.action && (
+          <Button variant="text" size="xs" onClick={() => {
+            try {
+              snack.action?.onClick();
+            } finally {
+              dismiss(snack.id);
+            }
+          }}>{snack.action.label}</Button>
+        )}
+      </div>
     </div>
   );
 }
@@ -106,7 +119,7 @@ export function Snackbar({ className, ...rest }: SnackbarProps) {
   const snack = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return (
     <div {...rest} role="status" className={cn("w-full max-w-md", className)}>
-      {snack && <Message key={snack.id} snack={snack} />}
+      {snack && <Message snack={snack} />}
     </div>
   );
 }
