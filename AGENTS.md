@@ -14,7 +14,9 @@ Use the [shared creation guide](packages/web/docs/creation.md) for product evide
 - `apps/docs` — inventory site. Private. Not published.
 - `docs/agents` — how to build components. `docs/decisions` — locked choices. `docs/plan.md` — inventory and batch status.
 
-For the redesign sweep, start with the [rolling handover](docs/agents/soft-paper-handover.md). Compare the [approved visual references](docs/agents/visual-reference.md) before and after editing. Follow the [review guide](docs/agents/soft-paper.md) for one pair, commit the work, rewrite and commit the handover, then stop for review.
+## Soft paper sweep
+
+Start with the [handover](docs/agents/soft-paper-handover.md) and [one-pair procedure](docs/agents/soft-paper.md). **Before editing, open the [pinned images](docs/agents/visual-reference.md#approved-frames) as images and inspect two related live controls.** State what to preserve and what this pair needs to do differently. After implementation, review both renders again as a designer, fix issues and inspect the result. Show actual screenshots alongside both live links. If you cannot inspect the renders, leave the pair at **resume**. Commit locally, rewrite and commit the handover separately, then stop.
 
 ## Adding a component
 

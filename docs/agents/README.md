@@ -1,6 +1,6 @@
 # Agent docs
 
-Read this when you are about to add or change a component, token, icon, or doc in this repo. Read the one file that matches the task. Do not load the whole directory.
+Read this when you are about to add or change a component, token, icon, or doc in this repo. For a sweep, start with the [handover](soft-paper-handover.md) and follow the linked review steps. For a single lookup, read the matching guide. Do not load the whole directory.
 
 Use the [shared creation guide](../../packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
 

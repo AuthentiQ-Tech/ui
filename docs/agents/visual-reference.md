@@ -4,6 +4,26 @@ Read this when designing or critiquing a pair. Open `/ui/foundations/paper/#visu
 
 Use the [shared creation guide](../../packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
 
+## Approved frames
+
+Open these PNGs in an image viewer at actual size. A text reader only shows their names. These are Chromium captures of the default study stages at revision `85094a8`, 680 CSS px viewport, 1×, default theme, standard contrast. Progress and TopAppBar use dark mode. The live reference tracks current code. These images preserve what the user approved even if shared styles drift. Change them only after explicit visual approval.
+
+**Slider · light.** Follow the outer edges from label and value down to the rail. Compare the breathing room around the thumb with the tight spacing inside each mark. At rest the rail reads as one control. Carry those relationships into dense work without copying the stage padding.
+
+![Slider with aligned readout and separated thumb](approved/approved-slider.png)
+
+**Progress · dark.** The value is easy to find without a badge. The track recedes. The wave ends cleanly inside a fixed footprint. Play the live study to judge its movement. A meter needs the alignment and quiet track, with truthful live data in place of decorative waves.
+
+![Progress with a quiet remaining track](approved/approved-progress.png)
+
+**TopAppBar · dark.** Look at the ink of Search and Play relative to their targets and text. The opaque reading surface keeps scrolling copy clear. Toggle playback near the row break. A one-line label change once made this header grow from 64 to 108 px.
+
+![TopAppBar with stable playback action](approved/approved-top-app-bar.png)
+
+**EmptyState · light.** The folder and recording marks explain the empty state. The action remains easy to find. Inspect at compact size too. Preserve that order with longer translated copy and at the smallest illustration size.
+
+![Empty recording folder and recovery action](approved/approved-empty-state.png)
+
 ## Match an approved interaction
 
 Before editing, inspect at least two close relatives in the browser. Pick one for geometry and one for behavior. Try hover, keyboard and a reversal mid-transition. Identify which details to carry forward and which must differ for the new control.
