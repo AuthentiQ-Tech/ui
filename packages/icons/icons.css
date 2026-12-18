@@ -1071,3 +1071,7 @@
 
 /* Drop the disclosure bend toward the next row. */
 [data-artwork="chevron-down"] > [data-part="bend"] { --aq-pose: translateY(2.1px); --aq-rebound: translateY(-.54px); }
+
+/* Open the gap between disclosure bends. */
+[data-artwork="expand"] > [data-part="north"] { --aq-pose: translateY(-1.18px); }
+[data-artwork="expand"] > [data-part="south"] { --aq-pose: translateY(1.18px); }
