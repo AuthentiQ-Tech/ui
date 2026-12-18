@@ -964,3 +964,7 @@
 [data-artwork="scene-recall"] > [data-part="layers"] { --aq-pose: translateY(-1.35px); }
 [data-artwork="scene-recall"] > [data-part="flow"] { --aq-pose: scaleY(.75); --aq-step: 0.08; --aq-origin: bottom; }
 [data-artwork="scene-recall"] > [data-part="arrow"] { --aq-pose: translateY(1.81px); --aq-step: 0.08; }
+
+/* Trade the two mix curves at their crossover. */
+[data-artwork="crossfade"] > [data-part="out"] { --aq-pose: scaleX(.74); --aq-origin: left; }
+[data-artwork="crossfade"] > [data-part="in"] { --aq-pose: scaleX(.74); --aq-step: 0.09; --aq-origin: right; }
