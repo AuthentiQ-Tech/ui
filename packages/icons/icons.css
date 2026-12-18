@@ -1439,3 +1439,9 @@
 [data-artwork="qr"] > [data-part="second"] { --aq-pose: scale(.71); --aq-step: 0.09; }
 [data-artwork="qr"] > [data-part="third"] { --aq-pose: scale(.71); --aq-step: 0.18; }
 [data-artwork="qr"] > [data-part="modules"] { --aq-step: 0.27; --aq-ink: .42; }
+
+/* Print receipt rows and underline the total. */
+[data-artwork="receipt"] > [data-part="slip"] { --aq-pose: scaleY(.94); --aq-origin: top; }
+[data-artwork="receipt"] > [data-part="first"] { --aq-pose: none; --aq-step: 0.03; --aq-trace: .68; stroke-dasharray: 1; }
+[data-artwork="receipt"] > [data-part="amount"] { --aq-step: 0.12; --aq-ink: .5; }
+[data-artwork="receipt"] > [data-part="total"] { --aq-pose: none; --aq-step: 0.21; --aq-trace: .75; stroke-dasharray: 1; }
