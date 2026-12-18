@@ -67,7 +67,8 @@ export function MeterCanvas({
   className,
   resetKey,
   reductionOnly = false,
-}: LevelMeterProps & { reductionOnly?: boolean }) {
+  loudness = false,
+}: LevelMeterProps & { reductionOnly?: boolean; loudness?: boolean }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const history = useRef<{ source: LevelSource; value: number; until: number; clipped: boolean }[]>([]);
@@ -88,7 +89,7 @@ export function MeterCanvas({
     const missing = reductionOnly ? !Number.isFinite(raw) : !fills.some(Number.isFinite);
     const db = Math.max(...fills.map((v) => clamp(v, METER_MIN, 0)));
     const value = Number((reductionOnly ? gr : db).toFixed(1));
-    const text = missing ? "No signal" : value + (reductionOnly ? " dB reduction" : " dBFS");
+    const text = missing ? "No signal" : loudness ? levels[0]!.toFixed(1) + " LUFS" : value + (reductionOnly ? " dB reduction" : " dBFS");
     return { levels, peaks, gr, value, text };
   }
 
@@ -172,9 +173,9 @@ export function MeterCanvas({
         clip: false,
         colors: {
           track: theme.color("surface-container-highest"),
-          success: theme.color("success"),
-          warning: theme.color("warning"),
-          error: theme.color("error"),
+          success: theme.color(loudness ? "primary" : "success"),
+          warning: theme.color(loudness ? "primary" : "warning"),
+          error: theme.color(loudness ? "primary" : "error"),
           tertiary: theme.color("tertiary"),
           scale: theme.color("on-surface"),
         },
@@ -208,7 +209,7 @@ export function MeterCanvas({
       theme.destroy();
       stopSize();
     };
-  }, [level, levelRight, peak, peakRight, reduction, orientation, mode, scale, hold, reductionOnly, resetKey]);
+  }, [level, levelRight, peak, peakRight, reduction, orientation, mode, scale, hold, reductionOnly, loudness, resetKey]);
 
   const initial = reading();
   return (

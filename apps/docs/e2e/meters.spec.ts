@@ -163,3 +163,53 @@ test("one rounded 6 dB rail spans the final quarter below both RMS lanes", async
   for (const row of [11, 25]) expect(await ink(pair, 0.9, row / 32)).toEqual(track);
   expect((await ink(pair, 0.9, 27 / 32))[3]).toBe(0);
 });
+
+test("LUFS uses the measured half span, keeps zero averages and clears only the lost bus", async ({ page }) => {
+  await page.goto("./components/loudness-meter/");
+  const stream = page.getByRole("meter", { name: "Stream", exact: true });
+  const radio = page.getByRole("meter", { name: "Radio" });
+  const stage = page.getByRole("region", { name: "Playground" });
+  await page.getByRole("button", { name: "Half" }).click();
+  await expect(stream).toHaveAttribute("aria-valuetext", "-30.0 LUFS");
+  await expect(stage.getByText("0.0 LUFS", { exact: true })).toHaveCount(2);
+  const track = await ink(stream, 0.9, 0.5);
+  expect(track[3]).toBe(255);
+  expect(await ink(stream, 0.49, 0.5)).not.toEqual(track);
+  expect(await ink(stream, 0.51, 0.5)).toEqual(track);
+  const peer = await ink(radio, 0.5, 0.5);
+  const replay = page.getByRole("button", { name: "Replay dropout" });
+  await replay.press("Space");
+  await expect(replay).toBeFocused();
+  await expect(stream).toHaveAttribute("aria-valuetext", "No signal");
+  await expect(stage.getByText("No signal")).toHaveCount(3);
+  await expect(page.getByText("+1.5 dB")).toBeVisible();
+  expect(await ink(stream, 0.1, 0.5)).toEqual(track);
+  expect(await ink(radio, 0.5, 0.5)).toEqual(peer);
+  await page.getByRole("button", { name: "Restore stream" }).click();
+  await expect(stream).toHaveAttribute("aria-valuetext", "-15.4 LUFS");
+  await expect(stage.getByText("−16.2 LUFS")).toBeVisible();
+});
+
+test("signed gain keeps the same end through zero and a narrow label wrap", async ({ page }) => {
+  await page.goto("./components/leveler-readout/");
+  const stage = page.getByRole("region", { name: "Playground" });
+  const value = stage.locator("bdi").first();
+  const end = () => value.evaluate((el) => el.getBoundingClientRect().right);
+  await expect(value).toHaveText("−3.2 dB");
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const right = await end();
+  for (const [name, text] of [["Half", "0.0 dB"], ["Missing", "+1.5 dB"], ["Mix", "−3.2 dB"]] as const) {
+    await page.getByRole("button", { name, exact: true }).press("Enter");
+    await expect(value).toHaveText(text);
+    expect(await end()).toBe(right);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const name of ["Long label", "Compact", "Dark", "High contrast"]) {
+    await page.getByText(name, { exact: true }).click();
+  }
+  for (const width of [680, 420, 320, 680]) {
+    await page.setViewportSize({ width, height: 480 });
+    expect(await end()).toBe(await stage.locator("bdi").last().evaluate((el) => el.getBoundingClientRect().right));
+    expect(await stage.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+});

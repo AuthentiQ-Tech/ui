@@ -20,7 +20,13 @@ Checked sibling revision `5209d94` under `ui/src`. In `lib/socket-binary.ts`, `d
 
 ### Bus frame to LoudnessMeter and BusSection
 
-Lab `BusNumbers` fields `momentary`, `shortTerm`, `integrated`, `truePeak`, `loudness`, `limiter`, `lra`, `correlation` map to the same names on `LoudnessMeter`. History is one short-term sample per second, 600 samples. Pass it as a `Signal<number[]>`.
+Checked Lab `5209d94`, paths under `ui/src`. Feed `shown().stream` and `.radio` from the buffer above to separate meters. Only `momentary`, `shortTerm` and `integrated` map to LoudnessMeter. See `components/buses/bus-canvas.ts` for one-decimal LUFS. The library adds a −60…0 momentary rail. Keep true peak, processing gain, limiter, range, correlation and latency separate. The host owns history. Only `pushFrame` appends short-term readings at most once per second, up to 600. Never append on paint or replay a missing frame as zero.
+
+`components/buses/bus-section.tsx` updates spoken short-term values every 500 ms. `components/tablet/tablet-levels.tsx` compares short-term to integrated targets. Keep those host behaviors separate. The study simulates explicit loss with NaN for all three fields, independent of radio and channel signals. A skipped packet alone keeps the previous reading.
+
+### Signed gain to LevelerReadout
+
+`components/strips/strip-canvas.ts` centers binary `channels[i].leveler` at zero over a 12 dB span. Pass signed dB unchanged, without limiting the text. In `components/channels/channel-table.tsx` the meter map uses channel index. `channels/level-meter.tsx` reads `levelerGainDb ?? 0` with one decimal and a positive prefix. Supply zero only for that legacy fallback. Use NaN for explicit loss. Neither reading has a hold, clip latch, reset, modifier, keyboard action, permission check or live/commit/cancel callback.
 
 ### Decisions
 

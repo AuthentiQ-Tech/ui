@@ -7,7 +7,12 @@ describe("LoudnessMeter", () => {
     render(<LoudnessMeter label="Program" momentary={-14} shortTerm={-16} integrated={-18} />);
     expect(screen.getByRole("meter", { name: "Program" })).toBeTruthy();
     expect(screen.getByText("Momentary")).toBeTruthy();
-    expect(screen.getByText("-16 LUFS")).toBeTruthy();
-    expect(screen.getByText("-18 LUFS")).toBeTruthy();
+    expect(screen.getByText("−16.0 LUFS")).toBeTruthy();
+    expect(screen.getByText("−18.0 LUFS")).toBeTruthy();
+  });
+  it("keeps optional zeroes and names the unavailable bar", () => {
+    render(<LoudnessMeter label="Stream" momentary={NaN} shortTerm={0} integrated={0} />);
+    expect(screen.getAllByText("0.0 LUFS")).toHaveLength(2);
+    expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toBe("No signal");
   });
 });

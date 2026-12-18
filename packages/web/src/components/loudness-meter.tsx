@@ -1,8 +1,7 @@
-import { useSyncExternalStore } from "react";
-import { readSignal, type LevelSource } from "../audio/read-signal";
+import { type LevelSource } from "../audio/read-signal";
 import { cn } from "../lib/cn";
 import { LevelerReadout } from "./leveler-readout";
-import { LevelMeter } from "./level-meter";
+import { MeterCanvas } from "./level-meter";
 
 /**
  * Momentary, short-term, and integrated loudness.
@@ -18,23 +17,14 @@ export interface LoudnessMeterProps {
   className?: string;
 }
 
-function useLevel(value: LevelSource | undefined): number | undefined {
-  return useSyncExternalStore(
-    (listener) => (value === undefined || typeof value === "number" ? () => undefined : value.subscribe(listener)),
-    () => (value === undefined ? undefined : readSignal(value)),
-    () => (value === undefined ? undefined : readSignal(value)),
-  );
-}
-
 export function LoudnessMeter({ label, momentary, shortTerm, integrated, className }: LoudnessMeterProps) {
-  const short = useLevel(shortTerm);
-  const integratedValue = useLevel(integrated);
   return (
-    <div className={cn("flex w-full max-w-sm flex-col gap-2", className)}>
-      <LevelMeter label={label} level={momentary} orientation="horizontal" mode="rms" hold={false} />
-      <LevelerReadout label="Momentary" value={momentary} unit="LUFS" className="flex w-full justify-between" />
-      {short !== undefined && shortTerm ? <LevelerReadout label="Short" value={shortTerm} unit="LUFS" className="flex w-full justify-between" /> : null}
-      {integratedValue !== undefined && integrated ? <LevelerReadout label="Integrated" value={integrated} unit="LUFS" className="flex w-full justify-between" /> : null}
+    <div className={cn("grid w-full min-w-0 gap-2 compact:gap-1", className)}>
+      <span className="wrap-anywhere text-label-large text-on-surface">{label}</span>
+      <MeterCanvas loudness label={label} level={momentary} orientation="horizontal" mode="rms" hold={false} className="h-3" />
+      <LevelerReadout label="Momentary" value={momentary} unit="LUFS" />
+      {shortTerm !== undefined && <LevelerReadout label="Short-term" value={shortTerm} unit="LUFS" />}
+      {integrated !== undefined && <LevelerReadout label="Integrated" value={integrated} unit="LUFS" />}
     </div>
   );
 }

@@ -32,15 +32,15 @@ related: LevelMeter
 
 ## Variants and states
 
-The text is secondary. The unit defaults to dB.
+The unit defaults to dB. Positive dB gains show a plus. Values round to tenths with a neutral zero. Nonfinite samples show “No signal”. Compact density tightens the gap. This passive reading has no disabled, pointer, focus, drag or selection states.
 
 ## Accessibility
 
-The label and the value are text in one paragraph.
+The label and the value are text in one paragraph. The signed value and unit stay together in left-to-right order. No live region or keyboard stop.
 
 ## Data and real-time
 
-A `Signal` subscribes and re-renders this text. The meter next to it still paints on a frame.
+Pass signed gain directly. A signal writes the latest text once per animation frame. There is no smoothing or transition in either motion setting.
 
 ## Do / Don't
 
@@ -49,11 +49,11 @@ A `Signal` subscribes and re-renders this text. The meter next to it still paint
 
 ## Spec values used
 
-There is no token file. The text uses the secondary role, label-medium for the name and title-small for the value.
+AuthentiQ extension with no AndroidX token file. Use label-medium on-surface-variant and tabular title-small on-surface.
 
 ## Design decisions
 
-The readout is the one place a level signal is allowed to re-render, because the value is text.
+Keep the number at the end while longer names wrap. The host owns announcements.
 
 ## Replaces in herald-mix-lab
 

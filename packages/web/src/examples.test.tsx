@@ -195,8 +195,8 @@ describe("doc examples", () => {
     expect(screen.getByRole("button", { name: "Name" }).getAttribute("aria-current")).toBe("step");
     expect(screen.getByRole("meter", { name: "Vocal" }).getAttribute("aria-valuenow")).toBe("-18");
     expect(screen.getByRole("meter", { name: "Compressor" }).getAttribute("aria-valuenow")).toBe("6");
-    expect(screen.getByText("-8 dB")).toBeTruthy();
-    expect(screen.getByText("-18 LUFS")).toBeTruthy();
+    expect(screen.getByText("−3.2 dB")).toBeTruthy();
+    expect(screen.getByText("−16.0 LUFS")).toBeTruthy();
     expect(screen.getByRole("slider", { name: "Channel" }).getAttribute("aria-valuenow")).toBe("-12");
     expect(screen.getByText("-3 dB")).toBeTruthy();
     expect(screen.getByRole("slider", { name: "Pan" }).getAttribute("aria-valuetext")).toBe("center");

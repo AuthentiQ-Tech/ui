@@ -1,10 +1,9 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 import { readSignal, type LevelSource } from "../audio/read-signal";
 import { cn } from "../lib/cn";
 
 /**
- * A text readout for a level. A signal subscribes here.
- * The meter beside it keeps painting on a frame and does not.
+ * Signed text for a level. Signal updates coalesce without rendering the parent.
  */
 
 export interface LevelerReadoutProps {
@@ -15,17 +14,43 @@ export interface LevelerReadoutProps {
   className?: string;
 }
 
+function format(value: number, unit: string) {
+  if (!Number.isFinite(value)) return "No signal";
+  const rounded = value.toFixed(1);
+  const sign = unit === "dB" && Number(rounded) > 0 ? "+" : "";
+  return sign + (rounded === "-0.0" ? "0.0" : rounded.replace("-", "−")) + " " + unit;
+}
+
 export function LevelerReadout({ label, value, unit = "dB", className }: LevelerReadoutProps) {
-  const current = useSyncExternalStore(
-    (listener) => (typeof value === "number" ? () => undefined : value.subscribe(listener)),
-    () => readSignal(value),
-    () => readSignal(value),
-  );
-  const text = `${Math.round(current * 10) / 10} ${unit}`;
+  const number = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (typeof value === "number") {
+      // React may remember this same initial string from before the last signal paint.
+      if (number.current) number.current.textContent = format(value, unit);
+      return;
+    }
+    let frame = 0;
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const text = format(value.getSnapshot(), unit);
+        if (number.current && number.current.textContent !== text) number.current.textContent = text;
+      });
+    };
+    const stop = value.subscribe(schedule);
+    schedule();
+    return () => {
+      stop();
+      cancelAnimationFrame(frame);
+    };
+  }, [value, unit]);
   return (
-    <p className={cn("inline-flex items-baseline gap-3 text-secondary", className)}>
-      <span className="text-label-medium">{label}</span>
-      <span className="text-title-small">{text}</span>
+    <p className={cn("flex min-w-0 items-baseline justify-between gap-3 compact:gap-2", className)}>
+      <span className="wrap-anywhere text-label-medium text-on-surface-variant">{label}</span>
+      <bdi ref={number} dir="ltr" className="whitespace-nowrap text-title-small text-on-surface tabular-nums">
+        {format(readSignal(value), unit)}
+      </bdi>
     </p>
   );
 }

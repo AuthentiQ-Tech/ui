@@ -1,5 +1,5 @@
 import { LoudnessMeter } from "../../src/components/loudness-meter";
 
 export function BasicLoudnessMeter() {
-  return <LoudnessMeter label="Program" momentary={-14} shortTerm={-16} integrated={-18} />;
+  return <LoudnessMeter label="Stream" momentary={-15.4} shortTerm={-16.2} integrated={-16} />;
 }
