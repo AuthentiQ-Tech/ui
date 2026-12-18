@@ -318,3 +318,13 @@
 [data-artwork="setup-record"] > [data-part="sample-five"] { --aq-pose: scaleY(.6); --aq-step: 0.34; --aq-rebound: scaleY(1.38); }
 [data-artwork="setup-record"] > [data-part="mark"] { --aq-pose: scale(.94); --aq-step: 0.05; --aq-rebound: scale(1.03); }
 [data-artwork="setup-record"] > [data-part="idle"] { --aq-pose: scale(.63); --aq-step: 0.09; --aq-rebound: scale(1.13); --aq-idle-pose: scale(.75); }
+
+/* Seat both preset settings in sequence and sign off with the check. */
+[data-artwork="setup-done"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleY(.6); --aq-step: 0.02; --aq-origin: bottom; }
+[data-artwork="setup-done"] > [data-part="body"]:nth-child(2) { --aq-ink: .88; }
+[data-artwork="setup-done"] > [data-part="upper-track"] { --aq-pose: translateX(6px); --aq-step: 0.07; }
+[data-artwork="setup-done"] > [data-part="lower-track"] { --aq-pose: translateX(-7px); --aq-step: 0.18; }
+[data-artwork="setup-done"] > [data-part="upper-thumb"] { --aq-pose: translateX(6px); --aq-step: 0.07; }
+[data-artwork="setup-done"] > [data-part="lower-thumb"] { --aq-pose: translateX(-7px); --aq-step: 0.18; }
+[data-artwork="setup-done"] > [data-part="seal"] { --aq-pose: scale(.9); --aq-step: 0.26; --aq-rebound: scale(1.02); }
+[data-artwork="setup-done"] > [data-part="check"] { --aq-pose: scaleX(.12); --aq-step: 0.34; --aq-origin: left; --aq-rebound: scaleX(1.05); }

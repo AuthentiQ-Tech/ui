@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
   <path class="tone-2" data-part="body" d="M54 85 H239 V77 Q239 51 213 51 H80 Q54 51 54 77 Z" fill="currentColor" stroke="none" />
   <path class="tone-1" data-part="body" d="M157 201 H80 Q54 201 54 175 V77 Q54 51 80 51 H213 Q239 51 239 77 V99 M54 85 H239 M81 51 V47 Q81 28 101 28 H193 Q212 28 212 47 V51" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M84 121 H103 M131 121 H171 M84 164 H130 M158 164 H162 M117 107 a14 14 0 1 1 0 28 a14 14 0 1 1 0 -28 ZM144 150 a14 14 0 1 1 0 28 a14 14 0 1 1 0 -28 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M230 118 a48 48 0 1 1 0 96 a48 48 0 1 1 0 -96 Z M207 166 L223 182 L253 150" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="upper-track" d="M84 121 H103 M131 121 H171" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="lower-track" d="M84 164 H130 M158 164 H162" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="upper-thumb" d="M117 107 a14 14 0 1 1 0 28 a14 14 0 1 1 0 -28 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="lower-thumb" d="M144 150 a14 14 0 1 1 0 28 a14 14 0 1 1 0 -28 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="seal" d="M230 118 a48 48 0 1 1 0 96 a48 48 0 1 1 0 -96 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="check" d="M207 166 L223 182 L253 150" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
