@@ -1065,3 +1065,6 @@
 
 /* Step right and settle back into the navigation slot. */
 [data-artwork="chevron-right"] > [data-part="bend"] { --aq-pose: translateX(2.4px); --aq-rebound: translateX(-.58px); }
+
+/* Lift the disclosure bend toward the previous row. */
+[data-artwork="chevron-up"] > [data-part="bend"] { --aq-pose: translateY(-2.1px); --aq-rebound: translateY(.54px); }
