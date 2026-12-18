@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { PlayPauseMorph, PlayIcon, SearchIcon } from "@authentiq-tech/icons";
-import { Button, IconButton, NumberField, Switch, TextField, TopAppBar } from "@authentiq-tech/web";
+import { ScrollView, Button, IconButton, NumberField, Switch, TextField, TopAppBar } from "@authentiq-tech/web";
 import { SceneBar } from "@authentiq-tech/web/audio";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
 import { Usage } from "./StudySamples";
@@ -72,7 +72,7 @@ function Header({long, locked, search}:{long:boolean; locked:boolean; search:()=
   const [raised,setRaised] = useState(false);
   const pane = useRef<HTMLDivElement>(null);
   return <>
-    <div ref={pane} className="w-full h-56 overflow-auto rounded-large bg-surface" tabIndex={0} role="region" aria-label="Session notes" onScroll={e=>setRaised(e.currentTarget.scrollTop>0)}>
+    <ScrollView ref={pane} className="w-full h-56 rounded-large bg-surface" tabIndex={0} role="region" aria-label="Session notes" onScroll={e=>setRaised(e.currentTarget.scrollTop>0)}>
       <TopAppBar className="sticky top-0 z-10" scrolled={raised} title={long ? "Herald Mix Lab · Sunday rehearsal for the full orchestra and choir" : "Herald Mix Lab"}
         subtitle={locked ? "Offline" : "Connected"}
         leading={<IconButton aria-label="Search docs" icon={<SearchIcon/>} onClick={search}/>}
@@ -85,7 +85,7 @@ function Header({long, locked, search}:{long:boolean; locked:boolean; search:()=
       <ol className="grid gap-5 p-5 text-body-large">
         {["Check the stage inputs","Listen to the room microphones","Balance the choir","Set the monitor mix","Run the opening cue","Check the stream return","Save the rehearsal mix","Reset for the service"].map((line,i)=><li key={line}>{i+1} · {line}</li>)}
       </ol>
-    </div>
+    </ScrollView>
     <div className={row}>
       <Button variant="tonal" onClick={()=>pane.current?.scrollTo(0,raised ? 0 : 96)}>Replay scroll</Button>
       <span role="status">{playing ? "Playing" : "Paused"} · {raised ? "Raised" : "At rest"}</span>

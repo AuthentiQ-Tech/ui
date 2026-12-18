@@ -1,3 +1,4 @@
+import { CodeSample } from "./StudySamples";
 import { CheckIcon, HeadphonesIcon, MicIcon, MusicIcon, RefreshIcon } from "@authentiq-tech/icons";
 import { SetupRecordIllustration } from "@authentiq-tech/icons/illustrations";
 import { Button, Card, Divider, Switch, type CardProps, type DividerProps } from "@authentiq-tech/web";
@@ -194,7 +195,7 @@ function Rules({standard}: {standard:React.ReactNode}) {
 
 function Usage({code}:{code:string}) {
   return <section className={section}><h2 className={title}>Usage</h2>
-    <pre className="overflow-auto rounded-large bg-surface-container-low p-5 text-body-medium"><code>{code}</code></pre>
+    <CodeSample>{code}</CodeSample>
   </section>;
 }
 

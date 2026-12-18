@@ -122,6 +122,7 @@ test("sticky header keeps playback focused through scroll and locks offline",asy
   for (const name of ["Compact","Right to left","Long labels"]) await page.getByText(name,{exact:true}).click();
   expect(await notes.evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
   await notes.press("End");
+  await expect.poll(() => notes.evaluate(el => el.scrollHeight - el.clientHeight - el.scrollTop)).toBeLessThan(1);
   await expect(live.getByText(/Reset for the service/)).toBeInViewport();
 });
 

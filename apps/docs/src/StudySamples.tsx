@@ -1,4 +1,4 @@
-import { Button, Card } from "@authentiq-tech/web";
+import { Button, Card, ScrollView } from "@authentiq-tech/web";
 import type { ReactNode } from "react";
 
 const section = "grid min-w-0 gap-4";
@@ -22,6 +22,13 @@ export function Scene({children}: {children:ReactNode}) {
 
 export function Usage({lines}:{lines:(string|false)[]}) {
   return <section className={section}><h2 className={title}>Usage</h2>
-    <pre className="overflow-auto rounded-large bg-surface-container-low p-5 text-body-medium"><code>{lines.filter(Boolean).join("\n")}</code></pre>
+    <CodeSample>{lines.filter(Boolean).join("\n")}</CodeSample>
   </section>;
+}
+
+export function CodeSample({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <ScrollView aria-label="Code example" axis="horizontal"
+    className={"rounded-large bg-surface-container-low " + className}>
+    <pre className="p-5 pb-6 text-body-medium"><code>{children}</code></pre>
+  </ScrollView>;
 }

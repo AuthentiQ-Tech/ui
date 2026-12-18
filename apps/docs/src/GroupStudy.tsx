@@ -1,5 +1,6 @@
+import { CodeSample } from "./StudySamples";
 import { BusIcon, InputIcon, MicIcon, MusicIcon, OutputIcon, PauseIcon, PlayIcon, RefreshIcon, SpeakerIcon } from "@authentiq-tech/icons";
-import { Button, ButtonGroup, IconButton, SegmentedButton, Select, Switch, type ButtonProps } from "@authentiq-tech/web";
+import { ScrollView, Button, ButtonGroup, IconButton, SegmentedButton, Select, Switch, type ButtonProps } from "@authentiq-tech/web";
 import { useState } from "react";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
 
@@ -55,9 +56,9 @@ function MonitorExample() {
     <section className="grid gap-4">
       <h2 className="text-headline-small">Herald Mix · Monitor taps</h2>
       <p className="text-body-medium text-on-surface-variant">Choose Group or Channel to reveal the next choice. This local example uses two sample channels.</p>
-      <div className="group-scroll">
+      <ScrollView axis="horizontal" aria-label="Action group preview" contentClassName="group-scroll">
         <SegmentedButton aria-label="Monitor tap" selection="single" value={tap} onValueChange={setTap} items={taps}/>
-      </div>
+      </ScrollView>
       {tap === "group" && <Select className="w-48" label="Monitor group" items={groups} value={group} onValueChange={setGroup}/>}
       {tap === "channel" && <Select className="w-48" label="Monitor channel" items={channels} value={channel} onValueChange={setChannel}/>}
       <output className="font-mono text-body-medium text-primary">
@@ -151,9 +152,9 @@ export function GroupStudy({segmented, ...props}: StudyProps & {segmented: boole
       <section aria-label="Playground" className="grid gap-7 lg:grid-cols-2">
         <div className="paper-scene grid min-w-0 place-items-center rounded-extra-large-increased p-3 sm:p-7">
           <div className="aq-paper grid min-h-64 w-full min-w-0 content-center gap-3 rounded-extra-large py-8" data-raised="">
-            <div className="group-scroll">
+            <ScrollView axis="horizontal" aria-label="Action group preview" contentClassName="group-scroll">
               {segmented ? <Scope {...scope} label="Scope"/> : <TrackGroup {...group} label="Tracks"/>}
-            </div>
+            </ScrollView>
             <output className="text-center text-label-large text-on-surface-variant">{visible.join(" · ") || "None selected"}</output>
           </div>
         </div>
@@ -197,11 +198,11 @@ export function GroupStudy({segmented, ...props}: StudyProps & {segmented: boole
         <h2 className="text-headline-small">{segmented ? "Selection modes · 40 px" : "Group layouts"}</h2>
         <div className="grid min-w-0 gap-4 lg:grid-cols-2">
           {[false,true].map(second => <figure key={String(second)} className="min-w-0 rounded-extra-large bg-surface-container-low py-5">
-            <div className="group-scroll">{segmented ?
+            <ScrollView axis="horizontal" aria-label="Action group preview" contentClassName="group-scroll">{segmented ?
               <Scope {...scope} multiple={second} disabled={false} skip={false} selected={second ? many : single}
                 change={second ? setMany : setSingle} label={second ? "Multiple choices" : "Single choice"}/> :
               <TrackGroup {...group} layout={second ? "standard" : "connected"} size="sm" disabled={false} skip={false}
-                label={second ? "Standard actions" : "Connected actions"}/>}</div>
+                label={second ? "Standard actions" : "Connected actions"}/>}</ScrollView>
             <figcaption className="text-center text-label-medium text-on-surface-variant">{segmented ? second ? "Multiple" : "Single" :
               second ? "Standard · 12 px gap" : "Connected · 2 px gap"}</figcaption>
           </figure>)}
@@ -212,7 +213,7 @@ export function GroupStudy({segmented, ...props}: StudyProps & {segmented: boole
         <p className="text-body-medium text-on-surface-variant">The group follows its children. Compare all five sizes with the current layout and content.</p>
         {sizes.map(([v, px]) => <figure key={v} className="grid min-w-0 items-center rounded-large bg-surface-container-low p-3 sm:grid-cols-5">
           <figcaption className="px-3 text-label-large">{v.toUpperCase()} · {px} px</figcaption>
-          <div className="group-scroll sm:col-span-4"><TrackGroup {...group} size={v} disabled={false} skip={false} label={v + " actions"}/></div>
+          <ScrollView axis="horizontal" aria-label="Action group preview" contentClassName="group-scroll" className="sm:col-span-4"><TrackGroup {...group} size={v} disabled={false} skip={false} label={v + " actions"}/></ScrollView>
         </figure>)}
       </section>}
       <section aria-label="States">
@@ -224,10 +225,10 @@ export function GroupStudy({segmented, ...props}: StudyProps & {segmented: boole
             const shared = {disabled: frame === "All disabled", skip: frame.endsWith("disabled") || frame === "Disabled",
               label: frame, change: () => undefined};
             return <figure key={frame} className="min-w-0 rounded-large bg-surface-container-low py-4">
-              <div inert className="group-scroll" data-group-frame={frame}>
+              <ScrollView axis="horizontal" aria-label="Action group preview" contentClassName="group-scroll" inert data-group-frame={frame}>
                 {segmented ? <Scope {...shared} icons={icons} multiple={multiple} selected={[chosen ? "Bus" : "Input"]}/> :
                   <TrackGroup {...group} {...shared} size="sm" content="Labels" selected={chosen ? ["Music"] : []}/>}
-              </div>
+              </ScrollView>
               <figcaption className="text-center text-label-medium">{frame}</figcaption>
             </figure>;
           })}
@@ -238,8 +239,8 @@ export function GroupStudy({segmented, ...props}: StudyProps & {segmented: boole
         <p className="text-body-medium text-on-surface-variant">{segmented ?
           "Single selection slides one fill between equal columns. Multiple choices fade independently. Checkmarks use reserved space so the row stays still." :
           "The inner corners soften into a pill on selection. Switch layouts to compare the spacing and outer corners."} Each press uses the quarter-speed ripple. Reduced motion shows the result immediately.</p>
-        <div className="group-scroll">{segmented ? <Scope {...scope} disabled={false} skip={false} label="Motion sample"/> :
-          <TrackGroup {...group} disabled={false} skip={false} size="sm" label="Motion sample"/>}</div>
+        <ScrollView axis="horizontal" aria-label="Action group preview" contentClassName="group-scroll">{segmented ? <Scope {...scope} disabled={false} skip={false} label="Motion sample"/> :
+          <TrackGroup {...group} disabled={false} skip={false} size="sm" label="Motion sample"/>}</ScrollView>
         <div className="flex flex-wrap items-center gap-4">
           <Button leadingIcon={<RefreshIcon/>} onClick={cycle}>Replay selection</Button>
           {!segmented && <Button variant="tonal" onClick={() => setLayout(layout === "connected" ? "standard" : "connected")}>Switch layout</Button>}
@@ -249,7 +250,7 @@ export function GroupStudy({segmented, ...props}: StudyProps & {segmented: boole
       {segmented ? <MonitorExample/> : <TransportExample/>}
       <section>
         <h2 className="text-headline-small">Usage</h2>
-        <pre className="mt-4 overflow-auto rounded-large bg-surface-container-low p-5 text-body-medium"><code>{code.join("\n")}</code></pre>
+        <CodeSample className="mt-4">{code.join("\n")}</CodeSample>
       </section>
     </StudyLayout>
   );

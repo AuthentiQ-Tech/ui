@@ -200,8 +200,8 @@ for (const edge of ["side", "bottom"]) {
     expect(await panel.evaluate(el => el.querySelector("button svg")!.getBoundingClientRect().left -
       el.getBoundingClientRect().left)).toBeCloseTo(frame.inset, 1);
     await panel.getByText("Failover",{exact:true}).press("Enter");
-    await expect(panel.locator("article")).toContainText("backup source");
-    await expect(panel.locator("article p")).toHaveCSS("direction", "ltr");
+    await expect(panel.getByRole("article")).toContainText("backup source");
+    await expect(panel.getByRole("article").locator("p")).toHaveCSS("direction", "ltr");
     await page.keyboard.press("Escape");
     await expect(opener).toBeFocused();
     await opener.press("Space");

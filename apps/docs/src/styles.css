@@ -75,7 +75,6 @@
   display: flex;
   align-items: center;
   min-width: 0;
-  overflow-x: auto;
   padding: 1rem;
 }
 .group-scroll > * { margin-inline: auto; flex: none; }
@@ -269,3 +268,5 @@
   @apply w-2 bg-primary opacity-75;
 }
 [data-scroll-frame="Dragging"] .aq-scroll-thumb::before { opacity: 1; }
+
+.aq-doc-page:focus-visible { outline-offset: -3px; }

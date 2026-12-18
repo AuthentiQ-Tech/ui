@@ -1,3 +1,4 @@
+import { ScrollView, Select } from "@authentiq-tech/web";
 import { ScrollStudy } from "./ScrollStudy";
 import { BarStudy } from "./BarStudy";
 import { NavigationStudy } from "./NavigationStudy";
@@ -228,11 +229,12 @@ export function App() {
   }
   const visible = pages.filter(([href]) => sectionFor(href) === section);
   return (
-    <div {...themeAttributes(theme)} className="flex h-screen flex-col bg-background text-on-background">
-      <TopAppBar
-        title="AuthentiQ UI"
-        trailing={
-          <>
+    <div {...themeAttributes(theme)} className="flex h-dvh flex-col bg-background text-on-background">
+      <div className="flex shrink-0 flex-col items-stretch lg:flex-row lg:items-center">
+        <TopAppBar title="AuthentiQ UI" className="grow"
+          trailing={<IconButton aria-label="Search pages" icon={<SearchIcon />} onClick={() => setPalette(true)} />} />
+        <ScrollView axis="horizontal" aria-label="Preview settings" className="shrink-0 lg:shrink"
+          contentClassName="flex items-center gap-2 px-4 pt-2 pb-6 lg:py-2">
             <Choice
               label="Theme"
               value={theme.theme}
@@ -276,13 +278,15 @@ export function App() {
               ]}
               onChange={(value) => setTheme({ ...theme, density: value as Density })}
             />
-            <IconButton aria-label="Search pages" icon={<SearchIcon />} onClick={() => setPalette(true)} />
-          </>
-        }
-      />
+        </ScrollView>
+      </div>
+      <nav aria-label="Inventory" className="px-4 md:hidden">
+        <Select size="compact" label="Page" value={path} onValueChange={go}
+          items={pages.map(([value, label]) => ({ value, label }))}/>
+      </nav>
       <div className="flex min-h-0 flex-1">
         <NavigationRail
-          label="Inventory"
+          label="Inventory" className="hidden md:flex"
           value={section}
           onValueChange={(next) => {
             if (next === section) return;
@@ -296,16 +300,18 @@ export function App() {
             { value: "components", label: "Components", icon: <SettingsIcon />, selectedIcon: <SettingsFilledIcon /> },
           ]}
         />
-        <div ref={listRef} className="w-56 shrink-0 overflow-auto border-r border-outline-variant bg-surface-container-low p-2">
+        <ScrollView aria-label="Pages" ref={listRef} className="hidden w-56 shrink-0 bg-surface-container-low md:grid" contentClassName="ps-2 pe-6 py-2">
           <List>
             {visible.map(([href, label]) => (
               <ListItem key={href} headline={label} selected={path === href} onClick={() => go(href)} />
             ))}
           </List>
-        </div>
-        <main className="flex min-w-0 flex-1 flex-col gap-6 overflow-auto p-6">
-          <Page path={path} themeKey={`${theme.theme}-${theme.mode}-${theme.contrast ?? "standard"}`} />
-        </main>
+        </ScrollView>
+        <ScrollView key={path} aria-label="Documentation" axis="both" className="flex-1" contentClassName="w-full">
+          <main className="flex min-w-0 flex-col gap-6 p-6">
+            <Page path={path} themeKey={`${theme.theme}-${theme.mode}-${theme.contrast ?? "standard"}`} />
+          </main>
+        </ScrollView>
       </div>
       <CommandPalette
         open={palette}
@@ -330,21 +336,8 @@ function Choice({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="flex items-center gap-2 text-label-medium">
-      {label}
-      <select
-        aria-label={label}
-        className="focus-ring rounded-small bg-surface-container-highest px-2 py-1 text-on-surface"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-      >
-        {options.map(([optionValue, optionLabel]) => (
-          <option key={optionValue} value={optionValue}>
-            {optionLabel}
-          </option>
-        ))}
-      </select>
-    </label>
+    <Select size="compact" label={label} className="w-36 shrink-0" value={value}
+      items={options.map(([id, name]) => ({ value: id, label: name }))} onValueChange={onChange}/>
   );
 }
 
@@ -390,6 +383,7 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
       <h1 className="text-headline-medium">Inventory</h1>
       <div className="flex flex-wrap gap-4 text-primary underline">
         <a className="focus-ring" href={import.meta.env.BASE_URL + "foundations/paper/"}>Soft paper</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/scroll-view/"}>ScrollView</a>
         <a className="focus-ring" href={import.meta.env.BASE_URL + "components/button/"}>Button</a>
         <a className="focus-ring" href={import.meta.env.BASE_URL + "components/icon-button/"}>IconButton</a>
         <a className="focus-ring" href={import.meta.env.BASE_URL + "components/ripple/"}>Ripple</a>

@@ -1,6 +1,6 @@
 import { RefreshIcon } from "@authentiq-tech/icons";
 import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
-import { Button, Card, Slider, Stepper, Switch } from "@authentiq-tech/web";
+import { ScrollView, Button, Card, Slider, Stepper, Switch } from "@authentiq-tech/web";
 import { useEffect, useState } from "react";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
 import { Choose, Scene, Usage } from "./StudySamples";
@@ -161,9 +161,9 @@ export function StepperStudy(props: StudyProps) {
       <h2 className={heading}>Herald Mix · Setup</h2>
       <p className={note}>The wizard moves one step at a time. Use Back and Next to try its eight stages.</p>
       <Card className={sample}>
-        <div className="overflow-x-auto p-2">
+        <ScrollView axis="horizontal" aria-label="Setup steps" contentClassName="p-2 pb-6">
           <Stepper className="min-w-160" label="Wizard" steps={setup.map((step,i)=>({...step,disabled:Math.abs(i-names.indexOf(lab)) > 1}))} value={lab} onValueChange={setLab}/>
-        </div>
+        </ScrollView>
         <div className={row}>
           <Button variant="tonal" disabled={lab === "Device"} onClick={()=>setLab(names[names.indexOf(lab)-1] ?? lab)}>Back</Button>
           <Button disabled={lab === "Done"} onClick={()=>setLab(names[names.indexOf(lab)+1] ?? lab)}>Next</Button>

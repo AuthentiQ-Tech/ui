@@ -8,6 +8,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("End, dialog scroll lock and independent scrolling preserve layout and position", async ({ page }) => {
+  // The docs shell owns its own scrolling. Force real document overflow here
+  // to exercise the modal gutter in a document-scrolling product too.
+  await page.addStyleTag({ content: "body::after { content: ''; display: block; height: 100vh; }" });
   const view = page.locator("[data-scroll-study] .aq-scroll-viewport");
   const geometry = () => view.evaluate(n => {
     const { x, width } = n.getBoundingClientRect();
@@ -105,4 +108,43 @@ test("two-axis RTL keeps its rails inside a narrow host", async ({page}) => {
   await expect(rail).toHaveCount(0);
   await expect(pane).toHaveCSS("overflow-y","hidden");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test("mobile docs keep the page picker, preview settings and reading area independent", async ({page}) => {
+  await page.setViewportSize({width:320,height:620});
+  await page.goto("./");
+  const body = page.getByRole("region",{name:"Documentation"});
+  await expect(body).toHaveCSS("width", "320px");
+  await expect(page.getByRole("region",{name:"Preview settings"})).toHaveAttribute("tabindex","0");
+  expect(await page.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.scrollHeight])).toEqual([320,620]);
+  const button = page.getByRole("navigation",{name:"Inventory"}).getByRole("button");
+  await button.click();
+  const picker = page.getByRole("listbox");
+  const viewport = picker.locator(".aq-scroll-viewport");
+  await expect(viewport).toHaveAttribute("tabindex","-1");
+  await picker.press("End");
+  await expect.poll(()=>viewport.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
+  await expect(picker.getByRole("option").last()).toBeInViewport();
+  await expect(picker).toBeFocused();
+  expect(await body.evaluate(el=>el.scrollTop)).toBe(0);
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+});
+
+test("study scrolling and horizontal code samples keep separate owners", async ({page}) => {
+  await page.setViewportSize({width:375,height:640});
+  const study = page.getByRole("region",{name:"ScrollView documentation"});
+  const code = page.getByRole("region",{name:"Code example"});
+  await code.scrollIntoViewIfNeeded();
+  const start = await study.evaluate(n=>n.scrollTop);
+  expect(start).toBeGreaterThan(0);
+  await code.press("ArrowRight");
+  await expect.poll(()=>code.evaluate(n=>n.scrollLeft)).toBeGreaterThan(0);
+  expect(await study.evaluate(n=>n.scrollTop)).toBe(start);
+  expect(await page.evaluate(()=>window.scrollY)).toBe(0);
+  await page.goto("./components/tabs/");
+  const tabs = page.getByRole("tablist",{name:"Guide"});
+  await expect(tabs).toHaveClass(/aq-scroll-viewport/);
+  await expect(tabs).not.toHaveAttribute("tabindex","0");
+  await expect(tabs.locator(":scope > [role=tab]").first()).toBeVisible();
 });

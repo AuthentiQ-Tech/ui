@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { BottomSheet, Button, IconButton, SideSheet, Switch } from "@authentiq-tech/web";
+import { ScrollView, BottomSheet, Button, IconButton, SideSheet, Switch } from "@authentiq-tech/web";
 import { CloseIcon } from "@authentiq-tech/icons";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
 import { Usage } from "./StudySamples";
@@ -27,7 +27,7 @@ export function SheetStudy({ bottom, ...props }: StudyProps & { bottom: boolean 
   const name = bottom ? "BottomSheet" : "SideSheet";
   const [open, setOpen] = useState(false);
   const [topic, setTopic] = useState<keyof typeof topics>("Install");
-  const article = useRef<HTMLElement>(null);
+  const article = useRef<HTMLDivElement>(null);
   const [solid, setSolid] = useState(false);
   const [compact, setCompact] = useState(false);
   const [long, setLong] = useState(false);
@@ -72,8 +72,9 @@ export function SheetStudy({ bottom, ...props }: StudyProps & { bottom: boolean 
                   setTopic(item);
                 }}>{item}</Button>)}
             </div>
-            <article ref={article} aria-label={topic} tabIndex={expanded ? 0 : undefined}
-              className={expanded ? "focus-ring min-h-24 overflow-auto rounded-small px-1 py-2" : undefined}>
+            <ScrollView role="article" ref={article} aria-label={topic}
+              className={expanded ? "min-h-24 rounded-small" : "shrink-0"}
+              contentClassName={expanded ? "ps-1 pe-6 py-2" : ""}>
               <h3 aria-live="polite" className="text-title-medium">{topic}</h3>
               <p dir="auto" className="mt-2">{topics[topic]}</p>
               {expanded && rehearsal.map(([heading, copy]) =>
@@ -81,7 +82,7 @@ export function SheetStudy({ bottom, ...props }: StudyProps & { bottom: boolean 
                   <h4 className="text-title-small">{heading}</h4>
                   <p>{copy}</p>
                 </section>)}
-            </article>
+            </ScrollView>
           </div>
         </Sheet>
       </div>

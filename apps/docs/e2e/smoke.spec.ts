@@ -37,6 +37,15 @@ for (const path of pages) {
     if (path.startsWith("components/")) {
       await expect(page.getByRole("navigation", { name: "Component review" })).toBeVisible();
     }
+    // A full-page capture cannot reveal an unintended second scroll owner.
+    const stray = await page.evaluate(() => Array.from(document.querySelectorAll("body *"))
+      .filter(el => {
+        if (!el.clientWidth || el.classList.contains("aq-scroll-viewport")) return false;
+        const style = getComputedStyle(el);
+        return (el.scrollHeight > el.clientHeight && /^(auto|scroll)$/.test(style.overflowY)) ||
+          (el.scrollWidth > el.clientWidth && /^(auto|scroll)$/.test(style.overflowX));
+      }).map(el => el.outerHTML.slice(0, 120)));
+    expect(stray).toEqual([]);
     expect(errors).toEqual([]);
   });
 }
@@ -49,6 +58,9 @@ for (const path of pages) {
       await page.screenshot({
         path: `screenshots/${info.project.name}/${mode}-${contrast}/${path || "home"}.png`,
         fullPage: true,
+        // Expand only the outer reading viewport for the gallery capture.
+        // Keep all component scroll regions at their real study dimensions.
+        style: ".aq-scroll-view:has(> .aq-doc-page) { height: auto !important; }",
       });
     });
   }

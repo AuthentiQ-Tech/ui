@@ -1,3 +1,4 @@
+import { CodeSample } from "./StudySamples";
 import { RefreshIcon } from "@authentiq-tech/icons";
 import { Button, Card, Checkbox, Divider, RadioGroup, Switch } from "@authentiq-tech/web";
 import { useState } from "react";
@@ -191,7 +192,7 @@ export function ChoiceStudy({radio,...props}:StudyProps & {radio:boolean}) {
     {radio ? <ServicePreset/> : <ConfirmChannels/>}
     <section className={section}>
       <h2 className={title}>Usage</h2>
-      <pre className="overflow-auto rounded-large bg-surface-container-low p-5 text-body-medium"><code>{code}</code></pre>
+      <CodeSample>{code}</CodeSample>
     </section>
   </StudyLayout>;
 }

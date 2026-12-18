@@ -1,6 +1,7 @@
+import { CodeSample } from "./StudySamples";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
 import { ChevronRightIcon, DownloadIcon, FavoriteFilledIcon, FavoriteIcon } from "@authentiq-tech/icons";
-import { Button, IconButton, Switch, type ButtonProps, type IconButtonProps } from "@authentiq-tech/web";
+import { ScrollView, Button, IconButton, Switch, type ButtonProps, type IconButtonProps } from "@authentiq-tech/web";
 import { useState } from "react";
 
 const variants = ["filled", "tonal", "elevated", "outlined", "text"] as const;
@@ -74,11 +75,11 @@ export function ActionStudy({ icon, ...props }: StudyProps & { icon: boolean }) 
       </header>
       <section aria-label="Playground" className="grid items-stretch gap-7 lg:grid-cols-2">
         <div className="paper-scene grid min-w-0 place-items-center rounded-extra-large-increased p-4 sm:p-8">
-          <div className="aq-paper grid w-full min-w-0 place-items-center overflow-auto rounded-extra-large py-12" data-raised="">
-            <div className="grid min-h-40 place-items-center px-3">
+          <div className="aq-paper w-full min-w-0 rounded-extra-large" data-raised="">
+            <ScrollView axis="horizontal" aria-label="Action preview" contentClassName="grid min-h-40 place-items-center px-3 py-12">
               <Sample {...sample} disabled={disabled} {...(toggle ? {selected} : {})}
                 onClick={() => { if (toggle) setSelected(!selected); }}/>
-            </div>
+            </ScrollView>
           </div>
         </div>
         <div className="flex flex-col justify-center gap-5">
@@ -120,12 +121,12 @@ export function ActionStudy({ icon, ...props }: StudyProps & { icon: boolean }) 
       </section>
       <section aria-label="Sizes">
         <h2 className="text-headline-small">Sizes</h2>
-        <div className="mt-4 flex flex-wrap items-end justify-around gap-6 overflow-auto rounded-extra-large bg-surface-container-low p-4 sm:p-6">
+        <ScrollView aria-label="Action sizes" axis="horizontal" className="mt-4 rounded-extra-large bg-surface-container-low" contentClassName="flex w-full flex-wrap items-end justify-around gap-6 p-4 sm:p-6">
           {sizes.map((value, index) => <figure key={value} className="grid shrink-0 justify-items-center gap-4">
             <Sample {...sample} size={value} onClick={() => setSize(value)}/>
             <figcaption className="text-label-medium">{value.toUpperCase()} · {heights[index]} px</figcaption>
           </figure>)}
-        </div>
+        </ScrollView>
       </section>
       <section aria-label="States">
         <h2 className="text-headline-small">Interaction states</h2>
@@ -164,7 +165,7 @@ export function ActionStudy({ icon, ...props }: StudyProps & { icon: boolean }) 
       </section>}
       <section>
         <h2 className="text-headline-small">Usage</h2>
-        <pre className="mt-4 overflow-auto rounded-large bg-surface-container-low p-5 text-body-medium"><code>{source}</code></pre>
+        <CodeSample className="mt-4">{source}</CodeSample>
       </section>
     </StudyLayout>
   );

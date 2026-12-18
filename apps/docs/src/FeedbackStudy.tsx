@@ -1,3 +1,4 @@
+import { CodeSample } from "./StudySamples";
 import { AddIcon, RefreshIcon } from "@authentiq-tech/icons";
 import { Button, Fab, IconButton, Ripple, Switch, type FabProps } from "@authentiq-tech/web";
 import { useRef, useState } from "react";
@@ -195,7 +196,7 @@ export function PressTarget() {
       </section>
       <section>
         <h2 className="text-headline-small">Usage</h2>
-        <pre className="mt-4 overflow-auto rounded-large bg-surface-container-low p-5 text-body-medium"><code>{source}</code></pre>
+        <CodeSample className="mt-4">{source}</CodeSample>
       </section>
     </StudyLayout>
   );

@@ -1,9 +1,10 @@
+import { CodeSample } from "./StudySamples";
 import {
   ArchiveIcon, CopyIcon, DownloadIcon, MarkerAnnouncementsIcon, MarkerBadIcon, MarkerGoodIcon,
   MarkerLeadIcon, MarkerOtherIcon, MarkerPrayerIcon, MarkerSermonIcon, MarkerWorshipIcon,
   MoreIcon, SaveIcon,
 } from "@authentiq-tech/icons";
-import { Button, Menu, SplitButton, Switch } from "@authentiq-tech/web";
+import { ScrollView, Button, Menu, SplitButton, Switch } from "@authentiq-tech/web";
 import { useState } from "react";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
 
@@ -99,7 +100,7 @@ export function MenuStudy({split, ...props}: StudyProps & {split: boolean}) {
     <section aria-label="Playground" className="grid gap-7 lg:grid-cols-2">
       <div className="paper-scene grid min-w-0 place-items-center rounded-extra-large-increased p-3 sm:p-7">
         <div className="aq-paper grid min-h-64 w-full min-w-0 content-center gap-3 rounded-extra-large py-8" data-raised="">
-          <div className="group-scroll">{sample({live:true, height:size})}</div>
+          <ScrollView axis="horizontal" aria-label="Action group preview" contentClassName="group-scroll">{sample({live:true, height:size})}</ScrollView>
           <output className="text-center text-label-large text-primary">{result || "Try an action"}</output>
         </div>
       </div>
@@ -123,7 +124,7 @@ export function MenuStudy({split, ...props}: StudyProps & {split: boolean}) {
       <h2 className="text-headline-small">{split ? "Emphasis" : "Trigger variants"}</h2>
       <div className={split ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-4" : "grid gap-3 sm:grid-cols-2"}>
         {(split ? tones : triggers).map(v => <figure key={v} className="min-w-0 rounded-large bg-surface-container-low py-4">
-          <div className="group-scroll">{v === "Icon" || v === "Label" ? sample({icon:v === "Icon"}) : sample({variant:v})}</div>
+          <ScrollView axis="horizontal" aria-label="Action group preview" contentClassName="group-scroll">{v === "Icon" || v === "Label" ? sample({icon:v === "Icon"}) : sample({variant:v})}</ScrollView>
           <figcaption className="text-center text-label-medium capitalize">{v}</figcaption>
         </figure>)}
       </div>
@@ -133,14 +134,14 @@ export function MenuStudy({split, ...props}: StudyProps & {split: boolean}) {
       <p className={note}>Menu rows stay at least 48 px tall at every size. Scroll wide examples sideways.</p>
       {sizes.map(([height,px]) => <figure key={height} className="grid min-w-0 items-center rounded-large bg-surface-container-low p-3 sm:grid-cols-5">
         <figcaption className="px-3 text-label-large">{height.toUpperCase()} · {px} px</figcaption>
-        <div className="group-scroll sm:col-span-4">{sample({height})}</div>
+        <ScrollView axis="horizontal" aria-label="Action group preview" contentClassName="group-scroll" className="sm:col-span-4">{sample({height})}</ScrollView>
       </figure>)}
     </section>
     <section aria-label="States" className="grid gap-4">
       <h2 className="text-headline-small">Interaction states</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{frames.map(frame =>
         <figure key={frame} className="min-w-0 rounded-large bg-surface-container-low py-4">
-          <div inert className="group-scroll" data-menu-frame={frame}>{sample({frame})}</div>
+          <ScrollView axis="horizontal" aria-label="Action group preview" contentClassName="group-scroll" inert data-menu-frame={frame}>{sample({frame})}</ScrollView>
           <figcaption className="text-center text-label-medium">{frame}</figcaption>
         </figure>)}</div>
       <div className="flex flex-wrap items-center gap-6 rounded-extra-large bg-surface-container-low p-6">
@@ -162,7 +163,7 @@ export function MenuStudy({split, ...props}: StudyProps & {split: boolean}) {
     {!split && <MarkerExample/>}
     <section>
       <h2 className="text-headline-small">Usage</h2>
-      <pre className="mt-4 overflow-auto rounded-large bg-surface-container-low p-5 text-body-medium"><code>{code}</code></pre>
+      <CodeSample className="mt-4">{code}</CodeSample>
     </section>
   </StudyLayout>;
 }
