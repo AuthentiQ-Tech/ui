@@ -306,3 +306,15 @@
   from { visibility: visible; opacity: 1; }
   to { visibility: hidden; opacity: 0; }
 }
+
+/* Arm the record light and sample five waveform levels across the take. */
+[data-artwork="setup-record"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleY(.82); --aq-origin: bottom; }
+[data-artwork="setup-record"] > [data-part="body"]:nth-child(2) { --aq-pose: scaleY(.82); --aq-origin: bottom; }
+[data-artwork="setup-record"] > [data-part="body"]:nth-child(3) { --aq-pose: translateY(3px); --aq-step: 0.04; }
+[data-artwork="setup-record"] > [data-part="meter"] { --aq-pose: scaleY(.45); --aq-step: 0.1; --aq-rebound: scaleY(1.23); }
+[data-artwork="setup-record"] > [data-part="sample-two"] { --aq-pose: scaleY(1.32); --aq-step: 0.16; --aq-rebound: scaleY(.6); }
+[data-artwork="setup-record"] > [data-part="sample-three"] { --aq-pose: scaleY(.49); --aq-step: 0.22; --aq-rebound: scaleY(1.09); }
+[data-artwork="setup-record"] > [data-part="sample-four"] { --aq-pose: scaleY(1.42); --aq-step: 0.28; --aq-rebound: scaleY(.7); }
+[data-artwork="setup-record"] > [data-part="sample-five"] { --aq-pose: scaleY(.6); --aq-step: 0.34; --aq-rebound: scaleY(1.38); }
+[data-artwork="setup-record"] > [data-part="mark"] { --aq-pose: scale(.94); --aq-step: 0.05; --aq-rebound: scale(1.03); }
+[data-artwork="setup-record"] > [data-part="idle"] { --aq-pose: scale(.63); --aq-step: 0.09; --aq-rebound: scale(1.13); --aq-idle-pose: scale(.75); }

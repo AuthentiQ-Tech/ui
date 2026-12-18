@@ -2,7 +2,11 @@
   <path class="tone-2" data-part="body" d="M39 109 V73 Q39 45 67 45 H112 Q125 45 135 57 L149 73 H231 Q259 73 259 100 H69 Q48 100 39 109 Z" fill="currentColor" stroke="none" />
   <path class="tone-1" data-part="body" d="M39 144 V73 Q39 45 67 45 H112 Q125 45 135 57 L149 73 H231 Q259 73 259 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="body" d="M171 201 H69 Q39 201 39 171 V130 Q39 100 69 100 H230" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="meter" d="M72 144 V156 M93 133 V167 M114 124 V176 M135 137 V163 M156 144 V156" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="meter" d="M72 144 V156" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="sample-two" d="M93 133 V167" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="sample-three" d="M114 124 V176" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="sample-four" d="M135 137 V163" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="sample-five" d="M156 144 V156" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="mark" d="M235 112 a51 51 0 1 1 0 102 a51 51 0 1 1 0 -102 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="idle" d="M235 142 a21 21 0 1 1 0 42 a21 21 0 1 1 0 -42 Z" fill="currentColor" stroke="none" />
 </svg>
