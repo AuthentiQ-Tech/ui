@@ -49,10 +49,14 @@ Record one precise use in `packages/icons/meanings.json` before drawing. Verify 
 
 For paired motion use matching path commands, paint, order and part names. Register endpoints in `pairs` in the generator. The build emits a component such as `HomeBackMorph`. Switch `active` on the same mounted component. CSS transitions interpolate the paths in supporting browsers. WebKit uses native SVG animation where CSS path transitions are unavailable. Reduced motion shows the endpoint immediately. For independent assets use `animate="enter"` or `animate="exit"`. Choose a hover owner with `hover="self"`, `"parent"` or `"grandparent"` according to DOM depth.
 
+### Motion ownership
+
+Check [stylesheet layering](../../packages/web/docs/foundations/theming.md) and inspect the computed glyph size in the consuming control. When the host owns a loop, suppress the asset loop. Pause a quarter of the way through, change variant, and check the same arc and phase remain. See [LoadingIndicator](../../packages/web/src/components/loading-indicator.tsx) and [its browser test](../../apps/docs/e2e/waits.spec.ts). For directional art, decide which parts mirror with reading order. Check the start and end separately to catch double mirroring.
+
 ## Commands
 
 - `pnpm --filter @authentiq-tech/icons build` validates, optimizes, and generates components.
-- `pnpm exec authentiq-ui search <name>` finds an icon once search exists.
+- `pnpm exec authentiq-ui search <name>` finds an icon by name or intended use.
 
 ## Files
 

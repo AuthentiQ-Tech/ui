@@ -32,6 +32,18 @@ First render the public import with only its documented props. Remove study-only
 
 Verify discovery from the consuming package directory. Search by meaning and by exact export, such as `WarningIcon` or `NoRecordingsIllustration`. The CLI also reads dependencies nested under web. A missing catalog or an older CLI can hide existing assets. Check the library manifest before drawing. Add the relevant direct dependency to use its public import in a product with strict dependency resolution.
 
+## Review motion in the host
+
+Use the [stylesheet order](foundations/theming.md) from the consuming app and check computed size. An icon that looks right alone can shrink to 1em if an unlayered stylesheet overrides its slot. Give each animated property one owner. For example, LoadingIndicator rotates SpinnerIcon with its own CSS and passes `animate={false}` to the glyph.
+
+Before coding, describe one transition in a sentence. Name the trigger, the moving part, what stays fixed and the interruption outcome. Then verify it at a specific frame.
+
+- **Component.** Separate the user request, the reply and the painted response. Try cancellation before the reply. Check the first real value after a placeholder, then reverse a later change. Verify both ends of the track in RTL, including its stop and gap.
+- **Icon.** Pause a loop at a quarter turn. Switch the container or theme. Confirm the intended path moves, the slot stays put and the loop keeps its phase. Check both sides of the loop seam.
+- **Illustration.** Pause the identifying detail halfway through entry, including its delay. Turn reduced motion on mid-entry. Check that the final cue appears immediately, the action retains focus and the layout stays fixed in the smallest host.
+
+For each relevant case, keep one regression test for the invariant and one visual comparison in the real context. A passing animation-name check alone cannot establish direction, continuity or legibility.
+
 ## Check the actual result
 
 - Start with the real task. Match the data contract in a runnable example and test the failure path. For example, a browser filename cannot fill a desktop calibration path. Preserve manual input, prove which file wins and wait for Measure. Label simulated work and keep the demo local.

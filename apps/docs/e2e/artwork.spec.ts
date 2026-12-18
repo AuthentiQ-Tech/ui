@@ -134,3 +134,28 @@ test("inventory art keeps its switch cutout and respects reduced motion", async 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(hero.locator('[data-part="idle"]')).toHaveCSS("animation-name", "none");
 });
+
+test("the compact recording scene retains its cue and action when motion stops mid-entry", async ({page}) => {
+  await page.goto("./components/empty-state/?contrast=high");
+  const study = page.getByRole("region", {name:"Playground"});
+  await study.getByRole("button", {name:"compact", exact:true}).click();
+  const scene = study.locator(".aq-illustration");
+  await expect(scene).toHaveCSS("width", "96px");
+  const action = study.getByRole("button", {name:"Arm channel"});
+  await action.focus();
+  const before = await action.boundingBox();
+  const mark = scene.locator('[data-part="mark"]').first();
+  const halfway = await mark.evaluate(el => {
+    const entry = el.getAnimations()[0]!;
+    const timing = entry.effect!.getTiming();
+    entry.pause();
+    entry.currentTime = timing.delay! + Number(timing.duration) / 2;
+    return getComputedStyle(el).transform;
+  });
+  expect(halfway).not.toBe("none");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(mark).toHaveCSS("transform","none");
+  await expect(mark).toHaveCSS("opacity","1");
+  await expect(action).toBeFocused();
+  expect(await action.boundingBox()).toEqual(before);
+});

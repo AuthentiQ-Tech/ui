@@ -38,3 +38,9 @@ Register studies in [studyCatalog](../../apps/docs/src/studyCatalog.ts) so the [
 Use the [product checks](../../packages/web/docs/creation.md) even during a sweep. Compare the live control with its plain example before adding gallery frames. A demo that repairs contrast, radius, clipping or timing with local styles can hide a library defect. Keep simulated frames inert, label them and verify each real interaction in the playground.
 
 Exercise the largest realistic group and the next event. For [messages](../../apps/docs/e2e/messages.spec.ts), compare one alert with five, add a sixth, dismiss a middle ID by keyboard and observe the next focus target. For time-based controls test replacement, backgrounding, interrupted motion and completion independently. Check what stays visible with motion off. When a new icon or scene participates, inspect the smallest host before and after substitution and record the distinguishing detail.
+
+## Inspect motion at a known frame
+
+Use [waits.spec.ts](../../apps/docs/e2e/waits.spec.ts) for an interrupted value or a spinning glyph and [artwork.spec.ts](../../apps/docs/e2e/artwork.spec.ts) for a staged scene. Locate the part that owns the animation, pause it, and set its current time to the delay plus a fraction of the computed duration. Read its transform, path or painted value. Assert a second, stationary reference such as the slot, far stop or focused action. Compare the first and last frames of a loop and test a reversal before settling. Avoid fixed sleeps and assertions on class names alone.
+
+For asynchronous work, identify the event that actually changes each state. Include separate request and reply controls in a local study when the product waits for confirmation. Test the interval between them, including a delayed cancellation. Keep the same accessible host while swapping decorative geometry. A placeholder length must never become the first measurement.

@@ -21,6 +21,8 @@ Read [creation.md](../../docs/creation.md) first. Use the installed docs root in
 
 ## Verify and present
 
+Follow “Review motion in the host” in the shared creation guide. Verify the computed box with the product styles loaded. Check one moving detail and one fixed neighbor at the same frame.
+
 Add an exact use sentence in packages/icons/meanings.json. Include a disambiguating detail. Filled variants inherit the meaning. Update docs/plan.md and the changeset. Run pnpm check and pnpm test:e2e. Verify the docs search, light, dark, high contrast, reduced motion, hover boundaries and keyboard focus. Inspect the smallest size without its label and compare against the nearest competing concept. If a viewer could reasonably choose the wrong action, revise the drawing.
 
 During the collection refresh, group related concepts by product task. Present their meanings and product evidence together. Wait for approval before drawing the next group.

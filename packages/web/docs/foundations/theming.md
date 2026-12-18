@@ -5,7 +5,12 @@
 /* app/globals.css */
 @import "tailwindcss";
 @import "@authentiq-tech/web/styles.css";
+/* Include when using the shared artwork package. */
+@import "@authentiq-tech/icons/icons.css" layer(base);
 ```
+
+Keep the icon stylesheet in the base layer so host sizing utilities can override the default 1em glyph box. Import it once. When a component drives motion, disable the asset’s own loop with `animate={false}`.
+
 ```tsx
 import { themeAttributes } from "@authentiq-tech/web";
 <html lang="en" {...themeAttributes({ theme: "herald-mix", mode: "dark" })}>

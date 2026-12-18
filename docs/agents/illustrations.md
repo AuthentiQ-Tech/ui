@@ -26,6 +26,10 @@ Use Hero for the design system as a whole, Foundations for design tokens, Icons 
 - Permission Needed shows a pending decision. No Access shows a closed lock. License Expired shows time passing with audio still active. License Inactive shows a key awaiting activation.
 - Verify the design at 160 px with both tones merged. Move the shaded plane if it hides checks, meter lines or other clues. In the illustration gallery, filter by group and select a drawing to replay its entrance.
 
+## Interruption
+
+In the smallest real host, seek the identifying mark halfway through its delayed entry. Enable reduced motion while it is moving. Verify the cue remains visible with merged tones and the focused action keeps its bounds. Replay only the scene. Use the [compact recording test](../../apps/docs/e2e/artwork.spec.ts) as a reference.
+
 ## Commands
 
 - `pnpm --filter @authentiq-tech/icons build`

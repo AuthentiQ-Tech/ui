@@ -33,6 +33,8 @@ Components Radix lacks (FAB, navigation rail, top app bar, segmented button → 
 - Disabled: `data-disabled:` with on-surface 12% / 38%.
 If a value is missing from the tokens, add it to `packages/tokens` first.
 
+For asynchronous UI, trace which event changes each state. When the product waits for confirmation, test the interval between requesting and receiving it. Follow “Review motion in the host” in the shared creation guide.
+
 ## 5. Verify it
 1. `packages/web/src/components/<name>.tsx` + `<name>.test.tsx` (render, roles, keyboard, disabled, states).
 2. `packages/web/docs/components/<name>.md` using the full template in `docs/agents/conventions.md`, including `when`, `category`, `status`, `replaces` and `related`.
