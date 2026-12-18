@@ -134,3 +134,7 @@ Use DataTable when the same values line up across rows. Keep sort and selection 
 Keep EmptyState passive. The illustration owns entry motion and the action owns focus and selection. Replay only the artwork. Check punctuation when a localized message and its panel use different writing directions.
 
 Use [IntakeStudy](../../apps/docs/src/IntakeStudy.tsx) to compare the native picker with drag and drop. Keep focus on the input and draw its ring around the label. Test a rejected drop followed by a retry of the same file, including disabled and reduced motion. The host validates the file and supplies the message. Calibration needs a desktop path, so keep manual path entry available where the browser exposes only a name.
+
+### Banner and Snackbar
+
+Keep persistent errors in Banner. Give each condition its own ID and dismiss only that ID. Leave the action mounted when changing tone. Use a single Snackbar host for temporary confirmations. Start each timeout on display, restart when hover and focus have both left, and test a queued confirmation behind an indefinite action. See [MessageStudy](../../apps/docs/src/MessageStudy.tsx) and [browser tests](../../apps/docs/e2e/messages.spec.ts).

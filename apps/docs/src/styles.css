@@ -210,3 +210,7 @@
 .action-study .aq-drop[data-frame="hover"]::before { opacity: var(--md-sys-state-hover-opacity); }
 .action-study .aq-drop[data-frame="press"] { border-radius: var(--md-sys-shape-corner-small); }
 .action-study .aq-drop[data-frame="press"]::before { opacity: var(--md-sys-state-pressed-opacity); }
+
+[data-still] :is(.aq-snack, .aq-banner svg) { animation: none !important; }
+.action-study [data-frame="Focus"] :is(.aq-snack, .aq-banner) .aq-action { outline-color: currentColor; }
+.action-study [data-frame="Focus"] .aq-banner[data-tone="error"] .aq-action { outline-color: var(--md-sys-color-on-error-container); }

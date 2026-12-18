@@ -1,3 +1,4 @@
+import { MessageStudy } from "./MessageStudy";
 import { IntakeStudy } from "./IntakeStudy";
 import { ListStudy, TableStudy } from "./CollectionStudy";
 import { SliderStudy, StepperStudy } from "./ProgressionStudy";
@@ -16,7 +17,6 @@ import { PaperPage } from "./PaperPage";
 import manifest from "@authentiq-tech/icons/manifest.json";
 import {
   Button,
-  Banner,
   BottomSheet,
   CommandPalette,
   Dialog,
@@ -26,12 +26,10 @@ import {
   NavigationRail,
   Progress,
   SideSheet,
-  Snackbar,
   Tabs,
   TopAppBar,
   IconButton,
   themeAttributes,
-  toast,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
 import { BusSection, ChannelStrip, createSignal, DecisionReadout, DynamicsEditor, EqEditor, Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Markers, MonitorControls, Pan, ParameterRow, RecordControls, RoutingMatrix, SceneBar, SpectrumAnalyzer, StripBank, Timeline, Transport, TransportToggles, ValueScrubField, type EqBand, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
@@ -202,10 +200,11 @@ export function App() {
   const list = path === "/components/list";
   const table = path === "/components/data-table";
   const intake = path === "/components/empty-state" || path === "/components/file-drop";
-  if (intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  const messages = path === "/components/banner" || path === "/components/snackbar";
+  if (messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -355,8 +354,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/banner") return <BannerPage />;
-  if (path === "/components/snackbar") return <SnackbarPage />;
   if (path === "/components/progress") return <ProgressPage />;
   if (path === "/components/loading-indicator") return <LoadingIndicatorPage />;
   if (path === "/components/dialog") return <DialogPage />;
@@ -602,30 +599,6 @@ function ThemingPage() {
   );
 }
 
-
-function BannerPage() {
-  return (
-    <Section title="Banner">
-      <div className="flex max-w-xl flex-col gap-3">
-        <Banner>The engine is connected.</Banner>
-        <Banner tone="success">The take was saved.</Banner>
-        <Banner tone="warning">Autosave is off</Banner>
-        <Banner tone="error">The license has expired.</Banner>
-      </div>
-    </Section>
-  );
-}
-
-function SnackbarPage() {
-  return (
-    <Section title="Snackbar">
-      <div className="flex flex-col items-start gap-4">
-        <Button onClick={() => toast("Take saved", { label: "Undo", onAction: () => undefined, duration: 0 })}>Save take</Button>
-        <Snackbar />
-      </div>
-    </Section>
-  );
-}
 
 function ProgressPage() {
   return (
