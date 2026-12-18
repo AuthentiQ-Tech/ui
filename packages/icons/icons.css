@@ -1163,3 +1163,7 @@
 /* Write a short diagonal with the whole pencil. */
 [data-artwork="edit"] > [data-part="pencil"] { --aq-pose: translateX(1px) translateY(-1px); --aq-rebound: translateX(-.8px) translateY(.8px); }
 [data-artwork="edit"] > [data-part="band"] { --aq-pose: translateX(1px) translateY(-1px); --aq-rebound: translateX(-.8px) translateY(.8px); }
+
+/* Peel the duplicate away from the original page. */
+[data-artwork="copy"] > [data-part="original"] { --aq-ink: .74; }
+[data-artwork="copy"] > [data-part="duplicate"] { --aq-pose: translateX(-2.1px) translateY(-2.1px); --aq-step: 0.08; --aq-rebound: translateX(.38px) translateY(.38px); }
