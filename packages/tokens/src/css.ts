@@ -1,4 +1,4 @@
-import { switchGeometry, chipGeometry, indicatorMotion, hint, fieldGeometry, sliderGeometry, stepGeometry } from "./selection";
+import { switchGeometry, chipGeometry, indicatorMotion, hint, fieldGeometry, sliderGeometry, stepGeometry, rowGeometry } from "./selection";
 import { menu } from "./menu";
 import { splitButton } from "./split-button";
 import { paperCss } from "./paper";
@@ -110,8 +110,10 @@ export function renderTokensCss(): string {
       `--aq-chip-height: ${px(chipGeometry.height)};`,
       `--aq-chip-touch: ${px(chipGeometry.touch)};`,
     ]),
-    block(".aq-choice, .aq-field", [`--aq-choice-press: ${choicePressScale};`]),
+    block(".aq-choice, .aq-field, .aq-table, .aq-list-item", [`--aq-choice-press: ${choicePressScale};`]),
     block(".aq-divider", [`--aq-divider-inset: ${px(16)};`]),
+    block(".aq-list-item, .aq-table", Object.entries(rowGeometry).map(([key, n]) =>
+      `--aq-row-${key.replace(/[A-Z]/g, letter => "-" + letter.toLowerCase())}: ${key === "ruleMix" ? n + "%" : px(n)};`)),
     block(".aq-slider, .aq-stepper", [
       `--aq-hidden-scale: ${indicatorMotion.hiddenScale};`,
       ...Object.entries(sliderGeometry).map(([key, n]) => `--aq-slider-${key}: ${px(n)};`),

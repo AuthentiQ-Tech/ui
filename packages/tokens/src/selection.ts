@@ -21,3 +21,9 @@ export const fieldGeometry = { height: 56, compact: 44, line: 1, focus: 2, outli
 export const sliderGeometry = { track: 16, handle: 4, pressed: 2, length: 44, stop: 4, gap: 4, join: 3 } as const;
 // AuthentiQ setup sequence. The disc shares the choice target's centre.
 export const stepGeometry = { disc: 32, target: 44, inset: 30, link: 2, press: 0.92 } as const;
+
+// ListTokens.kt minima and AuthentiQ compact density and table geometry.
+export const rowGeometry = {
+  single: 56, double: 72, compactSingle: 44, compactDouble: 60,
+  header: 52, cell: 48, compactCell: 40, sort: 40, ruleMix: 48,
+} as const;
