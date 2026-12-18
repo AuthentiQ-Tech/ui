@@ -142,3 +142,6 @@
 [data-toggle-frame="Pressed"] :is(.aq-switch-halo,.aq-chip)::before { opacity: var(--md-sys-state-pressed-opacity); }
 [data-toggle-frame="Pressed"] .aq-switch .aq-switch-slide .aq-switch-thumb { --aq-diameter: var(--aq-switch-pressed); }
 [data-toggle-frame="Pressed"] .aq-chip { box-shadow: none; border-radius: var(--md-sys-shape-corner-extra-small); }
+
+.action-study [data-replay] .aq-value { opacity: 1; scale: 1; }
+.action-study [data-replay] .aq-handle { scale: .5 1; }

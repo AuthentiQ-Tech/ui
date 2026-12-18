@@ -1,3 +1,4 @@
+import { SliderStudy, StepperStudy } from "./ProgressionStudy";
 import { PickerStudy } from "./PickerStudy";
 import { FieldStudy } from "./FieldStudy";
 import { HintStudy } from "./HintStudy";
@@ -27,11 +28,9 @@ import {
   Progress,
   SideSheet,
   Snackbar,
-  Stepper,
   Tabs,
   TopAppBar,
   IconButton,
-  Slider,
   themeAttributes,
   toast,
   type ThemeAttributeOptions,
@@ -40,7 +39,7 @@ import { BusSection, ChannelStrip, createSignal, DecisionReadout, DynamicsEditor
 import * as iconModule from "@authentiq-tech/icons";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import * as illustrationModule from "@authentiq-tech/icons/illustrations";
-import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
+import { SetupDeviceIllustration } from "@authentiq-tech/icons/illustrations";
 import {
   allColorRoles,
   elevationNames,
@@ -199,10 +198,12 @@ export function App() {
   const hints = path === "/components/tooltip" || path === "/components/kbd";
   const fields = path === "/components/text-field" || path === "/components/number-field";
   const pickers = path === "/components/select" || path === "/components/combobox";
-  if (pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  const slider = path === "/components/slider";
+  const stepper = path === "/components/stepper";
+  if (slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -352,7 +353,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/slider") return <SliderPage />;
   if (path === "/components/list") return <ListPage />;
   if (path === "/components/data-table") return <DataTablePage />;
   if (path === "/components/empty-state") return <EmptyStatePage />;
@@ -368,7 +368,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/tabs") return <TabsPage />;
   if (path === "/components/top-app-bar") return <TopAppBarPage />;
   if (path === "/components/navigation-rail") return <NavigationRailPage />;
-  if (path === "/components/stepper") return <StepperPage />;
   if (path === "/components/level-meter") return <LevelMeterPage />;
   if (path === "/components/gain-reduction-meter") return <GainReductionPage />;
   if (path === "/components/leveler-readout") return <LevelerPage />;
@@ -605,20 +604,6 @@ function ThemingPage() {
   );
 }
 
-function SliderPage() {
-  const [trim, setTrim] = useState(40);
-  const [span, setSpan] = useState<[number, number]>([20, 70]);
-  return (
-    <Section title="Slider">
-      <div className="max-w-sm">
-        <Slider label="Trim" min={0} max={100} value={trim} onValueChange={setTrim} showValue />
-      </div>
-      <div className="max-w-sm">
-        <Slider label="Band" min={0} max={100} step={10} marks range value={span} onValueChange={setSpan} />
-      </div>
-    </Section>
-  );
-}
 
 function ListPage() {
   const [selected, setSelected] = useState("lead");
@@ -830,32 +815,6 @@ function NavigationRailPage() {
   );
 }
 
-function StepperPage() {
-  const [value, setValue] = useState("name");
-  const art =
-    value === "device" ? (
-      <SetupDeviceIllustration className="w-40" />
-    ) : value === "roles" ? (
-      <SetupRolesIllustration className="w-40" />
-    ) : (
-      <SetupNameIllustration className="w-40" />
-    );
-  return (
-    <Section title="Stepper">
-      <Stepper
-        label="Setup"
-        value={value}
-        onValueChange={setValue}
-        steps={[
-          { value: "name", label: "Name" },
-          { value: "device", label: "Device" },
-          { value: "roles", label: "Roles" },
-        ]}
-      />
-      {art}
-    </Section>
-  );
-}
 
 function LevelMeterPage() {
   return (
