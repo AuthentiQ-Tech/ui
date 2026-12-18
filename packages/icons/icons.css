@@ -1501,3 +1501,7 @@
 [data-artwork="tray"] > [data-part="left"] { --aq-pose: translateY(2.18px); }
 [data-artwork="tray"] > [data-part="middle"] { --aq-pose: translateY(2.18px); --aq-step: 0.09; }
 [data-artwork="tray"] > [data-part="right"] { --aq-pose: translateY(2.18px); --aq-step: 0.18; }
+
+/* Nod above a steady shoulder line. */
+[data-artwork="user"] > [data-part="head"] { --aq-pose: translateY(.94px); --aq-rebound: translateY(-.44px); }
+[data-artwork="user"] > [data-part="shoulders"] { --aq-pose: scaleX(1.06); --aq-step: 0.09; --aq-origin: bottom; }
