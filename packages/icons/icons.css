@@ -1308,3 +1308,7 @@
 /* Raise the steeple over the church nave. */
 [data-artwork="church"] > [data-part="steeple"] { --aq-pose: scaleY(1.076); --aq-origin: bottom; }
 [data-artwork="church"] > [data-part="nave"] { --aq-pose: scaleX(1.07); --aq-step: 0.08; --aq-origin: bottom; }
+
+/* Advance the clock hands one division. */
+[data-artwork="clock"] > [data-part="dial"] { --aq-ink: .92; }
+[data-artwork="clock"] > [data-part="hands"] { --aq-pose: rotate(30deg); --aq-box: view-box; --aq-origin: 12px 12px; }
