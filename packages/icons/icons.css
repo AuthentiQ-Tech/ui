@@ -552,3 +552,11 @@
 [data-artwork="foundations"] > [data-part="body"]:nth-child(3) { --aq-step: 0.16; --aq-ink: .67; }
 [data-artwork="foundations"] > [data-part="body"]:nth-child(4) { --aq-ink: .95; }
 [data-artwork="foundations"] > [data-part="mark"] { --aq-pose: scale(.7); --aq-step: 0.05; --aq-rebound: scale(1.1); }
+
+/* Visit Home Search Play and Favorite in reading order. */
+[data-artwork="icons-header"] > [data-part="body"]:nth-child(1) { --aq-ink: .93; }
+[data-artwork="icons-header"] > [data-part="mark"]:nth-child(2) { --aq-pose: translateY(-5px); }
+[data-artwork="icons-header"] > [data-part="mark"]:nth-child(3) { --aq-pose: translateX(5px) translateY(-3px); --aq-step: 0.08; }
+[data-artwork="icons-header"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateX(6px); --aq-step: 0.15; }
+[data-artwork="icons-header"] > [data-part="body"]:nth-child(5) { --aq-pose: scale(1.12); --aq-step: 0.23; --aq-rebound: scale(.96); }
+[data-artwork="icons-header"] > [data-part="mark"]:nth-child(6) { --aq-pose: scale(1.12); --aq-step: 0.23; --aq-rebound: scale(.96); }
