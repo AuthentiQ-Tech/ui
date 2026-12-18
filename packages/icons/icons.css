@@ -1240,3 +1240,7 @@
 /* Blink the open eye around its pupil. */
 [data-artwork="visibility"] > [data-part="lid"] { --aq-pose: scaleY(.43); --aq-rebound: scaleY(1.04); }
 [data-artwork="visibility"] > [data-part="iris"] { --aq-pose: scaleY(.57); --aq-rebound: scaleY(1.04); }
+
+/* Lower the closed lid together with its lashes. */
+[data-artwork="visibility-off"] > [data-part="lid"] { --aq-pose: translateY(1.08px); --aq-rebound: translateY(-.26px); }
+[data-artwork="visibility-off"] > [data-part="iris"] { --aq-pose: translateY(1.08px); --aq-rebound: translateY(-.26px); }
