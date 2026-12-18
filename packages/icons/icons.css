@@ -1018,3 +1018,7 @@
 [data-artwork="disk"] > [data-part="drive"] { --aq-pose: scaleY(.95); --aq-origin: bottom; }
 [data-artwork="disk"] > [data-part="slot"] { --aq-pose: scaleX(.52); --aq-step: 0.04; --aq-origin: left; }
 [data-artwork="disk"] > [data-part="light"] { --aq-pose: scale(1.45); --aq-step: 0.17; --aq-ink: .45; }
+
+/* Slide the label into the disk recess. */
+[data-artwork="save"] > [data-part="disk"] { --aq-pose: scaleY(.96); --aq-origin: bottom; }
+[data-artwork="save"] > [data-part="label"] { --aq-pose: scaleY(.59); --aq-step: 0.09; --aq-origin: bottom; }
