@@ -1474,3 +1474,6 @@
 /* Leave the account doorway behind. */
 [data-artwork="sign-out"] > [data-part="door"] { --aq-pose: translateX(.92px); }
 [data-artwork="sign-out"] > [data-part="arrow"] { --aq-pose: translateX(-1.27px); --aq-step: 0.08; --aq-rebound: translateX(.52px); }
+
+/* Advance the loading arc around its open center. */
+[data-artwork="spinner"] > [data-part="arc"] { --aq-pose: rotate(135deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(247deg); }
