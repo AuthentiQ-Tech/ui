@@ -1188,3 +1188,7 @@
 /* Return along the undo arc from the current edit. */
 [data-artwork="undo"] > [data-part="arc"] { --aq-pose: rotate(-10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
 [data-artwork="undo"] > [data-part="head"] { --aq-pose: rotate(-10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
+
+/* Carry the redo arrow forward along its arc. */
+[data-artwork="redo"] > [data-part="arc"] { --aq-pose: rotate(10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
+[data-artwork="redo"] > [data-part="head"] { --aq-pose: rotate(10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
