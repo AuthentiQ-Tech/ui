@@ -1126,3 +1126,11 @@
 /* Send the link through the open corner. */
 [data-artwork="external-link"] > [data-part="frame"] { --aq-step: 0.09; --aq-ink: .85; }
 [data-artwork="external-link"] > [data-part="out"] { --aq-pose: translateX(1px) translateY(-1px); --aq-rebound: translateX(-.32px) translateY(.32px); }
+
+/* Type a short chord and press the space bar. */
+[data-artwork="keyboard"] > [data-part="case"] { --aq-ink: .94; }
+[data-artwork="keyboard"] > [data-part="column-one"] { --aq-pose: translateY(.83px); --aq-step: 0.03; }
+[data-artwork="keyboard"] > [data-part="column-two"] { --aq-pose: translateY(.8px); --aq-step: 0.12; }
+[data-artwork="keyboard"] > [data-part="column-three"] { --aq-pose: translateY(.8px); --aq-step: 0.08; }
+[data-artwork="keyboard"] > [data-part="column-four"] { --aq-pose: translateY(.9px); --aq-step: 0.18; }
+[data-artwork="keyboard"] > [data-part="space"] { --aq-pose: scaleX(.72); --aq-step: 0.28; }

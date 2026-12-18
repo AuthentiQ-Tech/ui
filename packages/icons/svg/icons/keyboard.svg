@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
   <path class="tone-1" data-part="case" d="M5 5 h14 q3 0 3 3 v8 q0 3 -3 3 h-14 q-3 0 -3 -3 v-8 q0 -3 3 -3 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="keys" d="M6 9 h.2 M6 12 h.2 M10 9 h.2 M10 12 h.2 M14 9 h.2 M14 12 h.2 M18 9 h.2 M18 12 h.2 M8 15 H16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="column-one" d="M6 9 h.2 M6 12 h.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="column-two" d="M10 9 h.2 M10 12 h.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="column-three" d="M14 9 h.2 M14 12 h.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="column-four" d="M18 9 h.2 M18 12 h.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="space" d="M8 15 H16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
