@@ -413,3 +413,9 @@
 [data-artwork="no-recordings"] > [data-part="third"] { --aq-pose: scaleY(.35); --aq-step: 0.17; --aq-origin: bottom; }
 [data-artwork="no-recordings"] > [data-part="fourth"] { --aq-pose: scaleY(.28); --aq-step: 0.23; --aq-origin: bottom; }
 [data-artwork="no-recordings"] > [data-part="fifth"] { --aq-pose: scaleY(.48); --aq-step: 0.29; --aq-origin: bottom; }
+
+/* Lift the empty settings card out of its tray. */
+[data-artwork="no-presets"] > [data-part="body"]:nth-child(1) { --aq-step: 0.21; --aq-ink: .75; }
+[data-artwork="no-presets"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="no-presets"] > [data-part="mark"]:nth-child(3) { --aq-pose: translateY(-11px); --aq-rebound: translateY(2px); }
+[data-artwork="no-presets"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateY(-11px); --aq-rebound: translateY(2px); }
