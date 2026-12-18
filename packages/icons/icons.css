@@ -430,3 +430,8 @@
 [data-artwork="no-markers"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleX(.74); --aq-origin: left; }
 [data-artwork="no-markers"] > [data-part="body"]:nth-child(2) { --aq-ink: .94; }
 [data-artwork="no-markers"] > [data-part="mark"] { --aq-pose: translateY(16px); --aq-step: 0.14; --aq-rebound: translateY(-3px); }
+
+/* Sweep the magnifier across a stationary empty result. */
+[data-artwork="no-search-results"] > [data-part="body"]:nth-child(1) { --aq-pose: translateX(-13px); --aq-rebound: translateX(8px); }
+[data-artwork="no-search-results"] > [data-part="body"]:nth-child(2) { --aq-pose: translateX(-13px); --aq-rebound: translateX(8px); }
+[data-artwork="no-search-results"] > [data-part="mark"] { --aq-pose: scaleX(.55); --aq-step: 0.23; --aq-rebound: scaleX(1.06); }
