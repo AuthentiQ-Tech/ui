@@ -618,3 +618,8 @@
 [data-artwork="speaker.filled"] > [data-part="cone"] { --aq-pose: scaleX(1.06); --aq-origin: right; }
 [data-artwork="speaker.filled"] > [data-part="near"] { --aq-pose: translateX(.65px) scaleY(1.15); --aq-step: 0.05; }
 [data-artwork="speaker.filled"] > [data-part="far"] { --aq-pose: translateX(.72px) scaleY(1.09); --aq-step: 0.15; --aq-ink: .59; }
+
+/* Withdraw the speaker cone and brace the mute cross. */
+[data-artwork="mute"] > [data-part="cone"] { --aq-pose: scaleX(.88); --aq-origin: right; }
+[data-artwork="mute"] > [data-part="near"] { --aq-pose: rotate(13deg); --aq-box: view-box; --aq-origin: 19px 12px; }
+[data-artwork="mute"] > [data-part="far"] { --aq-pose: rotate(13deg); --aq-box: view-box; --aq-origin: 19px 12px; }
