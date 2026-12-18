@@ -523,3 +523,9 @@
 [data-artwork="maintenance"] > [data-part="body"]:nth-child(2) { --aq-ink: .91; }
 [data-artwork="maintenance"] > [data-part="mark"]:nth-child(3) { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 181px 60px; --aq-rebound: rotate(5deg); }
 [data-artwork="maintenance"] > [data-part="mark"]:nth-child(4) { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 181px 60px; --aq-rebound: rotate(5deg); }
+
+/* Curl the missing page corner and punctuate the question. */
+[data-artwork="not-found"] > [data-part="body"]:nth-child(1) { --aq-pose: scale(.71); --aq-origin: top right; }
+[data-artwork="not-found"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="not-found"] > [data-part="mark"]:nth-child(3) { --aq-pose: rotate(-11deg); --aq-step: 0.1; --aq-box: view-box; --aq-origin: 160px 143px; --aq-rebound: rotate(6deg); }
+[data-artwork="not-found"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateY(7px); --aq-step: 0.21; --aq-rebound: translateY(-3px); }
