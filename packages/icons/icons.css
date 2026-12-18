@@ -1143,3 +1143,6 @@
 /* Build the plus by extending the vertical arm. */
 [data-artwork="add"] > [data-part="horizontal"] { --aq-pose: scaleX(.8); }
 [data-artwork="add"] > [data-part="vertical"] { --aq-pose: scaleY(.6); --aq-step: 0.08; --aq-rebound: scaleY(1.09); }
+
+/* Retract the minus from both ends. */
+[data-artwork="remove"] > [data-part="minus"] { --aq-pose: scaleX(.57); --aq-rebound: scaleX(1.07); }
