@@ -402,3 +402,14 @@
 [data-artwork="no-channels"] > [data-part="slot-one"] { --aq-pose: scaleX(.8); --aq-step: 0.13; }
 [data-artwork="no-channels"] > [data-part="slot-two"] { --aq-pose: scaleX(.8); --aq-step: 0.19; }
 [data-artwork="no-channels"] > [data-part="slot-three"] { --aq-pose: scaleX(.8); --aq-step: 0.25; }
+
+/* Open the folder lip and let the absent take fade across the samples. */
+[data-artwork="no-recordings"] > [data-part="body"]:nth-child(1) { --aq-pose: translateY(-5px); }
+[data-artwork="no-recordings"] > [data-part="body"]:nth-child(2) { --aq-pose: translateY(-5px); }
+[data-artwork="no-recordings"] > [data-part="body"]:nth-child(3) { --aq-pose: scaleY(.87); --aq-step: 0.05; --aq-origin: bottom; }
+[data-artwork="no-recordings"] > [data-part="mark"] { --aq-pose: scaleX(.58); --aq-step: 0.1; --aq-rebound: scaleX(1.05); }
+[data-artwork="no-recordings"] > [data-part="first"] { --aq-pose: scaleY(.37); --aq-step: 0.05; --aq-origin: bottom; }
+[data-artwork="no-recordings"] > [data-part="second"] { --aq-pose: scaleY(.21); --aq-step: 0.11; --aq-origin: bottom; }
+[data-artwork="no-recordings"] > [data-part="third"] { --aq-pose: scaleY(.35); --aq-step: 0.17; --aq-origin: bottom; }
+[data-artwork="no-recordings"] > [data-part="fourth"] { --aq-pose: scaleY(.28); --aq-step: 0.23; --aq-origin: bottom; }
+[data-artwork="no-recordings"] > [data-part="fifth"] { --aq-pose: scaleY(.48); --aq-step: 0.29; --aq-origin: bottom; }
