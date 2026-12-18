@@ -771,3 +771,8 @@
 /* Flash the calibration cue and follow it with the beep. */
 [data-artwork="calibrate"] > [data-part="flash"] { --aq-pose: scale(.51); --aq-rebound: rotate(12deg); }
 [data-artwork="calibrate"] > [data-part="beep"] { --aq-pose: scaleY(.48); --aq-step: 0.13; --aq-origin: bottom; --aq-rebound: scaleY(1.04); }
+
+/* Feed the input arrow into the waveform. */
+[data-artwork="input"] > [data-part="wave"] { --aq-pose: scaleY(.5); --aq-step: 0.13; --aq-rebound: scaleY(1.12); }
+[data-artwork="input"] > [data-part="flow"] { --aq-pose: translateY(1.3px); }
+[data-artwork="input"] > [data-part="arrow"] { --aq-pose: translateY(1.3px); }
