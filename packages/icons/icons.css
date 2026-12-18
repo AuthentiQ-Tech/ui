@@ -1300,3 +1300,7 @@
 /* Close the aperture and feel the shutter release. */
 [data-artwork="camera"] > [data-part="case"] { --aq-pose: translateY(.51px); --aq-step: 0.06; --aq-rebound: translateY(-.22px); }
 [data-artwork="camera"] > [data-part="lens"] { --aq-pose: scale(.48); --aq-rebound: scale(1.08); }
+
+/* Plot the series from its origin to the last reading. */
+[data-artwork="chart"] > [data-part="axes"] { --aq-ink: .88; }
+[data-artwork="chart"] > [data-part="series"] { --aq-pose: none; --aq-step: 0.04; --aq-trace: .73; stroke-dasharray: 1; }
