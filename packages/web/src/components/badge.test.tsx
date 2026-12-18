@@ -18,3 +18,21 @@ describe("Badge", () => {
     expect(badge.className).toContain("text-on-error");
   });
 });
+
+it("keeps zero visible and names the full overflow value", () => {
+  const {rerender} = render(<Badge size="dot" count={0}/>);
+  expect(screen.getByText("0").dataset.size).toBe("large");
+  rerender(<Badge count={1250}/>);
+  expect(screen.getByRole("img",{name:"1250"}).textContent).toBe("999+");
+  rerender(<Badge count={1250} visible={false}/>);
+  expect(screen.queryByRole("img")).toBeNull();
+  expect(screen.getByText("999+").hasAttribute("data-hidden")).toBe(true);
+});
+
+it("keeps diagnostic text exact and passive", () => {
+  render(<Badge animate={false}>1250 underruns</Badge>);
+  const badge = screen.getByText("1250 underruns");
+  expect(badge.className).toContain("bg-surface-container-highest");
+  expect(badge.tabIndex).toBe(-1);
+  expect(badge.hasAttribute("data-still")).toBe(true);
+});

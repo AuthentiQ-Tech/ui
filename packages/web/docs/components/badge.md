@@ -1,12 +1,12 @@
 ---
 name: Badge
 import: import { Badge } from "@authentiq-tech/web"
-summary: Error dot or a count capped at 999+.
-when: A count or a dot on an item
+summary: A dot, capped notification count or exact text label.
+when: Unread activity or a short diagnostic value
 category: selection
 status: stable
 m3: BadgeTokens.kt
-replaces: ui/badge.tsx
+replaces: read-only badges in the top bar and recorder
 related: StatusIndicator
 ---
 
@@ -31,25 +31,32 @@ related: StatusIndicator
 
 ## Variants and states
 
-A missing count is a 6 dot. A count, including 0, is a 16 badge in label-small. Counts above 999 render as 999+.
+| Form | Size | Behavior |
+| --- | --- | --- |
+| Dot | 6 px | Omit the count. |
+| Empty large | 16 px | Set `size="large"` without content. |
+| Count | 16 px tall | Any count including zero selects large. Above 999 the display reads 999+. |
+| Text | 20 px tall | Pass a short string as children. Omit count and size. |
+
+Use `error` (notification default), `primary` or `neutral` (text default). Empty neutral marks use on-surface-variant for contrast. The badge fades and scales in place with `visible`. A count change adds one wash of color. Set `animate={false}` for telemetry. Reduced motion skips transitions and the wash.
 
 ## Accessibility
 
-Put the badge next to a visible name. A dot has no text, so the parent names what it marks.
+Give an independent dot a name with `aria-label`. When the host already names it, use `aria-hidden`. Capped counts expose the exact number unless you supply a more specific name. Hidden badges reserve space and leave the accessibility tree. The host owns focus, press and disabled behavior.
 
 ## Do / Don't
 
-- Do cap a large count so the badge stays one size.
-- Don't use the error color for a status that is not a count. Use StatusIndicator.
+- Do use exact text for operational values such as `1250 underruns`.
+- Don't infer visibility from a truthy count. Zero can be meaningful.
 
 ## Spec values used
 
-`BadgeTokens`: color error, large label on-error in label-small, shape full. Dot size 6. Large size 16.
+`BadgeTokens.kt` supplies error, on-error, label-small, full shape and 6 and 16 px sizes. The label-medium text form and additional tones are AuthentiQ extensions. Motion uses default spatial and effects tokens with `indicatorMotion` in `packages/tokens/src/selection.ts`.
 
 ## Design decisions
 
-Passing `count` selects the large badge. `size="large"` without a count leaves the pill empty for a parent that fills it later.
+Tabular numbers keep the digits steady. Only notification counts abbreviate. The text form accepts a single string to keep actions on the host.
 
 ## Replaces in herald-mix-lab
 
-`ui/badge.tsx`.
+The read-only badges in `shell/top-bar.tsx` and `record/record-bar.tsx` show exact underruns, overruns and dropouts. Use neutral at zero and error for positive totals. Keep CPU as a separate tabular percentage with one decimal place. Interactive links need their own control.

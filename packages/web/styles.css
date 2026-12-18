@@ -533,3 +533,41 @@
     .aq-switch input:focus-visible ~ .aq-switch-track { outline-color: Highlight; }
   }
 }
+
+/* Passive feedback. A changed value is readable before its single cue settles. */
+@layer components {
+  .aq-badge, .aq-status {
+    --aq-indicator-space: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    --aq-indicator-paint: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+    transition: color var(--aq-indicator-paint), background-color var(--aq-indicator-paint),
+      opacity var(--aq-indicator-paint), scale var(--aq-indicator-space),
+      min-width var(--aq-indicator-space), height var(--aq-indicator-space),
+      padding var(--aq-indicator-space), gap var(--aq-indicator-space),
+      font-size var(--aq-indicator-space), line-height var(--aq-indicator-space);
+  }
+  .aq-badge[data-hidden] { opacity: 0; scale: var(--aq-hidden-scale); pointer-events: none; }
+  .aq-status-lamp { transition: width var(--aq-indicator-space), height var(--aq-indicator-space); }
+  .aq-badge[data-still], .aq-status[data-still], .aq-status[data-still] .aq-status-lamp { transition: none; }
+  .aq-badge-change, .aq-status-change { opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .aq-badge-change { animation: aq-count-change var(--aq-indicator-paint); }
+    .aq-status-change { animation: aq-lamp-change var(--md-sys-motion-slow-effects-duration) var(--md-sys-motion-slow-effects-easing); }
+  }
+}
+@layer utilities {
+  /* Tabular digits plus the two inline padding steps. */
+  .aq-badge[data-digits="2"] { min-width: calc(2ch + 2 * var(--spacing) * 2); }
+  .aq-badge[data-digits="3"] { min-width: calc(3ch + 2 * var(--spacing) * 2); }
+  .aq-badge[data-digits="4"] { min-width: calc(4ch + 2 * var(--spacing) * 2); }
+  @media (forced-colors: active) {
+    .aq-status-lamp, .aq-badge { forced-color-adjust: none; background-color: CanvasText; color: Canvas; }
+  }
+}
+@keyframes aq-count-change {
+  from { opacity: var(--md-sys-state-disabled-container-opacity); }
+  to { opacity: 0; }
+}
+@keyframes aq-lamp-change {
+  from { opacity: var(--md-sys-state-disabled-content-opacity); scale: 1; }
+  to { opacity: 0; scale: var(--aq-halo-scale); }
+}

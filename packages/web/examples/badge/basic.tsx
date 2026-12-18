@@ -8,3 +8,7 @@ export function BasicBadge() {
     </span>
   );
 }
+
+export function Underruns({ total }: { total: number }) {
+  return <Badge animate={false} tone={total > 0 ? "error" : "neutral"}>{`${total} underruns`}</Badge>;
+}

@@ -31,25 +31,33 @@ related: Badge
 
 ## Variants and states
 
-`neutral`, `info`, `success`, `warning`, and `error`. The lamp uses the current text color. There is no selected or disabled state.
+| Status | Plain role | Example |
+| --- | --- | --- |
+| neutral | on-surface-variant | Idle |
+| info | primary | Connecting |
+| success | success | Connected |
+| warning | warning | Unstable |
+| error | error | Offline |
+
+Use `plain` (default) inline or `tonal` on a borderless container. The lamp is 8 px at `sm`, 10 px at `md` (default) and 12 px at `lg`. The label follows label-medium, label-large and title-medium. A single halo accompanies a state change. Set `animate={false}` for rapid changes. Reduced motion skips the cue and transitions.
 
 ## Accessibility
 
-Visible text is the name. A lamp with no children requires `aria-label`. The dot is `aria-hidden`. This is not a live region. Use a snackbar when the change must be announced.
+Prefer visible text. When nearby text already explains the lamp, omit children and supply `aria-label`. The lamp graphic is decorative inside the named span. The default span stays outside the tab order and does not announce every update.
 
 ## Do / Don't
 
-- Do keep the label to one or two words.
-- Don't rely on color alone. The label says the state.
+- Do reserve live announcements for meaningful changes.
+- Don't rely on color alone or pulse continuously during monitoring.
 
 ## Spec values used
 
-There is no M3 status token file. Colors are the success, warning, error, primary, and on-surface-variant roles. The lamp is 10.
+This custom component has no AndroidX token file. Tonal variants pair each container with its on-container role. Neutral uses surface-container-highest. Motion uses default spatial, default effects and slow effects with `indicatorMotion` in `packages/tokens/src/selection.ts`.
 
 ## Design decisions
 
-The component is a static lamp. It does not use `role="status"`, so a screen reader does not announce every render.
+The lamp and text share currentColor. Size and tone transition on the existing elements. Only the halo restarts. The indicator is passive and has no focus, hover, press, drag, selection or disabled state.
 
 ## Replaces in herald-mix-lab
 
-Connection and speech lamps.
+Map engine connection to Connected or Offline and the independent console link to Console linked or Console down in `shell/top-bar.tsx`. Use Speech active or Speech idle from `decision.speechActive` in `monitor/monitor-card.tsx`. Disable animation for speech. Keep gain, duck depth and ride values in their own readouts.
