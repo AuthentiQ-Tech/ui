@@ -1,3 +1,4 @@
+import { NavigationStudy } from "./NavigationStudy";
 import { SheetStudy } from "./SheetStudy";
 import { ModalStudy } from "./ModalStudy";
 import { WaitStudy } from "./WaitStudy";
@@ -24,7 +25,6 @@ import {
   List,
   ListItem,
   NavigationRail,
-  Tabs,
   TopAppBar,
   IconButton,
   themeAttributes,
@@ -199,13 +199,14 @@ export function App() {
   const table = path === "/components/data-table";
   const intake = path === "/components/empty-state" || path === "/components/file-drop";
   const messages = path === "/components/banner" || path === "/components/snackbar";
+  const navigation = path === "/components/tabs" || path === "/components/navigation-rail";
   const sheets = path === "/components/side-sheet" || path === "/components/bottom-sheet";
   const modals = path === "/components/dialog" || path === "/components/command-palette";
   const waits = path === "/components/progress" || path === "/components/loading-indicator";
-  if (sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  if (navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -355,9 +356,7 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/tabs") return <TabsPage />;
   if (path === "/components/top-app-bar") return <TopAppBarPage />;
-  if (path === "/components/navigation-rail") return <NavigationRailPage />;
   if (path === "/components/level-meter") return <LevelMeterPage />;
   if (path === "/components/gain-reduction-meter") return <GainReductionPage />;
   if (path === "/components/leveler-readout") return <LevelerPage />;
@@ -595,24 +594,6 @@ function ThemingPage() {
 }
 
 
-function TabsPage() {
-  const [value, setValue] = useState("mix");
-  return (
-    <Section title="Tabs">
-      <Tabs
-        label="Inspector"
-        value={value}
-        onValueChange={setValue}
-        items={[
-          { value: "mix", label: "Mix" },
-          { value: "takes", label: "Takes" },
-        ]}
-      />
-      <p className="text-body-medium text-on-surface-variant">{value}</p>
-    </Section>
-  );
-}
-
 function TopAppBarPage() {
   return (
     <Section title="Top app bar">
@@ -620,24 +601,6 @@ function TopAppBarPage() {
     </Section>
   );
 }
-
-function NavigationRailPage() {
-  const [value, setValue] = useState("board");
-  return (
-    <Section title="Navigation rail">
-      <NavigationRail
-        label="Sections"
-        value={value}
-        onValueChange={setValue}
-        items={[
-          { value: "board", label: "Board", icon: <HomeIcon />, selectedIcon: <HomeFilledIcon /> },
-          { value: "library", label: "Library", icon: <SettingsIcon />, selectedIcon: <SettingsFilledIcon /> },
-        ]}
-      />
-    </Section>
-  );
-}
-
 
 function LevelMeterPage() {
   return (

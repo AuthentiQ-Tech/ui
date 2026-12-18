@@ -224,3 +224,18 @@
     --aq-modal-lift: calc(4 * var(--md-sys-motion-default-spatial-duration)) var(--md-sys-motion-default-spatial-easing);
   }
 }
+
+[data-nav-live][data-still] {
+  --md-sys-motion-default-effects-duration: 0ms;
+  --md-sys-motion-default-spatial-duration: 0ms;
+  --md-sys-motion-fast-effects-duration: 0ms;
+  --md-sys-motion-slow-effects-duration: 0ms;
+}
+[data-nav-live][data-still] [data-slot="ripple"] { display: none; }
+
+[data-nav-frame="hover"] .aq-rail-target::after,
+[data-nav-frame="hover"] .aq-tab::before { opacity: var(--md-sys-state-hover-opacity); }
+[data-nav-frame="press"] .aq-rail-target::after,
+[data-nav-frame="press"] .aq-tab::before { opacity: var(--md-sys-state-pressed-opacity); }
+[data-nav-frame="focus"] :is(.aq-rail-target, .aq-tab) { outline: 3px solid var(--md-sys-color-secondary); }
+[data-nav-frame="focus"] .aq-tab { outline-offset: -3px; }

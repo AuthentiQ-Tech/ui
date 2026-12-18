@@ -154,3 +154,9 @@ Keep a setting draft separate from accepted data. Try a rejected reply, retry an
 Use [SheetStudy](../../apps/docs/src/SheetStudy.tsx) to check the end edge in both directions and the bottom edge at phone width. Keep the Close glyph at a fixed inset while the panel travels. Scaling exposes the page along the anchored edges. Check the [overlay tests](../../apps/docs/e2e/modals.spec.ts) and inspect the painted text beneath the sheet in WebKit. Keep the selected guide topic when the panel closes and reopens. The mobile guide is a proposal.
 
 Slide the entire sheet with slow-effects. Keep panel opacity at 1 and match the stationary scrim to the visible fraction. Give only the handle pointer capture. Test a short pull, cancellation, reversal past the threshold, outward release and keyboard activation in both directions. Keep centered Dialog lift separate. Verify [scroll boundaries](visual-reference.md#check-the-scroll-boundary) with real overflow. In Lab the article scrolls while the title and topics remain available. A short excerpt alone cannot prove that behavior.
+
+### Tabs and NavigationRail
+
+Use [NavigationStudy](../../apps/docs/src/NavigationStudy.tsx) and its [browser checks](../../apps/docs/e2e/navigation.spec.ts). At phone width, enable icons and RTL, press End and reopen the guide. Measure the selected tab against the strip independently of page scroll. Keep the underline clear of the inset focus ring. Check actual state-layer opacity in the inert samples because the base utility can override a simulated state.
+
+For destinations, Tab through the enabled buttons and activate with Space or Enter. Keep the whole label clickable and the feedback on the icon pill. Compare filled and fallback icons while the indicator reverses. Check a compact label below the focus ring.

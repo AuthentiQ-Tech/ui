@@ -33,7 +33,7 @@ for (const path of pages) {
     });
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(path === "" ? "./" : `./${path}`);
-    await expect(page.getByRole("navigation")).toBeVisible();
+    await expect(page.getByRole("navigation", path.startsWith("components/") ? { name: "Component review" } : {})).toBeVisible();
     if (path.startsWith("components/")) {
       await expect(page.getByRole("navigation", { name: "Component review" })).toBeVisible();
     }
@@ -45,7 +45,7 @@ for (const path of pages) {
   for (const [mode, contrast] of themes) {
     test(`screenshot /${path} ${mode} ${contrast}`, async ({ page }, info) => {
       await page.goto(`./${path}?mode=${mode}&contrast=${contrast}`);
-      await expect(page.getByRole("navigation")).toBeVisible();
+      await expect(page.getByRole("navigation", path.startsWith("components/") ? { name: "Component review" } : {})).toBeVisible();
       await page.screenshot({
         path: `screenshots/${info.project.name}/${mode}-${contrast}/${path || "home"}.png`,
         fullPage: true,
