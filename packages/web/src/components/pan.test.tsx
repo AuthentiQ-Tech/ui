@@ -26,3 +26,9 @@ it("preserves hundredths visually and speaks the physical side in RTL", () => {
   expect(screen.getByText("−0.10")).toBeTruthy();
   expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("left 0.1");
 });
+
+it("keeps the last digit for a computed preset", () => {
+  render(<Pan label="Choir" min={-1} max={1} value={3 * 0.3} step={0.01}
+    onLive={() => {}} onCommit={() => {}} />);
+  expect(screen.getByText("+0.90")).toBeTruthy();
+});

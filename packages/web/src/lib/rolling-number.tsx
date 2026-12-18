@@ -7,8 +7,10 @@ function stepPrecision(min: number, max: number, step?: number) {
 
 export function stepReading(value: number, min: number, max: number, step?: number) {
   const fixed = value.toFixed(stepPrecision(min, max, step));
-  if (step && step > 0 && Number(fixed) === value) return fixed;
-  return String(Math.round(value * 1000) / 1000);
+  // Compare at display precision so computed values like 3 × 0.3 keep their trailing zero.
+  const rounded = Math.round(value * 1000) / 1000;
+  if (step && step > 0 && Number(fixed) === rounded) return rounded === 0 ? fixed.replace(/^-/, "") : fixed;
+  return String(rounded);
 }
 
 // Reserve the same precision we actually render, including a possible minus sign.
