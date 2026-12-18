@@ -32,7 +32,9 @@ related: LoadingIndicator
 
 ## Variants and states
 
-Linear and circular. Determinate when `value` is set. Indeterminate when it is omitted. `wavy` draws the active indicator as a wave. Large uses the taller track.
+Linear and circular. Determinate when `value` is set. Indeterminate when it is omitted. `wavy` draws the active indicator as a wave. Large uses a taller straight track or a larger ring. Both densities preserve geometry.
+
+Values clamp to 0–100. Nonfinite samples show an unknown wait. Finite values replace the loop immediately, including zero, reversal and completion. No spring interpolates readings. Unknown lines shuttle a third of the width and rings turn continuously over two slow-spatial durations. Reduced motion centers the segment or holds the open arc. The host owns cancellation and errors. Hover, focus, press, drag, selection and disabled states belong to surrounding controls.
 
 ## Accessibility
 
@@ -45,12 +47,12 @@ Role is `progressbar`. The label names it. Determinate sets `aria-valuenow`. Ind
 
 ## Spec values used
 
-`LinearProgressIndicatorTokens` and `CircularProgressIndicatorTokens` (41.1.19): track 4, large linear height 10, circular 40, large circular 48, stop 4. Wave amplitude 3 and wavelength 40 on the line. Circular wave amplitude 1.6 and wavelength 15. Active color is primary. Track color is secondary-container.
+`LinearProgressIndicatorTokens.kt` uses Height, TrackThickness, ActiveThickness and StopSize 4, LargeHeight 10, ActiveWaveAmplitude 3, ActiveWaveWavelength 40 and IndeterminateActiveWaveWavelength 20. `CircularProgressIndicatorTokens.kt` uses Size 40, LargeSize 48, ActiveThickness 4, ActiveWaveAmplitude 1.6 and ActiveWaveWavelength 15. Both use TrackActiveSpace. Use primary over secondary-container.
 
 ## Design decisions
 
-The wave is drawn as indicator geometry. It is not an icon. A missing `value` is indeterminate.
+The straight large bar thickens to 10 px. Both wave sizes keep a 4 px stroke within 10 px. Repeat the line in user space. Fit seven periods around the ring to close the seam. The large ring scales as a unit. The gap reveals the parent. Mirror the line in RTL and keep circular travel clockwise. Reserve blur for a floating parent. These are AuthentiQ rendering choices.
 
 ## Replaces in herald-mix-lab
 
-The analysis percent.
+Lab 5209d94 under `ui/src`. In `lib/engine-messages.ts`, progress messages pass kind and numeric progress to setProgress in `stores/timeline-store.ts`. The latest overview and analysis fractions commit independently. `components/timeline/timeline-panel.tsx` displays each times 100 rounded to an integer. Missing updates retain the previous reading. The study simulates these updates locally. The product currently shows text.

@@ -10,3 +10,10 @@ describe("LoadingIndicator", () => {
     expect(status.querySelector("svg")).toBeTruthy();
   });
 });
+it("keeps a single decorative arc across container changes", () => {
+  const { rerender } = render(<LoadingIndicator/>);
+  const arc = screen.getByRole("status", {name:"Loading"}).querySelector("svg");
+  rerender(<LoadingIndicator contained label="Rendering"/>);
+  expect(screen.getByRole("status", {name:"Rendering"}).querySelector("svg")).toBe(arc);
+  expect(arc?.getAttribute("aria-hidden")).toBe("true");
+});

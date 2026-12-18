@@ -26,10 +26,10 @@
 
 @keyframes aq-progress-slide {
   from {
-    transform: translateX(-100%);
+    transform: translateX(0);
   }
   to {
-    transform: translateX(300%);
+    transform: translateX(200%);
   }
 }
 
@@ -40,11 +40,12 @@
 }
 
 .aq-progress-slide {
-  animation: aq-progress-slide var(--md-sys-motion-slow-spatial-duration) linear infinite;
+  transform: translateX(100%);
+  animation: aq-progress-slide calc(2 * var(--md-sys-motion-slow-spatial-duration)) ease-in-out infinite alternate;
 }
 
 .aq-progress-spin {
-  animation: aq-progress-spin var(--md-sys-motion-slow-spatial-duration) linear infinite;
+  animation: aq-progress-spin calc(2 * var(--md-sys-motion-slow-spatial-duration)) linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

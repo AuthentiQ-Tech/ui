@@ -19,3 +19,19 @@ describe("Progress", () => {
     expect(container.querySelector("path")).toBeTruthy();
   });
 });
+
+it("clears both ring shapes at zero and drops stale values on an invalid sample", () => {
+  const { rerender } = render(<Progress shape="circular" wavy label="Render" value={101}/>);
+  const ring = screen.getByRole("progressbar", {name:"Render"});
+  expect(ring.getAttribute("aria-valuenow")).toBe("100");
+  expect(ring.querySelector("path")).toBeTruthy();
+  for (const wavy of [true, false]) {
+    rerender(<Progress shape="circular" wavy={wavy} label="Render" value={-1}/>);
+    expect(ring.getAttribute("aria-valuenow")).toBe("0");
+    expect(ring.querySelectorAll("path,circle")).toHaveLength(1);
+    expect(ring.querySelector("circle.text-secondary-container")).toBeTruthy();
+  }
+  rerender(<Progress shape="circular" label="Render" value={NaN}/>);
+  expect(ring.hasAttribute("aria-valuenow")).toBe(false);
+  expect(ring.classList.contains("aq-progress-spin")).toBe(true);
+});
