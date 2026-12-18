@@ -613,3 +613,8 @@
 [data-artwork="speaker"] > [data-part="cone"] { --aq-pose: scaleX(.92); --aq-origin: right; }
 [data-artwork="speaker"] > [data-part="near"] { --aq-pose: translateX(.7px) scaleY(1.11); --aq-step: 0.06; }
 [data-artwork="speaker"] > [data-part="far"] { --aq-pose: translateX(.8px) scaleY(1.08); --aq-step: 0.16; --aq-ink: .56; }
+
+/* Drive the selected cone and release its waves. */
+[data-artwork="speaker.filled"] > [data-part="cone"] { --aq-pose: scaleX(1.06); --aq-origin: right; }
+[data-artwork="speaker.filled"] > [data-part="near"] { --aq-pose: translateX(.65px) scaleY(1.15); --aq-step: 0.05; }
+[data-artwork="speaker.filled"] > [data-part="far"] { --aq-pose: translateX(.72px) scaleY(1.09); --aq-step: 0.15; --aq-ink: .59; }
