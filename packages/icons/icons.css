@@ -695,3 +695,7 @@
 [data-artwork="knob"] > [data-part="range"] { --aq-pose: none; --aq-trace: .32; stroke-dasharray: 1; }
 [data-artwork="knob"] > [data-part="dial"] { --aq-pose: scale(.96); --aq-step: 0.08; }
 [data-artwork="knob"] > [data-part="dial-index"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 12px 12.5px; --aq-rebound: rotate(4deg); }
+
+/* Lower the EQ peak with its frequency handle. */
+[data-artwork="eq"] > [data-part="response"] { --aq-pose: scaleY(.78); --aq-box: view-box; --aq-origin: 10px 13px; }
+[data-artwork="eq"] > [data-part="frequency"] { --aq-pose: translateY(1.54px); }
