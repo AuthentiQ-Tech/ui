@@ -725,3 +725,9 @@
 /* Trigger the duck before the envelope recovers. */
 [data-artwork="ducking"] > [data-part="envelope"] { --aq-pose: scaleY(.58); --aq-step: 0.13; --aq-origin: top; }
 [data-artwork="ducking"] > [data-part="trigger"] { --aq-pose: translateY(2px); --aq-rebound: translateY(-.5px); }
+
+/* Trim two inputs in opposite directions after automatic detection. */
+[data-artwork="automix"] > [data-part="inputs"] { --aq-ink: .85; }
+[data-artwork="automix"] > [data-part="lead"] { --aq-pose: translateY(-.85px); --aq-step: 0.1; }
+[data-artwork="automix"] > [data-part="bed"] { --aq-pose: translateY(.7px); --aq-step: 0.17; }
+[data-artwork="automix"] > [data-part="auto"] { --aq-pose: rotate(35deg) scale(.73); }
