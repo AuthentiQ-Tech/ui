@@ -1495,3 +1495,9 @@
 /* Hand the phrase from one script to the next. */
 [data-artwork="translate"] > [data-part="language"] { --aq-pose: translateX(-.55px); --aq-ink: .6; }
 [data-artwork="translate"] > [data-part="letter"] { --aq-pose: translateX(.63px); --aq-step: 0.13; }
+
+/* Settle three running applications into the system tray. */
+[data-artwork="tray"] > [data-part="tray"] { --aq-pose: translateY(.85px); --aq-step: 0.16; }
+[data-artwork="tray"] > [data-part="left"] { --aq-pose: translateY(2.18px); }
+[data-artwork="tray"] > [data-part="middle"] { --aq-pose: translateY(2.18px); --aq-step: 0.09; }
+[data-artwork="tray"] > [data-part="right"] { --aq-pose: translateY(2.18px); --aq-step: 0.18; }
