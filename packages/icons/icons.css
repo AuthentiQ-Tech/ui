@@ -927,3 +927,8 @@
 [data-artwork="marker-worship"] > [data-part="note"] { --aq-pose: rotate(-9deg); --aq-rebound: rotate(3deg); }
 [data-artwork="marker-worship"] > [data-part="rays"] { --aq-pose: scale(1.14); --aq-step: 0.11; --aq-ink: .44; }
 [data-artwork="marker-worship"] > [data-part="point"] { --aq-pose: translateY(.62px); --aq-step: 0.2; }
+
+/* Arm the channel and engage its record center. */
+[data-artwork="arm-channel"] > [data-part="channel"] { --aq-pose: scaleX(.78); --aq-origin: left; }
+[data-artwork="arm-channel"] > [data-part="ring"] { --aq-pose: scale(1.08); --aq-step: 0.06; }
+[data-artwork="arm-channel"] > [data-part="light"] { --aq-pose: scale(.48); --aq-step: 0.15; --aq-rebound: scale(1.17); }
