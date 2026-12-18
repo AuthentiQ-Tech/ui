@@ -1095,3 +1095,7 @@
 /* Scan along the magnifier handle axis. */
 [data-artwork="search"] > [data-part="lens"] { --aq-pose: translateX(-.9px) translateY(-.9px); --aq-rebound: translateX(.43px) translateY(.43px); }
 [data-artwork="search"] > [data-part="handle"] { --aq-pose: translateX(-.9px) translateY(-.9px); --aq-rebound: translateX(.43px) translateY(.43px); }
+
+/* Turn the six-lobed gear by one tooth around the hub. */
+[data-artwork="settings"] > [data-part="gear"] { --aq-pose: rotate(60deg); }
+[data-artwork="settings"] > [data-part="hub"] { --aq-ink: .79; }
