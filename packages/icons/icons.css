@@ -968,3 +968,10 @@
 /* Trade the two mix curves at their crossover. */
 [data-artwork="crossfade"] > [data-part="out"] { --aq-pose: scaleX(.74); --aq-origin: left; }
 [data-artwork="crossfade"] > [data-part="in"] { --aq-pose: scaleX(.74); --aq-step: 0.09; --aq-origin: right; }
+
+/* Adjust the two saved settings in counterpoint. */
+[data-artwork="preset"] > [data-part="panel"] { --aq-ink: .95; }
+[data-artwork="preset"] > [data-part="top-track"] { --aq-pose: translateX(1.5px); }
+[data-artwork="preset"] > [data-part="bottom-track"] { --aq-pose: translateX(-1.5px); --aq-step: 0.12; }
+[data-artwork="preset"] > [data-part="top-cap"] { --aq-pose: translateX(1.5px); }
+[data-artwork="preset"] > [data-part="bottom-cap"] { --aq-pose: translateX(-1.5px); --aq-step: 0.12; }
