@@ -77,18 +77,23 @@ test("a dial recall reverses in place and keyboard takeover stops the spring", a
 });
 
 test("both range handles move together during recall", async ({ page }) => {
+  // Drive the frame clock so a busy WebKit worker cannot skip the entire spring.
+  const now = new Date("2026-01-01T12:00:00Z");
+  await page.clock.install({ time: now });
   await page.goto("./components/slider/");
   await page.getByText("range", { exact: true }).first().click();
-  const positions = await page.getByRole("button", { name: "Recall window" }).evaluate(async node => {
-    node.click();
-    const result = [];
-    const until = performance.now() + 500;
-    while (performance.now() < until) {
-      await new Promise(requestAnimationFrame);
-      result.push([...document.querySelectorAll<HTMLElement>('[aria-label="Playground"] .aq-handle')].map(el => parseFloat(el.style.left)));
-    }
-    return result;
-  });
+  const recall = page.getByRole("button", { name: "Recall window" });
+  await expect(recall).toBeVisible();
+  await page.clock.pauseAt(new Date(now.getTime() + 60_000));
+  const handles = page.locator('[aria-label="Playground"] .aq-handle');
+  const read = () => handles.evaluateAll(nodes => nodes.map(node => parseFloat((node as HTMLElement).style.left)));
+  const positions = [await read()];
+  await recall.evaluate(node => node.click());
+  for (const step of [32, 48, 64, 96, 160]) {
+    await page.clock.runFor(step);
+    positions.push(await read());
+  }
+  expect(positions[0]).toEqual([20, 80]);
   expect(positions.at(-1)).toEqual([40, 95]);
   expect(positions.some(([a]) => a! > 20 && a! < 40)).toBe(true);
   for (const [a, b] of positions) expect((a! - 20) / 20).toBeCloseTo((b! - 80) / 15, 3);
