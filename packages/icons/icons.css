@@ -1445,3 +1445,7 @@
 [data-artwork="receipt"] > [data-part="first"] { --aq-pose: none; --aq-step: 0.03; --aq-trace: .68; stroke-dasharray: 1; }
 [data-artwork="receipt"] > [data-part="amount"] { --aq-step: 0.12; --aq-ink: .5; }
 [data-artwork="receipt"] > [data-part="total"] { --aq-pose: none; --aq-step: 0.21; --aq-trace: .75; stroke-dasharray: 1; }
+
+/* Seat the portrait within the access badge. */
+[data-artwork="role"] > [data-part="badge"] { --aq-pose: translateY(.81px); }
+[data-artwork="role"] > [data-part="profile"] { --aq-pose: scale(.77); --aq-step: 0.12; }
