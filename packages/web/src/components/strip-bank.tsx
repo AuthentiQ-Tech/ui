@@ -1,5 +1,5 @@
 import { ScrollView } from "./scroll-view";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useEffect, useRef } from "react";
 import { createCanvasTheme, observeCanvasSize, sizeCanvas } from "../audio/canvas-theme";
 import { readSignal, type LevelSource } from "../audio/read-signal";
 import { cn } from "../lib/cn";
@@ -30,6 +30,8 @@ export interface StripGroup {
 export interface StripBankProps {
   label: string;
   groups: StripGroup[];
+  trim?: boolean;
+  onSelect?: (id: string) => void;
   size?: "default" | "touch";
   onFaderLive: (id: string, value: number) => void;
   onFaderCommit: (id: string, value: number) => void;
@@ -45,6 +47,8 @@ export interface StripBankProps {
 export function StripBank({
   label,
   groups,
+  trim = false,
+  onSelect,
   size = "default",
   onFaderLive,
   onFaderCommit,
@@ -64,7 +68,53 @@ export function StripBank({
   const onFrameRef = useRef(onFrame);
   onFrameRef.current = onFrame;
   const order = groups.flatMap((group) => group.channels.map((channel) => channel.id));
-  const orderKey = order.join("|");
+  const orderKey = JSON.stringify(order);
+  const clips = useRef(new Set<string>());
+  const sources = useRef(new Map<string, LevelSource>());
+
+  // Sample peaks at publication time, including pulses between canvas frames.
+  useEffect(() => {
+    const stops: (() => void)[] = [];
+    const next = new Map<string, LevelSource>();
+    for (const { channels } of groups) {
+      for (const { id, level } of channels) {
+        const sample = () => {
+          const db = readSignal(level);
+          if (Number.isFinite(db) && db >= 0) clips.current.add(id);
+        };
+        if (!Object.is(sources.current.get(id), level)) sample();
+        if (typeof level !== "number") stops.push(level.subscribe(sample));
+        next.set(id, level);
+      }
+    }
+    for (const id of clips.current) if (!next.has(id)) clips.current.delete(id);
+    sources.current = next;
+    return () => stops.forEach(stop => stop());
+  }, [groups]);
+
+  const viewport = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const node = viewport.current;
+    if (!node) return;
+    const reveal = () => {
+      const active = document.activeElement;
+      if (!(active instanceof HTMLElement) || !node.contains(active)) return;
+      const strip = active.closest("[data-channel]");
+      if (!strip) return;
+      const bounds = node.getBoundingClientRect();
+      const box = strip.getBoundingClientRect();
+      if (box.left < bounds.left) node.scrollLeft += box.left - bounds.left;
+      else if (box.right > bounds.right) node.scrollLeft += box.right - bounds.right;
+    };
+    node.addEventListener("focusin", reveal);
+    const observer = new ResizeObserver(reveal);
+    observer.observe(node);
+    reveal();
+    return () => {
+      observer.disconnect();
+      node.removeEventListener("focusin", reveal);
+    };
+  }, [size, orderKey]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -92,6 +142,9 @@ export function StripBank({
           if (!slot) continue;
           const rect = slot.getBoundingClientRect();
           const level = readSignal(channel.level);
+          const clip = clips.current.has(channel.id);
+          const value = Number((Number.isFinite(level) ? Math.max(-60, Math.min(0, level)) : -60).toFixed(1));
+          const text = (Number.isFinite(level) ? value + " dBFS" : "No signal") + (clip ? ", clip latched" : "");
           context.save();
           context.translate(rect.left - box.left, rect.top - box.top);
           paintLevelMeter(context, rect.width, rect.height, {
@@ -101,13 +154,16 @@ export function StripBank({
             orientation: "vertical",
             mode: "rms",
             scale: false,
-            clip: level >= 0,
+            clip,
+            lanes: [{ clip, held: -60 }],
             clear: false,
             colors,
           });
           context.restore();
-          slot.setAttribute("aria-valuenow", String(Math.round(level)));
-          slot.setAttribute("aria-valuetext", `${Math.round(level)} dB`);
+          if (slot.getAttribute("aria-valuetext") !== text) {
+            slot.setAttribute("aria-valuenow", String(value));
+            slot.setAttribute("aria-valuetext", text);
+          }
         }
       }
     };
@@ -133,22 +189,25 @@ export function StripBank({
 
   function move(id: string, key: "ArrowLeft" | "ArrowRight") {
     const index = order.indexOf(id);
-    const next = order[index + (key === "ArrowRight" ? 1 : -1)];
+    const rtl = rootRef.current && getComputedStyle(rootRef.current).direction === "rtl";
+    const next = order[index + ((key === "ArrowRight") !== rtl ? 1 : -1)];
     if (next) names.current.get(next)?.focus();
   }
 
   return (
-    <ScrollView axis="horizontal" role="group" aria-label={label} contentClassName="pb-6" className={cn("max-w-full", className)}>
+    <ScrollView ref={viewport} axis="horizontal" role="group" aria-label={label} contentClassName="pb-6" className={cn("max-w-full", className)}>
       <div ref={rootRef} className="relative w-max">
         <div className="flex items-start gap-3">
           {groups.map((group) => (
-            <div key={group.id} className="flex flex-col gap-2 border-s border-outline-variant ps-2">
-              <span className="text-label-small text-on-surface-variant">{group.label}</span>
+            <div key={group.id} role="group" aria-label={group.label} className="flex flex-col gap-2">
+              <span title={group.label} className="w-0 min-w-full h-5 truncate text-label-medium text-on-surface-variant">{group.label}</span>
               <div className="flex items-start gap-2">
               {group.channels.map((channel) => (
-                <div key={channel.id} className="relative">
+                <div key={channel.id} data-channel="" className="relative">
                   <ChannelStrip
-                    name={channel.name}
+                    name={channel.name.trim() || channel.id}
+                    trim={trim}
+                    onSelect={() => { clips.current.delete(channel.id); onSelect?.(channel.id); }}
                     level={channel.level}
                     fader={channel.fader}
                     pan={channel.pan}

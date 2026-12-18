@@ -32,7 +32,11 @@ related: StripBank, Fader, LevelMeter
 
 ## Variants and states
 
-`size="touch"` makes the meter 44 wide and the fader 56 wide. Mute and solo use TransportToggles. The name is a button so a bank can move focus with the arrow keys.
+`size="touch"` makes the meter 44 wide and the fader 56 wide. Mute and solo use TransportToggles. The name stays on one line. A blank name falls back to Channel. The full name labels both sliders. Activate the name with Enter, Space or a click to clear the clip and call `onSelect`.
+
+Default gain uses the Fader taper from −60 to +12 dB. Set `trim` for linear −24 to +24 dB in 0.5 dB steps with a unity mark. Pan spans −100 to +100 and steps by one in trim mode. Zero is center. The host owns both values. Preview on drag, commit on release or a keyboard step. Escape restores the starting value through the live callback. Shift slows a drag and Alt-click resets to zero.
+
+The name uses a state layer on hover and press and a keyboard focus ring. The fader cap and pan handle follow dragging immediately. Keyboard changes use the controls’ spatial motion. Mute and Solo keep their targets through selection and reversal. Reduced motion settles the controls immediately. Meter fills always follow the source. Nonfinite samples announce No signal and leave any latched clip in place. There is no strip-wide disabled or error state.
 
 ## Accessibility
 
@@ -45,7 +49,7 @@ The meter is named "`name` level". The fader and pan are sliders. Mute and solo 
 
 ## Spec values used
 
-Custom. The column is 112 wide, surface-container-low, medium corners. The default meter is 32 by 192. Touch is 44 by 256.
+Custom. The column is 112 wide (128 for touch), surface-container-low, medium corners. The default meter is 32 by 192. Touch is 44 by 256.
 
 ## Design decisions
 

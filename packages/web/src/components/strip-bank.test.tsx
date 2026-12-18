@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { StripBank, type StripGroup } from "./strip-bank";
 
 const groups: StripGroup[] = [
@@ -15,11 +15,14 @@ const groups: StripGroup[] = [
 ];
 
 describe("StripBank", () => {
-  it("moves focus to the next channel", async () => {
+  it("moves focus without selecting, then selects by stable ID", async () => {
+    const select = vi.fn();
     render(
       <StripBank
         label="Channels"
         groups={groups}
+        onSelect={select}
+        trim
         onFaderLive={() => undefined}
         onFaderCommit={() => undefined}
         onPanLive={() => undefined}
@@ -32,5 +35,11 @@ describe("StripBank", () => {
     aisle.focus();
     await userEvent.keyboard("{ArrowRight}");
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Boom" }));
+    expect(select).not.toHaveBeenCalled();
+    await userEvent.keyboard("{Enter}");
+    expect(select).toHaveBeenCalledWith("boom");
+    const fader = screen.getByRole("slider", { name: "Boom fader" });
+    expect(fader.getAttribute("aria-valuemin")).toBe("-24");
+    expect(fader.getAttribute("aria-valuemax")).toBe("24");
   });
 });

@@ -14,7 +14,9 @@ export function BasicStripBank() {
   return (
     <StripBank
       label="Channels"
-      groups={[{ id: "room", label: "Room", channels }]}
+      trim
+      groups={[{ id: "room", label: "Room", channels: channels.slice(0, 1) },
+        { id: "stage", label: "Stage", channels: channels.slice(1) }]}
       onFaderLive={(id, fader) => patch(id, { fader })}
       onFaderCommit={(id, fader) => patch(id, { fader })}
       onPanLive={(id, pan) => patch(id, { pan })}

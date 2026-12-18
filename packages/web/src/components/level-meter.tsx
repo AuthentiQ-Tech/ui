@@ -312,18 +312,16 @@ export function paintLevelMeter(
     const peak = index === 0 ? frame.peak : (frame.peakRight ?? level);
     const at = (db: number) => Math.round(length * ratio(clamp(db, METER_MIN, 0)));
     const top = at(frame.mode === "peak" ? peak : level);
-    if (frame.clear !== false) {
-      context.save();
-      context.beginPath();
-      context.roundRect(
-        vertical ? origin : 0,
-        vertical ? 0 : origin,
-        vertical ? size : length,
-        vertical ? length : size,
-        shapeScale["extra-small"],
-      );
-      context.clip();
-    }
+    context.save();
+    context.beginPath();
+    context.roundRect(
+      vertical ? origin : 0,
+      vertical ? 0 : origin,
+      vertical ? size : length,
+      vertical ? length : size,
+      shapeScale["extra-small"],
+    );
+    context.clip();
     band(0, length, colors.track);
     band(0, Math.min(top, at(-12)), colors.success);
     band(at(-12), Math.min(top, at(-3)), colors.warning);
@@ -338,7 +336,7 @@ export function paintLevelMeter(
     if (frame.mode !== "rms" && at(peak) > 0) mark(peak);
     if (frame.mode !== "rms" && at(held) > at(peak)) mark(held);
     if (frame.reductionOnly) band(length - gr, length, colors.tertiary);
-    if (frame.clear !== false) context.restore();
+    context.restore();
   });
   if (gutter) {
     context.save();

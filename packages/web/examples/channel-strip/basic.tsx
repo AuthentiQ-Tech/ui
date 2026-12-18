@@ -9,6 +9,7 @@ export function BasicChannelStrip() {
   return (
     <ChannelStrip
       name="Pulpit"
+      trim
       level={-12}
       fader={fader}
       pan={pan}

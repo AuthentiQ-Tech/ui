@@ -220,7 +220,7 @@ for (const slug of ["pan", "value-scrub-field", "channel-strip", "parameter-row"
   test(slug + " keeps neighbors still through signed travel", async ({ page }) => {
     await page.goto("./components/" + slug + "/");
     const study = slug === "pan" || slug === "value-scrub-field" || slug === "parameter-row";
-    const slider = study ? page.locator(".paper-scene [role=slider]") : page.getByRole("slider").last();
+    const slider = study ? page.locator(".paper-scene [role=slider]") : page.locator(".paper-scene").getByRole("slider", { name: "Pulpit pan" });
     const neighbor = slug === "parameter-row" ? page.getByRole("button", { name: "Recall threshold" })
       : study ? page.getByText(/^Commits ·/)
       : slider.locator("../..").getByRole("group").last();
@@ -375,3 +375,82 @@ test("linked status changes leave Restore and the following section in place", a
   await expect(focus).toHaveCount(4);
   expect(await focus.evaluateAll(nodes => nodes.filter(n => getComputedStyle(n).outlineStyle !== "none").length)).toBe(1);
 });
+
+for (const bank of [false, true]) {
+  test((bank ? "StripBank" : "ChannelStrip") + " retains a full lane through clip loss, resize and recall", async ({ page, browserName }) => {
+    const tab = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
+    await page.setViewportSize({ width: 680, height: 960 });
+    await page.goto("./components/" + (bank ? "strip-bank" : "channel-strip") + "/");
+    const stage = page.locator(".paper-scene");
+    const button = (name: string) => stage.getByRole("button", { name, exact: true });
+    const toggle = (name: string) => page.getByText(name, { exact: true }).click();
+    const clip = button("Clip input " + (bank ? 3 : 1));
+    const meter = stage.getByRole("meter").nth(bank ? 2 : 0);
+    const status = page.getByRole("status");
+    await toggle("Long name");
+    const name = "North balcony choir and orchestra";
+    await clip.click();
+    await expect(meter).toHaveAttribute("aria-valuetext", /clip latched/);
+    await toggle("Signal loss");
+    await expect(meter).toHaveAttribute("aria-valuetext", "No signal, clip latched");
+    await expect(clip).toBeDisabled();
+    // Sample the same lane inside either the individual or shared canvas.
+    const cap = () => meter.evaluate(el => {
+      const canvas = el.closest(".paper-scene")!.querySelector("canvas")!;
+      const box = canvas.getBoundingClientRect();
+      const lane = el.getBoundingClientRect();
+      const ink = (x: number, y: number) => canvas.getContext("2d")!.getImageData(
+        Math.floor((lane.left - box.left + lane.width * x) * canvas.width / box.width),
+        Math.floor((lane.top - box.top + y) * canvas.height / box.height), 1, 1
+      ).data.join(",");
+      const top = ink(0.25, 0.5);
+      return top === ink(0.75, 4.5) && top !== ink(0.75, 5.5);
+    });
+    await expect.poll(cap).toBe(true);
+    await button(name).press("Enter");
+    await expect(meter).toHaveAttribute("aria-valuetext", "No signal");
+    await expect.poll(cap).toBe(false);
+    await toggle("Signal loss");
+    await toggle("Live levels");
+    await toggle("Compact");
+    await toggle("Touch");
+    await expect(meter).toHaveAttribute("aria-valuetext", /dBFS$/);
+    const group = stage.getByRole("group", { name, exact: true });
+    const mute = group.getByRole("button", { name: "Mute" });
+    const solo = group.getByRole("button", { name: "Solo" });
+    const recall = page.getByRole("button", { name: "Recall mix" });
+    const pos = () => page.evaluate(() => [...document.querySelectorAll(".paper-scene [aria-label=Solo], .paper-scene button:last-child, main section button")]
+      .map(el => el.getBoundingClientRect().top - document.querySelector("main")!.getBoundingClientRect().top));
+    for (const width of [399, 400, 320]) {
+      await page.setViewportSize({ width, height: 960 });
+      if (bank) await button("Lectern").press("ArrowRight");
+      else await button(name).focus();
+      await expect(button(name)).toBeFocused();
+      await page.keyboard.press(tab);
+      await page.keyboard.press("ArrowUp");
+      await page.keyboard.press(tab);
+      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press(tab);
+      await expect(mute).toBeFocused();
+      const before = await pos();
+      await page.keyboard.press("Space");
+      await expect(status).toContainText("Muted");
+      await solo.press("Enter");
+      await expect(status).toContainText("Monitor · Input");
+      if (bank) await expect.poll(() => solo.evaluate(el => {
+        const strip = el.closest("[data-channel]")!.getBoundingClientRect();
+        const view = el.closest(".aq-scroll-viewport")!.getBoundingClientRect();
+        return strip.left >= view.left - 1 && strip.right <= view.right + 1;
+      })).toBe(true);
+      expect(await pos()).toEqual(before);
+      await solo.press("Enter");
+      await mute.press("Space");
+      await expect(status).toContainText("Monitor · Stream");
+      expect(await pos()).toEqual(before);
+    }
+    await expect(status).toContainText(bank ? "Trim -1.5 dB · Pan 0.33" : "Trim -4.5 dB · Pan 0.03");
+    await expect(status).toContainText("Commits · 6");
+    await recall.click();
+    await expect(status).toContainText("Trim -6.0 dB · Pan 0.00");
+  });
+}
