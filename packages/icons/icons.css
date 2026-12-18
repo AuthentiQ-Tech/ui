@@ -288,18 +288,18 @@
 
 @keyframes aq-gesture {
   0%, 100% { transform: none; opacity: 1; }
-  42% { transform: var(--aq-pose, none); opacity: var(--aq-ink, 1); }
+  42% { transform: var(--aq-pose, none); opacity: var(--aq-ink, 1); stroke-dashoffset: var(--aq-trace, 0); }
   74% { transform: var(--aq-rebound, none); opacity: 1; }
 }
 
 @keyframes aq-arrive {
-  from { transform: var(--aq-pose, none); opacity: 0; }
+  from { transform: var(--aq-pose, none); opacity: 0; stroke-dashoffset: var(--aq-trace, 0); }
   64% { transform: var(--aq-rebound, none); opacity: 1; }
   to { transform: none; opacity: 1; }
 }
 
 @keyframes aq-release {
-  to { transform: var(--aq-pose, none); opacity: 0; }
+  to { transform: var(--aq-pose, none); opacity: 0; stroke-dashoffset: var(--aq-trace, 0); }
 }
 
 @keyframes aq-depart {
