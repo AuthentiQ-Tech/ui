@@ -652,3 +652,8 @@
 
 /* Tension the solid stereo coupling. */
 [data-artwork="link.filled"] > [data-part="body"] { --aq-pose: scaleX(.88); --aq-rebound: scaleX(1.04); }
+
+/* Break the coupling outward at its middle. */
+[data-artwork="unlink"] > [data-part="left"] { --aq-pose: translateX(-.82px); }
+[data-artwork="unlink"] > [data-part="right"] { --aq-pose: translateX(.82px); }
+[data-artwork="unlink"] > [data-part="bridge"] { --aq-pose: scaleX(1.14); --aq-ink: .51; }
