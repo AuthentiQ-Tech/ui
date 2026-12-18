@@ -662,3 +662,12 @@
 [data-artwork="meter"] > [data-part="peak"] { --aq-pose: translateY(-1.1px); --aq-step: 0.18; }
 [data-artwork="meter"] > [data-part="level-left"] { --aq-pose: scaleY(.57); --aq-origin: bottom; --aq-rebound: scaleY(1.08); }
 [data-artwork="meter"] > [data-part="level-right"] { --aq-pose: scaleY(1.23); --aq-step: 0.12; --aq-origin: bottom; --aq-rebound: scaleY(.62); }
+
+/* Pass a transient through the seven sample bars. */
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(1) { --aq-pose: scaleY(1.7); --aq-step: 0.02; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(2) { --aq-pose: scaleY(.45); --aq-step: 0.08; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(3) { --aq-pose: scaleY(.64); --aq-step: 0.14; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(4) { --aq-pose: scaleY(1.7); --aq-step: 0.2; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(5) { --aq-pose: scaleY(.44); --aq-step: 0.26; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(6) { --aq-pose: scaleY(1.36); --aq-step: 0.32; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(7) { --aq-pose: scaleY(1.9); --aq-step: 0.38; }
