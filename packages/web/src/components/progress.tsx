@@ -1,6 +1,6 @@
 /* The arc and wave are the indicator geometry, not icons. */
 /* eslint-disable @authentiq-tech/no-inline-svg */
-import { useId } from "react";
+import { type CSSProperties, useId } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -10,11 +10,11 @@ import { cn } from "../lib/cn";
  * on the line, and amplitude 1.6 on the circle.
  */
 
-function circularWave(portion: number) {
+function circularWave() {
   const parts: string[] = [];
-  const steps = Math.max(1, Math.ceil(112 * portion));
+  const steps = 112;
   for (let step = 0; step <= steps; step += 1) {
-    const angle = (step / steps) * portion * Math.PI * 2 - Math.PI / 2;
+    const angle = (step / steps) * Math.PI * 2 - Math.PI / 2;
     // Seven whole periods close the seam at twelve o’clock.
     const radius = 16 + Math.sin((angle + Math.PI / 2) * 7) * 1.6;
     const x = 20 + Math.cos(angle) * radius;
@@ -23,6 +23,8 @@ function circularWave(portion: number) {
   }
   return parts.join(" ");
 }
+
+const ringWave = circularWave();
 
 export interface ProgressProps {
   /** What is progressing. */
@@ -55,13 +57,16 @@ export function Progress({ label, value, shape = "linear", wavy = false, size = 
         aria-valuemin={0}
         aria-valuemax={100}
         {...(clamped !== undefined ? { "aria-valuenow": Math.round(clamped) } : {})}
+        style={{ "--aq-progress-value": clamped ?? 35 } as CSSProperties}
+        data-running={clamped !== 0 && clamped !== 100 || undefined}
         className={cn(
           "shrink-0",
+          determinate && "aq-progress-measured",
           circular ? (size === "large" ? "size-12 self-start" : "size-10 self-start") : "relative overflow-hidden",
           circular && !determinate && "aq-progress-spin",
         )}
       >
-        {circular ? <Circular value={clamped} wavy={wavy} /> : <Linear value={clamped} wavy={wavy} large={size === "large"} />}
+        {circular ? <Circular wavy={wavy} /> : <Linear value={clamped} wavy={wavy} large={size === "large"} />}
       </div>
     </div>
   );
@@ -76,14 +81,14 @@ function Linear({ value, wavy, large }: Mark & { large: boolean }) {
   const period = value === undefined ? 20 : 40;
   return (
     <div aria-hidden="true" style={{ height }} className="flex items-center rtl:flex-row-reverse rtl:-scale-x-100">
-      {value !== undefined && value < 100 && (
+      {value !== undefined && (
         <div className="absolute right-0 flex items-center justify-end overflow-hidden rounded-full bg-secondary-container"
-          style={{ height: stroke, left: value ? `calc(${value}% + 4px)` : 0 }}>
+          style={{ height: stroke, left: "calc(var(--aq-progress-value) * 1% + clamp(0px, var(--aq-progress-value) * 4px, 4px))" }}>
           <span className="size-1 shrink-0 rounded-full bg-primary" />
         </div>
       )}
       <div className={cn("relative h-full", !wavy && "rounded-full bg-primary", value === undefined && "aq-progress-slide w-1/3")}
-        style={value === undefined ? undefined : { width: value + "%" }}>
+        style={value === undefined ? undefined : { width: "calc(var(--aq-progress-value) * 1%)" }}>
         {value === undefined && <>
           {/* Both sides ride with the active segment, including its still frame. */}
           <span className="absolute right-full top-1/2 mr-1 -translate-y-1/2 rounded-full bg-secondary-container" style={{height:stroke, width:"200%"}} />
@@ -93,25 +98,32 @@ function Linear({ value, wavy, large }: Mark & { large: boolean }) {
           <pattern id={id} width={period} height={height} patternUnits="userSpaceOnUse">
             <path d={period === 40 ? "M0 2 C8 2 12 8 20 8 S32 2 40 2" : "M0 2 C4 2 6 8 10 8 S16 2 20 2"} fill="none" stroke="currentColor" strokeWidth={stroke} />
           </pattern>
-          <rect width="100%" height="100%" fill={`url(#${id})`} />
+          <rect className="aq-progress-flow" x="-40" style={{ width: "calc(100% + 40px)" }} height="100%" fill={`url(#${id})`} />
         </svg>}
       </div>
     </div>
   );
 }
 
-function Circular({ value, wavy }: Mark) {
-  const portion = value === undefined ? 0.35 : value / 100;
-  const length = 2 * Math.PI * 16;
-  const active = portion * length;
-  const gap = portion ? 8 : 0;
+function Circular({ wavy }: { wavy: boolean }) {
+  const id = useId();
+  // The mask fixes both ends while the seven crests travel through the arc.
+  const active = "var(--aq-progress-value) 100";
   return (
     <svg viewBox="0 0 40 40" className="size-full text-primary" aria-hidden="true"
       fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
-      {active + 2 * gap < length && <circle cx="20" cy="20" r="16" className="text-secondary-container"
-        transform="rotate(-90 20 20)" strokeDasharray={`${length - active - 2 * gap} ${length}`} strokeDashoffset={-active - gap} />}
-      {portion > 0 && (wavy ? <path d={circularWave(portion)} /> :
-        <circle cx="20" cy="20" r="16" transform="rotate(-90 20 20)" strokeDasharray={`${active} ${length}`} />)}
+      <circle cx="20" cy="20" r="16" pathLength="100" className="aq-progress-track text-secondary-container"
+        transform="rotate(-90 20 20)" />
+      {wavy ? <>
+        <mask id={id}>
+          <circle cx="20" cy="20" r="16" pathLength="100" transform="rotate(-90 20 20)"
+            stroke="white" strokeWidth="10" strokeLinecap="butt" style={{ strokeDasharray: active }} />
+        </mask>
+        <g mask={`url(#${id})`}>
+          <path d={ringWave} className="aq-progress-ripple" />
+        </g>
+      </> : <circle cx="20" cy="20" r="16" pathLength="100" transform="rotate(-90 20 20)"
+        style={{ strokeDasharray: active, opacity: "var(--aq-progress-value)" }} />}
     </svg>
   );
 }

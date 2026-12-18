@@ -24,6 +24,45 @@
   }
 }
 
+@property --aq-progress-value {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.aq-progress-measured {
+  transition: --aq-progress-value var(--md-sys-motion-slow-effects-duration) var(--md-sys-motion-slow-effects-easing);
+}
+
+.aq-progress-track {
+  --gap: clamp(0, var(--aq-progress-value) * 8, 8);
+  --remaining: calc(100 - var(--aq-progress-value) - 2 * var(--gap));
+  stroke-dasharray: max(0, var(--remaining)) 100;
+  stroke-dashoffset: calc(-1 * (var(--aq-progress-value) + var(--gap)));
+  opacity: clamp(0, var(--remaining), 1);
+}
+
+@keyframes aq-progress-flow {
+  to { transform: translateX(40px); }
+}
+
+@keyframes aq-progress-ripple {
+  to { transform: rotate(calc(1turn / 7)); }
+}
+
+.aq-progress-flow {
+  animation: aq-progress-flow calc(2 * var(--md-sys-motion-slow-spatial-duration)) linear infinite;
+}
+
+.aq-progress-ripple {
+  transform-origin: center;
+  animation: aq-progress-ripple var(--md-sys-motion-slow-spatial-duration) linear infinite;
+}
+
+.aq-progress-measured:not([data-running]) :is(.aq-progress-flow, .aq-progress-ripple) {
+  animation-play-state: paused;
+}
+
 @keyframes aq-progress-slide {
   from {
     transform: translateX(0);
@@ -49,6 +88,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .aq-progress-measured { transition: none; }
+  .aq-progress-flow,
+  .aq-progress-ripple,
   .aq-progress-slide,
   .aq-progress-spin {
     animation: none;

@@ -34,7 +34,7 @@ related: LoadingIndicator
 
 Linear and circular. Determinate when `value` is set. Indeterminate when it is omitted. `wavy` draws the active indicator as a wave. Large uses a taller straight track or a larger ring. Both densities preserve geometry.
 
-Values clamp to 0–100. Nonfinite samples show an unknown wait. Finite values replace the loop immediately, including zero, reversal and completion. No spring interpolates readings. Unknown lines shuttle a third of the width and rings turn continuously over two slow-spatial durations. Reduced motion centers the segment or holds the open arc. The host owns cancellation and errors. Hover, focus, press, drag, selection and disabled states belong to surrounding controls.
+Values clamp to 0–100. Nonfinite samples show an unknown wait. The percentage and aria-valuenow update immediately. Only the fill and track gap follow the slow-effects spring. Interrupting the transition starts the next one at the current painted value. In wavy mode the crests move inside the filled area, pausing at zero and completion. Unknown lines shuttle a third of the width and rings turn continuously over two slow-spatial durations. Reduced motion snaps to the reported value, freezes the crests and centers the waiting segment or holds the open arc. The host owns cancellation and errors. Hover, focus, press, drag, selection and disabled states belong to surrounding controls.
 
 ## Accessibility
 
