@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
   <path class="tone-1" data-part="disk" d="M10 21 H7 Q3 21 3 17 V7 Q3 3 7 3 H14 Q15.5 3 16.5 4 L20 7.5 Q21 8.5 21 10 M8 3 V7 Q8 8 9 8 H14 Q15 8 15 7 V3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="timer" d="M16.5 11.5 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10 Z M16.5 14 V16.5 L18 17.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="clock" d="M16.5 11.5 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="hands" d="M16.5 14 V16.5 L18 17.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

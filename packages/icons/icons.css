@@ -1022,3 +1022,8 @@
 /* Slide the label into the disk recess. */
 [data-artwork="save"] > [data-part="disk"] { --aq-pose: scaleY(.96); --aq-origin: bottom; }
 [data-artwork="save"] > [data-part="label"] { --aq-pose: scaleY(.59); --aq-step: 0.09; --aq-origin: bottom; }
+
+/* Advance the autosave clock by one interval. */
+[data-artwork="autosave"] > [data-part="disk"] { --aq-ink: .87; }
+[data-artwork="autosave"] > [data-part="clock"] { --aq-ink: .94; }
+[data-artwork="autosave"] > [data-part="hands"] { --aq-pose: rotate(67deg); --aq-step: 0.08; --aq-box: view-box; --aq-origin: 16.5px 16.5px; }
