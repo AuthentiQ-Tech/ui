@@ -54,7 +54,7 @@ test("commands skip disabled rows, cancel a query and dispatch one ID", async ({
   await expect(page.locator("output")).toContainText("settings");
 });
 
-for (const slug of ["dialog","command-palette"]) {
+for (const slug of ["dialog","command-palette","side-sheet","bottom-sheet"]) {
   test(slug+" fits a narrow compact RTL surface with motion off", async ({page})=>{
     await page.setViewportSize({width:320,height:480});
     await page.emulateMedia({reducedMotion:"reduce"});
@@ -63,7 +63,7 @@ for (const slug of ["dialog","command-palette"]) {
     await page.getByRole("button",{name:/^Open /}).press("Space");
     const panel=page.locator("dialog[open]");
     await expect(panel).toBeVisible();
-    expect(await panel.evaluate(el=>el.getBoundingClientRect().left)).toBeCloseTo(16);
+    expect(await panel.evaluate(el=>el.getBoundingClientRect().left)).toBeCloseTo(slug.endsWith("sheet") ? 0 : 16);
     expect(await panel.evaluate(el=>[el.scrollWidth<=el.clientWidth,el.getAnimations().length,getComputedStyle(el).direction,getComputedStyle(el).boxShadow])).toEqual([true,0,"rtl","none"]);
     await panel.getByRole("button",{name:"Close",exact:true}).click();
     await expect(panel).toHaveCount(0);
@@ -93,7 +93,7 @@ test("lift can reverse while the native dialog returns focus",async ({page})=>{
   await expect.poll(()=>panel.evaluate(el=>getComputedStyle(el).translate)).toMatch(/^0px( 0px)?$/);
 });
 
-for (const slug of ["dialog", "command-palette"]) {
+for (const slug of ["dialog", "command-palette", "side-sheet", "bottom-sheet"]) {
   test(slug + " fades the panel and stationary backdrop together in both directions", async ({page}) => {
     await page.goto("./components/" + slug + "/");
     await page.getByRole("switch", {name:"Quarter speed"}).press("Space");
@@ -115,6 +115,18 @@ for (const slug of ["dialog", "command-palette"]) {
     await checkFade(false);
     await expect(panel).toHaveCSS("opacity", "1");
     await expect(panel).toHaveCSS("scale", "1");
+    if (slug.endsWith("-sheet")) {
+      expect(await panel.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        const style = getComputedStyle(el);
+        return [
+          Math.round(box.right) === innerWidth,
+          Math.round(box.bottom) === innerHeight,
+          Math.round(box.width) === (el.dataset.edge === "end" ? 360 : innerWidth),
+          CSS.supports("overlay: auto") || style.getPropertyValue("--aq-paper-tint").trim() === "100%",
+        ];
+      })).toEqual([true,true,true,true]);
+    }
     await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
     await page.screenshot({path:test.info().outputPath(slug + "-open.png")});
 
@@ -140,5 +152,43 @@ for (const slug of ["dialog", "command-palette"]) {
     ])).toEqual(["none","none","1",0]);
     await page.mouse.click(5,5);
     await expect(opener).toBeFocused();
+  });
+}
+
+for (const edge of ["side", "bottom"]) {
+  test(edge + " sheet carries Close from its edge and remembers the guide topic", async ({page}) => {
+    await page.goto("./components/" + edge + "-sheet/");
+    await page.getByRole("switch", {name:"Right to left"}).press("Space");
+    await page.getByRole("switch", {name:"Quarter speed"}).press("Space");
+    const opener = page.getByText("Open guide");
+    const panel = page.locator("main dialog").first();
+    await opener.press("Space");
+    const frame = await panel.evaluate(el => {
+      const travel = el.getAnimations().find(a => (a as CSSTransition).transitionProperty === "translate");
+      if (!travel?.effect) throw new Error("No edge travel");
+      travel.pause();
+      travel.currentTime = Number(travel.effect.getComputedTiming().duration) * 0.2;
+      const box = el.getBoundingClientRect();
+      const icon = el.querySelector("button svg")!.getBoundingClientRect();
+      return {x:box.left, y:box.bottom-innerHeight, inset:icon.left-box.left, scale:getComputedStyle(el).scale};
+    });
+    expect(frame.scale).toBe("1");
+    expect(edge === "side" ? -frame.x : frame.y).toBeGreaterThan(0);
+    expect(edge === "side" ? -frame.x : frame.y).toBeLessThan(8);
+    await page.keyboard.press("Escape");
+    // A host can request a reopen before the old native close finishes.
+    await opener.evaluate(el => (el as HTMLElement).click());
+    await expect(panel.getByRole("button",{name:"Close"})).toBeFocused();
+    await expect(panel).toHaveCSS("opacity","1");
+    await expect(panel).toHaveCSS("translate",/^0px( 0px)?$/);
+    expect(await panel.evaluate(el => el.querySelector("button svg")!.getBoundingClientRect().left -
+      el.getBoundingClientRect().left)).toBeCloseTo(frame.inset, 1);
+    await panel.getByText("Failover",{exact:true}).press("Enter");
+    await expect(panel.locator("article")).toContainText("backup source");
+    await expect(panel.locator("article p")).toHaveCSS("direction", "ltr");
+    await page.keyboard.press("Escape");
+    await expect(opener).toBeFocused();
+    await opener.press("Space");
+    await expect(panel.getByRole("button",{name:"Failover"})).toHaveAttribute("aria-pressed","true");
   });
 }

@@ -148,3 +148,7 @@ Keep the percentage and accessibility value synchronous. Start at the first real
 Use [ModalStudy](../../apps/docs/src/ModalStudy.tsx) and [the browser checks](../../apps/docs/e2e/modals.spec.ts) when reviewing another overlay. Inspect the real top layer over text and artwork at normal and quarter speed. Compare the panel and scrim on entry **and** exit. Check the [motion review](visual-reference.md#review-both-layers-of-an-overlay) before reusing this behavior in sheets. Keep the dismiss gesture, focus target and travel appropriate to the new host.
 
 Keep a setting draft separate from accepted data. Try a rejected reply, retry and cancel. For commands, leave a filtered result visible through dismissal, clear it on reopen, skip unavailable rows and dispatch one ID. Distinguish the product's substring matching from the library's fuzzy ranking.
+
+### SideSheet and BottomSheet
+
+Use [SheetStudy](../../apps/docs/src/SheetStudy.tsx) to check the end edge in both directions and the bottom edge at phone width. Keep the Close glyph at a fixed inset while the panel travels. Scaling exposes the page along the anchored edges. Check the [overlay tests](../../apps/docs/e2e/modals.spec.ts) and inspect the painted text beneath the sheet in WebKit. Keep the selected guide topic when the panel closes and reopens. The mobile guide is a proposal.

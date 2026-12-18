@@ -1,0 +1,99 @@
+import { useState } from "react";
+import { BottomSheet, Button, IconButton, SideSheet, Switch } from "@authentiq-tech/web";
+import { CloseIcon } from "@authentiq-tech/icons";
+import { StudyLayout, type StudyProps } from "./StudyLayout";
+import { Usage } from "./StudySamples";
+
+const topics = {
+  Install: "Choose a workstation and connect the audio interface before opening the console.",
+  Onboarding: "Choose the input device, name the channels and check each source.",
+  Daily: "Load the saved scene and check the monitor mix before recording.",
+  Failover: "Identify the backup source and check its level before switching.",
+  Troubleshooting: "If a channel is silent, inspect its input assignment and mute state.",
+};
+const row = "flex flex-wrap items-center gap-4";
+const note = "text-body-medium text-on-surface-variant";
+
+export function SheetStudy({ bottom, ...props }: StudyProps & { bottom: boolean }) {
+  const Sheet = bottom ? BottomSheet : SideSheet;
+  const name = bottom ? "BottomSheet" : "SideSheet";
+  const [open, setOpen] = useState(false);
+  const [topic, setTopic] = useState<keyof typeof topics>("Install");
+  const [solid, setSolid] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [long, setLong] = useState(false);
+  const [rtl, setRtl] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const [still, setStill] = useState(false);
+  const title = long ? "Guide to setting up the main auditorium recording workstation" : "Guide";
+  const size = bottom ? "Full width, as tall as the content up to the viewport height." : "Full height, up to 360 px wide.";
+  return <StudyLayout {...props} slug={bottom ? "bottom-sheet" : "side-sheet"}>
+    <header className="grid gap-2">
+      <h1 className="text-display-small wrap-anywhere">{name}</h1>
+      <p className="text-body-large">{size} {bottom ? "Rises from the bottom." : "Opens at the end of the reading direction."}</p>
+    </header>
+    <div data-density={compact ? "compact" : "default"} data-still={still || undefined} className="grid min-w-0 gap-9">
+      <section className="grid gap-6 md:grid-cols-2">
+        <div className="paper-scene grid min-h-64 content-center justify-items-center gap-4 rounded-extra-large p-5">
+          <Button onClick={() => setOpen(true)}>Open guide</Button>
+          <output className="rounded-large bg-surface px-4 py-2 text-label-large">Last topic · {topic}</output>
+        </div>
+        <div className="grid content-center gap-4">
+          <h2 className="text-headline-small">Herald Mix Lab · {bottom ? "proposed mobile guide" : "local guide study"}</h2>
+          <p className={note}>Press Space to open. Tab to a topic and press Enter. Escape closes the guide. Reopen to replay the motion and return to your topic. The excerpts are examples.</p>
+          <div className={row}>
+            <Switch checked={solid} onCheckedChange={setSolid}>Solid</Switch>
+            <Switch checked={compact} onCheckedChange={setCompact}>Compact</Switch>
+            <Switch checked={long} onCheckedChange={setLong}>Long title</Switch>
+            <Switch checked={rtl} onCheckedChange={setRtl}>Right to left</Switch>
+            <Switch checked={slow} disabled={still} onCheckedChange={setSlow}>Quarter speed</Switch>
+            <Switch checked={still} onCheckedChange={setStill}>Reduced motion</Switch>
+          </div>
+        </div>
+      </section>
+      <div data-modal-slow={slow || undefined} dir={rtl ? "rtl" : "ltr"}>
+        <Sheet open={open} onOpenChange={setOpen} title={title} solid={solid}>
+          <div className="grid max-w-2xl gap-5">
+            <div role="group" aria-label="Guide topics" className="flex flex-wrap gap-2">
+              {(Object.keys(topics) as (keyof typeof topics)[]).map(item =>
+                <Button key={item} variant="tonal" selected={item === topic} onClick={() => setTopic(item)}>{item}</Button>)}
+            </div>
+            <article aria-live="polite" className="grid gap-2">
+              <h3 className="text-title-medium">{topic}</h3>
+              <p dir="auto">{topics[topic]}</p>
+            </article>
+          </div>
+        </Sheet>
+      </div>
+      <section className="grid min-w-0 gap-4">
+        <h2 className="text-headline-small">Surface and density</h2>
+        <p className={note}>Static views of the same sheet. Compact spacing keeps the 40 px Close target. Try hover, focus and press in the live guide.</p>
+        <div className="grid min-w-0 gap-6 md:grid-cols-2" dir={rtl ? "rtl" : "ltr"}>
+          {[false,true].map(dense => <figure key={String(dense)} data-density={dense ? "compact" : "default"} className="grid min-w-0 gap-3">
+            <figcaption className="text-title-medium">{dense ? "Compact · solid · unavailable" : "Default · paper · selected"}</figcaption>
+            <div inert data-ready className={"modal-sample paper-scene grid overflow-hidden rounded-extra-large " + (bottom ? "items-end pt-10" : "justify-items-end ps-6")}>
+              <Sheet open={false} onOpenChange={setOpen} title={title} solid={dense}>
+                <div className="flex flex-wrap gap-2">
+                  <Button variant="tonal" selected>Install</Button>
+                  <Button variant="tonal" selected={false} disabled={dense}>Daily</Button>
+                </div>
+                <p dir="auto" className="mt-4">{dense ? "Daily is unavailable offline." : topics.Install}</p>
+              </Sheet>
+            </div>
+          </figure>)}
+        </div>
+      </section>
+      <section className="grid gap-4">
+        <h2 className="text-headline-small">Close button · simulated states</h2>
+        <div inert className={row}>
+          {["Rest","Hover","Focus","Pressed"].map(frame =>
+            <figure key={frame} data-frame={frame} className="grid justify-items-center gap-3 p-2">
+              <IconButton aria-label="Close" icon={<CloseIcon/>}/>
+              <figcaption className={note}>{frame}</figcaption>
+            </figure>)}
+        </div>
+      </section>
+      <Usage lines={["<"+name+' open={open} onOpenChange={setOpen} title="Guide">', "  <GuideTopics topic={topic} onSelect={setTopic} />", "</"+name+">"]}/>
+    </div>
+  </StudyLayout>;
+}
