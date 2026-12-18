@@ -42,7 +42,7 @@ import {
   toast,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
-import { BusSection, ChannelStrip, createSignal, DecisionReadout, DynamicsEditor, EqEditor, Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Markers, Pan, ParameterRow, RecordControls, SceneBar, SpectrumAnalyzer, StripBank, Transport, TransportToggles, ValueScrubField, type EqBand, type StripChannel } from "@authentiq-tech/web/audio";
+import { BusSection, ChannelStrip, createSignal, DecisionReadout, DynamicsEditor, EqEditor, Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Markers, MonitorControls, Pan, ParameterRow, RecordControls, RoutingMatrix, SceneBar, SpectrumAnalyzer, StripBank, Timeline, Transport, TransportToggles, ValueScrubField, type EqBand, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
 import {
@@ -128,6 +128,9 @@ const pages = [
   ["/components/record-controls", "Record"],
   ["/components/markers", "Markers"],
   ["/components/scene-bar", "Scenes"],
+  ["/components/timeline", "Timeline"],
+  ["/components/monitor-controls", "Monitor"],
+  ["/components/routing-matrix", "Routing"],
 ] as const;
 
 function sectionFor(path: string): "home" | "foundations" | "components" {
@@ -373,6 +376,9 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/record-controls") return <RecordPage />;
   if (path === "/components/markers") return <MarkersPage />;
   if (path === "/components/scene-bar") return <ScenesPage />;
+  if (path === "/components/timeline") return <TimelinePage />;
+  if (path === "/components/monitor-controls") return <MonitorPage />;
+  if (path === "/components/routing-matrix") return <RoutingPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -1430,6 +1436,41 @@ function ScenesPage() {
           { id: "welcome", label: "Welcome" },
           { id: "message", label: "Message" },
         ]}
+      />
+    </Section>
+  );
+}
+
+function TimelinePage() {
+  return (
+    <Section title="Timeline">
+      <Timeline label="Session timeline" playhead={0.25} clips={[{ id: "talk", lane: "Talk", label: "Message", start: 0.2, end: 0.6 }]} onSelect={() => undefined} />
+    </Section>
+  );
+}
+
+function MonitorPage() {
+  const [level, setLevel] = useState(-12);
+  const [muted, setMuted] = useState(false);
+  return (
+    <Section title="Monitor">
+      <MonitorControls label="Headphones" level={level} muted={muted} onLevelLive={setLevel} onLevelCommit={setLevel} onMutedChange={setMuted} onCalibrate={() => undefined} />
+    </Section>
+  );
+}
+
+function RoutingPage() {
+  const [routes, setRoutes] = useState<RoutePoint[]>([]);
+  return (
+    <Section title="Routing">
+      <RoutingMatrix
+        label="Routes"
+        sources={["Pulpit"]}
+        destinations={["House"]}
+        routes={routes}
+        onToggle={(source, destination, routed) => {
+          setRoutes((current) => (routed ? [...current, { source, destination }] : current.filter((route) => route.source !== source || route.destination !== destination)));
+        }}
       />
     </Section>
   );

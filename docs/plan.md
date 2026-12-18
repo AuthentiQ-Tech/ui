@@ -70,9 +70,9 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | RecordControls | `@authentiq-tech/web/audio` | audio | custom | `record-bar.tsx` | P0 | stable |
 | Markers | `@authentiq-tech/web/audio` | audio | custom | `marker-bar.tsx` | P0 | stable |
 | SceneBar | `@authentiq-tech/web/audio` | audio | custom | `scene-bar.tsx` | P0 | stable |
-| Timeline | `@authentiq-tech/web/audio` | audio | custom | `timeline-panel.tsx`, `draw-lanes.ts` | P0 | planned |
-| MonitorControls | `@authentiq-tech/web/audio` | audio | custom | `monitor-bar.tsx`, `monitor-card.tsx`, calibrate pieces | P0 | planned |
-| RoutingMatrix | `@authentiq-tech/web/audio` | audio | custom | `output-routes.tsx` | P0 | planned |
+| Timeline | `@authentiq-tech/web/audio` | audio | custom | `timeline-panel.tsx`, `draw-lanes.ts` | P0 | stable |
+| MonitorControls | `@authentiq-tech/web/audio` | audio | custom | `monitor-bar.tsx`, `monitor-card.tsx`, calibrate pieces | P0 | stable |
+| RoutingMatrix | `@authentiq-tech/web/audio` | audio | custom | `output-routes.tsx` | P0 | stable |
 
 `mix-console.tsx` stays a product layout. It is replaced by composing TopAppBar, SceneBar, Banner, StripBank, SideSheet, Timeline, BusSection, MonitorBar pieces, CommandPalette, Dialog, and Stepper. It is not one library component.
 

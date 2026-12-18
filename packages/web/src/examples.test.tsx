@@ -40,6 +40,9 @@ import { BasicTransport } from "../examples/transport/basic";
 import { BasicRecordControls } from "../examples/record-controls/basic";
 import { BasicMarkers } from "../examples/markers/basic";
 import { BasicSceneBar } from "../examples/scene-bar/basic";
+import { BasicTimeline } from "../examples/timeline/basic";
+import { BasicMonitorControls } from "../examples/monitor-controls/basic";
+import { BasicRoutingMatrix } from "../examples/routing-matrix/basic";
 import { BasicTabs } from "../examples/tabs/basic";
 import { BasicTopAppBar } from "../examples/top-app-bar/basic";
 import { BasicCombobox } from "../examples/combobox/basic";
@@ -137,6 +140,9 @@ describe("doc examples", () => {
         <BasicRecordControls />
         <BasicMarkers />
         <BasicSceneBar />
+        <BasicTimeline />
+        <BasicMonitorControls />
+        <BasicRoutingMatrix />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -208,6 +214,9 @@ describe("doc examples", () => {
     expect(screen.getByRole("button", { name: "Record" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Sermon start" })).toBeTruthy();
     expect(screen.getByRole("tab", { name: "Welcome" }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("group", { name: "Session timeline" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Calibrate" })).toBeTruthy();
+    expect(screen.getByRole("checkbox", { name: "Pulpit to House" })).toBeTruthy();
     expect(screen.getByLabelText(/Session file/)).toBeTruthy();
   });
 });
