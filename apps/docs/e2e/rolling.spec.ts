@@ -37,11 +37,11 @@ test("Scrub rolls both ways, interrupts, and stops during a drag", async ({ page
   await recall.scrollIntoViewIfNeeded();
   await page.evaluate(() => document.fonts.ready.then(() => true));
   const down = await roll(recall, '[role="slider"]');
-  expect(down).toMatchObject({ direction: "down", text: "-30 dB", value: "-30", hidden: "true", shift: [0, 0, 0] });
+  expect(down).toMatchObject({ direction: "down", text: "-30.0 dB", value: "-30", hidden: "true", shift: [0, 0, 0] });
   expect(down.translation.every(t => t.includes("-"))).toBe(true);
   await page.getByRole("switch", { name: "Quarter speed" }).click();
   const up = await roll(recall, '[role="slider"]');
-  expect(up).toMatchObject({ direction: "up", text: "-6 dB", value: "-6", shift: [0, 0, 0] });
+  expect(up).toMatchObject({ direction: "up", text: "-6.0 dB", value: "-6", shift: [0, 0, 0] });
   expect(up.duration).toBe(Number(down.duration) * 4);
   expect(up.translation.every(t => t !== "none" && !t.includes("-"))).toBe(true);
   await slider.hover();
@@ -67,6 +67,11 @@ test("decimal places roll independently without moving the unit or the next acti
   expect(carry.glyphs).toEqual([[" ", "1"], ["9", "0"], ["9", "0"]]);
   const unit = sample.locator('[data-glyph=" dB"]');
   const anchor = await unit.boundingBox();
+  const shrink = await roll(sample.getByRole("button", { name: "9.9", exact: true }), output);
+  expect(shrink.glyphs).toEqual([["1", "0"], ["0", "9"], ["0", "9"]]);
+  await expect(sample.locator("[data-exit]")).toHaveCount(1);
+  expect(await unit.boundingBox()).toEqual(anchor);
+  await roll(ten, output);
   const fraction = await roll(sample.getByRole("button", { name: "10.1" }), output);
   expect(fraction.glyphs).toEqual([["0", "1"]]);
   expect(fraction.text).toBe("+10.1 dB");

@@ -294,3 +294,12 @@
     transition-duration: calc(4 * var(--md-sys-motion-fast-effects-duration));
   }
 }
+
+.action-study [data-progress-frame="Focus"] .aq-scrub {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+.action-study [data-progress-frame="Hover"] .aq-scrub::before { opacity: var(--md-sys-state-hover-opacity); }
+.action-study [data-progress-frame="Focus"] .aq-scrub::before { opacity: var(--md-sys-state-focus-opacity); }
+.action-study [data-progress-frame="Pressed"] .aq-scrub::before { opacity: var(--md-sys-state-pressed-opacity); }
+.action-study [data-progress-frame="Dragging"] .aq-scrub::before { opacity: var(--md-sys-state-dragged-opacity); }

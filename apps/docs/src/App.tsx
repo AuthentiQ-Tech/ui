@@ -1,4 +1,4 @@
-import { Scene } from "./StudySamples";
+import { BalanceStudy } from "./BalanceStudy";
 import { GainStudy } from "./GainStudy";
 import { ReadingStudy } from "./ReadingStudy";
 import { ScrollView, Select } from "@authentiq-tech/web";
@@ -28,8 +28,6 @@ import { PaperPage } from "./PaperPage";
 import manifest from "@authentiq-tech/icons/manifest.json";
 import {
   Button,
-  Switch,
-  RollingNumber,
   CommandPalette,
   List,
   ListItem,
@@ -39,7 +37,7 @@ import {
   themeAttributes,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
-import { BusSection, ChannelStrip, createSignal, DecisionReadout, DynamicsEditor, EqEditor, Markers, MonitorControls, Pan, ParameterRow, RecordControls, RoutingMatrix, SceneBar, SpectrumAnalyzer, StripBank, Timeline, Transport, TransportToggles, ValueScrubField, type EqBand, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
+import { BusSection, ChannelStrip, createSignal, DecisionReadout, DynamicsEditor, EqEditor, Markers, MonitorControls, ParameterRow, RecordControls, RoutingMatrix, SceneBar, SpectrumAnalyzer, StripBank, Timeline, Transport, TransportToggles, ValueScrubField, type EqBand, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
 import * as iconModule from "@authentiq-tech/icons";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import * as illustrationModule from "@authentiq-tech/icons/illustrations";
@@ -210,6 +208,7 @@ export function App() {
   const intake = path === "/components/empty-state" || path === "/components/file-drop";
   const messages = path === "/components/banner" || path === "/components/snackbar";
   const scrollView = path === "/components/scroll-view";
+  const balance = path === "/components/pan" || path === "/components/value-scrub-field";
   const gain = path === "/components/fader" || path === "/components/knob";
   const readings = path === "/components/loudness-meter" || path === "/components/leveler-readout";
   const meters = path === "/components/level-meter" || path === "/components/gain-reduction-meter";
@@ -218,10 +217,10 @@ export function App() {
   const sheets = path === "/components/side-sheet" || path === "/components/bottom-sheet";
   const modals = path === "/components/dialog" || path === "/components/command-palette";
   const waits = path === "/components/progress" || path === "/components/loading-indicator";
-  if (gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  if (balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -363,8 +362,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/pan") return <PanPage />;
-  if (path === "/components/value-scrub-field") return <ScrubPage />;
   if (path === "/components/transport-toggles") return <TogglesPage />;
   if (path === "/components/parameter-row") return <ParameterPage />;
   if (path === "/components/channel-strip") return <ChannelPage />;
@@ -593,63 +590,6 @@ function ThemingPage() {
   );
 }
 
-
-function PanPage() {
-  const [value, setValue] = useState(0);
-  return (
-    <Section title="Pan">
-      <Pan label="Pan" value={value} onLive={setValue} onCommit={setValue} step={1} />
-      <Button variant="tonal" onClick={() => setValue(value > 0 ? -75 : 75)}>Recall pan</Button>
-    </Section>
-  );
-}
-
-function ScrubPage() {
-  const [value, setValue] = useState(-6);
-  const [sample, choose] = useState(9.9);
-  const [slow, slowDown] = useState(false);
-  const [still, reduce] = useState(false);
-  return (
-    <Section title="Scrub">
-      <div className="grid min-w-0 gap-7 lg:grid-cols-2" data-slow={slow || undefined} data-still={still || undefined}>
-        <Scene>
-          <span className="text-label-large text-on-surface-variant">Gate threshold</span>
-          <ValueScrubField label="Threshold" min={-60} max={0} step={1} unit="dB" taper="linear"
-            value={value} onLive={setValue} onCommit={setValue} />
-        </Scene>
-        <div className="grid min-w-0 content-center justify-items-start gap-4">
-          <h2 className="text-title-large">Rolling digits</h2>
-          <p className="text-body-medium text-on-surface-variant">Increase the threshold to roll up. Decrease it to roll down. Drag the reading for immediate control.</p>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="tonal" onClick={() => setValue(n => Math.max(-60, n - 1))}>Decrease</Button>
-            <Button variant="tonal" onClick={() => setValue(n => Math.min(0, n + 1))}>Increase</Button>
-            <Button variant="text" onClick={() => setValue(value < -12 ? -6 : -30)}>Recall threshold</Button>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <Switch checked={slow} onCheckedChange={slowDown}>Quarter speed</Switch>
-            <Switch checked={still} onCheckedChange={reduce}>Reduced motion</Switch>
-          </div>
-        </div>
-      </div>
-      <section aria-label="Decimal places" data-slow={slow || undefined} data-still={still || undefined}
-        className="mt-4 grid gap-4 rounded-extra-large bg-surface-container-low p-6">
-        <h2 className="text-title-large">Across zero and ten</h2>
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <output className="min-w-36 text-end text-headline-medium tabular-nums text-primary">
-            <RollingNumber>{(sample > 0 ? "+" : "") + sample.toFixed(1).replace("-", "−") + " dB"}</RollingNumber>
-          </output>
-          <div className="flex flex-wrap gap-2">
-            {[-9.9, 0, 9.9, 10, 10.1].map(n => (
-              <Button key={n} variant="tonal" selected={n === sample} onClick={() => choose(n)}>
-                {n.toFixed(1).replace("-", "−")}
-              </Button>
-            ))}
-          </div>
-        </div>
-      </section>
-    </Section>
-  );
-}
 
 function TogglesPage() {
   const [mute, setMute] = useState(false);

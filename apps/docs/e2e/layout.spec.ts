@@ -207,3 +207,30 @@ test("touch trim wraps both readings together", async ({ page }) => {
     }
   }
 });
+
+for (const slug of ["pan", "value-scrub-field", "channel-strip", "parameter-row"]) {
+  test(slug + " keeps neighbors still through signed travel", async ({ page }) => {
+    await page.goto("./components/" + slug + "/");
+    const study = slug === "pan" || slug === "value-scrub-field";
+    const slider = study ? page.locator(".paper-scene [role=slider]") : page.getByRole("slider").last();
+    const neighbor = study ? page.getByText(/^Commits ·/) : slug === "channel-strip"
+      ? slider.locator("../..").getByRole("group").last() : page.getByRole("button", { name: "Recall gate" });
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    if (study) {
+      await page.getByText("Compact", { exact: true }).click();
+      await page.getByText("Long label").click();
+    }
+    for (const width of [320, 424, 426, 428, 640, 768]) {
+      await page.setViewportSize({ width, height: 840 });
+      await slider.press("Home");
+      const read = () => neighbor.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        return [box.x, box.y, box.width, box.height];
+      });
+      const before = await read();
+      await slider.press("End");
+      expect(await read()).toEqual(before);
+      await expect(slider).toBeFocused();
+    }
+  });
+}

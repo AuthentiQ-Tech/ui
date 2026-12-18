@@ -107,7 +107,7 @@ test("pan focus clears the direction labels and following action", async ({ page
     const css = getComputedStyle(node);
     return node.getBoundingClientRect().bottom + parseFloat(css.outlineWidth) + parseFloat(css.outlineOffset);
   });
-  const left = (await page.getByText("L", { exact: true }).boundingBox())!;
+  const left = (await page.locator(".paper-scene").getByText("L", { exact: true }).boundingBox())!;
   const action = (await page.getByRole("button", { name: "Recall pan" }).boundingBox())!;
   expect(left.y).toBeGreaterThan(bottom);
   expect(action.y).toBeGreaterThan(left.y + left.height);
