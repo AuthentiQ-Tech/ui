@@ -1222,3 +1222,7 @@
 [data-artwork="sort-down"] > [data-part="medium"] { --aq-pose: scaleX(.81); --aq-step: 0.09; --aq-origin: left; }
 [data-artwork="sort-down"] > [data-part="long"] { --aq-pose: scaleX(.6); --aq-step: 0.18; --aq-origin: left; }
 [data-artwork="sort-down"] > [data-part="arrow"] { --aq-pose: translateY(1.6px); }
+
+/* Fold the folder lip away from its tab. */
+[data-artwork="folder"] > [data-part="cover"] { --aq-pose: scaleY(.91); --aq-origin: bottom; }
+[data-artwork="folder"] > [data-part="lip"] { --aq-pose: translateY(1.8px); --aq-box: view-box; --aq-origin: 3px 10.5px; --aq-rebound: rotate(-3deg); }
