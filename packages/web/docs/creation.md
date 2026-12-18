@@ -22,7 +22,7 @@ These are fixed examples from the approved library at 1×. Use them for visual r
 
 ## Establish the need
 
-1. Trace one real task. Record the product revision and source path, what the operator sees, the accessible name, the event, the payload, what changes immediately and what commits. Include a failure or cancellation and what must survive it. Separate observed behavior from proposals. Omit private details in public docs.
+1. Trace one real task in [each distinct host](review/layout.md#verify-each-host). Record the product revision and source path, what the operator sees, the accessible name, the event, the payload, what changes immediately and what commits. Include a failure or cancellation and what must survive it. Separate observed behavior from proposals. Omit private details in public docs.
 2. Search by action and synonyms with `pnpm exec authentiq-ui search <query>`. Inspect `pnpm exec authentiq-ui show <Name>`, adjacent examples and the icon manifest. Compare the installed version with source exports. Check the actual drawing and behavior. A missing alias, old dependency or layout composed from existing controls may need no new asset.
 3. If something is missing, work in the shared UI checkout. Read its AGENTS.md and the relevant creation skill. Keep application data, orchestration and layout in the product. If source is inaccessible, record the contract and the blocked step. Never leave a product fork, substitute glyph or copied CSS behind.
 

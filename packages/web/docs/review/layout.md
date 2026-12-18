@@ -96,3 +96,17 @@ Use the smallest actual slot and the product fonts. Apply compact spacing and ke
 Use the actual painted element as the locator. A generic first SVG can select a hidden switch icon after the example gains controls. Assert the correct role or host, nonzero bounds and a visible change in the expected direction. A screenshot taken after focusing the result can hide an offscreen trigger. Measure both first.
 
 If the product publishes data, compare a real or simulated stream at its normal rate with the static fixture. Interrupt it between updates. Check that old frames cannot overwrite loss, that replacing the source clears stale content and that the selected action keeps focus. Report which parts came from the product and which were simulated.
+
+## Verify each host
+
+For every distinct integration, write down what the product supplies, what it owns and what the user should see before and after a change. Match the actual fields, units, callbacks and available space. Trace a real payload through the host. Mark simulated or proposed behavior in the example. A convincing preview can still exercise the wrong contract.
+
+| Item | Exercise | Failure to catch |
+| --- | --- | --- |
+| Component | Compare a live-preview toolbar with a card that only accepts a final value. Drag, inspect the draft, cancel, then repeat and release. | The field looks frozen until release, or cancellation saves a draft. A sample peak in dBFS cannot stand in for a broadcast true peak in dBTP. |
+| Icon or morph | Toggle a speaker in a toolbar and a wrapped control group. Reverse mid-motion and compare the glyph, accessible name, pressed state and adjacent action. | A changing toggle name contradicts its pressed state, or a decorative path changes while the visible glyph stays still. |
+| Illustration | Render the scene in a page and a short panel. Remove the optional retry action, restore it, then interrupt a retry with a second failure. | Artwork still promises an unavailable action, covers the returning focus ring or moves the recovery button below the viewport. |
+
+In a short viewport, try a second input while the first owns pointer capture. Check that a background update cannot scroll the active target out of view. Record which independent state survives. For example, dropping one output frame should preserve the other output, its history, the last health reading and the current monitor edit.
+
+Check the smallest visible mark in isolation at 1×. Put a single sample between gaps at each end of a graph, pause a morph with just its endpoint visible, or move a scene detail to the edge of a masked panel. Inspect the painted pixels at the narrowest width. An SVG move command can exist without painting a point, and a rounded clip can cut off a correctly positioned stroke. Allow room for the full cap inside the mask.
