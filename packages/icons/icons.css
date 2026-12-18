@@ -207,11 +207,12 @@
   .aq-icon[data-animate="loop"] > :is([data-part="level-left"], [data-part="level-right"]) {
     transform-box: fill-box;
     transform-origin: bottom;
-    animation: aq-meter-level var(--md-sys-motion-slow-spatial-duration, 600ms) ease-in-out infinite alternate;
+    animation: aq-gesture var(--md-sys-motion-slow-spatial-duration, 600ms) ease-in-out infinite;
+    animation-delay: calc(var(--aq-beat) * var(--aq-step, 0));
   }
 
-  .aq-icon[data-animate="loop"] > [data-part="level-right"] {
-    animation-direction: alternate-reverse;
+  .aq-icon[data-artwork="meter"][data-animate="loop"] > [data-part="peak"] {
+    animation: aq-gesture calc(2 * var(--aq-beat)) ease-in-out infinite;
   }
 
   .aq-icon[data-animate="loop"] > [data-part="samples"] {
