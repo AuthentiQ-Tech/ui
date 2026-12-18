@@ -1207,3 +1207,6 @@
 
 /* Narrow the intake of the filter funnel. */
 [data-artwork="filter"] > [data-part="funnel"] { --aq-pose: scaleX(.62); --aq-origin: top; }
+
+/* Shorten the selected funnel toward its inlet. */
+[data-artwork="filter.filled"] > [data-part="body"] { --aq-pose: scaleY(.77); --aq-origin: top; --aq-rebound: scaleY(1.05); }
