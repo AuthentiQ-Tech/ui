@@ -57,3 +57,60 @@ test("the strip cap stays inside its target without moving Pan", async ({ page }
     expect(await pan.boundingBox()).toEqual(before);
   }
 });
+
+for (const slug of ["fader", "knob"]) {
+  test(slug + " compares sizes and tapers without shifting adjacent values", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto("./components/" + slug + "/");
+    const sizes = page.getByRole("region", { name: "Size comparison" });
+    const targets = sizes.getByRole("slider");
+    await expect(targets).toHaveCount(slug === "fader" ? 2 : 3);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await targets.evaluateAll(items => items.map(el => [el.clientWidth, el.clientHeight])))
+      .toEqual(slug === "fader" ? [[44, 192], [56, 256]] : [[48, 48], [64, 64], [80, 80]]);
+    const travel = page.getByRole("region", { name: "Taper comparison" });
+    const send = travel.getByRole("slider", { name: "Send" });
+    const frequency = travel.getByRole("slider", { name: "Frequency" });
+    await frequency.focus();
+    await travel.scrollIntoViewIfNeeded();
+    const before = (await send.boundingBox())!;
+    expect((await frequency.boundingBox())!.y).toBeCloseTo(before.y);
+    if (slug === "fader") {
+      const cap = (await send.locator("[data-cap]").boundingBox())!;
+      expect(cap.y - before.y).toBeCloseTo((before.height - cap.height) / 4);
+    } else {
+      await expect(send.locator("[data-sweep]")).toHaveAttribute("stroke-dasharray", "0.75 1");
+      await expect(send.locator("[data-needle]")).toHaveAttribute("style", /rotate\(67.5deg\)/);
+    }
+    for (const [key, expected] of [["End", "20000"], ["Home", "20"]] as const) {
+      await frequency.press(key);
+      await expect(frequency).toHaveAttribute("aria-valuenow", expected);
+      expect(await send.boundingBox()).toEqual(before);
+    }
+    await frequency.dblclick();
+    await expect(frequency).toHaveAttribute("aria-valuenow", "1000");
+  });
+
+  test(slug + " replays feedback in place and respects reduced motion", async ({ page }) => {
+    await page.goto("./components/" + slug + "/");
+    const motion = page.getByRole("region", { name: "Gesture replay" });
+    const speed = motion.getByRole("switch");
+    const feedback = motion.locator(".aq-dial-face, .aq-fader-grip");
+    const duration = () => feedback.evaluate(el => parseFloat(getComputedStyle(el).transitionDuration));
+    const normal = await duration();
+    expect(normal).toBeGreaterThan(0);
+    await speed.click();
+    expect(await duration()).toBeCloseTo(4 * normal);
+    await speed.click();
+    const button = motion.getByRole("button");
+    await button.hover();
+    const position = await speed.boundingBox();
+    await button.click();
+    for (const pose of ["Press", "Drag", "Release", "Rest"]) {
+      await motion.locator(`[data-frame="${pose}"]`).waitFor();
+      expect(await speed.boundingBox()).toEqual(position);
+    }
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(duration).toBe(0);
+  });
+}

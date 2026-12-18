@@ -178,3 +178,5 @@ Check [the wrap threshold](visual-reference.md#test-the-width-where-a-row-wraps)
 ### Fader and Knob
 
 Compare the [gain studies](../../apps/docs/src/GainStudy.tsx) against Slider at both stops. Drag the cap off center and start a dial adjustment near its edge. Keep the reading under direct control. Hold Shift, reverse and press Escape before release. Check the saved value and commit count, then recover with a keyboard step. Compare both sides of the channel label wrap with [layout checks](../../apps/docs/e2e/layout.spec.ts).
+
+At 320 px, compare the tops of all three Travel targets, their labels and their values through Home and End. Invisible text reserved for a decimal fraction can wrap even when the visible number fits. Match the reservation to the parameter precision. Check both sides of the actual wrap after any change to number width. For the gesture replay, measure the speed switch while the button changes between Replay and Stop.

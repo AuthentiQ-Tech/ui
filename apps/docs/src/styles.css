@@ -281,3 +281,16 @@
 }
 
 .gain-channel { grid-template-columns: auto 1fr; }
+
+.gain-frames :is([data-frame="Press"],[data-frame="Drag"]) {
+  --aq-face-scale: .93;
+  --aq-grip-scale: .75;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gain-frames[data-slow] :is(.aq-dial-face, .aq-fader-grip) {
+    transition-duration: calc(4 * var(--md-sys-motion-fast-spatial-duration));
+  }
+  .gain-frames[data-slow] .state-layer::before {
+    transition-duration: calc(4 * var(--md-sys-motion-fast-effects-duration));
+  }
+}

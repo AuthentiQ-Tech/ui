@@ -176,7 +176,7 @@ for (const slug of ["fader", "knob"]) {
     const slider = host.getByRole("slider");
     await checkLayout({
       host,
-      widths: slug === "fader" ? [320, 395, 396, 680] : [320, 331, 332, 335, 336, 342, 343, 428, 429, 680],
+      widths: slug === "fader" ? [320, 395, 396, 680] : [320, 331, 332, 335, 336, 342, 343, 344, 345, 428, 429, 680],
       resize: width => page.setViewportSize({ width, height: 900 }),
       states: ["Home", "Zero", "End"].map(name => ({
         name,
