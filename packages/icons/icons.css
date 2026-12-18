@@ -475,3 +475,9 @@
 [data-artwork="license-expired"] > [data-part="mark"] { --aq-pose: scaleY(.6); --aq-step: 0.14; --aq-rebound: scaleY(1.1); }
 [data-artwork="license-expired"] > [data-part="clock"] { --aq-ink: .94; }
 [data-artwork="license-expired"] > [data-part="hands"] { --aq-pose: rotate(38deg); --aq-box: view-box; --aq-origin: 228px 159px; }
+
+/* Approach the license card with the activation key. */
+[data-artwork="license-inactive"] > [data-part="body"]:nth-child(1) { --aq-ink: .75; }
+[data-artwork="license-inactive"] > [data-part="body"]:nth-child(2) { --aq-ink: .93; }
+[data-artwork="license-inactive"] > [data-part="mark"]:nth-child(3) { --aq-pose: scaleX(.6); --aq-step: 0.07; --aq-origin: left; }
+[data-artwork="license-inactive"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateX(-11px) translateY(7px); --aq-step: 0.14; --aq-rebound: rotate(-5deg); }
