@@ -1,14 +1,12 @@
 # Soft paper handover
 
-**Awaiting approval · Pair 31 · Timeline and Markers**. Last approved pair 30, Transport and RecordControls. Stop for explicit approval before pair 32.
+**Awaiting approval · Pair 32 · RoutingMatrix and integrated console**. Last approved pair 31, Timeline and Markers. Stop for explicit approval. After approval mark the sweep complete. All 64 shipped components have studies, including ScrollView. No further pair is queued.
 
-- Review [Timeline](http://127.0.0.1:4193/ui/components/timeline/) and [Markers](http://127.0.0.1:4193/ui/components/markers/) on index-xFaaqrWK.js. Captures in /private/tmp/{timeline,markers}-{tools680review31,main320review31,edge31}.png.
-- a95a74a cancels stale keyboard and pointer presses. 2ebd174 adds a file ruler, short intervals and independent marker capture. e4b23d3 covers [Lab 5209d94](herald-mix-lab-mapping.md), [studies](../../apps/docs/src/CueTools.tsx) and [tests](../../apps/docs/e2e/cues.spec.ts). 8f81c66 extends [all visual reviews](../../packages/web/docs/review/layout.md#interrupt-held-input).
-- Author and independent reviews passed after fixing stale activation. At 320×300 hold Closing prayer, L twice, release. Lead stays at 0:07 until a new press seeks to 0:16. Cancel a reverse drag. Check note field and confirmation together. One-frame caps and all ten kinds passed. Next action moved 0 px at 208 and 287–289 px.
-- pnpm check, 192 layout checks and all 1,214 browser checks passed including 14 cue checks. Strip medians 0.4 and 1 ms.
-- Separate synthetic file and live recording. No engine, analysis buffers, physical touch or screen reader verification.
+- Review [RoutingMatrix](http://127.0.0.1:4194/ui/components/routing-matrix/) and [console](http://127.0.0.1:4194/ui/showcase/?mode=dark) on index-DfoP4VDw.js. Captures in /private/tmp/{matrix,console}{,edge}32.png.
+- 9e326a5 pins sources and reveals focused destinations. a24da51 wires [studies](../../apps/docs/src/RoutingStudy.tsx), [Lab 5209d94](herald-mix-lab-mapping.md) and [tests](../../apps/docs/e2e/routing.spec.ts).
+- Author and independent review passed both. At 320×300 compact touch RTL, Tab to Lobby and press Space. Restore stays fixed. Table height stays 216 px across 639–640 and 679–680 px. Compare Checkbox target and StripBank identity.
+- During Message recall hold Stream L to 6 and press L twice. Interface retains focus and Stream stays 1/2 until a fresh press. Holding Message through loss at 392 and 393 px leaves Welcome selected. Rejecting the return preserves Message.
+- pnpm check, 196 layout checks and 1,230 browser checks passed with three workers. Two WebKit motion failures on the first run cleared. Strip medians 0.4 and 1 ms.
+- Local fixture with fixed readings and manual replies. No real device, engine, late packet injection, physical touch or screen reader verification. No blockers.
 
-After approval review **pair 32 · RoutingMatrix and integrated console** using the [procedure](soft-paper.md) and [six checks](../../packages/web/docs/review/checklist.md). Open approved images and gallery, trace Lab, check inventory for additions and request fresh independent review.
-Preserve Checkbox’s full label target and StripBank’s stable channel identity during scroll. At 320×300 focus the farthest destination, change a route and interrupt the connection during recall. Check the restored route, channel label and next command.
-
-Commit focused changes locally. Replace this file with status, evidence, blockers and a short next-pair brief if needed. Retain this instruction and commit the handover separately. Stop for explicit approval before advancing.
+Commit changes locally. Replace and commit this file separately, keeping this instruction. Stop for review. No publication or push.
