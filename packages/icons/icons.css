@@ -699,3 +699,7 @@
 /* Lower the EQ peak with its frequency handle. */
 [data-artwork="eq"] > [data-part="response"] { --aq-pose: scaleY(.78); --aq-box: view-box; --aq-origin: 10px 13px; }
 [data-artwork="eq"] > [data-part="frequency"] { --aq-pose: translateY(1.54px); }
+
+/* Compress the upper transfer slope toward the knee. */
+[data-artwork="compressor"] > [data-part="axes"] { --aq-ink: .89; }
+[data-artwork="compressor"] > [data-part="transfer"] { --aq-pose: scaleY(.65); --aq-origin: bottom; }
