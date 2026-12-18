@@ -71,6 +71,12 @@ Review the component, glyph or scene in the smallest live host over readable pag
 
 Give each movement one owner. Let a panel carry its Close glyph and empty scene. An independent icon exit or replayed illustration entrance can make a detail vanish early. Compare the glyph center and the scene's distinguishing mark relative to the moving host. Interrupt the transition and verify that the intended state survives.
 
+## Choose the scroll owner
+
+Use [ScrollView](components/scroll-view.md) for bounded panels, strips and two-axis workspaces. Give it a name and a real height constraint. Keep sticky actions outside the moving content when possible. Avoid nesting it around controls that already own keyboard scrolling. Leave the browser in charge of ordinary document reading. For an app shell without a document scrollbar, follow the viewport-height example.
+
+Test with short and overflowing content. Scroll to the middle, open a dialog, scroll inside it and dismiss. Compare the host’s left edge, client width, scroll offset and focused control before, during and after. In headless Chromium run with `ignoreDefaultArgs: ["--hide-scrollbars"]` so classic scrollbars can expose shifts. Never hide native bars globally to mask a layout bug.
+
 ## Test the smallest real container
 
 Start with one short example, then use enough content to overflow. At phone width, combine the longest title, compact density and RTL. Move to the last item by keyboard. Compare these positions before and after scrolling, and again midway through an interrupted transition.

@@ -257,3 +257,15 @@
   [data-bar-live][data-slow] .aq-scene > svg { transition-duration: calc(4 * var(--md-sys-motion-default-spatial-duration)), calc(4 * var(--md-sys-motion-fast-effects-duration)); }
 }
 [data-bar-live][data-still] { --md-sys-motion-default-spatial-duration: 0ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-study][data-slow] .aq-scroll-thumb::before {
+    transition-duration: calc(4 * var(--md-sys-motion-default-effects-duration));
+  }
+}
+[data-scroll-study][data-still] .aq-scroll-thumb::before { transition: none; }
+[data-scroll-frame="Focus"] .aq-scroll-viewport { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+:is([data-scroll-frame="Hover"], [data-scroll-frame="Dragging"]) .aq-scroll-thumb::before {
+  @apply w-2 bg-primary opacity-75;
+}
+[data-scroll-frame="Dragging"] .aq-scroll-thumb::before { opacity: 1; }

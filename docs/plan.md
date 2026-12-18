@@ -39,6 +39,7 @@ Status values: `planned`, `beta`, `stable`. Shipping status is independent of th
 | Snackbar | `@authentiq-tech/web` | communication | snackbar tokens | transient alerts | P1 | stable |
 | Progress | `@authentiq-tech/web` | communication | progress indicator tokens | analysis percent | P1 | stable |
 | LoadingIndicator | `@authentiq-tech/web` | communication | `LoadingIndicatorTokens.kt` | rendering waits | P1 | stable |
+| ScrollView | `@authentiq-tech/web` | layout | custom | bounded overflow | P0 | stable |
 | Dialog | `@authentiq-tech/web` | overlays | dialog tokens | setup frame, evaluate, tune, calibrate, marker menu | P0 | stable |
 | SideSheet | `@authentiq-tech/web` | overlays | navigation drawer / sheet | inspector, settings, guide, versions, license | P0 | stable |
 | BottomSheet | `@authentiq-tech/web` | overlays | bottom sheet tokens | none yet | P1 | stable |
@@ -279,7 +280,7 @@ Read this when you need the measured result of the library. Written after batch 
 
 ### Counts
 
-63 documented components including Ripple.
+64 documented components including Ripple.
 
 | Category | Count |
 | --- | --- |
@@ -288,6 +289,7 @@ Read this when you need the measured result of the library. Written after batch 
 | communication | 4 |
 | containment | 5 |
 | inputs | 9 |
+| layout | 1 |
 | navigation | 4 |
 | overlays | 5 |
 | selection | 5 |

@@ -1,3 +1,4 @@
+import { ScrollStudy } from "./ScrollStudy";
 import { BarStudy } from "./BarStudy";
 import { NavigationStudy } from "./NavigationStudy";
 import { SheetStudy } from "./SheetStudy";
@@ -101,6 +102,7 @@ const pages = [
   ["/components/command-palette", "Commands"],
   ["/components/split-button", "Split button"],
   ["/components/tabs", "Tabs"],
+  ["/components/scroll-view", "Scroll view"],
   ["/components/top-app-bar", "Top app bar"],
   ["/components/navigation-rail", "Navigation rail"],
   ["/components/stepper", "Stepper"],
@@ -200,15 +202,16 @@ export function App() {
   const table = path === "/components/data-table";
   const intake = path === "/components/empty-state" || path === "/components/file-drop";
   const messages = path === "/components/banner" || path === "/components/snackbar";
+  const scrollView = path === "/components/scroll-view";
   const bars = path === "/components/top-app-bar" || path === "/components/scene-bar";
   const navigation = path === "/components/tabs" || path === "/components/navigation-rail";
   const sheets = path === "/components/side-sheet" || path === "/components/bottom-sheet";
   const modals = path === "/components/dialog" || path === "/components/command-palette";
   const waits = path === "/components/progress" || path === "/components/loading-indicator";
-  if (bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  if (scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :

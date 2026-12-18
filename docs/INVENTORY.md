@@ -50,6 +50,7 @@ Generated from `packages/web/dist/components.json` and `packages/icons/dist/mani
 | Ripple | actions | A custom pressable surface |
 | RoutingMatrix | audio | Route outputs |
 | SceneBar | audio | Switch a scene |
+| ScrollView | layout | Scroll part of a screen without reflow |
 | SegmentedButton | actions | Choose in a row |
 | Select | inputs | Pick from a list |
 | SideSheet | overlays | A side panel |
