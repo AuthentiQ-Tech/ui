@@ -874,3 +874,7 @@
 [data-artwork="compare"] > [data-part="versions"] { --aq-pose: scaleX(1.06); }
 [data-artwork="compare"] > [data-part="left-change"] { --aq-pose: translateX(1.38px); }
 [data-artwork="compare"] > [data-part="right-change"] { --aq-pose: translateX(-1.38px); --aq-step: 0.12; }
+
+/* Listen through the headphones before making the choice. */
+[data-artwork="evaluate"] > [data-part="listening"] { --aq-pose: scaleX(.9); --aq-origin: bottom; }
+[data-artwork="evaluate"] > [data-part="choice"] { --aq-pose: none; --aq-step: 0.22; --aq-trace: .77; stroke-dasharray: 1; }
