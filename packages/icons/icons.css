@@ -534,3 +534,14 @@
 [data-artwork="no-access"] > [data-part="body"]:nth-child(1) { --aq-step: 0.15; --aq-ink: .64; }
 [data-artwork="no-access"] > [data-part="body"]:nth-child(2) { --aq-pose: scale(.96); }
 [data-artwork="no-access"] > [data-part="mark"] { --aq-pose: translateX(-6px); --aq-step: 0.08; --aq-rebound: translateX(5px); }
+
+/* Point to the active tile and preview four audio levels. */
+[data-artwork="hero"] > [data-part="body"]:nth-child(1) { --aq-ink: .58; }
+[data-artwork="hero"] > [data-part="body"]:nth-child(2) { --aq-ink: .93; }
+[data-artwork="hero"] > [data-part="mark"] { --aq-pose: rotate(-16deg); --aq-step: 0.12; --aq-rebound: rotate(4deg); }
+[data-artwork="hero"] > [data-part="body"]:nth-child(4) { --aq-step: 0.08; --aq-ink: .92; }
+[data-artwork="hero"] > [data-part="meter"] { --aq-pose: scaleY(.63); --aq-step: 0.06; --aq-origin: bottom; }
+[data-artwork="hero"] > [data-part="b"] { --aq-pose: scaleY(1.17); --aq-step: 0.13; --aq-origin: bottom; }
+[data-artwork="hero"] > [data-part="c"] { --aq-pose: scaleY(.52); --aq-step: 0.2; --aq-origin: bottom; }
+[data-artwork="hero"] > [data-part="d"] { --aq-pose: scaleY(1.24); --aq-step: 0.26; --aq-origin: bottom; }
+[data-artwork="hero"] > [data-part="idle"] { --aq-pose: translateX(-7px) translateY(-6px); --aq-rebound: translateX(3px) translateY(3px); --aq-idle-pose: translateX(-6px) translateY(-5px); }

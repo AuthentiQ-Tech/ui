@@ -3,6 +3,9 @@
   <path class="tone-1" data-part="body" d="M70 41 h42 q31 0 31 31 v0 q0 31 -31 31 h-42 q-31 0 -31 -31 v0 q0 -31 31 -31 Z M187 41 h72 q19 0 19 19 v24 q0 19 -19 19 h-72 q-19 0 -19 -19 v-24 q0 -19 19 -19 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="mark" d="M192 72 H254 M223 58 V86" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="body" d="M58 129 h66 q19 0 19 19 v31 q0 19 -19 19 h-66 q-19 0 -19 -19 v-31 q0 -19 19 -19 Z M263 195 Q278 192 278 173 V154 Q278 129 253 129 H193 Q168 129 168 154 V173 Q168 198 193 198 H202" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="meter" d="M63 179 V165 M82 179 V148 M101 179 V158 M120 179 V170" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="meter" d="M63 179 V165" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="b" d="M82 179 V148" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="c" d="M101 179 V158" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="d" d="M120 179 V170" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="idle" d="M205 156 Q202 148 211 152 L259 172 Q266 175 259 179 L241 186 L234 205 Q231 212 227 205 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
