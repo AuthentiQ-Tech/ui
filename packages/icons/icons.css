@@ -1247,3 +1247,6 @@
 
 /* Blink the solid eye without filling its pupil. */
 [data-artwork="visibility.filled"] > [data-part="body"] { --aq-pose: scaleY(.32); --aq-rebound: scaleY(1.07); }
+
+/* Beat the outlined heart in two phases. */
+[data-artwork="favorite"] > [data-part="heart"] { --aq-pose: scale(1.1); --aq-origin: center; --aq-rebound: scale(.91); }
