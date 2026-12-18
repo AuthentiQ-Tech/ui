@@ -44,4 +44,10 @@ Compare at 1× before drawing. These are historical implementations rendered in 
 
 **Verify the visible result.** At 320 px, enable Touch and Compact, then activate Clip input 3. Both crops show the same latched peak. The first reproduces the initial scroll position from `f7f7757` in the corrected fixture. The second reveals Choir while the trigger keeps keyboard focus. Pulpit remains selected. Check the cap before moving to its name. Focusing the name first hides this bug.
 
+| Earlier | Corrected |
+| --- | --- |
+| ![The trace crosses the disabled dot](eqBefore.png) | ![Solid muted dot over the trace](eqAfter.png) |
+
+**Inspect the finished layers.** At 352 × 192 px, lock a zero-gain band. In `8b30505` the trace is visible through the center even with a clear gap around the handle. The corrected handle mixes its color with the plot surface at full opacity. Both canvases contain the trace. Sample a screenshot across the dot to verify what the user actually sees.
+
 For a new recurring failure, capture both versions in the same fixture. Record the source revisions, size, trigger and invariant. Use only public synthetic data. Add a regression test. Keep these examples separate from approval baselines.

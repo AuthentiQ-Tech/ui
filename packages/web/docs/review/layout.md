@@ -70,3 +70,15 @@ A result can exist and still be hidden by a scroll viewport, clipped ancestor or
 - **Illustration.** Start a retry with the panel partly scrolled. Check the identifying detail and the next action against the visible crop after recovery. Repeat with long copy and reduced motion. If the panel cannot show both, keep focus reachable and provide a visible status near the trigger.
 
 In Playwright, use `expect(target).toBeInViewport({ ratio: 0.99 })` for a result that must fit completely. For larger scenes, measure the actual cue against each clipping edge. Capture the viewport before the element close-up. A full-page capture cannot prove visibility.
+
+## Inspect the finished layers
+
+Name what must remain opaque and what is intentionally translucent. Place the faintest state directly over the strongest underlying mark. Check the final pixels at 1× in light, dark and high contrast, including mid-transition and reversal. Keep soft paper translucent where intended. A disabled foreground can use a muted opaque mix with its local surface.
+
+| Item | Set up the collision | Verify |
+| --- | --- | --- |
+| Control | Lock an EQ handle at zero over the horizontal trace. | Sample the center and both sides inside the dot. The trace remains in the canvas and disappears inside the rendered handle. See the [comparison](gallery.md). |
+| Icon | Move the stroke of an outlined glyph behind a badge. Repeat selected and disabled. | The badge hides the stroke. Intentional holes in the glyph still show the surface. Check both ends of a morph. |
+| Illustration | Move a background line behind a solid foreground object and a translucent shadow. | Keep the line visible only where intended. Check the mask edge at the narrowest crop and with motion reduced. |
+
+Use canvas samples for data bounds and a browser screenshot for combined DOM, canvas, SVG and CSS. Compare nearby pixels in flat interiors away from antialiased edges. After motion settles, verify idle artwork stops drawing and wakes on resize, theme or input.

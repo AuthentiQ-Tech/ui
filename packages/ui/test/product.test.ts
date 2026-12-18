@@ -27,6 +27,8 @@ it("a product with only web installed can find its creation guide, components an
     expect(block).toContain("creation.md");
     expect(block).toContain("approved images");
     expect(block).toContain("inner clearance");
+    expect(block).toContain("overlapping layers");
+    expect(readFileSync(join(docs, "review/layout.md"), "utf8")).toContain("Inspect the finished layers");
     expect(block).toContain("recovery action");
     expect(block).toContain("Check visibility before focusing");
     expect(readFileSync(join(docs, "review/layout.md"), "utf8")).toContain("Verify the visible result");
@@ -37,7 +39,7 @@ it("a product with only web installed can find its creation guide, components an
       expect(readFileSync(join(docs, "review", name + ".md"), "utf8").length).toBeGreaterThan(0);
     }
     const gallery = readFileSync(join(docs, "review/gallery.md"), "utf8");
-    for (const name of ["gain", "meter", "icon", "empty", "pan", "strip", "bank"]) {
+    for (const name of ["gain", "meter", "icon", "empty", "pan", "strip", "bank", "eq"]) {
       for (const state of ["Before", "After"]) {
         const image = name + state + ".png";
         expect(gallery).toContain("(" + image + ")");

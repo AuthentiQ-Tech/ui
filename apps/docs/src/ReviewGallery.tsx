@@ -13,6 +13,8 @@ import stripBefore from "../../../packages/web/docs/review/stripBefore.png";
 import stripAfter from "../../../packages/web/docs/review/stripAfter.png";
 import bankBefore from "../../../packages/web/docs/review/bankBefore.png";
 import bankAfter from "../../../packages/web/docs/review/bankAfter.png";
+import eqBefore from "../../../packages/web/docs/review/eqBefore.png";
+import eqAfter from "../../../packages/web/docs/review/eqAfter.png";
 
 const cases = [
   ["One reading, one rail", "level-meter", meterBefore, meterAfter, 320, 168,
@@ -36,6 +38,9 @@ const cases = [
   ["Reveal the affected item", "strip-bank", bankBefore, bankAfter, 216, 196,
     "Speech stays visible while Choir clips out of view", "Choir is in view with the red cap above its meter",
     "Clip input 3 at 320 px. Both banks register the same peak. Only the second reveals Choir. The action keeps focus and Pulpit remains selected until you choose a different channel."],
+  ["Check what shows through", "eq-editor", eqBefore, eqAfter, 352, 192,
+    "The curve crosses the center of the locked handle", "The locked handle stays solid over the curve",
+    "Look inside the gray dot. Lowering its opacity exposed the line underneath. Mixing its color against the plot surface keeps the same quiet tone and hides the line."],
 ] as const;
 
 export function ReviewGallery() {
