@@ -506,3 +506,9 @@
 [data-artwork="permission-needed"] > [data-part="shackle"] { --aq-pose: rotate(-19deg); --aq-box: view-box; --aq-origin: 138px 78px; }
 [data-artwork="permission-needed"] > [data-part="keyhole"] { --aq-step: 0.09; --aq-ink: .6; }
 [data-artwork="permission-needed"] > [data-part="mark"] { --aq-pose: none; --aq-step: 0.23; --aq-trace: .78; stroke-dasharray: 1; }
+
+/* Wave from the wrist and let the greeting rays follow. */
+[data-artwork="welcome"] > [data-part="body"]:nth-child(1) { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 167px 184px; --aq-rebound: rotate(5deg); }
+[data-artwork="welcome"] > [data-part="body"]:nth-child(2) { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 167px 184px; --aq-rebound: rotate(5deg); }
+[data-artwork="welcome"] > [data-part="mark"] { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 167px 184px; --aq-rebound: rotate(5deg); }
+[data-artwork="welcome"] > [data-part="idle"] { --aq-pose: translateX(6px) translateY(-4px); --aq-step: 0.13; --aq-ink: .5; --aq-idle-pose: rotate(5deg); }
