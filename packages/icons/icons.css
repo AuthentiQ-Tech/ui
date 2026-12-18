@@ -671,3 +671,12 @@
 [data-artwork="waveform"] > [data-part="samples"]:nth-child(5) { --aq-pose: scaleY(.44); --aq-step: 0.26; }
 [data-artwork="waveform"] > [data-part="samples"]:nth-child(6) { --aq-pose: scaleY(1.36); --aq-step: 0.32; }
 [data-artwork="waveform"] > [data-part="samples"]:nth-child(7) { --aq-pose: scaleY(1.9); --aq-step: 0.38; }
+
+/* Sweep a peak across seven frequency bins. */
+[data-artwork="spectrum"] > [data-part="low-one"] { --aq-pose: scaleY(.72); --aq-origin: bottom; --aq-rebound: scaleY(1.12); }
+[data-artwork="spectrum"] > [data-part="mid-one"] { --aq-pose: scaleY(.44); --aq-step: 0.11; --aq-origin: bottom; --aq-rebound: scaleY(1.16); }
+[data-artwork="spectrum"] > [data-part="mid-three"] { --aq-pose: scaleY(1.51); --aq-step: 0.22; --aq-origin: bottom; --aq-rebound: scaleY(.7); }
+[data-artwork="spectrum"] > [data-part="high-two"] { --aq-pose: scaleY(.61); --aq-step: 0.33; --aq-origin: bottom; --aq-rebound: scaleY(1.2); }
+[data-artwork="spectrum"] > [data-part="low-two"] { --aq-pose: scaleY(.61); --aq-step: 0.06; --aq-origin: bottom; --aq-rebound: scaleY(1.05); }
+[data-artwork="spectrum"] > [data-part="mid-two"] { --aq-pose: scaleY(1.32); --aq-step: 0.17; --aq-origin: bottom; --aq-rebound: scaleY(.59); }
+[data-artwork="spectrum"] > [data-part="high-one"] { --aq-pose: scaleY(.65); --aq-step: 0.28; --aq-origin: bottom; --aq-rebound: scaleY(1.16); }
