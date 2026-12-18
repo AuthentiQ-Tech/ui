@@ -1,3 +1,4 @@
+import { ScrollView } from "./scroll-view";
 import { useLayoutEffect, useRef, useState } from "react";
 import { SearchIcon } from "@authentiq-tech/icons";
 import { Ripple } from "./ripple";
@@ -47,25 +48,28 @@ export function CommandPalette({ open, onOpenChange, label, items, solid, onSele
             className="focus-ring placeholder:text-on-surface-variant h-12 w-full rounded-medium bg-surface-container-high ps-12 pe-4 text-body-large text-on-surface"
           />
         </div>
-        <Command.List className="h-60 aq-command-list overflow-auto overscroll-contain">
-          <Command.Empty className="px-3 py-2 text-body-medium text-on-surface-variant">No matches</Command.Empty>
-          {items.map((item) => (
-            <Command.Item
-              key={item.value}
-              value={item.value}
-              keywords={[item.label]}
-              disabled={!!item.disabled}
-              className="state-layer relative flex min-h-12 compact:min-h-10 cursor-pointer items-center rounded-medium data-[disabled=true]:pointer-events-none data-[disabled=true]:text-on-surface/38 px-3 text-body-large text-on-surface data-[selected=true]:bg-secondary-container data-[selected=true]:text-on-secondary-container"
-              onSelect={() => {
-                onSelect(item.value);
-                onOpenChange(false);
-              }}
-            >
-              <Ripple disabled={!!item.disabled}/>
-              {item.label}
-            </Command.Item>
-          ))}
-        </Command.List>
+        <ScrollView aria-label={label} role="presentation" tabIndex={-1} className="h-60 aq-command-list"
+          viewportClassName="overscroll-contain">
+          <Command.List>
+            <Command.Empty className="px-3 py-2 text-body-medium text-on-surface-variant">No matches</Command.Empty>
+            {items.map((item) => (
+              <Command.Item
+                key={item.value}
+                value={item.value}
+                keywords={[item.label]}
+                disabled={!!item.disabled}
+                className="state-layer relative flex min-h-12 compact:min-h-10 cursor-pointer items-center rounded-medium data-[disabled=true]:pointer-events-none data-[disabled=true]:text-on-surface/38 px-3 text-body-large text-on-surface data-[selected=true]:bg-secondary-container data-[selected=true]:text-on-secondary-container"
+                onSelect={() => {
+                  onSelect(item.value);
+                  onOpenChange(false);
+                }}
+              >
+                <Ripple disabled={!!item.disabled}/>
+                {item.label}
+              </Command.Item>
+            ))}
+          </Command.List>
+        </ScrollView>
       </Command>
     </Dialog>
   );

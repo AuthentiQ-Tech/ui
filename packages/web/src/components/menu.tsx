@@ -1,3 +1,4 @@
+import { ScrollView } from "./scroll-view";
 import { menu } from "@authentiq-tech/tokens/meta";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import { ChevronDownIcon } from "@authentiq-tech/icons";
@@ -64,19 +65,22 @@ export function MenuPopup({ children, items, onSelect, disabled, align }: PopupP
         {children}
       </Dropdown.Trigger>
       <Dropdown.Portal container={popup.container}>
-        <Dropdown.Content className="aq-menu aq-paper z-50 rounded-large p-2 outline-none"
+        <Dropdown.Content className="aq-menu aq-paper z-50 rounded-large outline-none"
           data-raised="" align={align} sideOffset={menu.offset} collisionPadding={menu.viewportInset} loop>
-          {items.map(item => (
-            <Dropdown.Item asChild key={item.value} textValue={item.label} disabled={item.disabled}
-              onSelect={() => onSelect(item.value)}>
-              <button type="button" disabled={item.disabled} data-disabled={item.disabled || undefined}
-                className="aq-menu-item state-layer focus-ring flex min-h-12 w-full items-center gap-3 rounded-medium px-3 text-start text-body-large disabled:text-on-surface/38">
-                <Ripple disabled={!!item.disabled} />
-                {item.icon && <span aria-hidden="true" className="inline-flex shrink-0 [&_svg]:size-5">{item.icon}</span>}
-                {item.label}
-              </button>
-            </Dropdown.Item>
-          ))}
+          <ScrollView role="presentation" aria-label="Commands" tabIndex={-1} className="aq-menu-scroll"
+            viewportClassName="overscroll-contain" contentClassName="p-2">
+            {items.map(item => (
+              <Dropdown.Item asChild key={item.value} textValue={item.label} disabled={item.disabled}
+                onSelect={() => onSelect(item.value)}>
+                <button type="button" disabled={item.disabled} data-disabled={item.disabled || undefined}
+                  className="aq-menu-item state-layer focus-ring flex min-h-12 w-full items-center gap-3 rounded-medium px-3 text-start text-body-large disabled:text-on-surface/38">
+                  <Ripple disabled={!!item.disabled} />
+                  {item.icon && <span aria-hidden="true" className="inline-flex shrink-0 [&_svg]:size-5">{item.icon}</span>}
+                  {item.label}
+                </button>
+              </Dropdown.Item>
+            ))}
+          </ScrollView>
         </Dropdown.Content>
       </Dropdown.Portal>
     </Dropdown.Root>

@@ -1,3 +1,4 @@
+import { ScrollView } from "./scroll-view";
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { CloseIcon } from "@authentiq-tech/icons";
 import { cn } from "../lib/cn";
@@ -70,7 +71,7 @@ export function Sheet({ edge, open, onOpenChange, title, solid, className, child
       data-edge={edge}
       aria-labelledby={titleId}
       className={cn(
-        "aq-dialog aq-paper fixed m-0 overflow-auto p-0 wrap-anywhere",
+        "aq-dialog aq-paper fixed m-0 overflow-hidden p-0 wrap-anywhere",
         edge === "end"
           ? "inset-y-0 start-auto end-0 h-full w-full rounded-s-large"
           : "inset-x-0 top-auto bottom-0 h-fit w-full rounded-t-large",
@@ -103,9 +104,10 @@ export function Sheet({ edge, open, onOpenChange, title, solid, className, child
           <span className={cn("rounded-full bg-current", side ? "h-8 w-1" : "h-1 w-8")} />
         </button>
         {/* Leave room inside the scroll clip for focus rings and state layers. */}
-        <div className="-m-2 min-h-12 overflow-auto p-2 text-body-medium text-on-surface">
+        <ScrollView aria-label={title} className="-m-2 min-h-12 text-body-medium text-on-surface"
+          viewportClassName="overscroll-contain p-2" contentClassName="h-full">
           {children}
-        </div>
+        </ScrollView>
       </div>
     </dialog>
   );

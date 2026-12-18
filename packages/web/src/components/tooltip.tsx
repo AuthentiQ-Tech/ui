@@ -1,3 +1,4 @@
+import { ScrollView } from "./scroll-view";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as Popover from "@radix-ui/react-popover";
 import { hint } from "@authentiq-tech/tokens/meta";
@@ -88,11 +89,11 @@ export function Tooltip({ children, open, onOpenChange, content, side = "top", s
         <Popover.Trigger asChild ref={anchor}>{children}</Popover.Trigger>
         <Popover.Portal container={container}>
           <Popover.Content {...options}>
-            <div className={stack}>
+            <ScrollView role="presentation" aria-label={rest.title} tabIndex={-1} className="aq-tip-scroll" contentClassName={stack}>
               <Popover.Title asChild>{title}</Popover.Title>
               <Popover.Description asChild>{description}</Popover.Description>
               <div className="mt-1 text-label-large text-primary">{rest.action}</div>
-            </div>
+            </ScrollView>
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
@@ -104,7 +105,9 @@ export function Tooltip({ children, open, onOpenChange, content, side = "top", s
         <TooltipPrimitive.Trigger asChild ref={anchor}>{children}</TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal container={container}>
           <TooltipPrimitive.Content {...options}>
-            {rich ? <span className={stack}>{title}{description}</span> : content}
+            <ScrollView.Viewport axis="vertical">
+              <span className="aq-tip-scroll block">{rich ? <span className={stack}>{title}{description}</span> : content}</span>
+            </ScrollView.Viewport>
           </TooltipPrimitive.Content>
         </TooltipPrimitive.Portal>
       </TooltipPrimitive.Root>

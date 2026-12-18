@@ -55,6 +55,8 @@ The element is a native dialog. `showModal` traps focus. The title names it. Clo
 
 ## Design decisions
 
+ScrollView bounds long content to the dialog height. Opening still focuses Close by default. The document keeps its existing scrollbar space while locked.
+
 AuthentiQ replaces the container fill and elevation with one raised paper layer. The 40 px Close target surrounds a 24 px glyph. Paper adds a steady 4 px blur behind the scrim. Solid removes both blurs. Browsers without overlay support use a 94% panel tint to protect text when filters fail to paint. See packages/tokens/src/paper.ts.
 
 ## Replaces in herald-mix-lab

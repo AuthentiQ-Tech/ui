@@ -62,6 +62,8 @@ Custom. `OutlinedTextFieldTokens.kt` and `FilledTextFieldTokens.kt` supply the f
 
 ## Design decisions
 
+The options use a bounded ScrollView. The listbox keeps keyboard focus, reveals its active option and restores the trigger on dismissal.
+
 Radix Popover positions a nonmodal list within the trigger theme. Keep the list opaque over moving meters with `solid`. The list can flip near a viewport edge. Default spatial motion turns the chevron. Default effects fade and scale the list from the resolved anchor. Fast effects close it. Reduced motion resolves immediately. The checkmark remains visible without relying on color.
 
 ## Replaces in herald-mix-lab

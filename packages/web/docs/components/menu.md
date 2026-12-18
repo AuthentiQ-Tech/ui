@@ -51,6 +51,8 @@ Supply a descriptive label even for an icon. The button reports expanded state a
 
 ## Design decisions
 
+The menu sizes its ScrollView to the space available on the chosen side of the trigger. The menu retains keyboard focus management and the viewport adds no tab stop.
+
 Radix handles keyboard input and collision positioning. The nonmodal popup portals to the theme root or document body. It opens 4 px away, leaving 12 px at viewport edges. Width is 192–352 px where space permits. Long lists scroll. The sheet fades from 96% scale at the anchor and fades out toward 98%. Rows blend highlight with fast effects and use quarter-speed Ripple. Reduced motion skips travel.
 
 ## Replaces in herald-mix-lab

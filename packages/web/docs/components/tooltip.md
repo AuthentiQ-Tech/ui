@@ -61,6 +61,8 @@ Providing a focusable `action` switches rich help to a named nonmodal Radix Popo
 
 ## Design decisions
 
+Passive hints use the hidden-bar ScrollView.Viewport to preserve a single description on the trigger. Actionable help uses a bounded ScrollView. Keep descriptions short enough to read at the smallest supported width.
+
 Rich help substitutes raised borderless paper for level 2. Use `solid` over moving imagery. Plain hints stay opaque. The portal stays inside the nearest theme. The 4 px gap, 12 px viewport inset and hover delay live in `hint` in `packages/tokens/src/selection.ts`. Compact spacing is an extension. The overlay scales from the resolved side and fades with default effects on entry and fast effects on exit. Reduced motion skips both.
 
 ## Replaces in herald-mix-lab

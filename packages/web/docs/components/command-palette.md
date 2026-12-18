@@ -51,6 +51,8 @@ There is no command-palette token. The shell uses DialogTokens.kt. AuthentiQ row
 
 ## Design decisions
 
+The results use a bounded ScrollView. Keep focus in Search while arrow keys reveal the active result. Results scroll independently of the search field.
+
 Filtering and the arrow keys come from cmdk. The dialog around it is ours.
 
 ## Replaces in herald-mix-lab

@@ -59,6 +59,8 @@ The 41.1.19 token set has no bottom sheet file. Use large top corners. DialogTok
 
 ## Design decisions
 
+The body uses ScrollView below the title and drag handle. For a pinned toolbar, give the body a full-height column and constrain its reading region so only one area overflows.
+
 AuthentiQ uses one raised paper layer, a 32% scrim with 4 px blur and a 40 px Close target. Engines without overlay support get opaque sheets because sharp text can show through the native layer. See packages/tokens/src/paper.ts.
 
 ## Replaces in herald-mix-lab

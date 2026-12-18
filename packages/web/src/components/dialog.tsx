@@ -1,3 +1,4 @@
+import { ScrollView } from "./scroll-view";
 import { useId, type ReactNode } from "react";
 import { CloseIcon } from "@authentiq-tech/icons";
 import { IconButton } from "./icon-button";
@@ -38,7 +39,7 @@ export function Dialog({ open, onOpenChange, title, children, actions, solid, cl
       data-solid={solid || undefined}
       aria-labelledby={titleId}
       className={cn(
-        "aq-dialog aq-paper fixed inset-0 m-auto h-fit w-full rounded-extra-large p-0 wrap-anywhere",
+        "aq-dialog aq-paper fixed inset-0 m-auto h-fit w-full overflow-hidden rounded-extra-large p-0 wrap-anywhere",
         className,
       )}
       onCancel={modal.onCancel}
@@ -46,7 +47,8 @@ export function Dialog({ open, onOpenChange, title, children, actions, solid, cl
       onPointerDown={modal.onPointerDown}
       onClick={modal.onClick}
     >
-      <div className="flex flex-col gap-4 p-6 compact:gap-3 compact:p-4">
+      <ScrollView aria-label={title} className="aq-dialog-body" viewportClassName="overscroll-contain"
+        contentClassName="flex flex-col gap-4 p-6 compact:gap-3 compact:p-4">
         <div className="flex items-center gap-4">
           <h2 id={titleId} className="min-w-0 flex-1 text-headline-small">
             {title}
@@ -55,7 +57,7 @@ export function Dialog({ open, onOpenChange, title, children, actions, solid, cl
         </div>
         {children ? <div className="text-body-medium text-on-surface-variant">{children}</div> : null}
         {actions ? <div className="flex flex-wrap justify-end gap-2">{actions}</div> : null}
-      </div>
+      </ScrollView>
     </dialog>
   );
 }

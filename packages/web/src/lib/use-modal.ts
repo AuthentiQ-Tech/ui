@@ -20,6 +20,11 @@ export function useModal(open: boolean, onOpenChange: (open: boolean) => void, e
       node.toggleAttribute("data-gutter", hasGutter || !!doc.querySelector(".aq-dialog[open][data-gutter]"));
       try {
         node.showModal();
+        // A scrolling dialog body precedes the close button in focus order.
+        // Respect explicit autofocus and preserve the original dismissal target.
+        if (doc.activeElement === node.querySelector(".aq-dialog-body > .aq-scroll-viewport")) {
+          node.querySelector("button")?.focus();
+        }
       } catch {
         node.setAttribute("open", "");
       }

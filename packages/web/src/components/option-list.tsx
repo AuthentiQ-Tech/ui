@@ -1,3 +1,4 @@
+import { ScrollView } from "./scroll-view";
 import { CheckIcon } from "@authentiq-tech/icons";
 import { menu } from "@authentiq-tech/tokens/meta";
 import * as Popover from "@radix-ui/react-popover";
@@ -112,7 +113,7 @@ function Rows({list,label,empty,size,solid}:{list:ListState;label:string;empty:s
     <Popover.Content role="listbox" aria-label={label} id={list.id} ref={panel}
       tabIndex={-1} dir={anchor?.closest("[dir]")?.getAttribute("dir") ?? undefined}
       aria-activedescendant={list.editable ? undefined : list.activeId}
-      className="aq-options aq-paper z-50 rounded-large p-1.5 outline-none"
+      className="aq-options aq-paper z-50 rounded-large outline-none"
       data-search={list.editable?"":undefined} data-raised="" data-solid={solid?"":undefined} data-density={compact?"compact":undefined}
       align="start" sideOffset={menu.offset} collisionPadding={menu.viewportInset}
       onOpenAutoFocus={event=>{event.preventDefault(); if (!list.editable) panel.current?.focus({preventScroll:true});}}
@@ -124,21 +125,24 @@ function Rows({list,label,empty,size,solid}:{list:ListState;label:string;empty:s
       }}
       onInteractOutside={event=>{if (anchor?.contains(event.target as Node)) event.preventDefault();}}
       onKeyDown={list.editable ? undefined : list.keyDown}>
-      {list.results.length===0 && <div role="status" className="p-3 text-body-medium text-on-surface-variant">{empty}</div>}
-      {list.results.map((item,index)=>{
-        const selected = item.value===list.value;
-        const id = list.id+"-"+index;
-        return <div key={item.value} id={id} role="option" aria-selected={selected}
-          aria-disabled={item.disabled || undefined} data-disabled={item.disabled?"":undefined}
-          data-selected={selected?"":undefined} data-active={list.activeId===id?"":undefined}
-          className="aq-option flex min-h-12 items-center gap-2 rounded-medium px-3 text-body-large compact:min-h-10"
-          onMouseDown={event=>event.preventDefault()}
-          onPointerMove={event=>{if (!item.disabled && event.pointerType==="mouse") list.setCursor(item.value);}}
-          onClick={()=>list.choose(item)}>
-          <span className="min-w-0 flex-1 wrap-anywhere">{item.label}</span>
-          <CheckIcon aria-hidden="true" animate={false} className="size-5 shrink-0"/>
-        </div>;
-      })}
+      <ScrollView aria-label={label} role="presentation" tabIndex={-1} className="aq-options-scroll"
+        viewportClassName="overscroll-contain" contentClassName="p-1.5">
+        {list.results.length===0 && <div role="status" className="p-3 text-body-medium text-on-surface-variant">{empty}</div>}
+        {list.results.map((item,index)=>{
+          const selected = item.value===list.value;
+          const id = list.id+"-"+index;
+          return <div key={item.value} id={id} role="option" aria-selected={selected}
+            aria-disabled={item.disabled || undefined} data-disabled={item.disabled?"":undefined}
+            data-selected={selected?"":undefined} data-active={list.activeId===id?"":undefined}
+            className="aq-option flex min-h-12 items-center gap-2 rounded-medium px-3 text-body-large compact:min-h-10"
+            onMouseDown={event=>event.preventDefault()}
+            onPointerMove={event=>{if (!item.disabled && event.pointerType==="mouse") list.setCursor(item.value);}}
+            onClick={()=>list.choose(item)}>
+            <span className="min-w-0 flex-1 wrap-anywhere">{item.label}</span>
+            <CheckIcon aria-hidden="true" animate={false} className="size-5 shrink-0"/>
+          </div>;
+        })}
+      </ScrollView>
     </Popover.Content>
   </Popover.Portal>;
 }
