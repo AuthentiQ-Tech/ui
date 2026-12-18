@@ -909,3 +909,8 @@
 [data-artwork="marker-other"] > [data-part="first"] { --aq-pose: translateY(-1.25px); }
 [data-artwork="marker-other"] > [data-part="second"] { --aq-pose: translateY(-1.25px); --aq-step: 0.12; }
 [data-artwork="marker-other"] > [data-part="third"] { --aq-pose: translateY(-1.25px); --aq-step: 0.24; }
+
+/* Project the announcement and locate its cue point. */
+[data-artwork="marker-announcements"] > [data-part="horn"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 7px 11px; }
+[data-artwork="marker-announcements"] > [data-part="sound"] { --aq-pose: scale(1.17); --aq-step: 0.12; --aq-ink: .55; }
+[data-artwork="marker-announcements"] > [data-part="point"] { --aq-pose: translateY(.66px); --aq-step: 0.17; }
