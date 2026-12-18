@@ -1453,3 +1453,8 @@
 /* Sweep the reader line between the framing corners. */
 [data-artwork="scan"] > [data-part="corners"] { --aq-pose: scaleX(.93); }
 [data-artwork="scan"] > [data-part="scan-line"] { --aq-pose: translateY(-5px); --aq-rebound: translateY(4px); }
+
+/* Adjust the appointment time on the agenda. */
+[data-artwork="schedule"] > [data-part="agenda"] { --aq-ink: .94; }
+[data-artwork="schedule"] > [data-part="dial"] { --aq-pose: scale(.94); }
+[data-artwork="schedule"] > [data-part="hands"] { --aq-pose: rotate(-50deg); --aq-step: 0.08; --aq-box: view-box; --aq-origin: 16.5px 16px; --aq-rebound: rotate(6deg); }
