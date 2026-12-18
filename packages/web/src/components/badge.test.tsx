@@ -13,7 +13,7 @@ describe("Badge", () => {
 
   it("shows a capped count", () => {
     render(<Badge count={1200} />);
-    const badge = screen.getByText("999+");
+    const badge = screen.getByText("999+").closest(".aq-badge")!;
     expect(badge.className).toContain("text-label-small");
     expect(badge.className).toContain("text-on-error");
   });
@@ -21,12 +21,12 @@ describe("Badge", () => {
 
 it("keeps zero visible and names the full overflow value", () => {
   const {rerender} = render(<Badge size="dot" count={0}/>);
-  expect(screen.getByText("0").dataset.size).toBe("large");
+  expect(screen.getByText("0").closest<HTMLElement>(".aq-badge")!.dataset.size).toBe("large");
   rerender(<Badge count={1250}/>);
   expect(screen.getByRole("img",{name:"1250"}).textContent).toBe("999+");
   rerender(<Badge count={1250} visible={false}/>);
   expect(screen.queryByRole("img")).toBeNull();
-  expect(screen.getByText("999+").hasAttribute("data-hidden")).toBe(true);
+  expect(screen.getByText("999+").closest(".aq-badge")!.hasAttribute("data-hidden")).toBe(true);
 });
 
 it("keeps diagnostic text exact and passive", () => {

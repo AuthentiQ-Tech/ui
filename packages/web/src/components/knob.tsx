@@ -1,3 +1,4 @@
+import { RollingNumber } from "../lib/rolling-number";
 import { useDisplayValues } from "../lib/value-motion";
 import { cva } from "class-variance-authority";
 import { useId } from "react";
@@ -110,7 +111,9 @@ export function Knob({
           {unit === "dB" ? "+" : min < 0 ? "−" : ""}{Math.ceil(Math.max(Math.abs(min), Math.abs(max)))}{integers ? "" : ".000"} {unit}
         </span>
         <span className="col-start-1 row-start-1">
-          {unit === "dB" && value > 0 && Math.round(value * 1000) > 0 ? "+" : ""}{formatValue(value, unit)}
+          <RollingNumber animate={!control.dragging}>
+            {(unit === "dB" && Math.round(value * 1000) > 0 ? "+" : "") + formatValue(value, unit)}
+          </RollingNumber>
         </span>
       </bdi>
     </div>

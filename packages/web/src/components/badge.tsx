@@ -1,3 +1,4 @@
+import { RollingNumber } from "../lib/rolling-number";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentPropsWithRef } from "react";
 import { cn } from "../lib/cn";
@@ -60,8 +61,7 @@ export function Badge({ count, size, children, tone, visible = true, animate = t
         !text && tone === "neutral" && "bg-on-surface-variant",
         className,
       )}>
-      {text}
-      {animate && visible && count !== undefined && <span key={text} aria-hidden="true" className="aq-badge-change absolute inset-0 rounded-full bg-current"/>}
+      {count === undefined ? text : <RollingNumber animate={animate && visible}>{text}</RollingNumber>}
     </span>
   );
 }

@@ -163,7 +163,7 @@ describe("doc examples", () => {
     expect(screen.getByRole("checkbox", { name: "Archive the take" })).toHaveProperty("checked", false);
     expect(screen.getByRole("radio", { name: "Analog" })).toHaveProperty("checked", true);
     expect(screen.getByRole("switch", { name: "Show meters" })).toHaveProperty("checked", false);
-    expect(screen.getByText("3", { selector: ".bg-error" })).toBeTruthy();
+    expect(screen.getByText("3", { selector: ".aq-badge.bg-error .aq-number" })).toBeTruthy();
     expect(screen.getByText("Connected")).toBeTruthy();
     expect(screen.getByText("Shift").tagName).toBe("KBD");
     expect(screen.getByRole("textbox", { name: "Session" })).toHaveProperty("value", "");

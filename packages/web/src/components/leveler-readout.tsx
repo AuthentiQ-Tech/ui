@@ -1,3 +1,4 @@
+import { RollingNumber } from "../lib/rolling-number";
 import { useEffect, useRef } from "react";
 import { readSignal, type LevelSource } from "../audio/read-signal";
 import { cn } from "../lib/cn";
@@ -24,11 +25,7 @@ function format(value: number, unit: string) {
 export function LevelerReadout({ label, value, unit = "dB", className }: LevelerReadoutProps) {
   const number = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (typeof value === "number") {
-      // React may remember this same initial string from before the last signal paint.
-      if (number.current) number.current.textContent = format(value, unit);
-      return;
-    }
+    if (typeof value === "number") return;
     let frame = 0;
     const schedule = () => {
       if (frame) return;
@@ -53,9 +50,15 @@ export function LevelerReadout({ label, value, unit = "dB", className }: Leveler
         "shrink-0 text-end text-title-small text-on-surface tabular-nums",
         unit === "LUFS" ? "min-w-24" : "min-w-18",
       )}>
-        <bdi ref={number} dir="ltr" className="whitespace-nowrap">
-          {format(readSignal(value), unit)}
-        </bdi>
+        {typeof value === "number" ? (
+          <bdi key="reading" data-reading="preset" dir="ltr" className="whitespace-nowrap">
+            <RollingNumber>{format(value, unit)}</RollingNumber>
+          </bdi>
+        ) : (
+          <bdi key="signal" ref={number} dir="ltr" className="whitespace-nowrap">
+            {format(readSignal(value), unit)}
+          </bdi>
+        )}
       </span>
     </p>
   );

@@ -1,3 +1,4 @@
+import { RollingNumber } from "../lib/rolling-number";
 import type { ReactNode } from "react";
 import { cn } from "../lib/cn";
 
@@ -15,10 +16,10 @@ export interface ParameterRowProps {
 
 export function ParameterRow({ label, value, children, className }: ParameterRowProps) {
   return (
-    <div className={cn("flex min-h-12 w-full max-w-sm items-center gap-3", className)}>
+    <div data-value-host="" className={cn("flex min-h-12 w-full max-w-sm items-center gap-3", className)}>
       <span className="w-24 shrink-0 text-label-large text-on-surface">{label}</span>
       <div className="flex min-w-0 flex-1 items-center">{children}</div>
-      {value !== undefined ? <span className="text-title-small text-secondary">{value}</span> : null}
+      {value !== undefined ? <span className="text-title-small text-secondary"><RollingNumber>{value}</RollingNumber></span> : null}
     </div>
   );
 }

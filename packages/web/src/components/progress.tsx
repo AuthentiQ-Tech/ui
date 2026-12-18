@@ -1,5 +1,6 @@
 /* The arc and wave are the indicator geometry, not icons. */
 /* eslint-disable @authentiq-tech/no-inline-svg */
+import { RollingNumber } from "../lib/rolling-number";
 import { type ComponentPropsWithRef, type CSSProperties, useId, useLayoutEffect, useRef } from "react";
 import { wavePath } from "./progress-wave";
 import { cn } from "../lib/cn";
@@ -34,7 +35,7 @@ export function Progress({ label, value, shape = "linear", wavy = false, size = 
     <div {...rest} className={cn("flex min-w-0 w-full flex-col gap-1", className)}>
       <div className="flex items-center justify-between gap-3 text-label-large text-on-surface">
         <span className="wrap-anywhere" id={labelId}>{label}</span>
-        {clamped !== undefined && !circular ? <bdi dir="ltr" className="shrink-0 tabular-nums">{Math.round(clamped)}%</bdi> : null}
+        {clamped !== undefined && !circular ? <bdi dir="ltr" className="min-w-11 shrink-0 text-end tabular-nums"><RollingNumber>{Math.round(clamped) + "%"}</RollingNumber></bdi> : null}
       </div>
       <div
         role="progressbar"

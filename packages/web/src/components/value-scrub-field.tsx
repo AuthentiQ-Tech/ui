@@ -1,4 +1,4 @@
-import { useDisplayValues } from "../lib/value-motion";
+import { readingWidth, RollingNumber } from "../lib/rolling-number";
 import { cn } from "../lib/cn";
 import { formatValue, useValueControl, type Taper } from "../lib/value-control";
 
@@ -48,23 +48,19 @@ export function ValueScrubField({
     disabled,
     orientation: "horizontal",
   });
-  const { shown: [position], ...motion } = useDisplayValues<[number]>(
-    [control.ratio], control.dragging, [min, max, taper].join("/"),
-  );
-
   return (
     <div
-      {...motion}
+      data-dragging={control.dragging || undefined}
       {...control.props}
       aria-label={label}
       className={cn(
-        "focus-ring inline-flex min-w-24 cursor-ew-resize touch-none select-none items-center justify-end self-start rounded-small bg-surface-container px-3 py-2 text-title-small text-on-surface",
+        "focus-ring inline-flex min-w-24 cursor-ew-resize touch-none select-none items-center justify-end self-start rounded-small bg-surface-container px-3 py-2 text-title-small tabular-nums text-on-surface",
         disabled && "pointer-events-none text-on-surface/38",
         className,
       )}
     >
-      <span style={{ opacity: `calc(1 - var(--md-sys-state-dragged-opacity) * ${Math.min(1, Math.abs(position - control.ratio) * 4)})` }}>
-        {formatValue(value, unit)}
+      <span className="aq-reading-slot" data-measure={readingWidth(min, max, step, unit)}>
+        <RollingNumber animate={!control.dragging}>{formatValue(value, unit)}</RollingNumber>
       </span>
     </div>
   );

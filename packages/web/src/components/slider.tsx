@@ -1,3 +1,4 @@
+import { readingWidth, RollingNumber } from "../lib/rolling-number";
 import { useDisplayValues } from "../lib/value-motion";
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "../lib/cn";
@@ -252,7 +253,9 @@ export function Slider(props: SliderProps) {
             className={cn("aq-value pointer-events-none absolute z-10 rounded-full bg-inverse-surface px-2 py-1 text-label-large whitespace-nowrap text-inverse-on-surface",
               vertical ? "left-full ml-2 -translate-y-1/2" : "top-full mt-2 -translate-x-1/2")}
             style={vertical ? {top:`${100-shownPct}%`} : {left:`clamp(5ch, ${shownPct}%, 100% - 5ch)`}}>
-            {formatValue(shown, unit)}
+            <span className="aq-reading-slot" data-measure={readingWidth(min, max, step, unit)}>
+              <RollingNumber animate={!dragging}>{formatValue(shown, unit)}</RollingNumber>
+            </span>
           </span>
         )}
       </div>

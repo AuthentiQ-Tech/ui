@@ -1,3 +1,4 @@
+export { RollingNumber } from "./lib/rolling-number";
 export { Badge, badgeVariants, type BadgeProps } from "./components/badge";
 export { Card, cardVariants, type CardProps } from "./components/card";
 export { Banner, type BannerProps } from "./components/banner";
