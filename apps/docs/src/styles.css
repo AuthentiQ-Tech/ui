@@ -216,6 +216,7 @@
 
 /* Show the closed native elements in flow without entering the top layer. */
 .modal-sample[data-ready] dialog { display: block; position: static; translate: none; scale: none; opacity: 1; transition: none; }
+.modal-sample[data-ready] dialog[data-edge] { position: relative; inset: auto; }
 [data-still] .aq-dialog::backdrop { transition: none !important; }
 @media (prefers-reduced-motion: no-preference) {
   [data-modal-slow] .aq-dialog, [data-modal-slow] .aq-dialog::backdrop {

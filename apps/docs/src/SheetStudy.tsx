@@ -50,7 +50,7 @@ export function SheetStudy({ bottom, ...props }: StudyProps & { bottom: boolean 
         </div>
         <div className="grid content-center gap-4">
           <h2 className="text-headline-small">Herald Mix Lab · {bottom ? "proposed mobile guide" : "local guide study"}</h2>
-          <p className={note}>Press Space to open. Tab to a topic and press Enter. Escape closes the guide. Reopen to replay the motion and return to your topic. Try Full article to scroll the sample rehearsal notes.</p>
+          <p className={note}>Drag the handle {bottom ? "down" : rtl ? "left" : "right"} to dismiss, or tap it. Release a short pull to return. Escape also closes the guide. Reopen to return to your topic. Try Full article to scroll the notes.</p>
           <div className={row}>
             <Switch checked={solid} onCheckedChange={setSolid}>Solid</Switch>
             <Switch checked={compact} onCheckedChange={setCompact}>Compact</Switch>

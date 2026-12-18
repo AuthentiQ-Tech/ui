@@ -48,8 +48,8 @@ Use explicit transition properties and the duration/easing pairs from the motion
 
 ### Modal paper
 
-Keep one stationary scrim behind a single raised panel. Dialog, CommandPalette, SideSheet and BottomSheet use the scrim role at 32% with 4 px blur over a still page. Fade the panel and scrim together on entry and exit. Only the panel travels. Keep filter radii constant and preserve the panel tint at rest. Use Solid over moving content, retaining the dimming and removing both filters. Increased contrast and reduced transparency also remove blur.
+Keep one stationary scrim behind a single raised panel. Dialog, CommandPalette, SideSheet and BottomSheet use the scrim role at 32% with 4 px blur over a still page. For centered dialogs, fade the panel and scrim together on entry and exit. Only the panel travels. Keep filter radii constant and preserve the panel tint at rest. Use Solid over moving content, retaining the dimming and removing both filters. Increased contrast and reduced transparency also remove blur.
 
 Try Quarter speed in the Dialog study. Open with Space, dismiss with Escape and replay. Look for page text competing with the title, a hard cut on dismissal or a flash of unfiltered content. Repeat in CommandPalette with a query and with Reduced motion enabled.
 
-Sheets translate from their anchored edge without scaling. In browsers without overlay support the sheet is opaque to prevent underlying text from showing through.
+Sheets slide a full width or height from their anchored edge. Keep panel opacity and scale at 1. Fade the stationary scrim with the visible fraction of the sheet. Drag the handle to move directly, then release to settle or dismiss. Keep scrolling independent. In browsers without overlay support the sheet is opaque to prevent underlying text from showing through.

@@ -34,17 +34,19 @@ related: SideSheet, Dialog
 
 Full width, sized to the content up to the viewport height. Enter from below in either reading direction.
 
-Keep the controlled sheet mounted. Close, Escape and a press and release on the backdrop request false. A drag from the content onto the backdrop leaves it open. There is no swipe gesture. Selection, disabled actions and errors belong to the content. Close uses IconButton’s hover layer, focus ring, fast-spatial press and quarter-speed Ripple.
+Keep the controlled sheet mounted. Close, Escape and a press and release on the backdrop request false. A drag from the content onto the backdrop leaves it open. Selection, disabled actions and errors belong to the content. Close uses IconButton’s hover layer, focus ring, fast-spatial press and quarter-speed Ripple.
 
-The panel travels 8 px without scaling. Travel, shadow, surface and stationary scrim share slow-effects so the panel settles against the viewport without overshoot. Closing makes the content inert and reverses the transition. Reopening interrupts dismissal. Reduced motion skips travel and fade.
+Drag the horizontal handle down. Release after one third of the sheet’s height or 96 px, whichever comes first, to request dismissal. Pull back before release or cancel the gesture to settle open. Only the handle captures drags. The body remains scrollable.
 
-Paper is the default. Use solid above moving content. Increased contrast and reduced transparency remove both filters. Compact density reduces padding from 24 to 16 px and gaps from 16 to 12 px.
+The panel slides its full height with constant tint and scale. The stationary scrim fades in proportion to the visible sheet. Travel and scrim use slow-effects without overshoot. Direct manipulation follows the pointer even at Quarter speed. Closing makes the content inert and reverses the transition. Reopening interrupts dismissal. Reduced motion skips automatic travel and fade while preserving direct manipulation.
+
+Paper is the default. Use solid above moving content. Increased contrast and reduced transparency remove both filters. Compact density reduces standard padding from 24 to 16 px and gaps from 16 to 12 px. Reserve 40 px along the handle edge in both densities.
 
 The body scrolls below the header. Keep Close reachable and leave room around focused controls. For a guide with persistent navigation, put the topic buttons above a scrollable article in a full-height column. Give the reading area a name, keyboard focus and a visible ring. Keep the topic in host state while closed.
 
 ## Accessibility
 
-The title names the native modal dialog. Focus starts on Close and stays inside. Keep the opener mounted for focus return on native close. Engines without discrete overlay transitions delay close until the fade ends.
+The title names the native modal dialog. Focus starts on Close and stays inside. The handle is a button named Dismiss sheet. A tap, Enter or Space dismisses without dragging. Keep the opener mounted for focus return on native close. Engines without discrete overlay transitions delay close until the slide ends.
 
 ## Do / Don't
 

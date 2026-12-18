@@ -94,7 +94,7 @@ test("lift can reverse while the native dialog returns focus",async ({page})=>{
 });
 
 for (const slug of ["dialog", "command-palette", "side-sheet", "bottom-sheet"]) {
-  test(slug + " fades the panel and stationary backdrop together in both directions", async ({page}) => {
+  test(slug + " moves with a stationary fading backdrop in both directions", async ({page}) => {
     await page.goto("./components/" + slug + "/");
     await page.getByRole("switch", {name:"Quarter speed"}).press("Space");
     const opener = page.getByRole("button", {name:/^Open /});
@@ -105,9 +105,15 @@ for (const slug of ["dialog", "command-palette", "side-sheet", "bottom-sheet"]) 
       await expect.poll(() => panel.evaluate((el, inert) => {
         const paper = getComputedStyle(el);
         const scrim = getComputedStyle(el, "::backdrop");
-        const alpha = Number(paper.opacity);
+        const alpha = Number(scrim.opacity);
+        const box = el.getBoundingClientRect();
+        const visible = el.dataset.edge === "end" ? (innerWidth - box.left) / box.width :
+          (innerHeight - box.top) / box.height;
+        const synchronized = el.dataset.edge
+          ? paper.opacity === "1" && Math.abs(visible - alpha) < 0.02
+          : Math.abs(Number(paper.opacity) - alpha) < 0.01;
         return el.hasAttribute("inert") === inert && paper.display !== "none" &&
-          alpha > 0 && alpha < 1 && Math.abs(alpha - Number(scrim.opacity)) < 0.01 &&
+          alpha > 0.03 && alpha < 0.97 && synchronized &&
           scrim.backdropFilter === "blur(4px)" && scrim.translate === "none";
       }, closing), {intervals:[20], timeout:2500}).toBe(true);
     };
@@ -115,6 +121,7 @@ for (const slug of ["dialog", "command-palette", "side-sheet", "bottom-sheet"]) 
     await checkFade(false);
     await expect(panel).toHaveCSS("opacity", "1");
     await expect(panel).toHaveCSS("scale", "1");
+    await expect(panel).toHaveCSS("translate", /^0px( 0px)?$/);
     if (slug.endsWith("-sheet")) {
       expect(await panel.evaluate(el => {
         const box = el.getBoundingClientRect();
@@ -179,11 +186,11 @@ for (const edge of ["side", "bottom"]) {
       travel.currentTime = duration * 0.2;
       const box = el.getBoundingClientRect();
       const icon = el.querySelector("button svg")!.getBoundingClientRect();
-      return {x:box.left, y:box.bottom-innerHeight, inset:icon.left-box.left, scale:getComputedStyle(el).scale};
+      return {x:box.left / box.width, y:(box.bottom-innerHeight) / box.height, inset:icon.left-box.left, scale:getComputedStyle(el).scale};
     });
     expect(frame.scale).toBe("1");
-    expect(edge === "side" ? -frame.x : frame.y).toBeGreaterThan(0);
-    expect(edge === "side" ? -frame.x : frame.y).toBeLessThan(8);
+    expect(edge === "side" ? -frame.x : frame.y).toBeGreaterThan(0.3);
+    expect(edge === "side" ? -frame.x : frame.y).toBeLessThan(0.7);
     await page.keyboard.press("Escape");
     // A host can request a reopen before the old native close finishes.
     await opener.evaluate(el => (el as HTMLElement).click());
@@ -228,6 +235,63 @@ for (const edge of ["side", "bottom"]) {
     expect(await article.evaluate(el => el.scrollTop)).toBe(0);
     await expect(article.getByRole("heading").first()).toBeInViewport({ratio:1});
     await close.press("Space");
+    await expect(opener).toBeFocused();
+  });
+}
+
+for (const placement of ["right", "left", "bottom"]) {
+  test(placement + " handle follows a pull, returns on cancellation and dismisses outward", async ({page, browserName}) => {
+    const bottom = placement === "bottom";
+    const rtl = placement === "left";
+    await page.goto("./components/" + (bottom ? "bottom" : "side") + "-sheet/");
+    if (rtl) await page.getByRole("switch", {name:"Right to left"}).press("Space");
+    const opener = page.getByRole("button", {name:"Open guide"});
+    const panel = page.locator("dialog:modal");
+    const handle = panel.getByRole("button", {name:"Dismiss sheet"});
+    await opener.press("Space");
+    await expect(panel).toHaveCSS("translate", /^0px( 0px)?$/);
+    const box = (await panel.boundingBox())!;
+    const grip = (await handle.boundingBox())!;
+    const move = (distance:number) => page.mouse.move(
+      grip.x + grip.width / 2 + (bottom ? 0 : rtl ? -distance : distance),
+      grip.y + grip.height / 2 + (bottom ? distance : 0),
+    );
+    const pull = async (distance:number) => {
+      await move(0);
+      await page.mouse.down();
+      await move(distance);
+      await expect(panel).toHaveAttribute("data-dragging", "true");
+      const actual = (await panel.boundingBox())!;
+      expect(bottom ? actual.y - box.y : (actual.x - box.x) * (rtl ? -1 : 1)).toBeCloseTo(distance, 0);
+      expect(await panel.evaluate(el => Number(getComputedStyle(el, "::backdrop").opacity)))
+        .toBeCloseTo(1 - distance / (bottom ? box.height : box.width), 2);
+    };
+    await pull(24);
+    await page.mouse.up();
+    await expect(panel).toHaveCSS("translate", /^0px( 0px)?$/);
+    await handle.evaluate(el => el.addEventListener("pointerdown", event => {
+      el.setAttribute("data-test-pointer", String((event as PointerEvent).pointerId));
+    }, {once:true}));
+    await pull(120);
+    await handle.dispatchEvent("pointercancel", {pointerId:Number(await handle.getAttribute("data-test-pointer"))});
+    await page.mouse.up();
+    await expect(panel).toHaveCSS("translate", /^0px( 0px)?$/);
+    await pull(120);
+    await move(8);
+    await page.mouse.up();
+    await expect(panel).toHaveCSS("translate", /^0px( 0px)?$/);
+    await pull(120);
+    await page.mouse.up();
+    await expect(opener).toBeFocused();
+    await opener.press("Space");
+    await expect(panel).toHaveCSS("translate", /^0px( 0px)?$/);
+    await page.keyboard.press(browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab");
+    await expect(handle).toBeFocused();
+    await handle.press("Enter");
+    await expect(opener).toBeFocused();
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await opener.press("Space");
+    await handle.click();
     await expect(opener).toBeFocused();
   });
 }
