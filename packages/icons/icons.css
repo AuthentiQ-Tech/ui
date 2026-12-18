@@ -1122,3 +1122,7 @@
 [data-artwork="dashboard.filled"] > [data-part="top"] { --aq-pose: scaleY(1.23); --aq-step: 0.08; --aq-origin: top; }
 [data-artwork="dashboard.filled"] > [data-part="left-foot"] { --aq-pose: scaleX(.86); --aq-step: 0.24; --aq-origin: right; }
 [data-artwork="dashboard.filled"] > [data-part="right-main"] { --aq-pose: scaleY(.75); --aq-step: 0.16; --aq-origin: bottom; }
+
+/* Send the link through the open corner. */
+[data-artwork="external-link"] > [data-part="frame"] { --aq-step: 0.09; --aq-ink: .85; }
+[data-artwork="external-link"] > [data-part="out"] { --aq-pose: translateX(1px) translateY(-1px); --aq-rebound: translateX(-.32px) translateY(.32px); }
