@@ -1270,3 +1270,12 @@
 /* Register the attendee before marking them present. */
 [data-artwork="attendance"] > [data-part="person"] { --aq-pose: scaleY(.92); --aq-step: 0.04; --aq-origin: bottom; }
 [data-artwork="attendance"] > [data-part="present"] { --aq-pose: none; --aq-step: 0.17; --aq-trace: .71; stroke-dasharray: 1; }
+
+/* Read the barcode sequentially before resolving its digits. */
+[data-artwork="barcode"] > [data-part="bar-one"] { --aq-ink: .57; }
+[data-artwork="barcode"] > [data-part="bar-two"] { --aq-step: 0.06; --aq-ink: .51; }
+[data-artwork="barcode"] > [data-part="bar-three"] { --aq-step: 0.12; --aq-ink: .46; }
+[data-artwork="barcode"] > [data-part="bar-four"] { --aq-step: 0.18; --aq-ink: .52; }
+[data-artwork="barcode"] > [data-part="bar-five"] { --aq-step: 0.24; --aq-ink: .56; }
+[data-artwork="barcode"] > [data-part="bar-six"] { --aq-step: 0.3; --aq-ink: .57; }
+[data-artwork="barcode"] > [data-part="digits"] { --aq-pose: scaleX(.58); --aq-step: 0.34; }
