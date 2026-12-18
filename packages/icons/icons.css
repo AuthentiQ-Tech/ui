@@ -1062,3 +1062,6 @@
 
 /* Step left and return to the navigation slot. */
 [data-artwork="chevron-left"] > [data-part="bend"] { --aq-pose: translateX(-2.4px); --aq-rebound: translateX(.58px); }
+
+/* Step right and settle back into the navigation slot. */
+[data-artwork="chevron-right"] > [data-part="bend"] { --aq-pose: translateX(2.4px); --aq-rebound: translateX(-.58px); }
