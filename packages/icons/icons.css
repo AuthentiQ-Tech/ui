@@ -419,3 +419,9 @@
 [data-artwork="no-presets"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
 [data-artwork="no-presets"] > [data-part="mark"]:nth-child(3) { --aq-pose: translateY(-11px); --aq-rebound: translateY(2px); }
 [data-artwork="no-presets"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateY(-11px); --aq-rebound: translateY(2px); }
+
+/* Separate the two vacant scene layers above the base. */
+[data-artwork="no-scenes"] > [data-part="body"]:nth-child(1) { --aq-ink: .64; }
+[data-artwork="no-scenes"] > [data-part="body"]:nth-child(2) { --aq-ink: .9; }
+[data-artwork="no-scenes"] > [data-part="mark"]:nth-child(3) { --aq-pose: translateY(-9px); --aq-step: 0.08; }
+[data-artwork="no-scenes"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateY(-15px); --aq-step: 0.16; }
