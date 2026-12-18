@@ -1226,3 +1226,7 @@
 /* Fold the folder lip away from its tab. */
 [data-artwork="folder"] > [data-part="cover"] { --aq-pose: scaleY(.91); --aq-origin: bottom; }
 [data-artwork="folder"] > [data-part="lip"] { --aq-pose: translateY(1.8px); --aq-box: view-box; --aq-origin: 3px 10.5px; --aq-rebound: rotate(-3deg); }
+
+/* Unseat the archive cover before opening storage. */
+[data-artwork="archive"] > [data-part="lid"] { --aq-pose: translateY(-1.7px); --aq-rebound: translateY(.35px); }
+[data-artwork="archive"] > [data-part="bin"] { --aq-pose: scaleY(.93); --aq-step: 0.09; --aq-origin: bottom; }
