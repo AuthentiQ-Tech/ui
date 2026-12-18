@@ -1,3 +1,4 @@
+import { useDisplayValues } from "../lib/value-motion";
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "../lib/cn";
 import { formatValue, snapValue, useValueControl, valueToRatio, type Taper } from "../lib/value-control";
@@ -160,8 +161,10 @@ export function Slider(props: SliderProps) {
     move(snapValue(next, min, max, step), true, thumb);
   }
 
-  const startPct = percent(start);
-  const endPct = percent(end);
+  const dragging = range ? rangeDragging : control.dragging;
+  const { shown: [startPct, endPct], ...motion } = useDisplayValues<[number, number]>(
+    [percent(start), percent(end)], dragging, [orientation, range, min, max, taper].join("/"),
+  );
   const origin = centered && !range ? 50 : 0;
   const activeLeft = range ? startPct : Math.min(startPct, origin);
   const activeRight = range ? endPct : Math.max(startPct, origin);
@@ -170,8 +173,8 @@ export function Slider(props: SliderProps) {
   const isThumb = (n: number) => n === startPct || n === endPct;
   const offset = (n: number) => isThumb(n) ? "var(--clearance)" : n === 0 || n === 100 ? "var(--cap-offset)" : "0px";
   const stopCount = marks && step && step > 0 ? Math.ceil((max - min) / step) : 0;
+  const shownPct = range && activeThumb === 1 ? endPct : startPct;
   const shown = range && activeThumb === 1 ? end : start;
-  const dragging = range ? rangeDragging : control.dragging;
 
   return (
     <div className={cn("flex w-full min-w-0 flex-col gap-2 compact:gap-1", vertical && "items-center", showValue && !vertical && "pb-9", className)}>
@@ -179,6 +182,7 @@ export function Slider(props: SliderProps) {
         {label}
       </span>
       <div
+        {...motion}
         data-disabled={disabled || undefined}
         data-dragging={dragging || undefined}
         data-vertical={vertical || undefined}
@@ -247,7 +251,7 @@ export function Slider(props: SliderProps) {
           <span aria-hidden="true"
             className={cn("aq-value pointer-events-none absolute z-10 rounded-full bg-inverse-surface px-2 py-1 text-label-large whitespace-nowrap text-inverse-on-surface",
               vertical ? "left-full ml-2 -translate-y-1/2" : "top-full mt-2 -translate-x-1/2")}
-            style={vertical ? {top:`${100-percent(shown)}%`} : {left:`clamp(5ch, ${percent(shown)}%, 100% - 5ch)`}}>
+            style={vertical ? {top:`${100-shownPct}%`} : {left:`clamp(5ch, ${shownPct}%, 100% - 5ch)`}}>
             {formatValue(shown, unit)}
           </span>
         )}

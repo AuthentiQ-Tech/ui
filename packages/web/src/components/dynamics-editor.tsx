@@ -1,3 +1,4 @@
+import { useTravel } from "../lib/value-motion";
 import { useEffect, useRef, type HTMLAttributes, type KeyboardEvent } from "react";
 import { createCanvasTheme, sizeCanvas } from "../audio/canvas-theme";
 import { cn } from "../lib/cn";
@@ -41,8 +42,9 @@ export function DynamicsEditor({
 }: DynamicsEditorProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const valuesRef = useRef({ threshold, ratio });
-  valuesRef.current = { threshold, ratio };
+  const thresholdHandle = useRef<HTMLDivElement>(null);
+  const ratioHandle = useRef<HTMLDivElement>(null);
+  const { sample, direct } = useTravel<[number, number]>(hostRef, [threshold, ratio]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -54,7 +56,13 @@ export function DynamicsEditor({
       const box = host.getBoundingClientRect();
       const context = sizeCanvas(canvas, box.width, box.height);
       if (context && box.width > 0) {
-        const { threshold: currentThreshold, ratio: currentRatio } = valuesRef.current;
+        const [currentThreshold, currentRatio] = sample();
+        const left = dbRatio(currentThreshold) * 100;
+        if (thresholdHandle.current) thresholdHandle.current.style.left = left + "%";
+        if (ratioHandle.current) {
+          ratioHandle.current.style.left = left + "%";
+          ratioHandle.current.style.top = 100 - left + "%";
+        }
         context.clearRect(0, 0, box.width, box.height);
         context.strokeStyle = theme.color("tertiary") || "#7d5260";
         context.lineWidth = 2;
@@ -76,12 +84,13 @@ export function DynamicsEditor({
       cancelAnimationFrame(frame);
       theme.destroy();
     };
-  }, []);
+  }, [sample]);
 
   function onThresholdKey(event: KeyboardEvent<HTMLDivElement>) {
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (step === 0) return;
     event.preventDefault();
+    direct();
     const next = Math.min(MAX_DB, Math.max(MIN_DB, threshold + step));
     onThresholdLive?.(next);
     onThresholdCommit?.(next);
@@ -91,6 +100,7 @@ export function DynamicsEditor({
     const step = event.key === "ArrowUp" ? 1 : event.key === "ArrowDown" ? -1 : 0;
     if (step === 0) return;
     event.preventDefault();
+    direct();
     const next = Math.min(20, Math.max(1, ratio + step));
     onRatioLive?.(next);
     onRatioCommit?.(next);
@@ -110,6 +120,7 @@ export function DynamicsEditor({
       <div
         role="slider"
         tabIndex={0}
+        ref={thresholdHandle}
         aria-label="Threshold"
         aria-valuemin={MIN_DB}
         aria-valuemax={MAX_DB}
@@ -122,6 +133,7 @@ export function DynamicsEditor({
       <div
         role="slider"
         tabIndex={0}
+        ref={ratioHandle}
         aria-label="Ratio"
         aria-valuemin={1}
         aria-valuemax={20}

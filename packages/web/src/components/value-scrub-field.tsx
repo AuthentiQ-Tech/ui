@@ -1,3 +1,4 @@
+import { useDisplayValues } from "../lib/value-motion";
 import { cn } from "../lib/cn";
 import { formatValue, useValueControl, type Taper } from "../lib/value-control";
 
@@ -47,9 +48,13 @@ export function ValueScrubField({
     disabled,
     orientation: "horizontal",
   });
+  const { shown: [position], ...motion } = useDisplayValues<[number]>(
+    [control.ratio], control.dragging, [min, max, taper].join("/"),
+  );
 
   return (
     <div
+      {...motion}
       {...control.props}
       aria-label={label}
       className={cn(
@@ -58,7 +63,9 @@ export function ValueScrubField({
         className,
       )}
     >
-      {formatValue(value, unit)}
+      <span style={{ opacity: `calc(1 - var(--md-sys-state-dragged-opacity) * ${Math.min(1, Math.abs(position - control.ratio) * 4)})` }}>
+        {formatValue(value, unit)}
+      </span>
     </div>
   );
 }

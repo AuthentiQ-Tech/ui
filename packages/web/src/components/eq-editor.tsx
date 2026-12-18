@@ -1,3 +1,4 @@
+import { useTravel } from "../lib/value-motion";
 import { useEffect, useRef, type HTMLAttributes, type KeyboardEvent, type PointerEvent } from "react";
 import { createCanvasTheme, sizeCanvas } from "../audio/canvas-theme";
 import { cn } from "../lib/cn";
@@ -40,8 +41,11 @@ export interface EqEditorProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
 export function EqEditor({ label, bands, onBandLive, onBandCommit, className, ...props }: EqEditorProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const bandsRef = useRef(bands);
-  bandsRef.current = bands;
+  const handles = useRef<Array<HTMLDivElement | null>>([]);
+  const { sample, direct } = useTravel(hostRef,
+    bands.flatMap(band => [freqRatio(band.frequency), gainTop(band.gain)]),
+    false, JSON.stringify(bands.map(band => band.id)),
+  );
 
   useEffect(() => {
     const host = hostRef.current;
@@ -57,11 +61,23 @@ export function EqEditor({ label, bands, onBandLive, onBandCommit, className, ..
         context.strokeStyle = theme.color("primary") || "#6750a4";
         context.lineWidth = 2;
         context.beginPath();
-        const ordered = [...bandsRef.current].sort((a, b) => a.frequency - b.frequency);
-        const points = [{ frequency: MIN_HZ, gain: 0 }, ...ordered, { frequency: MAX_HZ, gain: 0 }];
+        const values = sample();
+        const points = [{ left: 0, top: 0.5 }];
+        for (let i = 0; i < values.length; i += 2) {
+          const left = values[i] ?? 0;
+          const top = values[i + 1] ?? 0.5;
+          const handle = handles.current[i / 2];
+          if (handle) {
+            handle.style.left = left * 100 + "%";
+            handle.style.top = top * 100 + "%";
+          }
+          points.push({ left, top });
+        }
+        points.sort((a, b) => a.left - b.left);
+        points.push({ left: 1, top: 0.5 });
         points.forEach((point, index) => {
-          const x = freqRatio(point.frequency) * box.width;
-          const y = gainTop(point.gain) * box.height;
+          const x = point.left * box.width;
+          const y = point.top * box.height;
           if (index === 0) context.moveTo(x, y);
           else context.lineTo(x, y);
         });
@@ -74,10 +90,11 @@ export function EqEditor({ label, bands, onBandLive, onBandCommit, className, ..
       cancelAnimationFrame(frame);
       theme.destroy();
     };
-  }, []);
+  }, [sample]);
 
   function publish(id: string, gain: number, commit: boolean) {
     const next = Math.min(MAX_DB, Math.max(MIN_DB, gain));
+    direct();
     onBandLive?.(id, next);
     if (commit) onBandCommit?.(id, next);
   }
@@ -121,9 +138,10 @@ export function EqEditor({ label, bands, onBandLive, onBandCommit, className, ..
       {...props}
     >
       <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
-      {bands.map((band) => (
+      {bands.map((band, index) => (
         <div
           key={band.id}
+          ref={node => { handles.current[index] = node; }}
           role="slider"
           tabIndex={0}
           aria-label={band.id}

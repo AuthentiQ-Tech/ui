@@ -1,3 +1,4 @@
+import { useDisplayValues } from "../lib/value-motion";
 import { useId } from "react";
 import { cn } from "../lib/cn";
 import { useValueControl, valueToRatio, type Taper } from "../lib/value-control";
@@ -62,11 +63,15 @@ export function Fader({
     ...(onCancel ? { onCancel } : {}),
     orientation: "vertical",
   });
+  const { shown: [position], ...motion } = useDisplayValues<[number]>(
+    [control.ratio], control.dragging, [min, max, taper].join("/"),
+  );
   const ghostRatio = ghost === undefined ? undefined : valueToRatio(ghost, min, max, taper);
 
   return (
     <div className={cn("inline-flex max-w-full flex-col items-center gap-3 self-start text-center compact:gap-2", className)}>
       <div
+        {...motion}
         {...control.props}
         data-dragging={control.dragging || undefined}
         data-disabled={disabled || undefined}
@@ -81,9 +86,9 @@ export function Fader({
           <span className="absolute inset-x-0 -inset-y-2 overflow-hidden rounded-full">
             <span className="absolute inset-x-0 inset-y-2">
               <span className="absolute inset-x-0 -top-2 rounded-full bg-secondary-container"
-                style={{ bottom: `calc(${control.ratio * 100}% + 1rem)` }} />
+                style={{ bottom: `calc(${position * 100}% + 1rem)` }} />
               <span className={cn("absolute inset-x-0 -bottom-2 rounded-full", disabled ? "bg-on-surface/38" : "bg-primary")}
-                style={{ top: `calc(${(1 - control.ratio) * 100}% + 1rem)` }} />
+                style={{ top: `calc(${(1 - position) * 100}% + 1rem)` }} />
             </span>
           </span>
           {ghostRatio !== undefined && (
@@ -96,7 +101,7 @@ export function Fader({
           <span data-cap="" className={cn(
             "absolute left-1/2 grid h-6 w-8 -translate-x-1/2 translate-y-1/2 place-items-center rounded-small shadow-level1",
             disabled ? "bg-on-surface/38" : "bg-primary",
-          )} style={{ bottom: `${control.ratio * 100}%` }}>
+          )} style={{ bottom: `${position * 100}%` }}>
             <span className="aq-fader-grip h-1 w-5 rounded-full bg-on-primary" />
           </span>
         </span>

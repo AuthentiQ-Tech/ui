@@ -1,3 +1,4 @@
+import { useDisplayValues } from "../lib/value-motion";
 import { cva } from "class-variance-authority";
 import { useId } from "react";
 import { cn } from "../lib/cn";
@@ -67,12 +68,16 @@ export function Knob({
     ...(onCancel ? { onCancel } : {}),
     orientation: "vertical",
   });
+  const { shown: [position], ...motion } = useDisplayValues<[number]>(
+    [control.ratio], control.dragging, [min, max, taper].join("/"),
+  );
   const integers = Number.isInteger(step) && Number.isInteger(min) && Number.isInteger(max);
-  const angle = -135 + control.ratio * 270;
+  const angle = -135 + position * 270;
 
   return (
     <div className={cn("inline-flex max-w-full flex-col items-center gap-3 self-start text-center compact:gap-2", className)}>
       <div
+        {...motion}
         {...control.props}
         data-dragging={control.dragging || undefined}
         data-disabled={disabled || undefined}
@@ -83,8 +88,8 @@ export function Knob({
         <svg aria-hidden="true" viewBox="0 0 64 64" className="absolute inset-0 size-full"
           fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
           <path d={sweep} className={disabled ? "text-on-surface/12" : "text-secondary-container"} />
-          {control.ratio > 0 && (
-            <path data-sweep="" d={sweep} pathLength="1" strokeDasharray={`${control.ratio} 1`} />
+          {position > 0 && (
+            <path data-sweep="" d={sweep} pathLength="1" strokeDasharray={`${position} 1`} />
           )}
         </svg>
         <span aria-hidden="true" className={cn(
