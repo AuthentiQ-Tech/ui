@@ -1466,3 +1466,7 @@
 /* Close the protective shell before tracing verification. */
 [data-artwork="shield"] > [data-part="shell"] { --aq-pose: scaleX(.91); --aq-origin: top; }
 [data-artwork="shield"] > [data-part="check"] { --aq-pose: none; --aq-step: 0.13; --aq-trace: .85; stroke-dasharray: 1; }
+
+/* Enter through the account doorway. */
+[data-artwork="sign-in"] > [data-part="door"] { --aq-pose: translateX(.6px); --aq-step: 0.15; }
+[data-artwork="sign-in"] > [data-part="arrow"] { --aq-pose: translateX(2.71px); --aq-rebound: translateX(-.4px); }
