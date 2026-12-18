@@ -736,3 +736,8 @@
 [data-artwork="headphones"] > [data-part="band"] { --aq-pose: scaleX(.94); --aq-origin: bottom; }
 [data-artwork="headphones"] > [data-part="left-pad"] { --aq-pose: translateX(.8px); --aq-step: 0.04; }
 [data-artwork="headphones"] > [data-part="right-pad"] { --aq-pose: translateX(-.8px); --aq-step: 0.04; }
+
+/* Swing the loudness needle around the pinned hub. */
+[data-artwork="loudness"] > [data-part="scale"] { --aq-step: 0.12; --aq-ink: .9; }
+[data-artwork="loudness"] > [data-part="needle"] { --aq-pose: rotate(-43deg); --aq-box: view-box; --aq-origin: 12px 17.5px; --aq-rebound: rotate(11deg); }
+[data-artwork="loudness"] > [data-part="pivot"] { --aq-pose: scale(1.12); }
