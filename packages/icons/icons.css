@@ -1059,3 +1059,6 @@
 [data-artwork="close"] > [data-part="top"] { --aq-pose: rotate(-15deg); --aq-box: view-box; --aq-origin: 12px 12px; }
 [data-artwork="close"] > [data-part="center"] { --aq-pose: none; }
 [data-artwork="close"] > [data-part="bottom"] { --aq-pose: rotate(15deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+
+/* Step left and return to the navigation slot. */
+[data-artwork="chevron-left"] > [data-part="bend"] { --aq-pose: translateX(-2.4px); --aq-rebound: translateX(.58px); }
