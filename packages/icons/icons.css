@@ -1196,3 +1196,7 @@
 /* Release the upload arrow from its tray. */
 [data-artwork="upload"] > [data-part="tray"] { --aq-pose: translateY(.86px); --aq-step: 0.14; }
 [data-artwork="upload"] > [data-part="arrow"] { --aq-pose: translateY(-1.45px); --aq-rebound: translateY(.35px); }
+
+/* Catch the download in the receiving tray. */
+[data-artwork="download"] > [data-part="tray"] { --aq-pose: translateY(1.03px); --aq-step: 0.12; }
+[data-artwork="download"] > [data-part="arrow"] { --aq-pose: translateY(1.81px); --aq-rebound: translateY(-.5px); }
