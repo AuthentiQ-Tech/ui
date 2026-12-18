@@ -806,3 +806,8 @@
 /* Raise the lead voice indicator inside the bubble. */
 [data-artwork="speech-lead"] > [data-part="bubble"] { --aq-pose: scale(.96); --aq-origin: bottom; }
 [data-artwork="speech-lead"] > [data-part="voice"] { --aq-pose: translateY(-1.45px); --aq-step: 0.06; --aq-rebound: translateY(.4px); }
+
+/* Lift a note with the singer’s breath. */
+[data-artwork="vocal"] > [data-part="head"] { --aq-pose: translateY(-.78px); --aq-step: 0.03; }
+[data-artwork="vocal"] > [data-part="singer"] { --aq-pose: scaleY(1.1); --aq-origin: bottom; }
+[data-artwork="vocal"] > [data-part="note"] { --aq-pose: translateX(.15px) translateY(-2px); --aq-step: 0.14; --aq-rebound: rotate(7deg); }
