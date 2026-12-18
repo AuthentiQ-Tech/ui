@@ -232,6 +232,13 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  [data-artwork="live"][data-animate="loop"] > [data-part] {
+    animation: aq-gesture calc(2 * var(--aq-beat)) ease-in-out infinite;
+    animation-delay: calc(2 * var(--aq-beat) * var(--aq-step, 0));
+  }
+}
+
 /* A motion track belongs to the part. The SVG hit area never moves.
    Separate entry and feedback slots keep pointer leave from restarting entry. */
 @media (prefers-reduced-motion: no-preference) {
