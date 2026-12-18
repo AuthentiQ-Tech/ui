@@ -703,3 +703,7 @@
 /* Compress the upper transfer slope toward the knee. */
 [data-artwork="compressor"] > [data-part="axes"] { --aq-ink: .89; }
 [data-artwork="compressor"] > [data-part="transfer"] { --aq-pose: scaleY(.65); --aq-origin: bottom; }
+
+/* Steepen the quiet end of the expansion curve. */
+[data-artwork="expander"] > [data-part="axes"] { --aq-ink: .94; }
+[data-artwork="expander"] > [data-part="transfer"] { --aq-pose: scaleX(.56); --aq-origin: right; }
