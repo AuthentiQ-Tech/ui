@@ -498,3 +498,11 @@
 [data-artwork="update-available"] > [data-part="shaft"] { --aq-pose: translateY(12px); --aq-rebound: translateY(-5px); }
 [data-artwork="update-available"] > [data-part="head"] { --aq-pose: translateY(12px); --aq-rebound: translateY(-5px); }
 [data-artwork="update-available"] > [data-part="tray"] { --aq-pose: translateY(5px); --aq-step: 0.14; }
+
+/* Open the permission shackle before confirming the decision. */
+[data-artwork="permission-needed"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleX(.68); --aq-step: 0.05; }
+[data-artwork="permission-needed"] > [data-part="body"]:nth-child(2) { --aq-ink: .96; }
+[data-artwork="permission-needed"] > [data-part="lock"] { --aq-ink: .86; }
+[data-artwork="permission-needed"] > [data-part="shackle"] { --aq-pose: rotate(-19deg); --aq-box: view-box; --aq-origin: 138px 78px; }
+[data-artwork="permission-needed"] > [data-part="keyhole"] { --aq-step: 0.09; --aq-ink: .6; }
+[data-artwork="permission-needed"] > [data-part="mark"] { --aq-pose: none; --aq-step: 0.23; --aq-trace: .78; stroke-dasharray: 1; }
