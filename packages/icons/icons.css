@@ -352,3 +352,12 @@
 [data-artwork="setup-name"] > [data-part="body"]:nth-child(3) { --aq-step: 0.06; --aq-ink: .84; }
 [data-artwork="setup-name"] > [data-part="mark"]:nth-child(4) { --aq-pose: scale(.9); --aq-step: 0.07; --aq-rebound: scale(1.04); }
 [data-artwork="setup-name"] > [data-part="mark"]:nth-child(5) { --aq-pose: translateX(11px) translateY(-7px); --aq-rebound: translateX(6px) translateY(2px); }
+
+/* Confirm microphone and keyboard assignments one row at a time. */
+[data-artwork="setup-roles"] > [data-part="voice-tag"] { --aq-pose: scaleX(.3); --aq-step: 0.1; --aq-origin: left; }
+[data-artwork="setup-roles"] > [data-part="keys-tag"] { --aq-pose: scaleX(.3); --aq-step: 0.29; --aq-origin: left; }
+[data-artwork="setup-roles"] > [data-part="body"] { --aq-ink: .95; }
+[data-artwork="setup-roles"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateY(-4px); --aq-step: 0.04; }
+[data-artwork="setup-roles"] > [data-part="mark"]:nth-child(5) { --aq-pose: scaleY(.8); --aq-step: 0.2; --aq-origin: bottom; }
+[data-artwork="setup-roles"] > [data-part="voice-check"] { --aq-pose: none; --aq-step: 0.17; --aq-trace: .81; stroke-dasharray: 1; }
+[data-artwork="setup-roles"] > [data-part="keys-check"] { --aq-pose: none; --aq-step: 0.36; --aq-trace: .82; stroke-dasharray: 1; }
