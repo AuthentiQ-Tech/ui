@@ -1296,3 +1296,7 @@
 [data-artwork="calendar"] > [data-part="second"] { --aq-pose: scale(1.43); --aq-step: 0.1; }
 [data-artwork="calendar"] > [data-part="third"] { --aq-pose: scale(1.43); --aq-step: 0.17; }
 [data-artwork="calendar"] > [data-part="fourth"] { --aq-pose: scale(1.43); --aq-step: 0.24; }
+
+/* Close the aperture and feel the shutter release. */
+[data-artwork="camera"] > [data-part="case"] { --aq-pose: translateY(.51px); --aq-step: 0.06; --aq-rebound: translateY(-.22px); }
+[data-artwork="camera"] > [data-part="lens"] { --aq-pose: scale(.48); --aq-rebound: scale(1.08); }
