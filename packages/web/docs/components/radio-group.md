@@ -32,25 +32,29 @@ related: Checkbox, SegmentedButton
 
 ## Variants and states
 
-Enabled, hover, focus-visible, pressed, selected, and disabled. The selected ring is primary with a 10 dot. An unselected ring is on-surface-variant. Disabled uses on-surface at 38%.
+Supply a controlled `value` and update it in `onValueChange`. Each item has a unique value, label and optional disabled flag. To start unselected use a value outside the set. Choosing the current option again leaves it selected.
+
+The default vertical layout stacks options. Horizontal wraps onto another line when space is limited. The default target is 40 px and the touch target is 44 px. Compact density changes gaps only.
+
+The selected and unselected marks support hover, keyboard focus, press, error and disabled. Disable a single item or the whole set. A disabled selected option keeps its dot and is excluded from form submission. There is no mixed or drag state.
 
 ## Accessibility
 
-The group is a fieldset with a visually hidden legend from `aria-label`. Each option is a native radio that shares `name`, so arrow keys move the selection. A disabled option is skipped.
+The fieldset exposes a named radiogroup and its orientation. The ref and extra attributes belong to the fieldset. Native radio inputs share a name. Provide a distinct `name` for each group within a form or accept the generated name. Arrow keys move selection across enabled options and Space selects the focused choice. Required uses native form validation. Error sets `aria-invalid` on the group. Connect an explanatory message using `aria-describedby`.
 
 ## Do / Don't
 
-- Do keep the list short enough to see every option.
-- Don't let a click clear the selected option. One option stays selected.
+- Use horizontal layout for short labels and vertical layout for longer descriptions.
+- Don't use the same name for independent groups. Don't clear the selected choice on a second press.
 
 ## Spec values used
 
-`RadioButtonTokens`: icon 20, state layer 40, selected icon primary, unselected icon on-surface-variant, disabled selected and unselected icon on-surface 0.38.
+`RadioButtonTokens.kt` uses a 20 px ring and 40 px state layer. The selected role is primary. Unselected uses on-surface-variant and disabled uses on-surface at 38%. The inner dot is 10 px. The 44 px touch target and group error color are AuthentiQ extensions.
 
 ## Design decisions
 
-Items are `{ value, label, disabled? }` so the group owns the name and the keyboard behavior of native radios. The selected mark is a 10 dot inside the 20 ring.
+Selection moves by scaling the outgoing and incoming dots in place, including across wrapped lines. The ring blends color using default effects. Press contracts the mark and triggers a centered quarter-speed ripple. Reduced motion applies final values immediately. The label and feedback treatment are shared with Checkbox in `choice.tsx`.
 
 ## Replaces in herald-mix-lab
 
-`setup/done-step.tsx`.
+At `5209d94`, `setup/done-step.tsx` uses `SERVICE_PRESETS` from `lib/setup.ts`. Preserve the name `service-preset` and values `worship-sunday` (initial), `conference` and `choir-service`. Selection changes the draft only. Done loads the picked preset and then completes setup on success. The playground simulates Done locally. Network access, busy state and error handling stay in the product.

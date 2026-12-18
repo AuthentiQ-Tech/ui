@@ -6,6 +6,8 @@ export function BasicRadioGroup() {
   return (
     <RadioGroup
       aria-label="Input"
+      name="input"
+      orientation="horizontal"
       value={value}
       onValueChange={setValue}
       items={[

@@ -332,3 +332,74 @@
 }
 .aq-divider[data-orientation="horizontal"] { transition: width var(--aq-length); }
 .aq-divider[data-orientation="vertical"] { transition: height var(--aq-length); }
+
+/* Native selection controls share the halo, while each mark keeps its own geometry. */
+@layer components {
+  .aq-choice {
+    --aq-choice-ink: var(--md-sys-color-primary);
+    --aq-choice-on: var(--md-sys-color-on-primary);
+    --aq-choice-edge: var(--md-sys-color-on-surface-variant);
+    --aq-choice-space: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    --aq-choice-paint: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+    cursor: pointer;
+    transition: color var(--aq-choice-paint), gap var(--aq-choice-space);
+  }
+  .aq-choice[data-error] {
+    --aq-choice-ink: var(--md-sys-color-error);
+    --aq-choice-on: var(--md-sys-color-on-error);
+    --aq-choice-edge: var(--md-sys-color-error);
+  }
+  .aq-choice:has(input:disabled) {
+    --aq-choice-ink: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity) * 100%), transparent);
+    --aq-choice-edge: var(--aq-choice-ink);
+    --aq-choice-on: var(--md-sys-color-surface);
+    cursor: default;
+  }
+  .aq-choice-target {
+    color: var(--aq-choice-edge);
+    transition: width var(--aq-choice-space), height var(--aq-choice-space), color var(--aq-choice-paint);
+  }
+  .aq-choice-target:has(input:is(:checked, [type="checkbox"]:indeterminate)) { color: var(--aq-choice-ink); }
+  .aq-choice-box, .aq-choice-ring {
+    border: 2px solid currentColor;
+    transition: background-color var(--aq-choice-paint), scale var(--aq-choice-space);
+  }
+  .aq-choice input:is(:checked,:indeterminate) ~ .aq-choice-box { background-color: currentColor; }
+  .aq-choice-box { background-clip: padding-box; }
+  .aq-choice-box svg { color: var(--aq-choice-on); }
+  .aq-choice-dot { background-color: currentColor; }
+  .aq-choice-dot, .aq-choice-box svg {
+    opacity: 0;
+    scale: 0;
+    transition: opacity var(--aq-choice-paint), scale var(--aq-choice-space), color var(--aq-choice-paint);
+  }
+  .aq-choice input:checked:not(:indeterminate) ~ .aq-choice-box .aq-choice-check,
+  .aq-choice input:indeterminate ~ .aq-choice-box .aq-choice-dash,
+  .aq-choice input:checked ~ .aq-choice-ring .aq-choice-dot {
+    opacity: 1;
+    scale: 1;
+  }
+  .aq-choice-box .aq-choice-check path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--aq-choice-space);
+  }
+  .aq-choice input:checked:not(:indeterminate) ~ .aq-choice-box .aq-choice-check path { stroke-dashoffset: 0; }
+}
+@layer utilities {
+  .aq-choice:has(input:disabled) { color: var(--aq-choice-ink); }
+  .aq-choice:hover input:enabled ~ .aq-choice-halo::before { opacity: var(--md-sys-state-hover-opacity); }
+  .aq-choice input:focus-visible ~ .aq-choice-halo {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+  .aq-choice input:focus-visible ~ .aq-choice-halo::before { opacity: var(--md-sys-state-focus-opacity); }
+  .aq-choice:is(:active,[data-ripple]) input:enabled ~ .aq-choice-halo::before { opacity: var(--md-sys-state-pressed-opacity); }
+  .aq-choice:is(:active,[data-ripple]) input:enabled ~ :is(.aq-choice-ring,.aq-choice-box) { scale: var(--aq-choice-press); }
+  .aq-choice input:disabled ~ .aq-choice-halo::before { opacity: 0; }
+}
+@media (forced-colors: active) {
+  .aq-choice-target { forced-color-adjust: none; --aq-choice-ink: Highlight; --aq-choice-on: HighlightText; --aq-choice-edge: CanvasText; }
+  .aq-choice input:disabled ~ * { --aq-choice-on: Canvas; color: GrayText; }
+  .aq-choice input:focus-visible ~ .aq-choice-halo { outline-color: Highlight; }
+}

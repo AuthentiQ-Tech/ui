@@ -34,3 +34,30 @@ describe("RadioGroup", () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 });
+
+it("uses the native arrow sequence and skips disabled choices", async () => {
+  render(<Harness/>);
+  const user = userEvent.setup();
+  const first = screen.getByRole("radio",{name:"Analog"});
+  first.focus();
+  await user.keyboard("{ArrowDown}");
+  const last = screen.getByRole("radio",{name:"Dante"});
+  expect(document.activeElement).toBe(last);
+  expect(last).toHaveProperty("checked",true);
+  await user.keyboard("{ArrowDown}");
+  expect(document.activeElement).toBe(first);
+});
+
+it("exposes validation and serializes only the selected option", () => {
+  const {rerender} = render(<form><RadioGroup aria-label="Input" name="input" items={items} value=""
+    required error orientation="horizontal" onValueChange={()=>undefined}/></form>);
+  const group = screen.getByRole("radiogroup",{name:"Input"});
+  expect(group.getAttribute("aria-invalid")).toBe("true");
+  expect(group.getAttribute("aria-orientation")).toBe("horizontal");
+  const form = group.closest("form")!;
+  expect(form.checkValidity()).toBe(false);
+  rerender(<form><RadioGroup aria-label="Input" name="input" items={items} value="c"
+    required onValueChange={()=>undefined}/></form>);
+  expect(form.checkValidity()).toBe(true);
+  expect(new FormData(form).getAll("input")).toEqual(["c"]);
+});

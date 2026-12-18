@@ -32,25 +32,29 @@ related: RadioGroup, Switch
 
 ## Variants and states
 
-Enabled, hover, focus-visible, pressed, disabled, checked, indeterminate, and error. The box is primary when checked or mixed, error when `error` is set, and on-surface at 38% when disabled.
+A checkbox supports a visible label or a standalone mark with an accessible name. The default target is 40 px. Use `targetSize="touch"` for 44 px. Compact density tightens the gap without shrinking the target.
+
+Use `checked` with `onChange` or supply `defaultChecked` for a native uncontrolled input. For a parent checkbox, derive checked from all children and indeterminate from a partial selection. The dash takes visual precedence over the check. The browser clears indeterminate when activated. Update the children from `event.target.checked` and derive the next parent state.
+
+Enabled, hover, keyboard focus, pressed, error and disabled apply to empty, checked and mixed states. Disabled wins over error. There is no drag mode.
 
 ## Accessibility
 
-The native checkbox keeps the role, the name from the label, and the mixed state from the indeterminate property. The visible box is `aria-hidden`. Focus uses the secondary outline on the 40 target.
+The native input receives the ref, name, value, required, disabled and event props. The wrapper receives `className`. Space toggles a focused checkbox. Label activation works across the whole row. Include `aria-label` on a standalone checkbox. Use `aria-describedby` for the error message. The error prop sets `aria-invalid`. The mixed property affects presentation and the accessible state. Native form submission still follows checked.
 
 ## Do / Don't
 
-- Do put the choice in the label, next to the box.
-- Don't use a checkbox for an action that takes effect the moment it changes. Use Switch.
+- Keep labels short and name both ends of standalone routing choices.
+- Don't use a dash to represent a third independent value. Use RadioGroup to choose among three values.
 
 ## Spec values used
 
-`CheckboxTokens`: container 18, icon 18, state layer 40, unselected outline 2 in on-surface-variant, selected container primary, selected icon on-primary, selected disabled container on-surface 0.38 with icon surface, error container error, focus indicator secondary. The 2dp corner is `rounded-extra-small` (4), the nearest shape token.
+`CheckboxTokens.kt` uses an 18 px box and mark, a 2 px outline, a 40 px state layer, primary and on-primary for selection, on-surface-variant for the empty outline and 38% on-surface for disabled. Error uses error and on-error. The soft paper treatment retains the existing extra-small 4 px corner in place of the 2 px spec corner.
 
 ## Design decisions
 
-The corner is 4 instead of 2 because the shape scale has no 2 token and raw radii are not allowed. The check and dash come from `@authentiq-tech/icons` with animation off.
+The label starts a quarter-speed ripple inside the circular target. A press contracts the mark. Default spatial motion draws the check and scales the dash. Default effects blend ink and opacity. Reduced motion renders the end state immediately. Shared geometry and feedback live in `choice.tsx`.
 
 ## Replaces in herald-mix-lab
 
-Setup confirm and archive checks.
+At `5209d94`, `setup/role-step.tsx` starts with every channel unconfirmed and enables Next only for a nonempty, fully confirmed list while idle. The playground simulates that gate with three local channels. Role suggestions, persistence and navigation stay in the product. `setup/link-step.tsx` keeps suggested pairs unchecked and new manual pairs checked. `shell/archive-fields.tsx` writes Shadow mode into the draft on change. Preserve the product handlers and the standalone names in RoutingMatrix.
