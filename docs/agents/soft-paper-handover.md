@@ -1,12 +1,12 @@
 # Soft paper handover
 
-**Awaiting approval · pair 22 · LoudnessMeter and LevelerReadout**. Pair 21 approved. Review /ui/components/loudness-meter/ and /ui/components/leveler-readout/. Apply feedback to pair 22 or advance once on explicit approval. Pair 23 has not started.
+**Awaiting approval · pair 23 · Fader and Knob**. Pair 22 approved. Apply feedback here or advance once on explicit approval. Pair 24 has not started.
 
-- Before pair 23, the gallery, tests and independent review process landed in `54a33b0`, `6d79ed6` and `2e6871d`. Open /ui/foundations/paper/#corrections. Independent reviewers passed the live gallery and the process after caption and replay test fixes. The helper caught the historical 15 px row shift, 32 px action jump and clipped recovery button.
-- For every item follow the [six checks](../../packages/web/docs/review/checklist.md), [layout test](../../packages/web/docs/review/layout.md) and [independent brief](../../packages/web/docs/review/independent.md). Have a fresh reviewer inspect the build without the implementation conversation. Record a verdict per item and recheck fixes. Use **resume** for missing evidence.
-- pnpm check and all 100 layout review checks passed. Full suite had 885 passes and one WebKit command-palette fade retry that passed, then passed three isolated runs. Verified package contents. No blockers or publication.
+- Local implementation `3f30bc4`. Review /ui/components/fader/ and /ui/components/knob/ with [GainStudy](../../apps/docs/src/GainStudy.tsx), [gesture tests](../../apps/docs/e2e/gain.spec.ts), [layout tests](../../apps/docs/e2e/layout.spec.ts) and [Lab mapping](herald-mix-lab-mapping.md). Lab uses sliders. These alternatives simulate edits locally.
+- Independent verdicts **Fader pass** and **Knob pass**. Rechecked Shift release, Escape and the mismatched wrapped readings. At 320 px both rows were 36 px high, ending at x=264. At 680 px both were 20 px, ending at x=532. No neighboring movement across Home and End. Touch was emulated.
+- pnpm check and all 103 layout checks passed. Earlier parallel runs had timeouts and a WebKit DataTable resize failure. Final pnpm test:e2e --workers=3 --retries=1 passed all 914 without retries. No blockers or publication.
 
-After approval only, pair 23 is Fader and Knob. Read [procedure](soft-paper.md) and [value controls](value-controls.md). Open the [four approved frames](visual-reference.md#approved-frames) before editing. Keep borderless paper and quarter-speed Ripple.
-Compare live Slider for travel at both limits and LevelerReadout for stable signed alignment. Trace Lab preview and commit paths. Interrupt a Shift-drag with Escape before release. Check for a stale preview or second commit. Change the sign at the label wrap point and measure the neighboring control.
+After approval only, pair 24 is Pan and ValueScrubField. Follow [procedure](soft-paper.md), [value controls](value-controls.md) and [six checks](../../packages/web/docs/review/checklist.md). Open the four approved frames and mistake gallery before editing. Request a fresh read-only review.
+Compare Fader for travel aligned to the central mark and Knob for relative fine movement without a jump. Trace the Lab paths. Cross center, release Shift before the pointer and cancel. Check for stale preview, a second commit or a moving neighbor as the sign changes.
 
-Commit focused changes locally. Rewrite this file in place with status, evidence, blockers and a short next-pair brief. Retain this instruction and commit the handover separately. Stop for explicit approval before advancing.
+Commit focused changes locally. Replace this file with status, evidence, blockers and a short next-pair brief. Retain this instruction and commit the handover separately. Stop for explicit approval before advancing.
