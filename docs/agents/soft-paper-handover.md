@@ -1,14 +1,14 @@
 # Soft paper handover
 
-**Awaiting approval · Pair 29 · BusSection and MonitorControls**. Last approved pair 28, DynamicsEditor and DecisionReadout. Stop for explicit approval before pair 30.
+**Awaiting approval · Pair 30 · Transport and RecordControls**. Last approved pair 29, BusSection and MonitorControls. Stop for explicit approval before pair 31.
 
-- Review [BusSection](http://127.0.0.1:4189/ui/components/bus-section/) and [MonitorControls](http://127.0.0.1:4189/ui/components/monitor-controls/). See [Lab mapping](herald-mix-lab-mapping.md), [broadcast tests](../../apps/docs/e2e/broadcast.spec.ts) and [output tests](../../apps/docs/e2e/outputs.spec.ts). Local captures in /private/tmp/report-wide29.png, monitor-controls-wide-review29.png and pair29-edges.png.
-- 22a278e separates sample peaks from Lab 5209d94 broadcast frames, latency and history. a390c2c previews commit-only monitor drafts. 48840f0 covers both hosts. 7212e87 applies [host and edge checks](../../packages/web/docs/review/layout.md#verify-each-host) to all product work.
-- Author and independent Chromium reviews passed. Stream loss kept history, delay and Radio. Isolated samples stayed visible at both limits. Following control moved 0 px at 208 and 607–609 px. At 320×300 Escape discarded the card draft. Calibrate joins the row at 379 px or 371 compact. Compact focus clears the next action by 3 px.
-- Examples simulate engine frames, latency, mute and calibration. Live integration, physical touch and screen readers untested.
-- pnpm check, 177 layout checks and 1,152 Chromium and WebKit tests passed. 48-strip medians were 0.4 and 1 ms.
+- Review [Transport](http://127.0.0.1:4192/ui/components/transport/) and [RecordControls](http://127.0.0.1:4192/ui/components/record-controls/). Local captures in /private/tmp/transport680.png, record-controls680.png, transport320.png and record-controls320.png.
+- c69b34d keeps glyphs mounted and ink legible during reversal. 42a4f5d adds [studies](../../apps/docs/src/PlaybackStudy.tsx), [browser tests](../../apps/docs/e2e/playback.spec.ts) and [Lab 5209d94 mapping](herald-mix-lab-mapping.md).
+- Author and independent Chromium reviews passed both on index-BDYLTe2g.js. Six actions fit at 412 px or 392 compact. At 320×300 rejection, retry and stop kept playback active, focus on Record and the next switch stationary. Compact focus left 3 px clear.
+- pnpm check, 180 layout checks and 1,174 Chromium and WebKit tests passed. 48-strip medians were 0.4 and 0 ms respectively.
+- No blockers. Simulated replies and file cues. Short screens can require scrolling back from simulation settings. WebKit used direct focus before Space. Live engine, physical touch and screen readers untested.
 
-After approval review **pair 30 · Transport and RecordControls** using the [procedure](soft-paper.md) and [six checks](../../packages/web/docs/review/checklist.md). Open approved images and gallery, trace Lab and request fresh independent review.
-Preserve TopAppBar’s fixed Play/Pause target through reversals and MonitorControls’ visible confirmation beside the focused control. At 320×300 interrupt playback with a rejected recording request. Check focus, the confirmed recording state and the next action through retry and stop.
+After approval review **pair 31 · Timeline and Markers** using the [procedure](soft-paper.md) and [six checks](../../packages/web/docs/review/checklist.md). Open approved images and gallery, trace Lab and request fresh independent review.
+Preserve Transport’s bounded file seeks and ListItem’s readable trailing time beside a long name. At 320×300 switch from file to live input while a late marker has focus. Check that seeking is blocked and the next action remains reachable, then restore file playback.
 
 Commit focused changes locally. Replace this file with status, evidence, blockers and a short next-pair brief. Retain this instruction and commit the handover separately. Stop for explicit approval before advancing.
