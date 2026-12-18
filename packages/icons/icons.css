@@ -593,3 +593,7 @@
 /* Chase the earlier chevron from right to left. */
 [data-artwork="seek-back"] > [data-part="near"] { --aq-pose: translateX(-1.7px); --aq-step: 0.13; }
 [data-artwork="seek-back"] > [data-part="far"] { --aq-pose: translateX(-1.7px); }
+
+/* Chase the later chevron from left to right. */
+[data-artwork="seek-forward"] > [data-part="near"] { --aq-pose: translateX(1.7px); }
+[data-artwork="seek-forward"] > [data-part="far"] { --aq-pose: translateX(1.7px); --aq-step: 0.13; }
