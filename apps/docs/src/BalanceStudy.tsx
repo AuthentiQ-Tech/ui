@@ -33,6 +33,7 @@ export function BalanceStudy({ pan, ...props }: StudyProps & { pan: boolean }) {
   const [disabled, lock] = useState(false);
   const accepted = saved ?? 0;
   const value = preview ?? accepted;
+  const savedReading = (pan && accepted > 0 ? "+" : "") + accepted.toFixed(pan ? 2 : 1).replace("-", "−") + (pan ? "" : " dB");
   const label = pan ? "Pan" : "Threshold";
   const name = long ? "Lead vocal and backing choir · Main auditorium" : label;
   function recall(next: number | null) {
@@ -54,18 +55,21 @@ export function BalanceStudy({ pan, ...props }: StudyProps & { pan: boolean }) {
           <div className="grid w-full max-w-sm gap-6 py-6 compact:gap-4" data-value-host="">
             {pan ? <Pan label={name} {...balance} {...edit} /> :
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="text-label-large">{name}</span>
-                <ValueScrubField label={name} {...threshold} {...edit} />
+                <span className="min-w-0 flex-auto wrap-anywhere text-label-large">{name}</span>
+                <ValueScrubField className="ms-auto" label={name} {...threshold} {...edit} />
               </div>}
-            <div className="flex flex-wrap justify-between gap-1 text-label-medium text-on-surface-variant tabular-nums">
-              <span>Saved · {pan ? accepted.toFixed(2) : accepted.toFixed(1) + " dB"}</span>
-              <span className="min-w-24 text-end">Commits · {commits}</span>
+            <div className="flex flex-wrap items-baseline justify-between gap-1 text-label-medium text-on-surface-variant tabular-nums">
+              <span className="inline-flex items-baseline gap-1">
+                Saved · <bdi dir="ltr" className={pan ? "min-w-9 text-end" : "min-w-15 text-end"}><RollingNumber>{savedReading}</RollingNumber></bdi>
+              </span>
+              <span className="ms-auto min-w-23 text-end">Commits · {commits}</span>
             </div>
           </div>
         </Scene>
         <div className="grid min-w-0 content-center justify-items-start gap-4">
           <h2 className="text-title-large">{pan ? "Stereo position" : "Rolling digits"}</h2>
-          <p className={note}>Hold Shift for fine control. Press Escape during a drag to cancel. Use the arrow keys to step or Alt-click to reset.</p>
+          <p className={note}>Hold Shift for fine control. Press Escape during a drag to cancel. Use the arrows to step, Page Up or Down for ten steps and Home or End for the limits.
+            {" "}Double-click the {pan ? "handle" : "field"} or Alt-click to reset.</p>
           <div className="flex flex-wrap gap-2">
             <Button variant="tonal" onClick={() => recall(pan ? (value > 0 ? -0.75 : 0.75) : (value < -12 ? -6 : -30))}>
               {pan ? "Recall pan" : "Recall threshold"}
@@ -96,7 +100,7 @@ export function BalanceStudy({ pan, ...props }: StudyProps & { pan: boolean }) {
       </section>
       <section className="grid gap-4">
         <h2 className="text-title-large">Interaction states · Simulated</h2>
-        <div inert className="grid gap-6 md:grid-cols-3">
+        <div inert className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {frames.map((frame, i) => {
             const props = { label: frame, disabled: frame === "Disabled", onLive: () => {}, onCommit: () => {} };
             return <div key={frame} data-progress-frame={frame}>{pan
