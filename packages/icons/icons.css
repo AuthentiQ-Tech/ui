@@ -1333,3 +1333,10 @@
 /* Stamp the event date on the calendar. */
 [data-artwork="event"] > [data-part="page"] { --aq-pose: scaleY(.96); --aq-origin: top; }
 [data-artwork="event"] > [data-part="date"] { --aq-pose: translateY(1px) scale(1.24); --aq-step: 0.12; --aq-rebound: translateY(-.31px); }
+
+/* Transfer the host indicator to the standby unit. */
+[data-artwork="failover"] > [data-part="primary"] { --aq-ink: .53; }
+[data-artwork="failover"] > [data-part="standby"] { --aq-step: 0.14; --aq-ink: .89; }
+[data-artwork="failover"] > [data-part="primary-light"] { --aq-ink: .62; }
+[data-artwork="failover"] > [data-part="standby-light"] { --aq-pose: scale(1.36); --aq-step: 0.19; }
+[data-artwork="failover"] > [data-part="switch"] { --aq-pose: none; --aq-step: 0.07; --aq-trace: .53; stroke-dasharray: 1; }
