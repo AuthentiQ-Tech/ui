@@ -36,9 +36,11 @@ Full width, sized to the content up to the viewport height. Enter from below in 
 
 Keep the controlled sheet mounted. Close, Escape and a press and release on the backdrop request false. A drag from the content onto the backdrop leaves it open. There is no swipe gesture. Selection, disabled actions and errors belong to the content. Close uses IconButton’s hover layer, focus ring, fast-spatial press and quarter-speed Ripple.
 
-The panel travels 8 px with default-spatial without scaling. Its shadow, surface and stationary scrim fade together with slow-effects. Closing makes the content inert and reverses the transition. Reopening interrupts dismissal. Reduced motion skips travel and fade.
+The panel travels 8 px without scaling. Travel, shadow, surface and stationary scrim share slow-effects so the panel settles against the viewport without overshoot. Closing makes the content inert and reverses the transition. Reopening interrupts dismissal. Reduced motion skips travel and fade.
 
 Paper is the default. Use solid above moving content. Increased contrast and reduced transparency remove both filters. Compact density reduces padding from 24 to 16 px and gaps from 16 to 12 px.
+
+The body scrolls below the header. Keep Close reachable and leave room around focused controls. For a guide with persistent navigation, put the topic buttons above a scrollable article in a full-height column. Give the reading area a name, keyboard focus and a visible ring. Keep the topic in host state while closed.
 
 ## Accessibility
 
@@ -59,4 +61,4 @@ AuthentiQ uses one raised paper layer, a 32% scrim with 4 px blur and a 40 px Cl
 
 ## Replaces in herald-mix-lab
 
-No current consumer. The study proposes a mobile layout for the side guide with short English excerpts. Lab 5209d94, ui/src/components/guide/guide-panel.tsx and ui/src/stores/session-store.ts. The Guide command sets guideOpen to true. The panel starts at install. Choosing one of five slugs updates local state immediately and reads guidePage(locale, slug). Close or backdrop sets guideOpen to false without clearing the topic. Escape also dismisses the library sheet.
+No current consumer. The study proposes a mobile layout for the side guide with short English excerpts. Lab 5209d94, ui/src/components/guide/guide-panel.tsx and ui/src/stores/session-store.ts. The Guide command sets guideOpen to true. The panel starts at install. Choosing one of five slugs updates local state immediately and reads guidePage(locale, slug). The article scrolls independently of the title and topics. Close or backdrop sets guideOpen to false without clearing the topic. Escape also dismisses the library sheet. In the study, enable Full article and use End in the article to reach the handover notes. A topic change returns the sample to its heading.

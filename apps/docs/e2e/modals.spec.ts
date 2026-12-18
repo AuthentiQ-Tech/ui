@@ -167,7 +167,16 @@ for (const edge of ["side", "bottom"]) {
       const travel = el.getAnimations().find(a => (a as CSSTransition).transitionProperty === "translate");
       if (!travel?.effect) throw new Error("No edge travel");
       travel.pause();
-      travel.currentTime = Number(travel.effect.getComputedTiming().duration) * 0.2;
+      const duration = Number(travel.effect.getComputedTiming().duration);
+      // A spring can cross the viewport seam even when both endpoints fit.
+      for (const fraction of [0.4, 0.6, 0.8]) {
+        travel.currentTime = duration * fraction;
+        const bounds = el.getBoundingClientRect();
+        if (el.dataset.edge === "end" ? bounds.left > 0 : bounds.bottom < innerHeight) {
+          throw new Error("Sheet detached from the viewport");
+        }
+      }
+      travel.currentTime = duration * 0.2;
       const box = el.getBoundingClientRect();
       const icon = el.querySelector("button svg")!.getBoundingClientRect();
       return {x:box.left, y:box.bottom-innerHeight, inset:icon.left-box.left, scale:getComputedStyle(el).scale};
@@ -190,5 +199,35 @@ for (const edge of ["side", "bottom"]) {
     await expect(opener).toBeFocused();
     await opener.press("Space");
     await expect(panel.getByRole("button",{name:"Failover"})).toHaveAttribute("aria-pressed","true");
+  });
+}
+
+for (const edge of ["side", "bottom"]) {
+  test(edge + " sheet scrolls the guide independently of Close and topic selection", async ({page}) => {
+    await page.setViewportSize({width:320, height:480});
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await page.goto("./components/" + edge + "-sheet/");
+    for (const name of ["Full article", "Long title", "Compact", "Right to left"]) {
+      await page.getByRole("switch", {name}).press("Space");
+    }
+    const opener = page.getByRole("button", {name:"Open guide"});
+    await opener.press("Space");
+    const panel = page.locator("dialog:modal");
+    const close = panel.getByRole("button", {name:"Close"});
+    const topics = panel.getByRole("group");
+    const article = panel.getByRole("article");
+    const before = [await close.boundingBox(), await topics.boundingBox()];
+    await article.press("End");
+    await expect.poll(() => article.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    await expect(article.getByText("Hand over")).toBeInViewport();
+    expect([await close.boundingBox(), await topics.boundingBox()]).toEqual(before);
+    await expect(close).toBeInViewport({ratio:1});
+    await expect(topics).toBeInViewport({ratio:1});
+    await panel.getByRole("button", {name:"Failover"}).press("Enter");
+    await expect(article).toHaveAccessibleName("Failover");
+    expect(await article.evaluate(el => el.scrollTop)).toBe(0);
+    await expect(article.getByRole("heading").first()).toBeInViewport({ratio:1});
+    await close.press("Space");
+    await expect(opener).toBeFocused();
   });
 }

@@ -39,7 +39,8 @@ Use one title role, body for explanation and label for actions. Align icons, tex
 | Hover or press | Retain state-layer and Ripple. Use fast-effects for tint and fast-spatial for a small shape change. Never move adjacent labels. |
 | Keyboard focus | Show focus-ring immediately outside the clip. Keep it visible while pressed. |
 | Selection or variant change | Keep the same element mounted. Change role pairs together. Use default-effects for paint and default-spatial for shape or position. Reserve icon space. |
-| Lift or dismissal | Move the sheet a short distance using default-spatial. Fade shadow with slow-effects. Keep blur fixed during movement. |
+| Centered dialog | Use default-spatial for lift and scale. Fade the surface, shadow and scrim with slow-effects. Keep blur fixed during movement. |
+| Edge sheet | Keep scale at 1. Match travel to the slow-effects fade so the edge never overshoots. Mirror side travel in RTL. Bottom travel stays vertical. |
 | Drag, scrub or live signal | Follow input directly. Use data-dragging. Animate only the release affordance. |
 | Disabled or reduced motion | Suppress interactive feedback when disabled. Reduced motion shows the final state immediately. |
 

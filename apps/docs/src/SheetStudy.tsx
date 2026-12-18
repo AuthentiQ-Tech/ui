@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { BottomSheet, Button, IconButton, SideSheet, Switch } from "@authentiq-tech/web";
 import { CloseIcon } from "@authentiq-tech/icons";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
@@ -11,6 +11,14 @@ const topics = {
   Failover: "Identify the backup source and check its level before switching.",
   Troubleshooting: "If a channel is silent, inspect its input assignment and mute state.",
 };
+// Sample copy for testing a guide that extends beyond the viewport.
+const rehearsal = [
+  ["Before rehearsal", "Write down the workstation, interface and scene you are using. Keep a copy of the working setup so the next operator can find it."],
+  ["Trace one channel", "Follow the input from its source to the console. Compare the channel label with the source and note which mix receives it."],
+  ["Check the recording", "Use a short spoken phrase in the rehearsal recording. Listen back and compare what you hear with the channel you followed."],
+  ["Compare the backup", "Locate the backup recording and compare the same phrase. Note any differences between the two recordings."],
+  ["Hand over", "Record which scene you checked and where you saved the rehearsal. Leave a note about anything that still needs attention."],
+];
 const row = "flex flex-wrap items-center gap-4";
 const note = "text-body-medium text-on-surface-variant";
 
@@ -19,9 +27,11 @@ export function SheetStudy({ bottom, ...props }: StudyProps & { bottom: boolean 
   const name = bottom ? "BottomSheet" : "SideSheet";
   const [open, setOpen] = useState(false);
   const [topic, setTopic] = useState<keyof typeof topics>("Install");
+  const article = useRef<HTMLElement>(null);
   const [solid, setSolid] = useState(false);
   const [compact, setCompact] = useState(false);
   const [long, setLong] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [rtl, setRtl] = useState(false);
   const [slow, setSlow] = useState(false);
   const [still, setStill] = useState(false);
@@ -40,11 +50,12 @@ export function SheetStudy({ bottom, ...props }: StudyProps & { bottom: boolean 
         </div>
         <div className="grid content-center gap-4">
           <h2 className="text-headline-small">Herald Mix Lab · {bottom ? "proposed mobile guide" : "local guide study"}</h2>
-          <p className={note}>Press Space to open. Tab to a topic and press Enter. Escape closes the guide. Reopen to replay the motion and return to your topic. The excerpts are examples.</p>
+          <p className={note}>Press Space to open. Tab to a topic and press Enter. Escape closes the guide. Reopen to replay the motion and return to your topic. Try Full article to scroll the sample rehearsal notes.</p>
           <div className={row}>
             <Switch checked={solid} onCheckedChange={setSolid}>Solid</Switch>
             <Switch checked={compact} onCheckedChange={setCompact}>Compact</Switch>
             <Switch checked={long} onCheckedChange={setLong}>Long title</Switch>
+            <Switch checked={expanded} onCheckedChange={setExpanded}>Full article</Switch>
             <Switch checked={rtl} onCheckedChange={setRtl}>Right to left</Switch>
             <Switch checked={slow} disabled={still} onCheckedChange={setSlow}>Quarter speed</Switch>
             <Switch checked={still} onCheckedChange={setStill}>Reduced motion</Switch>
@@ -53,14 +64,23 @@ export function SheetStudy({ bottom, ...props }: StudyProps & { bottom: boolean 
       </section>
       <div data-modal-slow={slow || undefined} dir={rtl ? "rtl" : "ltr"}>
         <Sheet open={open} onOpenChange={setOpen} title={title} solid={solid}>
-          <div className="grid max-w-2xl gap-5">
-            <div role="group" aria-label="Guide topics" className="flex flex-wrap gap-2">
+          <div className="flex h-full max-w-2xl flex-col gap-5">
+            <div role="group" aria-label="Guide topics" className="flex shrink-0 flex-wrap gap-2">
               {(Object.keys(topics) as (keyof typeof topics)[]).map(item =>
-                <Button key={item} variant="tonal" selected={item === topic} onClick={() => setTopic(item)}>{item}</Button>)}
+                <Button key={item} variant="tonal" selected={item === topic} onClick={() => {
+                  if (item !== topic) article.current?.scrollTo(0, 0);
+                  setTopic(item);
+                }}>{item}</Button>)}
             </div>
-            <article aria-live="polite" className="grid gap-2">
-              <h3 className="text-title-medium">{topic}</h3>
-              <p dir="auto">{topics[topic]}</p>
+            <article ref={article} aria-label={topic} tabIndex={expanded ? 0 : undefined}
+              className={expanded ? "focus-ring min-h-24 overflow-auto rounded-small px-1 py-2" : undefined}>
+              <h3 aria-live="polite" className="text-title-medium">{topic}</h3>
+              <p dir="auto" className="mt-2">{topics[topic]}</p>
+              {expanded && rehearsal.map(([heading, copy]) =>
+                <section key={heading} dir="auto" className="mt-4 grid gap-1">
+                  <h4 className="text-title-small">{heading}</h4>
+                  <p>{copy}</p>
+                </section>)}
             </article>
           </div>
         </Sheet>
