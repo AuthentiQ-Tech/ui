@@ -1375,3 +1375,8 @@
 /* Engage the license key inside the card. */
 [data-artwork="license"] > [data-part="card"] { --aq-pose: scaleX(.95); --aq-origin: right; }
 [data-artwork="license"] > [data-part="key"] { --aq-pose: translateX(1.2px); --aq-step: 0.08; --aq-rebound: translateX(-.43px); }
+
+/* Send a live pulse from the source through both bands. */
+[data-artwork="live"] > [data-part="source"] { --aq-pose: scale(.67); --aq-rebound: scale(1.14); }
+[data-artwork="live"] > [data-part="inner"] { --aq-pose: scaleX(.84); --aq-step: 0.08; --aq-ink: .68; }
+[data-artwork="live"] > [data-part="broadcast"] { --aq-pose: scaleX(.93); --aq-step: 0.17; --aq-ink: .45; }
