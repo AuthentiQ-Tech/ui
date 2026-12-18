@@ -9,6 +9,8 @@ import emptyBefore from "../../../packages/web/docs/review/emptyBefore.png";
 import emptyAfter from "../../../packages/web/docs/review/emptyAfter.png";
 import panBefore from "../../../packages/web/docs/review/panBefore.png";
 import panAfter from "../../../packages/web/docs/review/panAfter.png";
+import stripBefore from "../../../packages/web/docs/review/stripBefore.png";
+import stripAfter from "../../../packages/web/docs/review/stripAfter.png";
 
 const cases = [
   ["One reading, one rail", "level-meter", meterBefore, meterAfter, 320, 168,
@@ -26,6 +28,9 @@ const cases = [
   ["Check one step past center", "pan", panBefore, panAfter, 240, 136,
     "At +0.01 the left rail touches the focus ring", "Both rails leave equal space for the focused handle",
     "Look at the left edge of the ring. At zero and both limits the gap looked right. One step to the right revealed that the left rail still reached the center. Both ends now clear the handle by the same amount."],
+  ["Follow the action to its result", "transport-toggles", stripBefore, stripAfter, 320, 436,
+    "Channel status moves from below the controls to beside them", "Both statuses share a column and Restore stays in place",
+    "Compare the top and bottom examples in each panel. Unmuting shortened the message and pulled Restore up 84 px. Reserve room for the longest result before the first press."],
 ] as const;
 
 export function ReviewGallery() {

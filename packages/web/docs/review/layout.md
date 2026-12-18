@@ -44,3 +44,17 @@ A fixed outer box can hide a lost gap, a merged stroke or a clipped cue. Pick th
 | Illustration | At the tightest crop, seek to the first frame where the identifying object meets an edge or another layer. Replay with long copy and reduced motion. | Check the object's outline and the recovery action at the same time. For static art use widths either side of the crop or text wrap. |
 
 Name the state, host size, measured relationship and expected outcome in the test. Use rendered geometry for DOM controls. For paths and masked or clipped art, inspect the rendered pixels at 1×. A box comparison alone cannot see the lost detail.
+
+## Follow the action to its result
+
+Measure beyond the changing group. A control can stay perfectly still while its result pushes the next action away. Check the real product composition and every distinct example that changes surrounding content. Use the same mounted instance and keep the viewport fixed during each sequence.
+
+1. Find the longest actual result, including translated units and combined states. Reserve its space with a shared grid track or a hidden sizing sample. Let the group wrap at narrower widths. Avoid clipping text or fixing the whole panel height.
+2. Record the next action and the following section relative to a common ancestor. Repeat just above and below the wrap. Compare both axes during the change, after it settles and after recovery. Assert the result itself so an inert control cannot pass.
+3. If a task intentionally reveals new content, describe what moves and which reachable anchor should remain stable. Check focus and scrolling through recovery.
+
+| Item | Exercise in context | Watch outside it |
+| --- | --- | --- |
+| Control | Mixed pair → both enabled → restored. Missing reading → fallback → first edit. | Restore and the following section. See the [84 px jump](gallery.md). |
+| Icon | Toggle a toolbar glyph with its longest status or tooltip, then reverse. | Adjacent target, status wrap and focused action. |
+| Illustration | Retry from empty through loading and the longest error, then retry again with motion off. | Caption, recovery button and the next panel at the tightest crop. |

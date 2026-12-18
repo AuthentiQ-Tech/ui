@@ -27,13 +27,15 @@ it("a product with only web installed can find its creation guide, components an
     expect(block).toContain("creation.md");
     expect(block).toContain("approved images");
     expect(block).toContain("inner clearance");
+    expect(block).toContain("recovery action");
+    expect(readFileSync(join(docs, "review/layout.md"), "utf8")).toContain("Follow the action to its result");
     expect(readFileSync(join(docs, "review/layout.md"), "utf8")).toContain("Test both sides of a change");
     for (const name of ["checklist", "gallery", "layout", "independent"]) {
       expect(block).toContain("review/" + name + ".md");
       expect(readFileSync(join(docs, "review", name + ".md"), "utf8").length).toBeGreaterThan(0);
     }
     const gallery = readFileSync(join(docs, "review/gallery.md"), "utf8");
-    for (const name of ["gain", "meter", "icon", "empty", "pan"]) {
+    for (const name of ["gain", "meter", "icon", "empty", "pan", "strip"]) {
       for (const state of ["Before", "After"]) {
         const image = name + state + ".png";
         expect(gallery).toContain("(" + image + ")");

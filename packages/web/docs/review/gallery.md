@@ -32,4 +32,10 @@ Compare at 1× before drawing. These are historical implementations rendered in 
 
 **Check one step past center.** In a 208 px Pan, select Center and press ArrowRight once. Both panels use the same current control and +0.01 reading. The first reproduces the rail offset from `422f9ec`. The left rail stopped 1 px from the middle of the handle and touched the ring. Both rails now stop 8 px away. Compare the same distances at −0.01. The label and the next row held still even in the broken version.
 
+| Earlier | Corrected |
+| --- | --- |
+| ![Unmuting moves the status and Restore](stripBefore.png) | ![Both states keep the same columns](stripAfter.png) |
+
+**Follow the action to its result.** Top shows the mixed pair, bottom shows both channels enabled. These 320 px captures use the same data and reproduce the original layout from `2b5fc36` alongside the correction. Mute and Solo held still in both. Shortening “Muted” to “On” moved the entire message beside the controls and pulled Restore up 84 px. The corrected example reserves space for the longest result. Check the next action again after restoring.
+
 For a new recurring failure, capture both versions in the same fixture. Record the source revisions, size, trigger and invariant. Use only public synthetic data. Add a regression test. Keep these examples separate from approval baselines.
