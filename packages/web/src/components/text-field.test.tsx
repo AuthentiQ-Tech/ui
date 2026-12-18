@@ -42,3 +42,17 @@ describe("TextField", () => {
     expect(field).toHaveProperty("value", "");
   });
 });
+
+it("preserves caller hints, affixes and the native placeholder", () => {
+  render(<TextField label="File" id="sample" aria-describedby="external" prefix="/" suffix=".wav"
+    placeholder="Name" supportingText="Stereo"/>);
+  const input = screen.getByRole("textbox",{name:"File"});
+  expect(input.getAttribute("aria-describedby")).toBe("external sample-prefix sample-suffix sample-support");
+  expect(input).toHaveProperty("placeholder","Name");
+});
+
+it("disables password actions and hides clearing when locked", () => {
+  render(<TextField label="Secret" type="password" defaultValue="test" disabled clearable/>);
+  expect(screen.getByRole("button",{name:"Show password"})).toHaveProperty("disabled",true);
+  expect(screen.queryByRole("button",{name:"Clear"})).toBeNull();
+});

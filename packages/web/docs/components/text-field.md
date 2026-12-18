@@ -28,31 +28,40 @@ related: NumberField
 
 <!-- example: error -->
 
+<!-- example: recording -->
+
 ## Props
 
 <!-- props -->
 
 ## Variants and states
 
-`outlined` and `filled`. Enabled, hover, focus, disabled, and error. A password type shows the visibility icon. `clearable` shows the clear icon while the field has a value.
+| Surface | At rest | Focus |
+| --- | --- | --- |
+| outlined (default) | Transparent with an outline-variant inset stroke | Primary inset stroke |
+| filled | Surface-container-high with a quiet bottom rule | Primary bottom rule |
+
+Use 56 px by default. Use `size="compact"` or a `data-density="compact"` ancestor for 44 px. The resting label floats inside the field on focus or when populated. It returns on empty blur. Focus reveals the placeholder and prefix. The suffix stays visible. Hover strengthens the stroke. Errors replace the hint when `errorText` is supplied and keep the caret, label and stroke in the error role. A trailing slot replaces the default error icon.
+
+Clear appears for editable populated fields. It sends an input event and restores focus. Password visibility toggles without editing. Read-only fields still allow selection. Disabled fields remove clear, disable reveal and leave the tab order. Native input selection and dragging stay intact.
 
 ## Accessibility
 
-The label is the accessible name. Supporting text, or the error text, is `aria-describedby`. Error sets `aria-invalid`. The clear and visibility buttons have their own names.
+The visible label names the input. Existing description IDs, affixes and supporting text are combined in `aria-describedby`. Error sets `aria-invalid`. Use meaningful error text. Give custom interactive adornments accessible names and manage their disabled state. The ref points at the input. The class name styles the wrapper.
 
 ## Do / Don't
 
-- Do keep the label visible. Do not rely on placeholder text.
-- Don't put the only error explanation in the outline color. Use `errorText`.
+- Do keep the visible label short. Use supporting text for full instructions.
+- Don't depend on a placeholder or color to explain an error.
 
 ## Spec values used
 
-`OutlinedTextFieldTokens`: corner extra-small, outline outline at 1, focus outline primary at 3 (drawn as a 2 stroke so the field does not jump), input on-surface body-large, label on-surface-variant, supporting text on-surface-variant body-small, error outline and label error, disabled outline on-surface 0.12. `FilledTextFieldTokens`: container surface-container-highest, top corner extra-small, indicator on-surface-variant at 1, focus indicator primary at 2, disabled container on-surface 0.04. Icons are 24.
+`OutlinedTextFieldTokens.kt` and `FilledTextFieldTokens.kt` supply 56 px height, body-large input, body-small caption and support, on-surface input, on-surface-variant label, primary focus and error roles. The M3 baseline uses extra-small corners, 24 px icons, a 1 px resting rule, 3 px focused outline and 2 px focused filled indicator.
 
 ## Design decisions
 
-The focus stroke stays 2 instead of 3 so the outlined field does not change size. The caret is primary, and error keeps the caret and the stroke on error. Clear and visibility come from `@authentiq-tech/icons`.
+Soft paper uses medium corners, a lighter resting outline and a 2 px inset focus stroke so content stays fixed. Filled fields keep small bottom corners. Compact uses 20 px icons. Geometry lives in `fieldGeometry` in `packages/tokens/src/selection.ts`. Default spatial motion moves the label and resizes the shell. Default effects transition paint. Reduced motion resolves immediately. Keep blur on the surrounding paper.
 
 ## Replaces in herald-mix-lab
 
-`ui/input.tsx`, `ui/label.tsx`, and `ui/field.tsx`.
+At `5209d94`, `ui/src/components/channels/channel-table.tsx` edits a local name on change and blurs on Enter. `ui/src/lib/engine-channels.ts` trims on commit, accepts 1–64 characters and rejects invalid names. The demo shows inline feedback and the last accepted value. Recording labels and planned hours in `components/record/record-bar.tsx` stay strings while editing and lock during recording. Keep the host responsible for store writes, alerts and locks.

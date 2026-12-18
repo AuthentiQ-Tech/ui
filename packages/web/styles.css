@@ -621,3 +621,91 @@
     .aq-kbd[data-disabled] { color: GrayText; }
   }
 }
+
+/* Keep the label inside the field so it never needs a patch over paper. */
+@layer utilities {
+  .aq-field {
+    --field-space: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    --field-ink: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+    --field-accent: var(--md-sys-color-primary);
+    --field-rule: color-mix(in srgb, var(--md-sys-color-outline-variant), var(--md-sys-color-outline) var(--aq-field-outline-mix));
+    --field-width: var(--aq-field-line);
+    --field-caption: var(--md-sys-typescale-body-small-line-height);
+    --field-icon: calc(6 * var(--spacing));
+  }
+  .aq-field[data-size="compact"], [data-density="compact"] .aq-field {
+    --field-height: var(--aq-field-compact);
+    --field-icon: calc(5 * var(--spacing));
+  }
+  .aq-field-box {
+    height: var(--field-height, var(--aq-field-height));
+    cursor: text;
+    transition: height var(--field-space), padding var(--field-space), background-color var(--field-ink),
+      border-radius var(--field-space), box-shadow var(--field-ink);
+  }
+  .aq-field-outline {
+    box-shadow: inset 0 0 0 var(--field-width) var(--field-rule);
+  }
+  .aq-field-fill {
+    background-color: var(--md-sys-color-surface-container-high);
+    border-end-start-radius: var(--md-sys-shape-corner-extra-small);
+    border-end-end-radius: var(--md-sys-shape-corner-extra-small);
+    box-shadow: inset 0 calc(-1 * var(--field-width)) var(--field-rule);
+  }
+  .aq-field:not([data-disabled]):is(:hover,:where([data-preview="hover"] .aq-field)) {
+    --field-rule: var(--md-sys-color-outline);
+  }
+  .aq-field:not([data-disabled]):is(:focus-within,:where([data-preview="focus"] .aq-field)) {
+    --field-rule: var(--field-accent);
+    --field-width: var(--aq-field-focus);
+  }
+  .aq-field[data-error]:not([data-disabled]) {
+    --field-accent: var(--md-sys-color-error);
+    --field-rule: var(--field-accent);
+  }
+  .aq-field-label {
+    top: 50%;
+    translate: 0 -50%;
+    transition: top var(--field-space), font-size var(--field-space), line-height var(--field-space), color var(--field-ink);
+  }
+  .aq-field-input, .aq-field-affix {
+    padding-top: var(--field-caption);
+    transition: padding var(--field-space), color var(--field-ink), opacity var(--field-ink);
+  }
+  .aq-field-input[type="search"]::-webkit-search-cancel-button { appearance: none; }
+  .aq-field-input { caret-color: var(--field-accent); }
+  .aq-field-input::placeholder { opacity: 0; transition: opacity var(--field-ink); }
+  .aq-field-input:focus::placeholder { opacity: 1; color: var(--md-sys-color-on-surface-variant); }
+  .aq-field:is(:focus-within,:where([data-preview="focus"] .aq-field),:has(input:not(:placeholder-shown))) .aq-field-label {
+    top: calc((var(--field-height, var(--aq-field-height)) - var(--md-sys-typescale-body-large-line-height)) / 2);
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--field-caption);
+  }
+  .aq-field:not(:focus-within,:where([data-preview="focus"] .aq-field)):has(input:placeholder-shown) .aq-prefix { opacity: 0; }
+  .aq-field:has(input:placeholder-shown) .aq-field-clear { display: none; }
+  .aq-field:is(:focus-within,:where([data-preview="focus"] .aq-field),[data-error]) .aq-field-label,
+  .aq-field[data-error] .aq-field-message, .aq-field-error { color: var(--field-accent); }
+  .aq-field-message { overflow-wrap: anywhere; transition: color var(--field-ink); }
+  .aq-field-action { width: calc(8 * var(--spacing)); height: calc(8 * var(--spacing)); cursor: pointer;
+    transition: background-color var(--field-ink), scale var(--field-space); }
+  .aq-field-action:enabled:hover { background-color: var(--md-sys-color-surface-container-highest); }
+  .aq-field-action:enabled:active { scale: var(--aq-choice-press); }
+  .aq-field-action svg, .aq-field-icon svg {
+    width: var(--field-icon); height: var(--field-icon);
+    transition: width var(--field-space), height var(--field-space);
+  }
+  .aq-field[data-disabled] {
+    --field-rule: color-mix(in srgb, var(--md-sys-color-on-surface) calc(100% * var(--md-sys-state-disabled-container-opacity)), transparent);
+  }
+  .aq-field[data-disabled] .aq-field-box { cursor: default; }
+  .aq-field[data-disabled] .aq-field-fill { background-color: var(--md-sys-color-surface-container-low); }
+  .aq-field[data-disabled] :is(.aq-field-box,.aq-field-label,.aq-field-input,.aq-field-message,.aq-field-error) {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(100% * var(--md-sys-state-disabled-content-opacity)), transparent);
+  }
+  .aq-field-input[inputmode="decimal"] { font-variant-numeric: tabular-nums; }
+  @media (forced-colors: active) {
+    .aq-field-box { outline: var(--field-width) solid CanvasText; }
+    .aq-field:focus-within .aq-field-box { outline-color: Highlight; }
+    .aq-field[data-disabled] .aq-field-box { outline-color: GrayText; }
+  }
+}
