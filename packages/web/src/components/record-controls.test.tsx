@@ -21,4 +21,18 @@ describe("RecordControls", () => {
     expect(screen.getByRole("button", { name: "Stop recording" }).querySelector('[data-part="frame"]')).toBe(frame);
     expect(frame?.getAttribute("d")).not.toBe(ring);
   });
+  it("blocks duplicate requests without losing the confirmed take or focus", async () => {
+    const user = userEvent.setup();
+    const send = vi.fn();
+    const { rerender } = render(<RecordControls label="Take" recording pending onRecordChange={send} />);
+    await user.tab();
+    await user.keyboard("{Enter} ");
+    expect(send).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Stop recording" }));
+    rerender(<RecordControls label="Take" recording onRecordChange={send} />);
+    await user.keyboard(" ");
+    expect(send).toHaveBeenCalledWith(false);
+    rerender(<RecordControls label="Take" />);
+    expect(screen.getByRole("button").hasAttribute("disabled")).toBe(true);
+  });
 });

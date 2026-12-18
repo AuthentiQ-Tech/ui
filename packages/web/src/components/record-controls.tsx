@@ -1,28 +1,35 @@
+import { IconButton } from "./icon-button";
 import { RecordStopMorph } from "@authentiq-tech/icons";
-import type { HTMLAttributes } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { cn } from "../lib/cn";
 
-export interface RecordControlsProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+export interface RecordControlsProps extends Omit<ComponentPropsWithRef<"div">, "children"> {
   /** Names the controls. */
   label: string;
+  disabled?: boolean;
+  /** Lock repeat requests while retaining keyboard focus. */
+  pending?: boolean;
   recording?: boolean;
   onRecordChange?: (recording: boolean) => void;
 }
 
 /** Arm and stop a recording. The record ring becomes a stop square while recording. */
-export function RecordControls({ label, recording = false, onRecordChange, className, ...props }: RecordControlsProps) {
+export function RecordControls({ label, disabled, pending, recording = false, onRecordChange, className, ...props }: RecordControlsProps) {
   return (
-    <div role="group" aria-label={label} className={cn("inline-flex items-center gap-2 self-start", className)} {...props}>
-      <button
-        type="button"
+    <div role="group" aria-label={label} className={cn("inline-flex items-center gap-3 compact:gap-2 self-start", className)} {...props}>
+      <IconButton
         aria-label={recording ? "Stop recording" : "Record"}
-        aria-pressed={recording}
-        onClick={() => onRecordChange?.(!recording)}
-        className="state-layer focus-ring inline-flex size-10 items-center justify-center rounded-full text-error aria-pressed:bg-error-container"
-      >
-        <RecordStopMorph active={recording} hover="parent" className="size-6" />
-      </button>
-      <span className="text-label-large text-on-surface">{recording ? "Recording" : "Ready"}</span>
+        selected={recording}
+        disabled={disabled || !onRecordChange}
+        aria-disabled={pending || undefined}
+        onClick={() => { if (!pending) onRecordChange?.(!recording); }}
+        className="aq-playback-action text-error data-selected:bg-error-container data-selected:text-on-error-container"
+        icon={<RecordStopMorph active={recording} hover="parent" />}
+      />
+      <span role="status" className="grid text-label-large text-on-surface">
+        <span aria-hidden="true" className="invisible col-start-1 row-start-1">Recording</span>
+        <span className="col-start-1 row-start-1">{pending ? (recording ? "Stopping" : "Starting") : recording ? "Recording" : disabled || !onRecordChange ? "Locked" : "Ready"}</span>
+      </span>
     </div>
   );
 }

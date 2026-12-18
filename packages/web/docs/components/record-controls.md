@@ -1,7 +1,7 @@
 ---
 name: RecordControls
 import: import { RecordControls } from "@authentiq-tech/web/audio"
-summary: Arm and stop a recording. The circle becomes a stop square while recording.
+summary: Start and stop a recording. The circle becomes a stop square while recording.
 when: Start a recording
 category: audio
 status: stable
@@ -45,12 +45,14 @@ The group is named by `label`. The button is Record while stopped and Stop recor
 
 ## Spec values used
 
-Custom. The button is 40, fully round, error. Pressed is error-container. The 24 px RecordStopMorph follows the recording state.
+Custom grouping of IconButton (IconButtonTokens.kt). Each 40 px target centers a 24 px glyph. Gaps are 12 px or 8 px compact. A 3 px keyboard ring with 2 px offset leaves at least 3 px clear.
 
 ## Design decisions
 
-The label on the button changes with the state so the next action is the accessible name. The visible word beside it says Ready or Recording.
+Hover and focus show a state layer. Press triggers Ripple and a corner change. IconButton uses default-spatial for radius. Switch ink and fill together to preserve contrast through a reversal. Space or Enter requests one change. The mounted glyph follows confirmed props through reversals. Reduced motion snaps to the result without ripple. No drag state.
+
+Reserve the Recording width even at rest. Use pending during a request to suppress repeat presses while keeping focus. Starting and Stopping leave the confirmed pressed state intact. Keep failures beside the action and clear pending on rejection. Without a handler or when disabled, the button is unavailable. Recording remains visible during connection loss.
 
 ## Replaces in herald-mix-lab
 
-The record bar.
+The command in components/record/record-bar.tsx. The host owns arming, start options, engine replies and errors. Only a connected live source with armed channels can start.

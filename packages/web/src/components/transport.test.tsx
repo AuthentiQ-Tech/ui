@@ -14,4 +14,21 @@ describe("Transport", () => {
     await user.click(screen.getByRole("button", { name: "Stop" }));
     expect(onStop).toHaveBeenCalledOnce();
   });
+  it("retains the play glyph through reversal and locks unavailable commands", async () => {
+    const user = userEvent.setup();
+    const play = vi.fn();
+    const { rerender } = render(<Transport label="Session" onPlayChange={play} />);
+    const glyph = screen.getByRole("button").querySelector("svg");
+    expect(glyph).toBeTruthy();
+    await user.tab();
+    await user.keyboard(" ");
+    expect(play).toHaveBeenCalledWith(true);
+    rerender(<Transport label="Session" playing onPlayChange={play} />);
+    expect(document.activeElement?.querySelector("svg")).toBe(glyph);
+    await user.keyboard("{Enter}");
+    expect(play).toHaveBeenLastCalledWith(false);
+    rerender(<Transport label="Session" disabled onPlayChange={play} />);
+    await user.click(screen.getByRole("button"));
+    expect(play).toHaveBeenCalledTimes(2);
+  });
 });

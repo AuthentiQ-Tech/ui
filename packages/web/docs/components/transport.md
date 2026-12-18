@@ -15,7 +15,7 @@ related: RecordControls, TransportToggles
 ## When to use / when not to use
 
 - Use Transport to play, pause, stop, loop, and seek.
-- Use RecordControls to arm a recording.
+- Use RecordControls to start a recording.
 - Use TransportToggles for mute, solo, bypass, and link.
 
 ## Import
@@ -45,12 +45,14 @@ The row is a group. Each button is named Skip start, Seek back, Play or Pause, S
 
 ## Spec values used
 
-Custom. Buttons are 40, fully round. Pressed is primary-container. Icons are 24.
+Custom grouping of IconButton (IconButtonTokens.kt). Each 40 px target centers a 24 px glyph. Gaps are 12 px or 8 px compact. A 3 px keyboard ring with 2 px offset leaves at least 3 px clear.
 
 ## Design decisions
 
-Play and pause are one button. The icon morphs because PlayIcon and PauseIcon both animate as morph. Loop uses the loop icon.
+Hover and focus show a state layer. Press triggers Ripple and a corner change. IconButton uses default-spatial for radius. Switch ink and fill together to preserve contrast through a reversal. Space or Enter requests one change. The mounted glyph follows confirmed props through reversals. Reduced motion snaps to the result without ripple. No drag state.
+
+Play uses a filled toggle with PlayPauseMorph. Loop uses a tonal toggle. Commands wrap before shrinking. Use disabled for an offline group and omit unavailable commands. Keep the previous playing and looping props when a command fails.
 
 ## Replaces in herald-mix-lab
 
-The transport row in the top bar.
+The playback action in components/shell/top-bar.tsx. Loop covers the whole file and is absent on live input. The host owns seeking and stop behavior.

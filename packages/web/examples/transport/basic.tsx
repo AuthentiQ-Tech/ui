@@ -12,9 +12,6 @@ export function BasicTransport() {
       onPlayChange={setPlaying}
       onStop={() => setPlaying(false)}
       onLoopChange={setLooping}
-      onSeekBack={() => undefined}
-      onSeekForward={() => undefined}
-      onSkipStart={() => undefined}
     />
   );
 }

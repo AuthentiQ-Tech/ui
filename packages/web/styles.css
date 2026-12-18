@@ -122,6 +122,8 @@
       background-color var(--aq-paint), color var(--aq-paint),
       border-color var(--aq-paint), box-shadow var(--aq-paint);
   }
+  /* Keep ink and fill paired when playback switches color polarity. */
+  .aq-playback-action { transition-property: border-radius; }
   .aq-action svg { transition: width var(--aq-resize), height var(--aq-resize); }
   .aq-action-elevated { background-color: var(--md-sys-color-surface-container-low); box-shadow: var(--aq-paper-contact); }
   .aq-action-lift:hover { box-shadow: var(--aq-paper-contact); }
