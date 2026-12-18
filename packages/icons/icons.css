@@ -1152,3 +1152,6 @@
 
 /* Write the short downstroke before finishing the long check. */
 [data-artwork="check"] > [data-part="mark"] { --aq-pose: none; --aq-trace: .84; stroke-dasharray: 1; }
+
+/* Set the selected tick around its elbow. */
+[data-artwork="check.filled"] > [data-part="body"] { --aq-pose: rotate(-7deg) scale(.82); --aq-box: view-box; --aq-origin: 8px 16px; --aq-rebound: rotate(2deg) scale(1.04); }
