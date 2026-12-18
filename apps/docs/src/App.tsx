@@ -42,7 +42,7 @@ import {
   toast,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
-import { ChannelStrip, createSignal, Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Pan, ParameterRow, StripBank, TransportToggles, ValueScrubField, type StripChannel } from "@authentiq-tech/web/audio";
+import { ChannelStrip, createSignal, DynamicsEditor, EqEditor, Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Pan, ParameterRow, SpectrumAnalyzer, StripBank, TransportToggles, ValueScrubField, type EqBand, type StripChannel } from "@authentiq-tech/web/audio";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
 import {
@@ -119,6 +119,9 @@ const pages = [
   ["/components/channel-strip", "Channel"],
   ["/components/strip-bank", "Strip bank"],
   ["/components/benchmark", "Benchmark"],
+  ["/components/spectrum-analyzer", "Spectrum"],
+  ["/components/eq-editor", "EQ"],
+  ["/components/dynamics-editor", "Dynamics"],
 ] as const;
 
 function sectionFor(path: string): "home" | "foundations" | "components" {
@@ -355,6 +358,9 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/channel-strip") return <ChannelPage />;
   if (path === "/components/strip-bank") return <StripBankPage />;
   if (path === "/components/benchmark") return <BenchmarkPage />;
+  if (path === "/components/spectrum-analyzer") return <SpectrumPage />;
+  if (path === "/components/eq-editor") return <EqPage />;
+  if (path === "/components/dynamics-editor") return <DynamicsPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -1297,6 +1303,51 @@ function BenchmarkPage() {
           samples.current = [];
           setMedian(mid);
         }}
+      />
+    </Section>
+  );
+}
+
+const spectrumBins = [-48, -42, -36, -28, -22, -16, -12, -18, -24, -30, -38, -46];
+
+function SpectrumPage() {
+  return (
+    <Section title="Spectrum">
+      <SpectrumAnalyzer label="Vocal spectrum" bins={spectrumBins} />
+    </Section>
+  );
+}
+
+function EqPage() {
+  const [bands, setBands] = useState<EqBand[]>([
+    { id: "Low", frequency: 120, gain: 2 },
+    { id: "Presence", frequency: 4000, gain: 3 },
+  ]);
+  return (
+    <Section title="EQ">
+      <EqEditor
+        label="Vocal EQ"
+        bands={bands}
+        onBandLive={(id, gain) => setBands((current) => current.map((band) => (band.id === id ? { ...band, gain } : band)))}
+        onBandCommit={(id, gain) => setBands((current) => current.map((band) => (band.id === id ? { ...band, gain } : band)))}
+      />
+    </Section>
+  );
+}
+
+function DynamicsPage() {
+  const [threshold, setThreshold] = useState(-18);
+  const [ratio, setRatio] = useState(4);
+  return (
+    <Section title="Dynamics">
+      <DynamicsEditor
+        label="Vocal dynamics"
+        threshold={threshold}
+        ratio={ratio}
+        onThresholdLive={setThreshold}
+        onThresholdCommit={setThreshold}
+        onRatioLive={setRatio}
+        onRatioCommit={setRatio}
       />
     </Section>
   );

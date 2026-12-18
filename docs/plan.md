@@ -60,9 +60,9 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | ChannelStrip | `@authentiq-tech/web/audio` | audio | custom | `strip-column.tsx` | P0 | stable |
 | StripBank | `@authentiq-tech/web/audio` | audio | custom | `strip-bank.tsx` | P0 | stable |
 | TransportToggles | `@authentiq-tech/web/audio` | audio | custom | mute, solo, bypass, link buttons | P0 | stable |
-| EqEditor | `@authentiq-tech/web/audio` | audio | custom | `eq-panel.tsx`, `eq-draw.ts` | P0 | planned |
-| DynamicsEditor | `@authentiq-tech/web/audio` | audio | custom | `dynamics-panel.tsx`, `dynamics-draw.ts` | P0 | planned |
-| SpectrumAnalyzer | `@authentiq-tech/web/audio` | audio | custom | spectrum overlay in `eq-draw.ts` | P0 | planned |
+| EqEditor | `@authentiq-tech/web/audio` | audio | custom | `eq-panel.tsx`, `eq-draw.ts` | P0 | stable |
+| DynamicsEditor | `@authentiq-tech/web/audio` | audio | custom | `dynamics-panel.tsx`, `dynamics-draw.ts` | P0 | stable |
+| SpectrumAnalyzer | `@authentiq-tech/web/audio` | audio | custom | spectrum overlay in `eq-draw.ts` | P0 | stable |
 | ParameterRow | `@authentiq-tech/web/audio` | audio | custom | `param-row.tsx`, `stage-readout.tsx` | P0 | stable |
 | BusSection | `@authentiq-tech/web/audio` | audio | custom | `bus-section.tsx`, `bus-canvas.ts` | P0 | planned |
 | DecisionReadout | `@authentiq-tech/web/audio` | audio | custom | speech, duck, and ride text in `monitor-bar.tsx` | P0 | planned |

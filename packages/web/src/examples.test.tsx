@@ -31,6 +31,9 @@ import { BasicNavigationRail } from "../examples/navigation-rail/basic";
 import { BasicSplitButton } from "../examples/split-button/basic";
 import { BasicStepper } from "../examples/stepper/basic";
 import { BasicStripBank } from "../examples/strip-bank/basic";
+import { BasicSpectrumAnalyzer } from "../examples/spectrum-analyzer/basic";
+import { BasicEqEditor } from "../examples/eq-editor/basic";
+import { BasicDynamicsEditor } from "../examples/dynamics-editor/basic";
 import { BasicTabs } from "../examples/tabs/basic";
 import { BasicTopAppBar } from "../examples/top-app-bar/basic";
 import { BasicCombobox } from "../examples/combobox/basic";
@@ -119,6 +122,9 @@ describe("doc examples", () => {
         <BasicParameterRow />
         <BasicChannelStrip />
         <BasicStripBank />
+        <BasicSpectrumAnalyzer />
+        <BasicEqEditor />
+        <BasicDynamicsEditor />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -176,11 +182,14 @@ describe("doc examples", () => {
     expect(screen.getByRole("slider", { name: "Channel" }).getAttribute("aria-valuenow")).toBe("-12");
     expect(screen.getByText("-3 dB")).toBeTruthy();
     expect(screen.getByRole("slider", { name: "Pan" }).getAttribute("aria-valuetext")).toBe("center");
-    expect(screen.getByRole("slider", { name: "Threshold" }).textContent).toBe("-6 dB");
+    expect(screen.getAllByRole("slider", { name: "Threshold" }).some((node) => node.textContent === "-6 dB")).toBe(true);
     expect(screen.getByRole("group", { name: "Vocal channel" })).toBeTruthy();
     expect(screen.getByText("Gate")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Pulpit" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Aisle" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Vocal spectrum" })).toBeTruthy();
+    expect(screen.getByRole("slider", { name: "Presence" })).toBeTruthy();
+    expect(screen.getByRole("slider", { name: "Ratio" }).getAttribute("aria-valuetext")).toBe("4:1");
     expect(screen.getByLabelText(/Session file/)).toBeTruthy();
   });
 });
