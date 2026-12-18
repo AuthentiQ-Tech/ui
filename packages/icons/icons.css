@@ -749,3 +749,9 @@
 /* Transmit the program from the broadcast mast. */
 [data-artwork="broadcast"] > [data-part="mast"] { --aq-pose: scale(.92); --aq-origin: bottom; }
 [data-artwork="broadcast"] > [data-part="waves"] { --aq-pose: scaleX(.9); --aq-step: 0.12; --aq-ink: .58; --aq-rebound: scaleY(1.09); }
+
+/* Radiate the on-air signal in two rings. */
+[data-artwork="radio"] > [data-part="mast"] { --aq-ink: .96; }
+[data-artwork="radio"] > [data-part="source"] { --aq-pose: scale(1.25); }
+[data-artwork="radio"] > [data-part="signal"] { --aq-pose: scale(1.1); --aq-step: 0.09; --aq-ink: .72; }
+[data-artwork="radio"] > [data-part="broadcast"] { --aq-pose: scale(1.07); --aq-step: 0.21; --aq-ink: .4; }
