@@ -1388,3 +1388,7 @@
 /* Engage the shackle in the lock housing. */
 [data-artwork="lock"] > [data-part="shackle"] { --aq-pose: translateY(-1.71px); }
 [data-artwork="lock"] > [data-part="body"] { --aq-pose: scaleY(.94); --aq-step: 0.13; --aq-origin: bottom; }
+
+/* Latch the selected lock with a short pressure release. */
+[data-artwork="lock.filled"] > [data-part="shackle"] { --aq-pose: translateY(-.96px); --aq-rebound: translateY(.43px); }
+[data-artwork="lock.filled"] > [data-part="body"] { --aq-pose: scale(.94); --aq-step: 0.09; --aq-rebound: scale(1.03); }
