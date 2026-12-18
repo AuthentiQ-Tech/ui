@@ -1184,3 +1184,7 @@
 [data-artwork="more"] > [data-part="first"] { --aq-pose: translateY(-1.8px); --aq-rebound: translateY(.52px); }
 [data-artwork="more"] > [data-part="second"] { --aq-pose: translateY(-1.8px); --aq-step: 0.14; --aq-rebound: translateY(.52px); }
 [data-artwork="more"] > [data-part="third"] { --aq-pose: translateY(-1.8px); --aq-step: 0.28; --aq-rebound: translateY(.52px); }
+
+/* Return along the undo arc from the current edit. */
+[data-artwork="undo"] > [data-part="arc"] { --aq-pose: rotate(-10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
+[data-artwork="undo"] > [data-part="head"] { --aq-pose: rotate(-10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
