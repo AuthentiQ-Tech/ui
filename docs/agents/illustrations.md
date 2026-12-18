@@ -30,6 +30,8 @@ Use Hero for the design system as a whole, Foundations for design tokens, Icons 
 
 In the smallest real host, seek the identifying mark halfway through its delayed entry. Enable reduced motion while it is moving. Verify the cue remains visible with merged tones and the focused action keeps its bounds. Replay only the scene. Use the [compact recording test](../../apps/docs/e2e/artwork.spec.ts) as a reference.
 
+For a scene in a transient host, dismiss halfway through the last delayed detail and reopen with reduced motion. Check the distinguishing mark on the first settled frame, the position of the action and the absence of a second entrance on focus changes. Keep the scene mounted through the host fade. See [overlay review](visual-reference.md#review-both-layers-of-an-overlay).
+
 ## Commands
 
 - `pnpm --filter @authentiq-tech/icons build`

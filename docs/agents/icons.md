@@ -53,6 +53,8 @@ For paired motion use matching path commands, paint, order and part names. Regis
 
 Check [stylesheet layering](../../packages/web/docs/foundations/theming.md) and inspect the computed glyph size in the consuming control. When the host owns a loop, suppress the asset loop. Pause a quarter of the way through, change variant, and check the same arc and phase remain. See [LoadingIndicator](../../packages/web/src/components/loading-indicator.tsx) and [its browser test](../../apps/docs/e2e/waits.spec.ts). For directional art, decide which parts mirror with reading order. Check the start and end separately to catch double mirroring.
 
+In a dismissing host, let the host carry persistent glyphs such as Close. Compare the optical center against the button at entry, rest and halfway out. Check that a rapid reopen leaves one complete glyph with a visible focus ring. Test an independent exit only when the icon itself changes meaning. See [overlay review](visual-reference.md#review-both-layers-of-an-overlay).
+
 ## Commands
 
 - `pnpm --filter @authentiq-tech/icons build` validates, optimizes, and generates components.

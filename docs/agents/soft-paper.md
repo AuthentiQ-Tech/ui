@@ -142,3 +142,9 @@ Keep persistent errors in Banner. Inspect a full stack. Place severity color in 
 ### Progress and LoadingIndicator
 
 Keep the percentage and accessibility value synchronous. Start at the first real reading after an unknown wait. Ease only subsequent changes to the painted fill and its gap. Check the far stop in RTL and LTR. Move the crests within the active span. Keep both round caps on the smooth centerline by tapering amplitude at the ends. Pause at zero and completion. Use a single repeating wave across the available width and check both endpoints at zero and completion. Keep unknown waits visible throughout the loop and in reduced motion. Test completing a hidden view and switching the container without replacing the arc. Keep request and simulated engine reply separate. Only the host actions take focus. See [WaitStudy](../../apps/docs/src/WaitStudy.tsx) and [browser tests](../../apps/docs/e2e/waits.spec.ts).
+
+### Dialog and CommandPalette
+
+Use [ModalStudy](../../apps/docs/src/ModalStudy.tsx) and [the browser checks](../../apps/docs/e2e/modals.spec.ts) when reviewing another overlay. Inspect the real top layer over text and artwork at normal and quarter speed. Compare the panel and scrim on entry **and** exit. Check the [motion review](visual-reference.md#review-both-layers-of-an-overlay) before reusing this behavior in sheets. Keep the dismiss gesture, focus target and travel appropriate to the new host.
+
+Keep a setting draft separate from accepted data. Try a rejected reply, retry and cancel. For commands, leave a filtered result visible through dismissal, clear it on reopen, skip unavailable rows and dispatch one ID. Distinguish the product's substring matching from the library's fuzzy ranking.

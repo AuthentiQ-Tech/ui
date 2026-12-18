@@ -44,6 +44,12 @@ Before coding, describe one transition in a sentence. Name the trigger, the movi
 
 For each relevant case, keep one regression test for the invariant and one visual comparison in the real context. A passing animation-name check alone cannot establish direction, continuity or legibility.
 
+## When the host appears or disappears
+
+Review the component, glyph or scene in the smallest live host over readable page text. Capture entry, rest, dismissal and a quick reopen in Chromium and WebKit. Inspect the painted result even if computed blur looks correct. In Dialog, compare the stationary backdrop with the moving panel during both fades. Keep the last content visible until exit finishes and disable its actions immediately. Check focus and page scrolling after dismissal, including with motion off.
+
+Give each movement one owner. Let a panel carry its Close glyph and empty scene. An independent icon exit or replayed illustration entrance can make a detail vanish early. Compare the glyph center and the scene's distinguishing mark relative to the moving host. Interrupt the transition and verify that the intended state survives.
+
 ## Check the actual result
 
 - Start with the real task. Match the data contract in a runnable example and test the failure path. For example, a browser filename cannot fill a desktop calibration path. Preserve manual input, prove which file wins and wait for Measure. Label simulated work and keep the demo local.
