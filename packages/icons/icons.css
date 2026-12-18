@@ -1403,3 +1403,8 @@
 [data-artwork="network"] > [data-part="left"] { --aq-pose: scale(.67); --aq-step: 0.18; }
 [data-artwork="network"] > [data-part="right"] { --aq-pose: scale(.67); --aq-step: 0.25; }
 [data-artwork="network"] > [data-part="routes"] { --aq-step: 0.06; --aq-ink: .6; }
+
+/* Swing the bell and let its clapper trail the rim. */
+[data-artwork="notification"] > [data-part="bell"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 12px 4px; --aq-rebound: rotate(7deg); }
+[data-artwork="notification"] > [data-part="cap"] { --aq-ink: .89; }
+[data-artwork="notification"] > [data-part="clapper"] { --aq-pose: translateX(1.25px); --aq-step: 0.07; --aq-rebound: translateX(-.62px); }
