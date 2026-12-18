@@ -1085,3 +1085,9 @@
 [data-artwork="fullscreen"] > [data-part="ne"] { --aq-pose: translateX(.9px) translateY(-.9px); }
 [data-artwork="fullscreen"] > [data-part="sw"] { --aq-pose: translateX(-.9px) translateY(.9px); }
 [data-artwork="fullscreen"] > [data-part="se"] { --aq-pose: translateX(.9px) translateY(.9px); }
+
+/* Gather the four crop handles toward the center. */
+[data-artwork="fullscreen-exit"] > [data-part="nw"] { --aq-pose: translateX(1.32px) translateY(1.32px); }
+[data-artwork="fullscreen-exit"] > [data-part="ne"] { --aq-pose: translateX(-1.32px) translateY(1.32px); }
+[data-artwork="fullscreen-exit"] > [data-part="sw"] { --aq-pose: translateX(1.32px) translateY(-1.32px); }
+[data-artwork="fullscreen-exit"] > [data-part="se"] { --aq-pose: translateX(-1.32px) translateY(-1.32px); }
