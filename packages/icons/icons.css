@@ -932,3 +932,7 @@
 [data-artwork="arm-channel"] > [data-part="channel"] { --aq-pose: scaleX(.78); --aq-origin: left; }
 [data-artwork="arm-channel"] > [data-part="ring"] { --aq-pose: scale(1.08); --aq-step: 0.06; }
 [data-artwork="arm-channel"] > [data-part="light"] { --aq-pose: scale(.48); --aq-step: 0.15; --aq-rebound: scale(1.17); }
+
+/* Cue the take wedge from its folder. */
+[data-artwork="open-take"] > [data-part="folder"] { --aq-pose: scaleY(.91); --aq-origin: bottom; }
+[data-artwork="open-take"] > [data-part="play"] { --aq-pose: translateX(1.45px); --aq-step: 0.12; --aq-rebound: translateX(-.4px); }
