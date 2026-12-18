@@ -1139,3 +1139,7 @@
 [data-artwork="guide"] > [data-part="pages"] { --aq-pose: scaleX(.91); --aq-origin: center; }
 [data-artwork="guide"] > [data-part="fold"] { --aq-ink: .8; }
 [data-artwork="guide"] > [data-part="line"] { --aq-pose: scaleX(.43); --aq-step: 0.14; --aq-origin: left; }
+
+/* Build the plus by extending the vertical arm. */
+[data-artwork="add"] > [data-part="horizontal"] { --aq-pose: scaleX(.8); }
+[data-artwork="add"] > [data-part="vertical"] { --aq-pose: scaleY(.6); --aq-step: 0.08; --aq-rebound: scaleY(1.09); }
