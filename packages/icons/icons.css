@@ -1266,3 +1266,7 @@
 /* Aim the horn and send an announcement outward. */
 [data-artwork="announcement"] > [data-part="horn"] { --aq-pose: rotate(-6deg); --aq-box: view-box; --aq-origin: 7px 11px; }
 [data-artwork="announcement"] > [data-part="sound"] { --aq-pose: translateX(.74px) scaleY(1.25); --aq-step: 0.11; --aq-ink: .6; }
+
+/* Register the attendee before marking them present. */
+[data-artwork="attendance"] > [data-part="person"] { --aq-pose: scaleY(.92); --aq-step: 0.04; --aq-origin: bottom; }
+[data-artwork="attendance"] > [data-part="present"] { --aq-pose: none; --aq-step: 0.17; --aq-trace: .71; stroke-dasharray: 1; }
