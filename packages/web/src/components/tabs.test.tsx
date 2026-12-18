@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Tabs } from "./tabs";
 
 function Harness() {
@@ -48,4 +48,16 @@ it("focuses the next enabled tab even with punctuation in its ID", () => {
   fireEvent.keyDown(screen.getByRole("tab",{name:"Start"}), {key:"ArrowRight"});
   expect(document.activeElement).toBe(screen.getByRole("tab",{name:"Next"}));
   expect(changes).toEqual([target]);
+});
+
+it("keeps an unavailable value out of both the selected state and underline", () => {
+  const items = [{value:"one", label:"One"}, {value:"two", label:"Two", disabled:true}];
+  const change = vi.fn();
+  const {rerender} = render(<Tabs label="Guide" items={items} value="two" onValueChange={change}/>);
+  expect(screen.queryByRole("tab", {selected:true})).toBeNull();
+  expect(screen.getByRole("tablist").querySelector(".aq-tab-line")).toBeNull();
+  rerender(<Tabs label="Guide" items={items} value="one" onValueChange={change}/>);
+  expect(screen.getByRole("tab", {selected:true}).textContent).toBe("One");
+  expect(screen.getByRole("tablist").querySelector(".aq-tab-line")).toBeTruthy();
+  expect(change).not.toHaveBeenCalled();
 });

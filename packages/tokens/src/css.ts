@@ -111,6 +111,8 @@ export function renderTokensCss(): string {
       `--aq-chip-touch: ${px(chipGeometry.touch)};`,
     ]),
     block(".aq-choice, .aq-field, .aq-table, .aq-list-item", [`--aq-choice-press: ${choicePressScale};`]),
+    // PrimaryNavigationTabTokens.ActiveIndicatorHeight
+    block(".aq-tab-line", [`--aq-tab-indicator: ${px(3)};`]),
     block(".aq-divider", [`--aq-divider-inset: ${px(16)};`]),
     block(".aq-list-item, .aq-table", Object.entries(rowGeometry).map(([key, n]) =>
       `--aq-row-${key.replace(/[A-Z]/g, letter => "-" + letter.toLowerCase())}: ${key === "ruleMix" ? n + "%" : px(n)};`)),

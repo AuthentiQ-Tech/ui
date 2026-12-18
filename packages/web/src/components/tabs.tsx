@@ -1,11 +1,11 @@
-import { useLayoutEffect, useRef, type ReactNode, type KeyboardEvent } from "react";
+import { useNavigationLayout } from "../lib/use-navigation-layout";
+import type { ReactNode, KeyboardEvent } from "react";
 import { Ripple } from "./ripple";
 import { cn } from "../lib/cn";
 
 /**
  * Primary navigation tabs. PrimaryNavigationTabTokens: height 48, label title-small,
  * active primary, inactive on-surface-variant, indicator primary.
- * The 3dp indicator is drawn at 4 because the spacing scale has no 3 step.
  */
 
 export interface TabItem {
@@ -28,15 +28,7 @@ export interface TabsProps {
 export function Tabs({ label, items, value, onValueChange, className }: TabsProps) {
   const current = items.find(item => item.value === value && !item.disabled) ?? items.find(item => !item.disabled);
 
-  const list = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const strip = list.current;
-    const tab = strip?.querySelector<HTMLElement>('[tabindex="0"]');
-    if (!strip || !tab || strip.scrollWidth <= strip.clientWidth) return;
-    const bounds = strip.getBoundingClientRect();
-    const target = tab.getBoundingClientRect();
-    strip.scrollLeft += Math.min(0, target.left - bounds.left) + Math.max(0, target.right - bounds.right);
-  });
+  const list = useNavigationLayout<HTMLDivElement>("horizontal");
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const enabled = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:enabled'));
@@ -65,11 +57,11 @@ export function Tabs({ label, items, value, onValueChange, className }: TabsProp
       role="tablist"
       aria-label={label}
       aria-orientation="horizontal"
-      className={cn("flex min-w-0 overflow-x-auto", className)}
+      className={cn("relative flex min-w-0 overflow-x-auto", className)}
       onKeyDown={onKeyDown}
     >
       {items.map((item) => {
-        const selected = item.value === value;
+        const selected = item.value === value && !item.disabled;
         return (
           <button
             key={item.value}
@@ -83,7 +75,7 @@ export function Tabs({ label, items, value, onValueChange, className }: TabsProp
             tabIndex={item === current ? 0 : -1}
             disabled={item.disabled}
             className={cn(
-              "aq-tab state-layer focus-ring inline-flex h-12 max-w-full shrink-0 cursor-pointer items-center gap-2 rounded-small text-title-small",
+              "aq-tab state-layer focus-ring inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 rounded-small text-title-small",
               selected ? "text-primary" : "text-on-surface-variant",
               "disabled:pointer-events-none disabled:text-on-surface/38",
             )}
@@ -94,10 +86,14 @@ export function Tabs({ label, items, value, onValueChange, className }: TabsProp
             <Ripple disabled={!!item.disabled}/>
             {item.icon && <span aria-hidden="true" className="shrink-0 [&_svg]:size-6">{item.icon}</span>}
             <span className="truncate" dir="auto" title={item.label}>{item.label}</span>
-            <span aria-hidden="true" className="aq-nav-mark absolute inset-x-3 bottom-1.5 h-1 rounded-full bg-primary" />
           </button>
         );
       })}
+      {current?.value === value && (
+        <span aria-hidden="true" className="aq-tab-line pointer-events-none absolute bottom-1.5">
+          <span className="aq-nav-mark mx-3 block h-full rounded-full bg-primary" />
+        </span>
+      )}
     </div>
   );
 }
