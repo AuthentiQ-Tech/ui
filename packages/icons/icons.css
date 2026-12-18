@@ -571,3 +571,6 @@
 /* Cue playback with a connected forward nudge. */
 [data-artwork="play"] > [data-part="tail"] { --aq-pose: translateX(1.5px); --aq-rebound: translateX(-.4px); }
 [data-artwork="play"] > [data-part="tip"] { --aq-pose: translateX(1.5px); --aq-rebound: translateX(-.4px); }
+
+/* Press the filled play wedge forward. */
+[data-artwork="play.filled"] > [data-part="body"] { --aq-pose: translateX(1.4px) scaleX(.93); --aq-rebound: translateX(-.25px); }
