@@ -41,6 +41,22 @@ describe("IconButton", () => {
     expect(screen.getByTestId("filled-icon")).toBeTruthy();
   });
 
+  it("supports keyboard selection without replacing the focused button", async () => {
+    function Example() {
+      const [selected, setSelected] = useState(false);
+      return <IconButton aria-label="Favorite" icon={<Icon />} selectedIcon={<FilledIcon />}
+        selected={selected} onClick={() => setSelected(!selected)} />;
+    }
+    render(<Example />);
+    const target = screen.getByRole("button", { name: "Favorite" });
+    await userEvent.tab();
+    await userEvent.keyboard(" ");
+    expect(document.activeElement).toBe(target);
+    expect(target.getAttribute("aria-pressed")).toBe("true");
+    await userEvent.keyboard("{Enter}");
+    expect(target.getAttribute("aria-pressed")).toBe("false");
+  });
+
   it("disabled state", () => {
     render(<IconButton aria-label="Delete" icon={<Icon />} disabled />);
     const button = screen.getByRole("button", { name: "Delete" });

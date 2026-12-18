@@ -1,11 +1,13 @@
+import { FavoriteFilledIcon, FavoriteIcon } from "@authentiq-tech/icons";
 import { useState } from "react";
 import { Button } from "../../src/components/button";
 
 export function ToggleButton() {
-  const [on, setOn] = useState(false);
+  const [selected, setSelected] = useState(false);
   return (
-    <Button selected={on} onClick={() => setOn((value) => !value)}>
-      {on ? "Live" : "Standby"}
+    <Button variant="tonal" selected={selected} onClick={() => setSelected(!selected)}
+      leadingIcon={selected ? <FavoriteFilledIcon /> : <FavoriteIcon />}>
+      Favorite
     </Button>
   );
 }

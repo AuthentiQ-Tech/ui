@@ -153,7 +153,7 @@ describe("doc examples", () => {
     expect(save).toHaveProperty("disabled", false);
     expect(sending).toHaveProperty("disabled", true);
     expect(destructive.className).toContain("bg-error");
-    expect(screen.getByRole("button", { name: "Standby" }).getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByRole("button", { name: "Favorite" }).getAttribute("aria-pressed")).toBe("false");
     expect(screen.getByRole("group", { name: "Transport" })).toBeTruthy();
     expect(screen.getByRole("radio", { name: "Input" }).getAttribute("aria-checked")).toBe("true");
     expect(screen.getByRole("button", { name: "Add member" })).toHaveProperty("disabled", false);

@@ -53,3 +53,42 @@
     animation: none;
   }
 }
+
+/* Use a real half-height radius. A 9999px corner stays clamped until the
+   last frame when interpolating to a small pressed radius. */
+@layer components {
+  .aq-action {
+    /* Reserve the outline so changing emphasis never moves the label. */
+    border: 1px solid transparent;
+    --md-sys-shape-corner-full: var(--aq-action-radius);
+    --aq-resize: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    --aq-paint: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+    transition:
+      border-radius var(--aq-resize), height var(--aq-resize), width var(--aq-resize),
+      padding-inline var(--aq-resize), gap var(--aq-resize),
+      font-size var(--aq-resize), line-height var(--aq-resize),
+      background-color var(--aq-paint), color var(--aq-paint),
+      border-color var(--aq-paint), box-shadow var(--aq-paint);
+  }
+  .aq-action svg { transition: width var(--aq-resize), height var(--aq-resize); }
+  .aq-action-elevated { background-color: var(--md-sys-color-surface-container-low); box-shadow: var(--aq-paper-contact); }
+  .aq-action-lift:hover { box-shadow: var(--aq-paper-contact); }
+  .aq-action-elevated:hover { box-shadow: var(--aq-paper-shadow); }
+  .aq-action:is(:active, [data-disabled]) { box-shadow: none; }
+  :is([data-contrast], [data-mode="dark"]) .aq-action-elevated {
+    background-color: var(--md-sys-color-surface-container-high);
+  }
+  [data-contrast] .aq-action { box-shadow: none; }
+}
+@layer utilities {
+  .aq-action:not([data-disabled]):active {
+    border-radius: var(--aq-action-pressed);
+    --aq-resize: var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
+  }
+}
+@keyframes aq-glyph-in {
+  from { opacity: var(--md-sys-state-disabled-content-opacity); }
+}
+.aq-action:not([data-disabled]) > .aq-action-glyph {
+  animation: aq-glyph-in var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
+}
