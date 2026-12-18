@@ -709,3 +709,59 @@
     .aq-field[data-disabled] .aq-field-box { outline-color: GrayText; }
   }
 }
+
+@layer utilities {
+  .aq-picker .aq-select { cursor: pointer; }
+  .aq-picker .aq-select:is(:disabled,[aria-disabled="true"]) { cursor: default; }
+  .aq-select .aq-field-input { color: var(--md-sys-color-on-surface); }
+  .aq-select:disabled .aq-field-input { color: inherit; }
+  [data-preview="focus"] .aq-select .aq-field-label,
+  .aq-select:has(.aq-field-input) .aq-field-label,
+  .aq-picker[data-expanded] .aq-field-label {
+    top: calc((var(--field-height, var(--aq-field-height)) - var(--md-sys-typescale-body-large-line-height)) / 2);
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--field-caption);
+  }
+  .aq-picker[data-expanded] .aq-field {
+    --field-width: var(--aq-field-focus);
+    --field-rule: var(--field-accent);
+  }
+  .aq-picker[data-expanded] .aq-field-label { color: var(--field-accent); }
+  .aq-picker[data-error]:not([data-disabled]) .aq-field-message { color: var(--md-sys-color-error); }
+  .aq-picker .aq-field-icon .aq-picker-chevron {
+    transition: rotate var(--field-space), width var(--field-space), height var(--field-space);
+  }
+  .aq-picker[data-expanded] .aq-picker-chevron { rotate: 180deg; }
+  .aq-options {
+    width: min(var(--radix-popover-trigger-width), var(--radix-popover-content-available-width));
+    max-height: min(calc(64 * var(--spacing)),var(--radix-popover-content-available-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform-origin: var(--radix-popover-content-transform-origin);
+  }
+  .aq-options[data-state="open"] {
+    animation: aq-menu-enter var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+  }
+  .aq-options[data-state="closed"] {
+    pointer-events: none;
+    animation: aq-menu-exit var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing) forwards;
+  }
+  .aq-option {
+    --row-ink: var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
+    cursor: pointer;
+    transition: background-color var(--row-ink), color var(--row-ink), border-radius var(--row-ink);
+  }
+  .aq-option[data-active] { background-color: var(--md-sys-color-surface-container-highest); }
+  .aq-option[data-selected] { background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+  .aq-options:focus-visible .aq-option[data-active], .aq-options[data-search] .aq-option[data-active]:not([data-selected]) {
+    outline: var(--aq-field-focus) solid var(--md-sys-color-primary);
+    outline-offset: calc(-1 * var(--aq-field-focus));
+  }
+  .aq-option:not([data-disabled]):active { border-radius: var(--md-sys-shape-corner-small); }
+  .aq-option[data-disabled] { cursor: default; opacity: var(--md-sys-state-disabled-content-opacity); }
+  .aq-option svg { transition: opacity var(--row-ink); }
+  .aq-option:not([data-selected]) svg { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .aq-options[data-state] { animation: none; }
+  }
+}

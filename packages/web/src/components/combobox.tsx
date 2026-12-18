@@ -1,103 +1,86 @@
-import { useId, useMemo, useState } from "react";
+import { ChevronDownIcon } from "@authentiq-tech/icons";
+import { useId, type ComponentPropsWithRef } from "react";
 import { cn } from "../lib/cn";
+import { OptionList, useOptions, type Option } from "./option-list";
+import { TextField } from "./text-field";
 
-/**
- * Filterable list. There is no M3 combobox token. The field follows the outlined
- * text field, and the menu uses surface-container.
- */
+export type ComboboxItem = Option;
 
-export interface ComboboxItem {
-  /** Value reported when the option is chosen. */
-  value: string;
-  /** Visible label. The field filters on this text. */
+export interface ComboboxProps extends Omit<ComponentPropsWithRef<"input">, "prefix" | "children" | "type" | "value" | "defaultValue" | "size" | "onChange"> {
+  /** Visible name of the field. */
   label: string;
-}
-
-export interface ComboboxProps {
-  /** Name of the field. */
-  label: string;
-  /** Options to filter. */
+  /** Options in display order with unique values. */
   items: readonly ComboboxItem[];
-  /** Selected value. */
+  /** Controlled option value. */
   value: string;
-  /** Called with the chosen value. */
+  /** Reports an accepted option. */
   onValueChange: (value: string) => void;
-  /** Blocks the field. */
+  /** Field surface. */
+  variant?: "outlined" | "filled";
+  /** Default or compact field and row heights. */
+  size?: "default" | "compact";
+  /** Hint for an empty field. */
+  placeholder?: string;
+  /** Guidance below the field. */
+  supportingText?: string;
+  /** Mark the field invalid. */
+  error?: boolean;
+  /** Replace guidance when invalid. */
+  errorText?: string;
+  /** Prevent changes but allow focus. */
+  readOnly?: boolean;
+  /** Block interaction. */
   disabled?: boolean;
-  className?: string;
+  /** Use an opaque popup above moving content. */
+  solid?: boolean;
+  /** Message for an empty list. */
+  emptyText?: string;
 }
 
-export function Combobox({ label, items, value, onValueChange, disabled = false, className }: ComboboxProps) {
-  const fieldId = useId();
-  const listId = useId();
-  const selected = items.find((item) => item.value === value);
-  const [query, setQuery] = useState(selected?.label ?? "");
-  const [open, setOpen] = useState(false);
-  const matches = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    if (needle.length === 0) return items;
-    return items.filter((item) => item.label.toLowerCase().includes(needle));
-  }, [items, query]);
-
+export function Combobox({
+  label, items, value, onValueChange, variant = "outlined", size = "default", disabled = false,
+  readOnly = false, solid = false, error = false, errorText, supportingText, placeholder,
+  emptyText = "No matches", id, className, onKeyDown, onClick, "aria-describedby": description, ...rest
+}: ComboboxProps) {
+  const generated = useId();
+  const fieldId = id ?? generated;
+  const message = error && errorText !== undefined ? errorText : supportingText;
+  const supportId = fieldId+"-support";
+  const describedBy = [description,message && supportId].filter(Boolean).join(" ") || undefined;
+  const list = useOptions(items,value,onValueChange,disabled,readOnly,true);
   return (
-    <div className={cn("relative w-full min-w-60", className)}>
-      <label htmlFor={fieldId} className="sr-only">
-        {label}
-      </label>
-      <input
-        id={fieldId}
-        role="combobox"
-        disabled={disabled}
-        aria-expanded={open}
-        aria-controls={listId}
-        aria-autocomplete="list"
-        value={query}
-        placeholder={label}
-        className={cn(
-          "focus-ring h-14 w-full rounded-extra-small border border-outline bg-transparent px-4 text-body-large text-on-surface",
-          "placeholder:text-on-surface-variant hover:border-on-surface focus:border-primary",
-          "disabled:border-on-surface/12 disabled:text-on-surface/38",
-        )}
-        onChange={(event) => {
-          setQuery(event.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") setOpen(false);
-          if (event.key === "Enter" && matches[0]) {
-            event.preventDefault();
-            onValueChange(matches[0].value);
-            setQuery(matches[0].label);
-            setOpen(false);
+    <div className={cn("aq-picker min-w-0 w-full",className)} data-expanded={list.open?"":undefined}
+      data-disabled={disabled?"":undefined} data-error={error?"":undefined}>
+      <OptionList list={list} label={label} size={size} solid={solid} empty={emptyText}>
+        <TextField {...rest} label={label} id={fieldId} size={size} variant={variant}
+          disabled={disabled} readOnly={readOnly} error={error} role="combobox" autoComplete="off"
+          aria-expanded={list.open} aria-autocomplete="list" aria-controls={list.open?list.id:undefined}
+          aria-activedescendant={list.activeId} aria-describedby={describedBy}
+          value={list.query ?? list.selected?.label ?? ""} placeholder={placeholder}
+          trailing={
+            <button type="button" tabIndex={-1} className="aq-field-action inline-grid place-items-center rounded-full"
+              aria-label={list.open?"Close options":"Show options"} aria-expanded={list.open}
+              disabled={disabled || readOnly} onMouseDown={event=>event.preventDefault()}
+              onClick={()=>{
+                list.anchor?.querySelector("input")?.focus();
+                if (list.open) list.close();
+                else list.show();
+              }}>
+              <ChevronDownIcon className="aq-picker-chevron"/>
+            </button>
           }
-        }}
-      />
-      {open && matches.length > 0 ? (
-        <ul id={listId} role="listbox" className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-extra-small bg-surface-container py-2 shadow-level2">
-          {matches.map((item) => (
-            <li key={item.value} role="presentation">
-              <button
-                type="button"
-                role="option"
-                aria-selected={item.value === value}
-                className={cn(
-                  "flex h-12 w-full items-center px-4 text-body-large text-on-surface hover:bg-surface-container-highest",
-                  item.value === value && "bg-secondary-container text-on-secondary-container",
-                )}
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => {
-                  onValueChange(item.value);
-                  setQuery(item.label);
-                  setOpen(false);
-                }}
-              >
-                {item.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+          onFocus={event=>{
+            rest.onFocus?.(event);
+            if (!event.defaultPrevented && !readOnly) {
+              list.show();
+              event.currentTarget.select();
+            }
+          }}
+          onClick={event=>{onClick?.(event); if(!event.defaultPrevented) list.show();}}
+          onChange={event=>list.filter(event.currentTarget.value)}
+          onKeyDown={event=>{onKeyDown?.(event);list.keyDown(event);}}/>
+      </OptionList>
+      {message && <p id={supportId} className="aq-field-message mt-1 px-3 text-body-small text-on-surface-variant">{message}</p>}
     </div>
   );
 }

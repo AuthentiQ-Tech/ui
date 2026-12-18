@@ -23,3 +23,19 @@ describe("Combobox", () => {
     expect(field).toHaveProperty("value", "Room");
   });
 });
+
+it("tracks controlled changes, filters disabled items and rolls back on Escape",async ()=>{
+  const chosen:string[] = [];
+  const props = {label:"Preset",items:[...items,{value:"spring",label:"Spring",disabled:true}],onValueChange:(v:string)=>chosen.push(v)};
+  const {rerender} = render(<Combobox {...props} value="hall"/>);
+  const input = screen.getByRole("combobox");
+  rerender(<Combobox {...props} value="room"/>);
+  expect(input).toHaveProperty("value","Room");
+  await userEvent.clear(input);
+  await userEvent.type(input,"spr{Enter}{Escape}");
+  expect(chosen).toEqual([]);
+  expect(input).toHaveProperty("value","Room");
+  rerender(<Combobox {...props} value="room" disabled/>);
+  await userEvent.click(input);
+  expect(screen.queryByRole("listbox")).toBeNull();
+});
