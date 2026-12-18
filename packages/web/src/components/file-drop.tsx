@@ -21,17 +21,25 @@ export interface FileDropProps extends Omit<ComponentPropsWithRef<"label">, "htm
 }
 
 export function FileDrop({ label, hint, onFiles, accept, children, className, disabled = false, error, ...rest }: FileDropProps) {
-  const [over, setOver] = useState(false);
+  const [depth, setDepth] = useState(0);
+  const over = depth > 0 && !disabled;
   const description = useId();
-  if (disabled && over) setOver(false);
+  if (disabled && depth) setDepth(0);
 
   function take(event: DragEvent<HTMLLabelElement>) {
     event.preventDefault();
-    if (event.type === "dragleave" && event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
-    const { files, types } = event.dataTransfer;
-    const dropping = event.type === "drop";
-    setOver(!disabled && !dropping && event.type !== "dragleave" && Array.from(types).includes("Files"));
-    if (!disabled && dropping && files.length) onFiles(files);
+    if (disabled) return;
+    // A drag can enter a child before leaving its parent, even with a null relatedTarget.
+    if (event.type === "drop") {
+      setDepth(0);
+      const { files } = event.dataTransfer;
+      if (files.length) onFiles(files);
+    } else if (event.type === "dragleave") {
+      setDepth(current => Math.max(0, current - 1));
+    } else if (Array.from(event.dataTransfer.types).includes("Files")) {
+      if (event.type === "dragenter") setDepth(current => current + 1);
+      else if (!over) setDepth(1);
+    }
   }
 
   return (
@@ -50,7 +58,9 @@ export function FileDrop({ label, hint, onFiles, accept, children, className, di
       onDrop={take}
       {...rest}
     >
-      <UploadIcon animate={false} aria-hidden="true" className="aq-drop-icon size-6"/>
+      <span className="aq-drop-mark grid size-11 place-items-center bg-secondary-container text-on-secondary-container compact:size-10">
+        <UploadIcon animate={false} aria-hidden="true" className="aq-drop-icon size-6"/>
+      </span>
       <span dir="auto" className="text-title-small">{label}</span>
       <span id={description} className="grid max-w-full gap-1 text-body-medium empty:hidden">
         {hint && <span dir="auto" className="aq-drop-hint">{hint}</span>}

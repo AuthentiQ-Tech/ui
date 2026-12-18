@@ -1100,9 +1100,10 @@
 }
 
 @layer utilities {
-  .aq-drop .aq-drop-icon { color: var(--md-sys-color-primary); }
+  .aq-drop .aq-drop-mark { border-radius: 50%; }
+  .aq-drop[data-error] .aq-drop-mark { background-color: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
   .aq-drop .aq-drop-hint { color: var(--md-sys-color-on-surface-variant); }
-  .aq-drop[data-error] :is(.aq-drop-error,.aq-drop-icon) { color: var(--md-sys-color-error); }
+  .aq-drop[data-error] .aq-drop-error { color: var(--md-sys-color-error); }
   .aq-drop:has(input:focus-visible) {
     outline: 3px solid var(--md-sys-color-secondary);
     outline-offset: 2px;
@@ -1115,18 +1116,27 @@
     color: var(--md-sys-color-on-secondary-container);
     transition: none;
   }
+  .aq-drop[data-dragging] .aq-drop-mark {
+    background-color: var(--md-sys-color-secondary);
+    color: var(--md-sys-color-on-secondary);
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+  .aq-drop[data-disabled] .aq-drop-mark { background-color: transparent; color: inherit; }
   .aq-drop[data-dragging] .aq-drop-icon { translate: 0 calc(-1 * var(--spacing)); }
   .aq-drop[data-disabled] {
     cursor: default;
     color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(100% * var(--md-sys-state-disabled-content-opacity)), transparent);
   }
-  .aq-drop:is([data-dragging],[data-disabled]) :is(.aq-drop-icon,.aq-drop-hint,.aq-drop-error) { color: inherit; }
+  .aq-drop:is([data-dragging],[data-disabled]) :is(.aq-drop-hint,.aq-drop-error) { color: inherit; }
   @media (prefers-reduced-motion: no-preference) {
-    .aq-drop:not([data-disabled],[data-dragging]) {
-      transition: background-color var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing),
-        border-radius var(--md-sys-motion-fast-spatial-duration) var(--md-sys-motion-fast-spatial-easing);
+    .aq-empty, .aq-drop:not([data-disabled],[data-dragging]), .aq-drop:not([data-disabled]) .aq-drop-mark {
+      --intake-spatial: var(--md-sys-motion-fast-spatial-duration) var(--md-sys-motion-fast-spatial-easing);
+      --intake-effects: var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
+      transition: padding var(--intake-spatial), gap var(--intake-spatial), width var(--intake-spatial),
+        height var(--intake-spatial), border-radius var(--intake-spatial),
+        background-color var(--intake-effects), color var(--intake-effects);
     }
-    .aq-drop:not([data-disabled],[data-dragging]) .aq-drop-icon {
+    .aq-drop:not([data-disabled]) .aq-drop-icon {
       transition: translate var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
     }
     .aq-empty-media .aq-illustration {

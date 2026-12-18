@@ -20,9 +20,9 @@ export interface EmptyStateProps extends Omit<ComponentPropsWithRef<"div">, "tit
 
 export function EmptyState({ media, title, supporting, action, className, ...rest }: EmptyStateProps) {
   return (
-    <div {...rest} className={cn("flex min-w-0 wrap-anywhere compact:gap-3 compact:px-3 compact:py-5 flex-col items-center gap-4 px-6 py-10 text-center", className)}>
+    <div {...rest} className={cn("aq-empty flex min-w-0 wrap-anywhere compact:gap-3 compact:px-3 compact:py-5 flex-col items-center gap-4 px-6 py-10 text-center", className)}>
       {media ? <div className="aq-empty-media max-w-full text-on-surface-variant [&_.aq-illustration]:w-40 [&_svg]:max-w-full compact:[&_.aq-illustration]:w-24">{media}</div> : null}
-      <div className="flex max-w-full flex-col gap-1">
+      <div className="flex w-full max-w-sm flex-col gap-1 text-balance">
         <p dir="auto" className="text-title-medium text-on-surface">{title}</p>
         {supporting ? <p dir="auto" className="text-body-medium text-on-surface-variant">{supporting}</p> : null}
       </div>

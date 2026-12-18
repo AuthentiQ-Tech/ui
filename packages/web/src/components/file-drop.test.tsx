@@ -10,7 +10,23 @@ describe("FileDrop", () => {
     const input = screen.getByLabelText(/Session file/);
     const file = new File(["x"], "take.wav", { type: "audio/wav" });
     await userEvent.upload(input, file);
-    expect(onFiles).toHaveBeenCalledOnce();
+    await userEvent.upload(input, file);
+    expect(onFiles).toHaveBeenCalledTimes(2);
+  });
+
+  it("holds the file cue across child boundaries and ignores text", () => {
+    render(<FileDrop label="Take" onFiles={vi.fn()}/>);
+    const child = screen.getByText("Take");
+    const target = child.closest("label")!;
+    fireEvent.dragEnter(target, { dataTransfer: { types: ["text/plain"] } });
+    expect(target.hasAttribute("data-dragging")).toBe(false);
+    const dataTransfer = { types: ["Files"] };
+    fireEvent.dragEnter(target, { dataTransfer });
+    fireEvent.dragEnter(child, { dataTransfer });
+    fireEvent.dragLeave(target, { dataTransfer });
+    expect(target.hasAttribute("data-dragging")).toBe(true);
+    fireEvent.dragLeave(child, { dataTransfer });
+    expect(target.hasAttribute("data-dragging")).toBe(false);
   });
 
   it("describes errors and locks both paths during a drag", () => {
