@@ -5,5 +5,5 @@
     "noEmit": true,
     "jsx": "react-jsx"
   },
-  "include": ["src", "e2e/layout.spec.ts", "e2e/frequency.spec.ts"]
+  "include": ["src", "e2e/layout.spec.ts", "e2e/frequency.spec.ts", "e2e/dynamics.spec.ts"]
 }

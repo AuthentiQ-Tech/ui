@@ -5,7 +5,7 @@ const section = "grid min-w-0 gap-4";
 const title = "text-headline-small";
 
 export function Choose<T extends string>({label, values, value, change}: {
-  label:string; values:readonly T[]; value:T; change:(v:T)=>void;
+  label:string; values:readonly T[]; value:T | null; change:(v:T)=>void;
 }) {
   return <div role="group" aria-label={label} className="flex flex-wrap gap-2">
     {values.map(v=><Button key={v} className="capitalize" variant="tonal" selected={value===v} onClick={()=>change(v)}>{v==="sm" ? "Small":v}</Button>)}
