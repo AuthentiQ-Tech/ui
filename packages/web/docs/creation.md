@@ -20,6 +20,18 @@ Run the library docs and open `/ui/foundations/paper/#visual-reference`, `/ui/ic
 
 For a component with new art, follow both paths. Use the shared export in the live study. Check the control's accessible name with decorative art hidden. Keep the title and recovery action readable throughout entry. A passive panel needs no invented press state.
 
+## Prove the default works in the product
+
+First render the public import with only its documented props. Remove study-only overrides, custom colors, hard-coded dimensions and animation helpers. If the asset needs a correction every time, fix the shared source. Keep layout, business logic and translated copy in the product. Check the same import in a realistic group. Five red rows can overwhelm the task even when one looks balanced.
+
+| Kind | Try to break it | Evidence to keep |
+| --- | --- | --- |
+| Component | Replace an item under a resting pointer. Keep focus through a state change, then remove the focused item. Hide and restore a timed view. Cross the real queue or range limit by one. | A test that proves the right ID, focus destination, timing or final value. Capture the largest valid group and its fallback. |
+| Icon | Put the closest alternative beside it in the actual button or status slot. Hide labels for visual comparison. Trigger hover on the label and move into the mark. | A distinguishing cue that survives at the smallest size, unchanged control bounds, one accessible name and a still frame. |
+| Illustration | Replace the scene in its narrowest panel. Suppress motion, merge both tones, then inspect the halfway frame of entry with motion enabled. | The object and its state remain recognizable. Text, action position and keyboard focus remain stable during replay. |
+
+Verify discovery from the consuming package directory. Search by meaning and by exact export, such as `WarningIcon` or `NoRecordingsIllustration`. The CLI also reads dependencies nested under web. A missing catalog or an older CLI can hide existing assets. Check the library manifest before drawing. Add the relevant direct dependency to use its public import in a product with strict dependency resolution.
+
 ## Check the actual result
 
 - Start with the real task. Match the data contract in a runnable example and test the failure path. For example, a browser filename cannot fill a desktop calibration path. Preserve manual input, prove which file wins and wait for Measure. Label simulated work and keep the demo local.
