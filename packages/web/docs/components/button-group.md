@@ -17,7 +17,7 @@ related: Button, SegmentedButton
 - Use ButtonGroup when several actions belong in one cluster, such as transport or edit.
 - Use `variant="connected"` when the actions share a shape. Use `variant="standard"` when they need space between them.
 - Use SegmentedButton when the control chooses a value instead of running an action.
-- Put a Button in each child. Do not wrap the buttons in another element.
+- Use Button or IconButton as direct children. Keep their heights consistent.
 
 ## Import
 
@@ -34,11 +34,18 @@ related: Button, SegmentedButton
 
 ## Variants and states
 
-Connected and standard. Each child keeps the Button states: enabled, hover, focus-visible, pressed, disabled, and selected. A selected child becomes a full pill inside a connected group.
+| Layout | Rest | Press | Selection |
+| --- | --- | --- | --- |
+| connected | 2 px gaps, round ends, 8 px joins | Joins tighten to 4 px | The selected child becomes a pill |
+| standard | 12 px gaps, individual shapes | Each child tightens its corners | Each child uses its own selected shape |
+
+Set size on each child. XS, SM, MD, LG and XL measure 32, 40, 56, 96 and 136 px. The group has no separate size prop. Use a horizontally scrolling parent when the row exceeds the available width.
+
+Hover, focus-visible and disabled appearance belong to each child. Set disabled on every child to disable the row. Pass selected only to toggle actions. Each action responds to a quarter-speed ripple. There is no drag mode.
 
 ## Accessibility
 
-Role is `group`. Pass `aria-label` so the cluster has a name. Keyboard behavior stays on each Button.
+Role is `group`. Pass `aria-label` so the cluster has a name. Tab and Shift+Tab move between enabled children. Enter and Space activate the focused button. The group does not impose exclusive selection.
 
 ## Do / Don't
 
@@ -51,8 +58,8 @@ Role is `group`. Pass `aria-label` so the cluster has a name. Keyboard behavior 
 
 ## Design decisions
 
-The group styles its direct children. A selected child uses `rounded-full` so it reads as the active action inside the shared shape.
+Logical corners follow text direction. The selected radius is half the child height. Default-spatial animates gaps and corner changes. Press uses fast-effects and release returns to the current shape. Focus appears above adjacent buttons. Reduced motion shows the final layout immediately.
 
 ## Replaces in herald-mix-lab
 
-Grouped transport actions in the record bar and the console.
+At Mix Lab revision `5209d94`, `ui/src/components/transport/transport-card.tsx` uses separate onPlay and onPause actions with disabled={!connected}. Play changes emphasis when playing. The grouped example simulates those callbacks locally. Keep the clock, loop controls and seeking in the product. The library uses 40 px sm buttons where the lab uses 28 px.

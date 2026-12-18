@@ -1,5 +1,5 @@
 import { CheckIcon } from "@authentiq-tech/icons";
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useState, type ComponentPropsWithRef, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Ripple } from "./ripple";
 
@@ -20,14 +20,13 @@ export interface SegmentedButtonItem {
   disabled?: boolean;
 }
 
-interface SegmentedButtonBase {
+interface SegmentedButtonBase extends Omit<ComponentPropsWithRef<"div">, "children" | "onChange" | "role"> {
   /** Name of the set, announced with the group. */
   "aria-label": string;
   /** Segments, in order. */
   items: readonly SegmentedButtonItem[];
   /** Disables every segment. */
   disabled?: boolean;
-  className?: string;
 }
 
 export type SegmentedButtonProps = SegmentedButtonBase &
@@ -55,9 +54,9 @@ function isSelected(props: SegmentedButtonProps, itemValue: string): boolean {
 }
 
 export function SegmentedButton(props: SegmentedButtonProps) {
-  const { items, disabled = false, className, selection } = props;
+  const { items, disabled = false, className, selection, value, onValueChange, onKeyDown: onKey, style, ...rest } = props;
+  const index = selection === "single" ? items.findIndex(item => item.value === value) : -1;
   const [focusValue, setFocusValue] = useState<string | undefined>(undefined);
-  const label = props["aria-label"];
 
   const enabled = items.filter((item) => !item.disabled && !disabled);
   const selectedTab =
@@ -69,29 +68,35 @@ export function SegmentedButton(props: SegmentedButtonProps) {
 
   function activate(itemValue: string) {
     if (disabled || items.find((item) => item.value === itemValue)?.disabled) return;
-    if (props.selection === "single") {
-      if (props.value !== itemValue) props.onValueChange(itemValue);
+    if (selection === "single") {
+      if (value !== itemValue) onValueChange(itemValue);
       return;
     }
-    const next = props.value.includes(itemValue)
-      ? props.value.filter((entry) => entry !== itemValue)
-      : [...props.value, itemValue];
-    props.onValueChange(next);
+    setFocusValue(itemValue);
+    const next = value.includes(itemValue)
+      ? value.filter((entry) => entry !== itemValue)
+      : [...value, itemValue];
+    onValueChange(next);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    onKey?.(event);
+    if (event.defaultPrevented) return;
     if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) return;
     const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
     if (buttons.length === 0) return;
     event.preventDefault();
     const current = buttons.findIndex((button) => button === document.activeElement);
+    const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+    const previous = rtl ? "ArrowRight" : "ArrowLeft";
+    const following = rtl ? "ArrowLeft" : "ArrowRight";
     let nextIndex = 0;
     if (event.key === "End") nextIndex = buttons.length - 1;
-    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = current <= 0 ? buttons.length - 1 : current - 1;
-    else if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = current < 0 ? 0 : (current + 1) % buttons.length;
+    else if (event.key === previous || event.key === "ArrowUp") nextIndex = current <= 0 ? buttons.length - 1 : current - 1;
+    else if (event.key === following || event.key === "ArrowDown") nextIndex = current < 0 ? 0 : (current + 1) % buttons.length;
     const next = buttons[nextIndex];
     const nextValue = next?.dataset.value;
-    if (!next || !nextValue) return;
+    if (!next || nextValue === undefined) return;
     next.focus();
     if (selection === "single") activate(nextValue);
     else setFocusValue(nextValue);
@@ -99,11 +104,13 @@ export function SegmentedButton(props: SegmentedButtonProps) {
 
   return (
     <div
+      {...rest}
       role={selection === "single" ? "radiogroup" : "group"}
-      aria-label={label}
+      style={{ "--aq-count": Math.max(1, items.length), "--aq-index": Math.max(0, index), ...style } as CSSProperties}
+      data-indicator={index >= 0 && !items[index]?.disabled && !disabled ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "inline-flex h-10 w-fit items-stretch self-start rounded-full border border-outline",
+        "aq-segments relative isolate inline-grid h-10 w-fit min-w-max grid-flow-col auto-cols-fr items-stretch self-start rounded-full border border-outline-variant",
         "data-disabled:border-on-surface/12",
         className,
       )}
@@ -125,17 +132,20 @@ export function SegmentedButton(props: SegmentedButtonProps) {
             disabled={itemDisabled}
             tabIndex={item.value === selectedTab ? 0 : -1}
             className={cn(
-              "state-layer focus-ring inline-flex items-center justify-center gap-2 px-4 text-label-large whitespace-nowrap",
-              "border-s border-outline first:rounded-s-full first:border-s-0 last:rounded-e-full",
-              "[&_svg]:size-5",
-              selected ? "bg-secondary-container text-on-secondary-container" : "bg-transparent text-on-surface",
+              "aq-segment state-layer focus-ring inline-flex items-center justify-center gap-2 px-3 text-label-large whitespace-nowrap",
+              "first:rounded-s-full last:rounded-e-full focus-visible:z-10",
+              "[&_svg]:size-4.5",
+              selected ? "text-on-secondary-container" : "text-on-surface",
               "data-disabled:text-on-surface/38",
             )}
             onClick={() => activate(item.value)}
           >
             <Ripple disabled={itemDisabled} />
-            {selected ? <CheckIcon animate={false} /> : item.icon}
-            {item.label}
+            <span aria-hidden="true" className="aq-segment-icon grid size-4.5 place-items-center">
+              <span className="aq-check"><CheckIcon animate={false} /></span>
+              {item.icon}
+            </span>
+            <span className={item.icon ? undefined : "aq-segment-label"}>{item.label}</span>
           </button>
         );
       })}

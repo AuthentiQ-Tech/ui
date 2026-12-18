@@ -126,3 +126,87 @@
     .aq-fab:enabled:hover { translate: none; }
   }
 }
+
+@layer components {
+  .aq-button-group {
+    transition: column-gap var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+  }
+  .aq-button-group > :focus-visible { z-index: 1; }
+}
+
+/* Logical corners keep the outside of a connected group round in both directions. */
+@layer utilities {
+  .aq-connected > .aq-action:not(:only-child) {
+    --aq-join: var(--md-sys-shape-corner-small);
+    border-radius: var(--aq-join);
+  }
+  .aq-connected > .aq-action:first-child {
+    border-start-start-radius: var(--aq-action-radius);
+    border-end-start-radius: var(--aq-action-radius);
+  }
+  .aq-connected > .aq-action:last-child {
+    border-start-end-radius: var(--aq-action-radius);
+    border-end-end-radius: var(--aq-action-radius);
+  }
+  .aq-connected > .aq-action[data-selected] { --aq-join: var(--aq-action-radius); }
+  .aq-connected > .aq-action:not(:only-child):enabled:active {
+    --aq-join: var(--md-sys-shape-corner-extra-small);
+  }
+}
+
+@layer components {
+  .aq-segments {
+    --aq-slide: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    --aq-blend: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+  }
+  /* A shared fill follows the radio selection. Independent toggles paint locally. */
+  .aq-segments[data-indicator]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-start: 0;
+    translate: calc(100% * var(--aq-index));
+    width: calc(100% / var(--aq-count));
+    border-radius: inherit;
+    background-color: var(--md-sys-color-secondary-container);
+    transition: translate var(--aq-slide), background-color var(--aq-blend);
+  }
+  .aq-segments[data-indicator]:dir(rtl)::before {
+    translate: calc(-100% * var(--aq-index));
+  }
+  .aq-segment {
+    transition: background-color var(--aq-blend), color var(--aq-blend);
+  }
+  .aq-segment + .aq-segment::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 25%;
+    border-inline-start: 1px solid var(--md-sys-color-outline-variant);
+    transition: opacity var(--aq-blend);
+  }
+  .aq-segment[data-selected]::after,
+  .aq-segment[data-selected] + .aq-segment::after { opacity: 0; }
+  .aq-segments[role="group"] > .aq-segment[data-selected] {
+    background-color: var(--md-sys-color-secondary-container);
+  }
+  .aq-segments > .aq-segment[data-selected]:disabled {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-container-opacity) * 100%), transparent);
+  }
+  .aq-segment-icon > * {
+    grid-area: 1 / 1;
+    transition: opacity var(--aq-blend), scale var(--aq-slide);
+  }
+  .aq-segment:not([data-selected]) .aq-check,
+  .aq-segment[data-selected] .aq-segment-icon > :not(.aq-check) {
+    opacity: 0;
+    scale: 0;
+  }
+  /* Half the 18px glyph plus half the 8px gap centers a label without an icon. */
+  .aq-segment-label { transition: translate var(--aq-slide); }
+  .aq-segment:not([data-selected]) .aq-segment-label { translate: calc(-1 * var(--aq-segment-label-shift)); }
+  .aq-segment:dir(rtl):not([data-selected]) .aq-segment-label { translate: var(--aq-segment-label-shift); }
+  [data-contrast] .aq-segments::before { transition: none; }
+  [data-contrast] .aq-segment { transition: none; }
+}

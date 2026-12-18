@@ -51,6 +51,31 @@ describe("SegmentedButton", () => {
     expect(input.getAttribute("aria-pressed")).toBe("false");
   });
 
+  it("moves multiple focus without changing values and restores the last Tab stop", async () => {
+    render(<MultipleHarness />);
+    const output = screen.getByRole("button", { name: "Output" });
+    await userEvent.tab();
+    await userEvent.keyboard("{End}");
+    expect(document.activeElement).toBe(output);
+    expect(output.getAttribute("aria-pressed")).toBe("false");
+    await userEvent.keyboard(" ");
+    expect(output.getAttribute("aria-pressed")).toBe("true");
+    await userEvent.keyboard("{Home}");
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Input" }));
+    await userEvent.click(output);
+    expect(output.tabIndex).toBe(0);
+  });
+
+  it("follows RTL direction and ignores repeat selections", async () => {
+    const change = vi.fn();
+    render(<SegmentedButton aria-label="Scope" selection="single" style={{direction: "rtl"}}
+      value="input" items={[...items, {value: "mix", label: "Mix"}]} onValueChange={change}/>);
+    await userEvent.click(screen.getByRole("radio", {name: "Input"}));
+    expect(change).not.toHaveBeenCalled();
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(change).toHaveBeenCalledWith("output");
+  });
+
   it("does not change a disabled set", async () => {
     const onValueChange = vi.fn();
     render(
