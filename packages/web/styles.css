@@ -1586,3 +1586,18 @@
   [data-eq-frame="Dragging"] .aq-eq-band > span,
   .aq-eq-band:is(:active, [data-dragging]):not([data-disabled]) > span { background: var(--md-sys-color-tertiary); }
 }
+
+@layer components {
+  .aq-eq-band[data-parametric]:not([data-disabled]) { cursor: move; }
+  /* A neighboring target's transparent padding must never intercept visible ink. */
+  .aq-eq-band > span { position: relative; z-index: 1; }
+  .aq-eq-band[data-selected] > span { z-index: 2; }
+  .aq-eq-band:is(:focus, [data-dragging]) > span { z-index: 3; }
+  .aq-eq-band[aria-orientation="horizontal"]:not([data-disabled]) { cursor: ew-resize; }
+  .aq-eq-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .aq-eq-fields > :first-child { grid-column: 1 / -1; }
+  @container (min-width: 22rem) {
+    .aq-eq-fields { grid-template-columns: 1.25fr 1fr 1fr; }
+    .aq-eq-fields > :first-child { grid-column: auto; }
+  }
+}

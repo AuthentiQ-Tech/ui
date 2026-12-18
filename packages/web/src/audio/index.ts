@@ -26,3 +26,4 @@ export { ParameterRow, type ParameterRowProps } from "../components/parameter-ro
 export { TransportToggles, type TransportTogglesProps } from "../components/transport-toggles";
 export { ValueScrubField, type ValueScrubFieldProps } from "../components/value-scrub-field";
 export { formatValue, ratioToValue, snapValue, useValueControl, valueToRatio, type Taper, type ValueControlOptions } from "../lib/value-control";
+export { createEqResponse } from "./eq-response";
