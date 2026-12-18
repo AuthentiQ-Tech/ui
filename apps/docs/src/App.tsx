@@ -1,3 +1,4 @@
+import { ListStudy, TableStudy } from "./CollectionStudy";
 import { SliderStudy, StepperStudy } from "./ProgressionStudy";
 import { PickerStudy } from "./PickerStudy";
 import { FieldStudy } from "./FieldStudy";
@@ -17,7 +18,6 @@ import {
   Banner,
   BottomSheet,
   CommandPalette,
-  DataTable,
   Dialog,
   EmptyState,
   FileDrop,
@@ -200,10 +200,12 @@ export function App() {
   const pickers = path === "/components/select" || path === "/components/combobox";
   const slider = path === "/components/slider";
   const stepper = path === "/components/stepper";
-  if (slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  const list = path === "/components/list";
+  const table = path === "/components/data-table";
+  if (list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -353,8 +355,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/list") return <ListPage />;
-  if (path === "/components/data-table") return <DataTablePage />;
   if (path === "/components/empty-state") return <EmptyStatePage />;
   if (path === "/components/banner") return <BannerPage />;
   if (path === "/components/file-drop") return <FileDropPage />;
@@ -604,39 +604,6 @@ function ThemingPage() {
   );
 }
 
-
-function ListPage() {
-  const [selected, setSelected] = useState("lead");
-  return (
-    <Section title="List">
-      <div className="max-w-sm">
-        <List>
-          <ListItem headline="Lead vocal" supporting="Take 2" selected={selected === "lead"} onClick={() => setSelected("lead")} />
-          <ListItem headline="Room" supporting="Plate" selected={selected === "room"} onClick={() => setSelected("room")} />
-        </List>
-      </div>
-    </Section>
-  );
-}
-
-function DataTablePage() {
-  const [direction, setDirection] = useState<"ascending" | "descending">("ascending");
-  const rows = [
-    { id: "main", name: "Main" },
-    { id: "fold", name: "Foldback" },
-  ].sort((left, right) => (direction === "ascending" ? left.name.localeCompare(right.name) : right.name.localeCompare(left.name)));
-  return (
-    <Section title="Data table">
-      <DataTable
-        label="Buses"
-        sort={{ column: "name", direction }}
-        onSort={() => setDirection((value) => (value === "ascending" ? "descending" : "ascending"))}
-        rows={rows}
-        columns={[{ id: "name", header: "Bus", cell: (row) => row.name }]}
-      />
-    </Section>
-  );
-}
 
 function EmptyStatePage() {
   return (

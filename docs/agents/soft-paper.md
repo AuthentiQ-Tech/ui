@@ -120,3 +120,9 @@ Use Select for a short list and Combobox to search visible labels. Share field g
 ### Slider and Stepper
 
 Use [ProgressionStudy](../../apps/docs/src/ProgressionStudy.tsx) to inspect limits and reversals. Keep the Slider travel bounds aligned with pointer math. Extend the paint past each endpoint so stops sit inside the caps. Cut a transparent gap around each handle. Test touching range limits, vertical travel, centered zero and monitor preview before commit. For Stepper, keep a large button with the feedback centered on the mark. Reserve a single cell for number and check. Advance and reverse the connector in reading order. Preserve the current ID and focus across label, density and direction changes.
+
+### Lists and tables
+
+Use [CollectionStudy](../../apps/docs/src/CollectionStudy.tsx) to compare compact and default rows. ListItem owns one action. Keep leading and trailing content passive and reserve the current check even when unselected. Test a long name with a trailing time on a phone. Lock marker seeking during live input.
+
+Use DataTable when the same values line up across rows. Keep sort and selection controlled. Reserve a shared slot for direction glyphs, align numbers at the logical end and isolate signed units in RTL. Test sorting with a selected ID, disabled headers, empty rows and keyboard input inside cells. Update order immediately and animate only the cues. Check the narrowest table at the scroll boundary for clipped rings.

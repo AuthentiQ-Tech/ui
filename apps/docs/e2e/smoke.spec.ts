@@ -33,6 +33,8 @@ const pages = [
   "components/number-field",
   "components/select",
   "components/combobox",
+  "components/list",
+  "components/data-table",
   "icons",
   "illustrations",
   "showcase",

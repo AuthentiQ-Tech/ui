@@ -168,3 +168,37 @@
 @media (min-width: 32rem) {
   .track-options [role="group"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+[data-list-frame="Hover"]::before, [data-table-frame="Hover"] button.aq-sort::before { opacity: var(--md-sys-state-hover-opacity); }
+[data-list-frame="Pressed"]::before, [data-table-frame="Pressed"] button.aq-sort::before { opacity: var(--md-sys-state-pressed-opacity); }
+[data-list-frame="Focus"]::before, [data-table-frame="Focus"] button.aq-sort::before { opacity: var(--md-sys-state-focus-opacity); }
+[data-list-frame="Focus"], [data-table-frame="Focus"] button.aq-sort {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: -3px;
+}
+[data-table-frame="Focus"] button.aq-sort { outline-offset: 1px; }
+[data-list-frame="Pressed"], [data-table-frame="Pressed"] button.aq-sort { border-radius: var(--md-sys-shape-corner-small); }
+[data-table-frame]:is([data-table-frame="Focus"],[data-table-frame="Hover"],[data-table-frame="Pressed"]) .aq-order svg:first-child {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+}
+[data-row-frame="Hover"] .aq-selectable:first-child td,
+[data-row-frame="Focus"] .aq-selectable:first-child td {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(100% * var(--md-sys-state-hover-opacity)), transparent);
+}
+[data-row-frame="Pressed"] .aq-selectable:first-child td {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(100% * var(--md-sys-state-pressed-opacity)), transparent);
+}
+[data-row-frame="Selected focus"] .aq-selectable:first-child td {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) calc(100% * var(--md-sys-state-hover-opacity)), var(--md-sys-color-secondary-container));
+}
+[data-row-frame="Focus"] .aq-selectable:first-child, [data-row-frame="Selected focus"] .aq-selectable:first-child {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: -3px;
+}
+
+@media (max-width: 24rem) {
+  .table-playground .paper-scene { padding: calc(2 * var(--spacing)); }
+  .table-playground .aq-paper { padding-inline: calc(1.5 * var(--spacing)); }
+}
