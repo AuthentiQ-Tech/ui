@@ -1031,3 +1031,10 @@
 /* Pull the inspector pane inward from the right edge. */
 [data-artwork="inspector"] > [data-part="window"] { --aq-ink: .93; }
 [data-artwork="inspector"] > [data-part="panel"] { --aq-pose: translateX(-2px); --aq-rebound: translateX(.45px); }
+
+/* Build the measured columns before the report footer. */
+[data-artwork="report"] > [data-part="page"] { --aq-ink: .94; }
+[data-artwork="report"] > [data-part="level-one"] { --aq-pose: scaleY(.58); --aq-origin: bottom; }
+[data-artwork="report"] > [data-part="level-two"] { --aq-pose: scaleY(.41); --aq-step: 0.07; --aq-origin: bottom; }
+[data-artwork="report"] > [data-part="level-three"] { --aq-pose: scaleY(1.24); --aq-step: 0.13; --aq-origin: bottom; }
+[data-artwork="report"] > [data-part="summary"] { --aq-pose: scaleX(.71); --aq-step: 0.22; --aq-origin: left; }
