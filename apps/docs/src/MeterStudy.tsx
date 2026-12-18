@@ -152,7 +152,7 @@ export function MeterStudy({ gr, ...props }: StudyProps & { gr: boolean }) {
                         {...(stereo ? { levelRight: level - 4, peakRight: high - 3 } : {})}
                         mode={mode}
                         hold={hold}
-                        reduction={overlay ? gain : 0}
+                        {...(overlay ? { reduction: gain } : {})}
                         resetKey={reset}
                         orientation={orientation}
                         scale={scale}
@@ -194,8 +194,8 @@ export function MeterStudy({ gr, ...props }: StudyProps & { gr: boolean }) {
                 </div>
               </>
             )}
-            {vertical && stereo && scale && !touch && !gr && (
-              <p className={note}>Vertical stereo needs 36 px for labels. Use Touch size to see the scale.</p>
+            {vertical && (stereo || overlay) && scale && !touch && !gr && (
+              <p className={note}>Use Touch size to make room for the vertical scale.</p>
             )}
             <div className={row}>
               <Switch checked={compact} onChange={(e) => pack(e.target.checked)}>
@@ -223,7 +223,7 @@ export function MeterStudy({ gr, ...props }: StudyProps & { gr: boolean }) {
             )}
             <div className="grid min-w-0 flex-1 gap-2">
               <span className="text-label-large">
-                {gr ? "Bus compressor · −6.0 dB" : "Main bus · stereo RMS with 6 dB reduction"}
+                {gr ? "Bus compressor · −6.0 dB" : "Main bus · stereo RMS · 6 dB shared reduction"}
               </span>
               {gr ? (
                 <GainReductionMeter label="Horizontal compressor" orientation="horizontal" reduction={6} />

@@ -26,13 +26,14 @@ test("a sub-frame clip survives silence on only 03 and expires independently of 
   await replay.press("Space");
   await expect(lane).toHaveAttribute("aria-valuetext", "-60 dBFS, clip latched");
   const track = await ink(lane, 0.5, 0.5);
-  const cap = await ink(lane, 0.3, 0.005);
+  const cap = await ink(lane, 0.3, 0.018);
+  expect(await ink(lane, 0.7, 0.018)).toEqual(cap);
   expect(cap).not.toEqual(track);
   expect(await ink(lane, 0.7, 0.005)).not.toEqual(track);
   expect(await ink(lane, 0.7, 0.005)).not.toEqual(cap);
   expect(await ink(peer, 0.5, 0.5)).toEqual(before);
   await expect(gr).toHaveAttribute("aria-valuenow", "6");
-  await expect.poll(() => ink(lane, 0.7, 0.005)).toEqual(track);
+  await expect.poll(() => ink(lane, 0.7, 0.005)).toEqual(cap);
   expect(await ink(lane, 0.3, 0.005)).toEqual(cap);
   await page.getByRole("button", { name: "Reset 03" }).click();
   await expect(lane).toHaveAttribute("aria-valuetext", "-60 dBFS");
@@ -114,7 +115,7 @@ test("reset survives a stationary peak, a new orientation and reduction updates"
   await expect(lane).toHaveAttribute("aria-valuetext", "No signal");
 });
 
-test("touch stereo preserves the cap, held peak and reduction edge together", async ({ page }) => {
+test("touch stereo preserves the cap, held peak and shared reduction rail together", async ({ page }) => {
   await page.goto("./components/level-meter/");
   const lane = page.getByRole("meter", { name: "Lead vocal" });
   await page.getByRole("button", { name: /^vertical$/i }).click();
@@ -124,16 +125,16 @@ test("touch stereo preserves the cap, held peak and reduction edge together", as
   await expect(lane).toHaveAttribute("aria-valuetext", "-6 dBFS, clip latched");
   await page.getByRole("button", { name: "Mix", exact: true }).click();
   await expect(lane).toHaveAttribute("aria-valuetext", "-18 dBFS, clip latched");
-  // The left lane is 9 CSS pixels wide. Read all three marks in the same frame.
+  // The left lane is 6 CSS pixels wide. Read all three marks in the same frame.
   const marks = await lane.locator("canvas").evaluate((canvas: HTMLCanvasElement) => {
     const context = canvas.getContext("2d")!;
     const pixel = (x: number, y: number) =>
       context.getImageData(Math.floor(x * canvas.width / 44), Math.floor(y * canvas.height / 256), 1, 1).data.join();
     return {
-      cap: pixel(2, 1),
-      held: pixel(4, 1),
-      edge: pixel(6, 1),
-      reduction: pixel(6, 18),
+      cap: pixel(2, 3),
+      held: pixel(3, 1),
+      edge: pixel(18, 3),
+      reduction: pixel(18, 18),
       track: pixel(4, 18),
       peak: pixel(4, 34),
     };
@@ -151,4 +152,14 @@ test("search finds the complete export name from its peer", async ({ page }) => 
   await expect(page.getByRole("option", { name: "Gain reduction meter" })).toBeVisible();
   await search.press("Enter");
   await expect(page.getByRole("heading", { name: "GainReductionMeter" })).toBeVisible();
+});
+
+test("one rounded 6 dB rail spans the final quarter below both RMS lanes", async ({ page }) => {
+  await page.goto("./components/level-meter/");
+  const pair = page.getByRole("meter", { name: "Stereo main bus" });
+  await expect.poll(async () => (await ink(pair, 0.8, 30 / 32))[3]).toBe(255);
+  const track = await ink(pair, 0.74, 30 / 32);
+  expect(await ink(pair, 0.76, 30 / 32)).not.toEqual(track);
+  for (const row of [11, 25]) expect(await ink(pair, 0.9, row / 32)).toEqual(track);
+  expect((await ink(pair, 0.9, 27 / 32))[3]).toBe(0);
 });

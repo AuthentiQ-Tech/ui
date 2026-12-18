@@ -30,7 +30,7 @@ export interface LevelMeterProps {
   hold?: boolean;
   /** Draws a dB scale. */
   scale?: boolean;
-  /** Gain reduction in dB, drawn in tertiary over the bar. */
+  /** Gain reduction in dB, drawn on one shared tertiary rail. */
   reduction?: LevelSource;
   /** Touch makes the vertical meter 44 wide. */
   size?: "default" | "touch";
@@ -62,7 +62,7 @@ export function MeterCanvas({
   mode = "both",
   hold = true,
   scale = false,
-  reduction = 0,
+  reduction,
   size = "default",
   className,
   resetKey,
@@ -82,7 +82,7 @@ export function MeterCanvas({
     const peaks = [...levels];
     if (peak !== undefined) peaks[0] = readSignal(peak);
     if (levelRight !== undefined && peakRight !== undefined) peaks[1] = readSignal(peakRight);
-    const raw = readSignal(reduction);
+    const raw = readSignal(reduction ?? 0);
     const gr = clamp(raw, 0, GR_MAX);
     const fills = mode === "peak" ? peaks : levels;
     const missing = reductionOnly ? !Number.isFinite(raw) : !fills.some(Number.isFinite);
@@ -164,6 +164,7 @@ export function MeterCanvas({
           held: hold && l.until > now ? l.value : METER_MIN,
         })),
         reduction: gr,
+        reductionRail: reduction !== undefined && !reductionOnly,
         reductionOnly,
         orientation,
         mode,
@@ -241,6 +242,7 @@ export function paintLevelMeter(
     lanes?: { clip: boolean; held: number }[];
     reductionOnly?: boolean;
     reduction: number;
+    reductionRail?: boolean;
     orientation: "horizontal" | "vertical";
     mode: "rms" | "peak" | "both";
     scale: boolean;
@@ -255,19 +257,36 @@ export function paintLevelMeter(
   const breadth = vertical ? width : height;
   const count = frame.levels.length;
   // Reserve room for a true minus and two digits, plus separation from the ink.
-  const minBreadth = vertical && count > 1 ? 36 : 28;
+  // One compressor reading belongs to the pair. Keep its slot even on release.
+  const rail = frame.reductionRail ? Math.min(4, breadth / 4) : 0;
+  const reserved = rail ? rail + Math.min(2, rail / 2) : 0;
+  const minBreadth = vertical ? (count > 1 ? 36 : 28) + reserved : 28;
   const gutter = frame.scale && breadth >= minBreadth && length >= 48 ? (vertical ? 24 : 14) : 0;
-  const size = (breadth - gutter - (count - 1) * 2) / count;
+  const size = (breadth - gutter - reserved - (count - 1) * 2) / count;
   if (size <= 0 || length <= 0) return;
   const colors = frame.colors;
+  const gr = (length * clamp(frame.reduction, 0, GR_MAX)) / GR_MAX;
+  if (rail) {
+    const origin = breadth - gutter - rail;
+    function reductionBand(span: number, color: string) {
+      if (!span) return;
+      context.fillStyle = color;
+      context.beginPath();
+      if (vertical) context.roundRect(origin, 0, rail, span, rail / 2);
+      else context.roundRect(length - span, origin, span, rail, rail / 2);
+      context.fill();
+    }
+    reductionBand(length, colors.track);
+    reductionBand(gr, colors.tertiary);
+  }
   frame.levels.forEach((level, index) => {
     const origin = index * (size + 2);
     // Distance runs from silence to full scale in both directions.
-    function band(start: number, end: number, color: string, offset = 0, span = size) {
+    function band(start: number, end: number, color: string) {
       if (!(end > start)) return;
       context.fillStyle = color;
-      if (vertical) context.fillRect(origin + offset, length - end, span, end - start);
-      else context.fillRect(start, origin + offset, end - start, span);
+      if (vertical) context.fillRect(origin, length - end, size, end - start);
+      else context.fillRect(start, origin, end - start, size);
     }
     const lane = frame.lanes?.[index];
     const peak = index === 0 ? frame.peak : (frame.peakRight ?? level);
@@ -294,19 +313,11 @@ export function paintLevelMeter(
       const end = Math.min(length, Math.max(2, at(db) + 1));
       band(end - 2, end, colors.scale);
     };
+    // Paint the full cap first. A held zero sits across its outer edge.
+    if (lane?.clip || frame.clip) band(length - (lane ? 5 : 4), length, colors.error);
     if (frame.mode !== "rms" && at(peak) > 0) mark(peak);
     if (frame.mode !== "rms" && at(held) > at(peak)) mark(held);
-    if (lane?.clip || frame.clip) {
-      // Leave the other half of the zero line visible until hold expires.
-      band(length - 4, length, colors.error, 0, lane ? Math.max(1, Math.floor(size / 2)) : size);
-    }
-    const gr = (length * clamp(frame.reduction, 0, GR_MAX)) / GR_MAX;
     if (frame.reductionOnly) band(length - gr, length, colors.tertiary);
-    else if (gr) {
-      // Keep the cap, zero marker and reduction distinct even in scaled stereo.
-      const edge = Math.min(3, Math.max(1, Math.floor(size / 3)));
-      band(length - gr, length, colors.tertiary, size - edge, edge);
-    }
     if (frame.clear !== false) context.restore();
   });
   if (gutter) {

@@ -55,7 +55,7 @@ AuthentiQ extension. Opaque tertiary over surface-container-highest. Positive ma
 
 ## Design decisions
 
-Both meters share a painter. Standalone reduction uses the whole width of the lane. On LevelMeter it occupies an edge up to 3 px wide to leave room for the peak and clip.
+Both meters share a painter. Standalone reduction uses the whole width of the lane. LevelMeter reserves a separate rounded rail up to 4 px wide for the same reading. A stereo pair shares one rail.
 
 ## Replaces in herald-mix-lab
 
