@@ -13,7 +13,7 @@ export { Menu, type MenuItem, type MenuProps } from "./components/menu";
 export { LoadingIndicator, type LoadingIndicatorProps } from "./components/loading-indicator";
 export { Progress, type ProgressProps } from "./components/progress";
 export { SideSheet, type SideSheetProps } from "./components/side-sheet";
-export { Snackbar, toast, type SnackbarProps, type ToastOptions } from "./components/snackbar";
+export { Snackbar, toast, clearToasts, type SnackbarProps, type ToastOptions } from "./components/snackbar";
 export { NavigationRail, type NavigationRailItem, type NavigationRailProps } from "./components/navigation-rail";
 export { SplitButton, type SplitButtonProps } from "./components/split-button";
 export { Stepper, type Step, type StepperProps } from "./components/stepper";

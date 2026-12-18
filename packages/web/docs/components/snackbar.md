@@ -32,7 +32,9 @@ related: Banner
 
 ## Variants and states
 
-One snack is visible. Further calls to `toast` wait. An action uses inverse-primary. The snack closes after four seconds, or when the action is pressed. A duration of 0 stays until the action.
+One snack is visible. Further calls to `toast` wait. An action uses inverse-primary. The timer starts on display and defaults to four seconds. Hover or keyboard focus suspends dismissal. Leaving both restarts the full interval. Supply label and onAction together. Activation calls onAction and removes the current message. A duration of 0 waits for an action or clearToasts(), which also clears waiting messages.
+
+Each new message rises one spacing step with default-spatial. Replacement and dismissal update the live region immediately. Reduced motion skips entry. The XS text Button owns hover, focus-visible, press and Ripple. There is no selection, dragging, disabled action or error variant. Compact density tightens inline padding and gap without shrinking the minimum height.
 
 ## Accessibility
 
@@ -53,4 +55,4 @@ The region is a polite status. The action is a button. Mount one Snackbar on the
 
 ## Replaces in herald-mix-lab
 
-Transient alerts.
+Proposed for completed actions only. At Lab 5209d94, `ui/src/components/mix-console.tsx` keeps engine alerts until dismissal. The study simulates save, undo and export locally. Keep failures in Banner.

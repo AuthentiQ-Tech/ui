@@ -1149,3 +1149,29 @@
     .aq-drop[data-disabled] { color: GrayText; }
   }
 }
+
+@layer utilities {
+  .aq-snack {
+    @apply flex min-h-12 flex-wrap items-center gap-2 rounded-extra-small bg-inverse-surface px-4 py-2 text-body-medium text-inverse-on-surface shadow-level3;
+  }
+  [data-density="compact"] .aq-snack { @apply px-3 gap-1; }
+  .aq-snack .aq-action, .aq-banner .aq-action-xs {
+    @apply h-auto min-h-8 max-w-full whitespace-normal wrap-anywhere;
+  }
+  .aq-snack .aq-action { @apply ms-auto text-inverse-primary; }
+  .aq-snack .aq-action:focus-visible, .aq-banner .aq-action:focus-visible { outline-color: currentColor; }
+  .aq-banner[data-tone="error"] .aq-action:focus-visible { outline-color: var(--md-sys-color-on-error-container); }
+  @media (prefers-reduced-motion: no-preference) {
+    .aq-banner {
+      --aq-tone: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+      transition: color var(--aq-tone), background-color var(--aq-tone);
+    }
+    .aq-snack, .aq-banner > div:first-child > svg {
+      animation: aq-message-in var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    }
+  }
+  @keyframes aq-message-in {
+    from { translate: 0 var(--spacing); }
+    to { translate: 0 0; }
+  }
+}

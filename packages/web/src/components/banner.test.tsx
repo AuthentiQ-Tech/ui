@@ -10,3 +10,13 @@ describe("Banner", () => {
     expect(status.className).toContain("bg-warning-container");
   });
 });
+
+it("keeps the action focused when severity changes", () => {
+  const action = <button>Dismiss</button>;
+  const { rerender } = render(<Banner action={action}>Saving</Banner>);
+  const button = screen.getByRole("button");
+  button.focus();
+  rerender(<Banner tone="error" action={action}>Save failed</Banner>);
+  expect(document.activeElement).toBe(button);
+  expect(screen.getByRole("status").textContent).toContain("Save failed");
+});
