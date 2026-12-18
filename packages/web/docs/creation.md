@@ -60,6 +60,16 @@ Start with one short example, then use enough content to overflow. At phone widt
 
 Use an intermediate frame near the end of travel. A spring can overshoot a fixed edge even when both endpoints fit. Keep one browser assertion for the stationary element and another for what must move.
 
+## Resize without remounting
+
+Select the last item or start the artwork in a wide host. Narrow it, reduce its height, then restore it without reloading. Repeat after a label wraps or a font loads. Compare the same state at each size.
+
+- **Component.** Check the active cue and focused target against the bounds of their own container. Tabs reveal the active label and move one underline. A short NavigationRail scrolls while its targets keep their height. An unrelated render should leave a manual scroll alone.
+- **Icon.** Compare the ink of an outline and filled pair at actual size, including the middle of the change. The shared slot stays centered. Check the single-icon fallback and the smallest opening in the drawing.
+- **Illustration.** Follow the detail that conveys the state while copy reflows. Verify it stays recognizable, retains its proportions and does not replay just because the container resized. Tab to the next action and check its full outline.
+
+Keep a browser test for the layout change and an actual-size visual comparison. A bounding box can verify the slot while missing a misplaced drawing inside it.
+
 ## Check the actual result
 
 - Start with the real task. Match the data contract in a runnable example and test the failure path. For example, a browser filename cannot fill a desktop calibration path. Preserve manual input, prove which file wins and wait for Measure. Label simulated work and keep the demo local.

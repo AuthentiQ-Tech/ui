@@ -57,6 +57,8 @@ In a dismissing host, let the host carry persistent glyphs such as Close. Compar
 
 For a glyph at a scroll boundary, focus the control and scroll the content to its end. Check both the stroke and the entire focus outline. In a sheet header, measure Close against the viewport as well as the glyph against its button. See [scroll review](visual-reference.md#check-the-scroll-boundary).
 
+For an outline and filled pair, use the same viewBox and optical center. Compare the ink at both endpoints and halfway through a change inside the actual button. Watch for a doubled edge, a disappearing counter or a shifting baseline. Equal SVG rectangles alone cannot prove alignment. Try the single-glyph fallback as well. See [navigation review](visual-reference.md#resize-a-live-selection).
+
 ## Commands
 
 - `pnpm --filter @authentiq-tech/icons build` validates, optimizes, and generates components.

@@ -34,6 +34,8 @@ For a scene in a transient host, dismiss halfway through the last delayed detail
 
 Place the scene beside the longest supported copy in the smallest scrolling host. Record whether the scene moves with the article or remains in the header. Check the identifying mark at the clip edge, then Tab to the final action. It must scroll fully into view without losing its focus outline. See [scroll review](visual-reference.md#check-the-scroll-boundary).
 
+Resize a mounted scene while its identifying detail is entering. Change the adjacent copy so it wraps, then expand the panel again. Check the visible silhouette, stable aspect ratio and next action at both sizes. Layout changes should leave the current scene and animation phase intact. Switch the actual state separately to test the intended entrance. See [live resize review](visual-reference.md#resize-a-live-selection).
+
 ## Commands
 
 - `pnpm --filter @authentiq-tech/icons build`

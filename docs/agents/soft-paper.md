@@ -160,3 +160,5 @@ Slide the entire sheet with slow-effects. Keep panel opacity at 1 and match the 
 Use [NavigationStudy](../../apps/docs/src/NavigationStudy.tsx) and its [browser checks](../../apps/docs/e2e/navigation.spec.ts). At phone width, enable icons and RTL, press End and reopen the guide. Measure the selected tab against the strip independently of page scroll. Keep the underline clear of the inset focus ring. Check actual state-layer opacity in the inert samples because the base utility can override a simulated state.
 
 For destinations, Tab through the enabled buttons and activate with Space or Enter. Keep the whole label clickable and the feedback on the icon pill. Compare filled and fallback icons while the indicator reverses. Check a compact label below the focus ring.
+
+[Resize the live selection](visual-reference.md#resize-a-live-selection) after the first render. Tabs use one 3 px underline that changes position and width. Keep it attached during layout changes. Rail destinations keep their own pill and crossfade optional glyphs in one 24 px slot. Test a constrained height as well as a narrow width. Preserve the user's manual scroll across unrelated renders.
