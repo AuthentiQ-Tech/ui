@@ -1134,3 +1134,8 @@
 [data-artwork="keyboard"] > [data-part="column-three"] { --aq-pose: translateY(.8px); --aq-step: 0.08; }
 [data-artwork="keyboard"] > [data-part="column-four"] { --aq-pose: translateY(.9px); --aq-step: 0.18; }
 [data-artwork="keyboard"] > [data-part="space"] { --aq-pose: scaleX(.72); --aq-step: 0.28; }
+
+/* Open the guide at its spine and reveal the page mark. */
+[data-artwork="guide"] > [data-part="pages"] { --aq-pose: scaleX(.91); --aq-origin: center; }
+[data-artwork="guide"] > [data-part="fold"] { --aq-ink: .8; }
+[data-artwork="guide"] > [data-part="line"] { --aq-pose: scaleX(.43); --aq-step: 0.14; --aq-origin: left; }
