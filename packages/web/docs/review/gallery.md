@@ -1,0 +1,29 @@
+# Visual mistakes and corrections
+
+Compare at 1× before drawing. These are historical implementations rendered in matching test hosts with the same current theme and fonts. The right column records a correction. Only the four [approved frames](../creation.md#approved-images-included-in-this-package) are pinned design references.
+
+| Earlier | Corrected |
+| --- | --- |
+| ![Partial warning cap and two thin lines](meterBefore.png) | ![Full cap and a single reduction rail](meterAfter.png) |
+
+**Count the readings.** One compressor drives both channels. Inspect the whole cap after hold expires and follow the shared rail to its rounded end. The earlier test expected the missing half. Compare LevelMeter at `90bb40c` and `5ca3030`.
+
+| Earlier | Corrected |
+| --- | --- |
+| ![Choir moves up at zero](gainBefore.png) | ![Choir stays on the same line in both samples](gainAfter.png) |
+
+**Follow the next row.** Each panel stacks two equal slots, cut above and zero below. In a 238 px row the name used to unwrap when the sign disappeared. The next channel moved 15 px. Reserve the widest reading before wrapping the label. Compare LevelerReadout at `2a4bc33` and `9324cce`.
+
+| Earlier | Corrected |
+| --- | --- |
+| ![Pause pushes the icon down a row](iconBefore.png) | ![Both commands occupy the same row](iconAfter.png) |
+
+**Measure the glyph inside its action.** The 258 px header fits Play but runs out of room for Pause. Reserve both labels in one slot, expose only the active name and keep the morph centered. These hosts reproduce the trailing actions before and after `3cce5c1` in TopAppBar.
+
+| Earlier | Corrected |
+| --- | --- |
+| ![Oversized scene pushes the action outside the panel](emptyBefore.png) | ![Compact scene leaves the action fully visible](emptyAfter.png) |
+
+**Include the recovery action.** A drawing can be accurate in isolation and consume the room needed for the task. Check the folder detail and the entire button together. EmptyState implementations from `086fb10` and `c422328` share an intentionally constrained 184 × 248 px compact host.
+
+For a new recurring failure, capture both versions in the same fixture. Record the source revisions, size, trigger and invariant. Use only public synthetic data. Add a regression test. Keep these examples separate from approval baselines.

@@ -1,3 +1,4 @@
+import { ReviewGallery } from "./ReviewGallery";
 import { BackIcon, CheckIcon } from "@authentiq-tech/icons";
 import { ScrollView, Button, Checkbox, Select, SegmentedButton, Switch, themeAttributes, type ThemeAttributeOptions } from "@authentiq-tech/web";
 import { useEffect, useState } from "react";
@@ -21,6 +22,7 @@ export function PaperPage({ theme, setTheme, back }: PaperProps) {
             <div className="flex flex-wrap items-center gap-3">
               <Button variant="text" leadingIcon={<BackIcon />} onClick={back}>AuthentiQ UI</Button>
               <a className="focus-ring text-label-large text-primary" href="#visual-reference">Visual reference</a>
+              <a className="focus-ring text-label-large text-primary" href="#corrections">Before and after</a>
               <a className="focus-ring text-label-large text-primary" href={import.meta.env.BASE_URL + "components/button/"}>Button</a>
               <a className="focus-ring text-label-large text-primary" href={import.meta.env.BASE_URL + "components/icon-button/"}>IconButton</a>
             </div>
@@ -62,6 +64,7 @@ export function PaperPage({ theme, setTheme, back }: PaperProps) {
               <section><h2 className="text-title-medium">Motion</h2><p className="mt-2 text-body-medium text-on-surface-variant">Hold a button, release it, then toggle Select. Try Tab and Space to check keyboard feedback.</p></section>
             </div>
             <VisualReference/>
+            <ReviewGallery/>
             <footer className="mt-10 flex flex-wrap items-center justify-between gap-4">
               <Switch checked={theme.theme === "herald-mix"} onChange={e => setTheme({...theme, theme:e.target.checked ? "herald-mix" : "default"})}>Herald Mix theme</Switch>
               <a className="focus-ring text-label-large text-primary underline" href={import.meta.env.DEV ? new URL("../../../packages/web/docs/foundations/paper.md", import.meta.url).href : import.meta.env.BASE_URL + "foundations/paper/index.md"}>Read the style guide</a>
