@@ -1192,3 +1192,7 @@
 /* Carry the redo arrow forward along its arc. */
 [data-artwork="redo"] > [data-part="arc"] { --aq-pose: rotate(10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
 [data-artwork="redo"] > [data-part="head"] { --aq-pose: rotate(10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
+
+/* Release the upload arrow from its tray. */
+[data-artwork="upload"] > [data-part="tray"] { --aq-pose: translateY(.86px); --aq-step: 0.14; }
+[data-artwork="upload"] > [data-part="arrow"] { --aq-pose: translateY(-1.45px); --aq-rebound: translateY(.35px); }
