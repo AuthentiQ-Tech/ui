@@ -1230,3 +1230,9 @@
 /* Unseat the archive cover before opening storage. */
 [data-artwork="archive"] > [data-part="lid"] { --aq-pose: translateY(-1.7px); --aq-rebound: translateY(.35px); }
 [data-artwork="archive"] > [data-part="bin"] { --aq-pose: scaleY(.93); --aq-step: 0.09; --aq-origin: bottom; }
+
+/* Unfold the page corner before reading the lines. */
+[data-artwork="document"] > [data-part="page"] { --aq-ink: .92; }
+[data-artwork="document"] > [data-part="corner"] { --aq-pose: scale(.64); --aq-origin: top right; }
+[data-artwork="document"] > [data-part="first"] { --aq-pose: none; --aq-step: 0.09; --aq-trace: .67; stroke-dasharray: 1; }
+[data-artwork="document"] > [data-part="second"] { --aq-pose: none; --aq-step: 0.18; --aq-trace: .54; stroke-dasharray: 1; }
