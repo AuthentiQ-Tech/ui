@@ -55,6 +55,8 @@ Check [stylesheet layering](../../packages/web/docs/foundations/theming.md) and 
 
 In a dismissing host, let the host carry persistent glyphs such as Close. Compare the optical center against the button at entry, rest and halfway out. Check that a rapid reopen leaves one complete glyph with a visible focus ring. Test an independent exit only when the icon itself changes meaning. See [overlay review](visual-reference.md#review-both-layers-of-an-overlay).
 
+For a glyph at a scroll boundary, focus the control and scroll the content to its end. Check both the stroke and the entire focus outline. In a sheet header, measure Close against the viewport as well as the glyph against its button. See [scroll review](visual-reference.md#check-the-scroll-boundary).
+
 ## Commands
 
 - `pnpm --filter @authentiq-tech/icons build` validates, optimizes, and generates components.

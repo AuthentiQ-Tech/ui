@@ -50,6 +50,16 @@ Review the component, glyph or scene in the smallest live host over readable pag
 
 Give each movement one owner. Let a panel carry its Close glyph and empty scene. An independent icon exit or replayed illustration entrance can make a detail vanish early. Compare the glyph center and the scene's distinguishing mark relative to the moving host. Interrupt the transition and verify that the intended state survives.
 
+## Test the smallest real container
+
+Start with one short example, then use enough content to overflow. At phone width, combine the longest title, compact density and RTL. Move to the last item by keyboard. Compare these positions before and after scrolling, and again midway through an interrupted transition.
+
+- **Component.** Identify the element that should scroll. In SideSheet and BottomSheet, open Full article. Close and the topics stay in place while the article moves. Check where focus and selection return on dismissal and reopen.
+- **Icon.** Measure the glyph relative to its button and the button relative to the visible edge. Check the full focus ring and the stroke closest to the clip. A fixed glyph inset alone can pass while its whole button scrolls away.
+- **Illustration.** Identify the mark that explains the state. Check it and the next action at the smallest supported size with translated copy. If the scene scrolls, ensure keyboard focus reveals the whole action. If it stays fixed, ensure it leaves room to read the content.
+
+Use an intermediate frame near the end of travel. A spring can overshoot a fixed edge even when both endpoints fit. Keep one browser assertion for the stationary element and another for what must move.
+
 ## Check the actual result
 
 - Start with the real task. Match the data contract in a runnable example and test the failure path. For example, a browser filename cannot fill a desktop calibration path. Preserve manual input, prove which file wins and wait for Measure. Label simulated work and keep the demo local.

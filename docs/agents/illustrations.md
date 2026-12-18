@@ -32,6 +32,8 @@ In the smallest real host, seek the identifying mark halfway through its delayed
 
 For a scene in a transient host, dismiss halfway through the last delayed detail and reopen with reduced motion. Check the distinguishing mark on the first settled frame, the position of the action and the absence of a second entrance on focus changes. Keep the scene mounted through the host fade. See [overlay review](visual-reference.md#review-both-layers-of-an-overlay).
 
+Place the scene beside the longest supported copy in the smallest scrolling host. Record whether the scene moves with the article or remains in the header. Check the identifying mark at the clip edge, then Tab to the final action. It must scroll fully into view without losing its focus outline. See [scroll review](visual-reference.md#check-the-scroll-boundary).
+
 ## Commands
 
 - `pnpm --filter @authentiq-tech/icons build`
