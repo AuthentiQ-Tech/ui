@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
   <path class="tone-1" data-part="cue" d="M4 6 Q4 3 7 3 H17 Q20 3 20 6 V13 Q20 15 18 16.4 L13.5 20 Q12 21.3 10.5 20 L6 16.4 Q4 15 4 13 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="symbol" d="M8.4 10 h0.25 M11.9 10 h0.25 M15.4 10 h0.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="first" d="M8.4 10 h0.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="second" d="M11.9 10 h0.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="third" d="M15.4 10 h0.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
