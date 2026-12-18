@@ -7,6 +7,7 @@ function pair<A extends string, B extends string>(a: A, first: string, b: B, sec
 }
 
 export const studies = {
+  ...pair("transport", "Transport", "record-controls", "RecordControls"),
   ...pair("bus-section", "BusSection", "monitor-controls", "MonitorControls"),
   ...pair("dynamics-editor", "DynamicsEditor", "decision-readout", "DecisionReadout"),
   ...pair("spectrum-analyzer", "SpectrumAnalyzer", "eq-editor", "EqEditor"),

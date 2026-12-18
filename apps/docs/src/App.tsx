@@ -1,3 +1,4 @@
+import { PlaybackStudy } from "./PlaybackStudy";
 import { OutputStudy } from "./OutputStudy";
 import { DynamicsStudy } from "./DynamicsStudy";
 import { FrequencyStudy } from "./FrequencyStudy";
@@ -227,10 +228,11 @@ export function App() {
   const sheets = path === "/components/side-sheet" || path === "/components/bottom-sheet";
   const modals = path === "/components/dialog" || path === "/components/command-palette";
   const waits = path === "/components/progress" || path === "/components/loading-indicator";
-  if (outputs || dynamics || frequency || strips || controls || balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  const playback = path === "/components/transport" || path === "/components/record-controls";
+  if (playback || outputs || dynamics || frequency || strips || controls || balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {outputs ? <OutputStudy key={path} monitor={path === "/components/monitor-controls"} {...study}/> : dynamics ? <DynamicsStudy key={path} editor={path === "/components/dynamics-editor"} {...study}/> : frequency ? <FrequencyStudy key={path} eq={path === "/components/eq-editor"} {...study}/> : strips ? <BankStudy key={path} bank={path === "/components/strip-bank"} {...study}/> : controls ? <StripControlStudy key={path} parameter={path === "/components/parameter-row"} {...study}/> : balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {playback ? <PlaybackStudy key={path} record={path === "/components/record-controls"} {...study}/> : outputs ? <OutputStudy key={path} monitor={path === "/components/monitor-controls"} {...study}/> : dynamics ? <DynamicsStudy key={path} editor={path === "/components/dynamics-editor"} {...study}/> : frequency ? <FrequencyStudy key={path} eq={path === "/components/eq-editor"} {...study}/> : strips ? <BankStudy key={path} bank={path === "/components/strip-bank"} {...study}/> : controls ? <StripControlStudy key={path} parameter={path === "/components/parameter-row"} {...study}/> : balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -374,8 +376,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/theming") return <ThemingPage />;
 
   if (path === "/components/benchmark") return <BenchmarkPage />;
-  if (path === "/components/transport") return <TransportPage />;
-  if (path === "/components/record-controls") return <RecordPage />;
   if (path === "/components/markers") return <MarkersPage />;
   if (path === "/components/timeline") return <TimelinePage />;
   if (path === "/components/routing-matrix") return <RoutingPage />;
@@ -638,35 +638,6 @@ function BenchmarkPage() {
           setMedian(mid);
         }}
       />
-    </Section>
-  );
-}
-
-function TransportPage() {
-  const [playing, setPlaying] = useState(false);
-  const [looping, setLooping] = useState(false);
-  return (
-    <Section title="Transport">
-      <Transport
-        label="Session transport"
-        playing={playing}
-        looping={looping}
-        onPlayChange={setPlaying}
-        onStop={() => setPlaying(false)}
-        onLoopChange={setLooping}
-        onSeekBack={() => undefined}
-        onSeekForward={() => undefined}
-        onSkipStart={() => undefined}
-      />
-    </Section>
-  );
-}
-
-function RecordPage() {
-  const [recording, setRecording] = useState(false);
-  return (
-    <Section title="Record">
-      <RecordControls label="Take" recording={recording} onRecordChange={setRecording} />
     </Section>
   );
 }
