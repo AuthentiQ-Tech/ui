@@ -1075,3 +1075,7 @@
 /* Open the gap between disclosure bends. */
 [data-artwork="expand"] > [data-part="north"] { --aq-pose: translateY(-1.18px); }
 [data-artwork="expand"] > [data-part="south"] { --aq-pose: translateY(1.18px); }
+
+/* Gather both bends toward the folded section. */
+[data-artwork="collapse"] > [data-part="north"] { --aq-pose: translateY(.86px); }
+[data-artwork="collapse"] > [data-part="south"] { --aq-pose: translateY(-.86px); }
