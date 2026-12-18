@@ -922,3 +922,8 @@
 /* Lean the sermon microphone above the pulpit. */
 [data-artwork="marker-sermon"] > [data-part="pulpit"] { --aq-pose: scaleY(.95); --aq-origin: bottom; }
 [data-artwork="marker-sermon"] > [data-part="gooseneck"] { --aq-pose: rotate(14deg); --aq-box: view-box; --aq-origin: 8px 9px; }
+
+/* Accent the worship note and echo its rays. */
+[data-artwork="marker-worship"] > [data-part="note"] { --aq-pose: rotate(-9deg); --aq-rebound: rotate(3deg); }
+[data-artwork="marker-worship"] > [data-part="rays"] { --aq-pose: scale(1.14); --aq-step: 0.11; --aq-ink: .44; }
+[data-artwork="marker-worship"] > [data-part="point"] { --aq-pose: translateY(.62px); --aq-step: 0.2; }
