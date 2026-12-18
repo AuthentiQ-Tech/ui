@@ -1,13 +1,11 @@
 # Soft paper handover
 
-Read [AGENTS.md](../../AGENTS.md), the [review sequence](soft-paper.md), [visual reference](visual-reference.md) and [shared creation guide](../../packages/web/docs/creation.md) first.
+Read this when starting or closing a sweep session. **Ready · pair 21 · LevelMeter and GainReductionMeter**. The user approved pairs 1–20. Work on this pair only. Keep borderless paper and quarter-speed Ripple.
 
-**Awaiting approval · pair 20 · TopAppBar and SceneBar**
+1. Read [AGENTS.md](../../AGENTS.md), [rendered review](soft-paper.md#rendered-review) and [creation guide](../../packages/web/docs/creation.md). Open the [four pinned images](visual-reference.md#approved-frames) as images before editing. Compare live Slider and Progress at /ui/components/slider/ and /ui/components/progress/. Share the visual observations and proceed.
+2. Carry Slider’s aligned label, value and track into the narrowest strip. Carry Progress’s quiet remainder and fixed bounds into the meter. Preserve opaque data surfaces, immediate readings and distinct marks. Avoid decorative wave motion and a separate paper card around every lane.
+3. Read [real-time](realtime.md), [meter roles](../decisions/0005-meter-color-roles.md) and [Lab mapping](herald-mix-lab-mapping.md). Verify the current sibling checkout, source paths, revision, units, sign, hold, latch, reset and missing signal behavior. Compare the [level](../../packages/web/docs/components/level-meter.md) and [reduction](../../packages/web/docs/components/gain-reduction-meter.md) contracts with real consumers.
+4. Try silence → brief clip → silence → reset alongside a reduction step. Check which marks persist, what returns to zero and which lane changed. Inspect actual pixels in a crowded group, both orientations and reduced motion. Verify the 48-strip budget in both engines.
+5. Critique both renders independently after implementation. Fix and recapture. Update studies, examples, component docs and tests. Show screenshots and direct links for /ui/components/level-meter/ and /ui/components/gain-reduction-meter/. No pair 21 work or checks yet. Pair 20 passed pnpm check and 38 focused browser checks. No publication.
 
-- Pairs 1–19 are approved. Keep paper borderless and Ripple at quarter speed.
-- Review /ui/components/top-app-bar/ and /ui/components/scene-bar/. Try Quarter speed, reverse Replay scroll or Replay selection, then try long labels in compact RTL at 320 px. See [BarStudy](../../apps/docs/src/BarStudy.tsx) and [browser coverage](../../apps/docs/e2e/bars.spec.ts).
-- [TopAppBar](../../packages/web/src/components/top-app-bar.tsx) keeps Play and Pause stable near the wrap threshold. [SceneBar](../../packages/web/src/components/scene-bar.tsx) centers labels and keeps keyboard focus visible while a delayed recall changes selection. Try requesting Music, tabbing away and confirming. Reject and Store preserve selection. Local simulation checked against Lab 5209d94 and the [mapping](herald-mix-lab-mapping.md).
-- Review 9f1093d, 3cce5c1, 0ddf7f0 and 668e94f. pnpm check passed 244 tests. Full browser suite passed 667 first try and WebKit FileDrop calibration on retry. Final bars, navigation and intake rerun passed all 38. No publication.
-- Apply feedback first. Only after explicit approval start pair 21, LevelMeter and GainReductionMeter. Compare two approved controls at /ui/foundations/paper/#visual-reference before and after editing.
-
-Commit focused changes locally. Rewrite this file in place with current results and status, retain this instruction and commit the handover separately. Show both live docs links and stop for approval.
+Commit focused changes locally. Rewrite this file in place with status, evidence, blockers and a short next-pair brief. Retain this instruction and commit the handover separately. Use **resume** if rendered review is incomplete. Otherwise stop for explicit approval before advancing.
