@@ -23,3 +23,13 @@ describe("CommandPalette", () => {
     expect(onSelect).toHaveBeenCalledWith("bounce");
   });
 });
+it("distinguishes duplicate labels and skips unavailable IDs", async () => {
+  const run = vi.fn();
+  const close = vi.fn();
+  render(<CommandPalette open onOpenChange={close} label="Commands" onSelect={run}
+    items={[{value:"a",label:"Recall"}, {value:"b",label:"Locked",disabled:true}, {value:"c",label:"Recall"}]}/>);
+  expect(document.activeElement).toBe(screen.getByRole("combobox"));
+  await userEvent.keyboard("{ArrowDown}{Enter}");
+  expect(run).toHaveBeenCalledExactlyOnceWith("c");
+  expect(close).toHaveBeenCalledExactlyOnceWith(false);
+});

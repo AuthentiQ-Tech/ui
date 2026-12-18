@@ -1233,3 +1233,29 @@
     to { translate: 0 0; }
   }
 }
+
+/* Native close releases focus immediately. Supporting browsers retain only
+   the painted top layer until the spatial transition finishes. */
+@layer components {
+  .aq-command-list { max-height: var(--aq-command-max); }
+  .aq-dialog {
+    max-inline-size: min(36rem, 100% - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    overscroll-behavior: contain;
+    translate: 0 var(--aq-dialog-travel);
+    transition:
+      translate var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing),
+      box-shadow var(--md-sys-motion-slow-effects-duration) var(--md-sys-motion-slow-effects-easing),
+      display var(--md-sys-motion-default-spatial-duration) allow-discrete,
+      overlay var(--md-sys-motion-default-spatial-duration) allow-discrete;
+  }
+  .aq-dialog[open] { translate: 0; }
+  .aq-dialog:not([open]), .aq-dialog:not([open])::backdrop { pointer-events: none; }
+  @starting-style {
+    .aq-dialog[open] { translate: 0 var(--aq-dialog-travel); }
+  }
+}
+.aq-dialog.aq-paper[data-raised]:not([open]) { box-shadow: none; }
+@starting-style {
+  .aq-dialog.aq-paper[data-raised][open] { box-shadow: none; }
+}

@@ -3,6 +3,8 @@ export const paper = {
   tint: 78,
   blur: 18,
   lift: 2,
+  dialogTravel: 8,
+  commandListMaxDvh: 40,
   floating: "0 4px 10px rgb(from var(--md-sys-color-shadow) r g b / 0.06), 0 16px 40px -8px rgb(from var(--md-sys-color-shadow) r g b / 0.16)",
   contact: "0 2px 8px rgb(from var(--md-sys-color-shadow) r g b / 0.08)",
   shadow: "0 2px 6px rgb(from var(--md-sys-color-shadow) r g b / 0.04), 0 12px 36px -8px rgb(from var(--md-sys-color-shadow) r g b / 0.14)",
@@ -13,6 +15,7 @@ export const paperCss = `
   --aq-paper-shadow: ${paper.shadow};
   --aq-paper-contact: ${paper.contact};
 }
+.aq-dialog { --aq-dialog-travel: ${paper.dialogTravel}px; --aq-command-max: ${paper.commandListMaxDvh}dvh; }
 .aq-card {
   --aq-surface-lift: ${paper.lift}px;
 }

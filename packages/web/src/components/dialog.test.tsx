@@ -16,3 +16,18 @@ describe("Dialog", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });
+
+it("ignores delayed close events after a controlled reopen", () => {
+  const change = vi.fn();
+  const view = (open:boolean) => <Dialog open={open} onOpenChange={change} title="Settings"/>;
+  const {rerender} = render(view(true));
+  const panel = screen.getByRole("dialog");
+  rerender(view(false));
+  panel.dispatchEvent(new Event("close"));
+  rerender(view(true));
+  panel.dispatchEvent(new Event("close"));
+  expect(change).not.toHaveBeenCalled();
+  panel.removeAttribute("open");
+  panel.dispatchEvent(new Event("close"));
+  expect(change).toHaveBeenCalledExactlyOnceWith(false);
+});

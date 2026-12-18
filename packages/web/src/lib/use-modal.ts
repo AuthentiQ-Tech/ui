@@ -14,7 +14,8 @@ export function useModal(open: boolean, onOpenChange: (open: boolean) => void) {
         node.setAttribute("open", "");
       }
     } else if (!open && node.open) {
-      node.close();
+      if (node.close) node.close();
+      else node.removeAttribute("open");
     }
   }, [open]);
 
@@ -24,7 +25,10 @@ export function useModal(open: boolean, onOpenChange: (open: boolean) => void) {
       event.preventDefault();
       onOpenChange(false);
     },
-    onClose: () => onOpenChange(false),
+    // close() queues an event which can arrive after a controlled reopen.
+    onClose: (event: SyntheticEvent<HTMLDialogElement>) => {
+      if (open && !event.currentTarget.open) onOpenChange(false);
+    },
     onClick: (event: SyntheticEvent<HTMLDialogElement>) => {
       if (event.target === event.currentTarget) onOpenChange(false);
     },
