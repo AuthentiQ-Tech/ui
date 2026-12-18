@@ -856,3 +856,8 @@
 [data-artwork="playback"] > [data-part="sample"] { --aq-pose: scaleY(.58); }
 [data-artwork="playback"] > [data-part="peak"] { --aq-pose: scaleY(1.21); --aq-step: 0.09; }
 [data-artwork="playback"] > [data-part="play"] { --aq-pose: translateX(.82px); --aq-step: 0.18; }
+
+/* Accent the two joined notes in succession. */
+[data-artwork="music"] > [data-part="beam"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+[data-artwork="music"] > [data-part="low"] { --aq-pose: scale(1.17); --aq-origin: right; }
+[data-artwork="music"] > [data-part="high"] { --aq-pose: scale(1.16); --aq-step: 0.2; --aq-origin: right; }
