@@ -3,6 +3,13 @@ import { describe, expect, it } from "vitest";
 import { ParameterRow } from "./parameter-row";
 
 describe("ParameterRow", () => {
+  it("keeps the caption with the optional reading", () => {
+    const { rerender } = render(<ParameterRow label="Trim" valueLabel="Saved">control</ParameterRow>);
+    expect(screen.queryByText("Saved")).toBeNull();
+    rerender(<ParameterRow label="Trim" valueLabel="Saved" value="−10.0 dB">control</ParameterRow>);
+    expect(screen.getByText("Saved").parentElement?.textContent).toBe("Saved−10.0 dB");
+  });
+
   it("shows the label, the control, and the value", () => {
     render(
       <ParameterRow label="Gate" value="-6 dB">

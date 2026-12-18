@@ -303,3 +303,8 @@
 .action-study [data-progress-frame="Focus"] .aq-scrub::before { opacity: var(--md-sys-state-focus-opacity); }
 .action-study [data-progress-frame="Pressed"] .aq-scrub::before { opacity: var(--md-sys-state-pressed-opacity); }
 .action-study [data-progress-frame="Dragging"] .aq-scrub::before { opacity: var(--md-sys-state-dragged-opacity); }
+
+[data-strip-study][data-still] {
+  --md-sys-motion-default-spatial-duration: 0ms;
+  --md-sys-motion-fast-effects-duration: 0ms;
+}

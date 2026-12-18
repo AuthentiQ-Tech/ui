@@ -7,6 +7,7 @@ function pair<A extends string, B extends string>(a: A, first: string, b: B, sec
 }
 
 export const studies = {
+  ...pair("parameter-row", "ParameterRow", "transport-toggles", "TransportToggles"),
   "scroll-view": { label: "ScrollView", peer: "dialog", peerLabel: "Dialog" },
   ...pair("pan", "Pan", "value-scrub-field", "ValueScrubField"),
   ...pair("fader", "Fader", "knob", "Knob"),

@@ -23,6 +23,15 @@ function Harness() {
 }
 
 describe("TransportToggles", () => {
+  it("omits unavailable actions and skips a locked selection", async () => {
+    render(<TransportToggles label="Pair" mute disabled onMuteChange={() => undefined} />);
+    const mute = screen.getByRole("button");
+    expect(mute.getAttribute("aria-pressed")).toBe("true");
+    expect(mute).toHaveProperty("disabled", true);
+    await userEvent.tab();
+    expect(document.activeElement).not.toBe(mute);
+  });
+
   it("toggles mute and keeps link pressed", async () => {
     render(<Harness />);
     const mute = screen.getByRole("button", { name: "Mute" });

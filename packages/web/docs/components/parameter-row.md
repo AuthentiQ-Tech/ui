@@ -1,7 +1,7 @@
 ---
 name: ParameterRow
 import: import { ParameterRow } from "@authentiq-tech/web/audio"
-summary: A label, a control, and an optional value on one row.
+summary: A label, a control, and an optional value that wrap together.
 when: Label a parameter
 category: audio
 status: stable
@@ -34,7 +34,9 @@ related: ValueScrubField, Knob
 
 The row is presentational. The child control owns enabled, hover, focus, drag, and disabled.
 
-Numeric values roll on a discrete change. A captured scrub inside the row keeps both readings immediate. See [rolling digits](../foundations/value-controls.md#rolling-digits).
+Pass `valueLabel="Saved"` to distinguish the last commit from the live child. Omit both props when the control alone tells the story. The caption only appears with a value. The name wraps first. If less than 96 px remains for it, the control and reading move below as a unit. Wider content can wrap again.
+
+On a discrete change the affected digits roll with slow-effects. Reduced motion shows the final number immediately. The row has no selection or error state. A captured scrub inside the row keeps both readings immediate. See [rolling digits](../foundations/value-controls.md#rolling-digits).
 
 ## Accessibility
 
@@ -47,7 +49,7 @@ The label is text. The child control keeps its own name. Pass a value string onl
 
 ## Spec values used
 
-Custom. The row is at least 48 tall, the label is 96 wide, label-large. The value is title-small in secondary. The row stops at 384.
+Custom. The row is at least 48 px tall and at most 384 px wide. The name uses label-large. Gaps are 12 px or 8 px in compact density. The secondary title-small reading reserves at least 72 px for signed dB values. Its caption uses label-medium. These are AuthentiQ layout choices with no AndroidX row token.
 
 ## Design decisions
 

@@ -1,5 +1,5 @@
 import { BypassFilledIcon, BypassIcon, LinkUnlinkMorph, SoloFilledIcon, SoloIcon, SpeakerMuteMorph } from "@authentiq-tech/icons";
-import type { ReactNode } from "react";
+import { IconButton } from "./icon-button";
 import { cn } from "../lib/cn";
 
 /**
@@ -36,80 +36,49 @@ export function TransportToggles({
   className,
 }: TransportTogglesProps) {
   return (
-    <div role="group" aria-label={label} className={cn("inline-flex items-center gap-1 self-start", className)}>
+    <div role="group" aria-label={label} className={cn("inline-flex max-w-full flex-wrap items-center gap-2 self-center compact:gap-1.5", className)}>
       {onMuteChange ? (
-        <Toggle
-          label="Mute"
-          pressed={mute}
+        <IconButton
+          aria-label="Mute"
+          selected={mute}
           disabled={disabled}
-          pressedClass="bg-error-container text-on-error-container"
+          className="data-selected:bg-error-container data-selected:text-on-error-container"
           onClick={() => onMuteChange(!mute)}
           icon={<SpeakerMuteMorph active={mute} hover="parent" className="size-6" />}
         />
       ) : null}
       {onSoloChange ? (
-        <Toggle
-          label="Solo"
-          pressed={solo}
+        <IconButton
+          aria-label="Solo"
+          selected={solo}
           disabled={disabled}
-          pressedClass="bg-warning-container text-on-warning-container"
+          className="data-selected:bg-warning-container data-selected:text-on-warning-container"
           onClick={() => onSoloChange(!solo)}
-          icon={solo ? <SoloFilledIcon className="size-6" /> : <SoloIcon className="size-6" />}
+          icon={<SoloIcon />}
+          selectedIcon={<SoloFilledIcon />}
         />
       ) : null}
       {onBypassChange ? (
-        <Toggle
-          label="Bypass"
-          pressed={bypass}
+        <IconButton
+          aria-label="Bypass"
+          selected={bypass}
           disabled={disabled}
-          pressedClass="bg-tertiary-container text-on-tertiary-container"
+          className="data-selected:bg-tertiary-container data-selected:text-on-tertiary-container"
           onClick={() => onBypassChange(!bypass)}
-          icon={bypass ? <BypassFilledIcon className="size-6" /> : <BypassIcon className="size-6" />}
+          icon={<BypassIcon />}
+          selectedIcon={<BypassFilledIcon />}
         />
       ) : null}
       {onLinkedChange ? (
-        <Toggle
-          label="Link"
-          pressed={linked}
+        <IconButton
+          aria-label="Link"
+          selected={linked}
           disabled={disabled}
-          pressedClass="bg-primary-container text-on-primary-container"
+          className="data-selected:bg-primary-container data-selected:text-on-primary-container"
           onClick={() => onLinkedChange(!linked)}
           icon={<LinkUnlinkMorph active={!linked} hover="parent" className="size-6" />}
         />
       ) : null}
     </div>
-  );
-}
-
-function Toggle({
-  label,
-  pressed,
-  disabled,
-  pressedClass,
-  onClick,
-  icon,
-}: {
-  label: string;
-  pressed: boolean;
-  disabled: boolean;
-  pressedClass: string;
-  onClick: () => void;
-  icon: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      aria-pressed={pressed}
-      disabled={disabled}
-      onClick={onClick}
-      className={cn(
-        "state-layer focus-ring inline-flex size-10 items-center justify-center rounded-full text-on-surface-variant",
-        pressed && pressedClass,
-        disabled && "pointer-events-none text-on-surface/38",
-      )}
-    >
-      {icon}
-    </button>
   );
 }

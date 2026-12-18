@@ -32,7 +32,7 @@ related: IconButton, Fader
 
 ## Variants and states
 
-Each button is enabled, hover, focus-visible, pressed, and disabled. Mute uses the error container. Solo uses the warning container. Bypass uses the tertiary container. Link uses the primary container.
+Each IconButton uses its state layer on hover and keyboard focus, a focus ring for keyboard input and a centered ripple on press. Selection changes the corner with default-spatial and the colors with default-effects. Solo and Bypass introduce the filled glyph with fast-effects. Mute and Link morph in place. Reduced motion shows the final shape immediately. Disabled actions keep their state and skip input. There is no drag or error state. Mute uses the error container. Solo uses the warning container. Bypass uses the tertiary container. Link uses the primary container.
 
 ## Accessibility
 
@@ -45,7 +45,7 @@ The group is named by `label`. Each button is a toggle with `aria-pressed`. The 
 
 ## Spec values used
 
-Custom. Each hit target is 40, fully round. Selected fills use the error, warning, tertiary, and primary containers.
+Custom. IconButton small targets are 40 px with a 24 px glyph. They start round and use medium corners when selected. The group wraps with 8 px gaps or 6 px in compact density. The grouping and colors are AuthentiQ extensions. See [IconButton](icon-button.md) for the Material tokens. Selected fills use the error, warning, tertiary, and primary containers.
 
 ## Design decisions
 
@@ -53,4 +53,4 @@ Mute toggles `active` on `SpeakerMuteMorph`. Link keeps `LinkUnlinkMorph` mounte
 
 ## Replaces in herald-mix-lab
 
-The mute, solo, bypass, and link buttons on the strip.
+The strip has Mute, Solo and Bypass. Link is an optional library action. Supply only the callbacks available to the operator.

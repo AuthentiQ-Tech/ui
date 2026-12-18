@@ -1,3 +1,4 @@
+import { StripControlStudy } from "./StripControlStudy";
 import { BalanceStudy } from "./BalanceStudy";
 import { GainStudy } from "./GainStudy";
 import { ReadingStudy } from "./ReadingStudy";
@@ -37,7 +38,7 @@ import {
   themeAttributes,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
-import { BusSection, ChannelStrip, createSignal, DecisionReadout, DynamicsEditor, EqEditor, Markers, MonitorControls, ParameterRow, RecordControls, RoutingMatrix, SceneBar, SpectrumAnalyzer, StripBank, Timeline, Transport, TransportToggles, ValueScrubField, type EqBand, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
+import { BusSection, ChannelStrip, createSignal, DecisionReadout, DynamicsEditor, EqEditor, Markers, MonitorControls, RecordControls, RoutingMatrix, SceneBar, SpectrumAnalyzer, StripBank, Timeline, Transport, type EqBand, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
 import * as iconModule from "@authentiq-tech/icons";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import * as illustrationModule from "@authentiq-tech/icons/illustrations";
@@ -208,6 +209,7 @@ export function App() {
   const intake = path === "/components/empty-state" || path === "/components/file-drop";
   const messages = path === "/components/banner" || path === "/components/snackbar";
   const scrollView = path === "/components/scroll-view";
+  const controls = path === "/components/parameter-row" || path === "/components/transport-toggles";
   const balance = path === "/components/pan" || path === "/components/value-scrub-field";
   const gain = path === "/components/fader" || path === "/components/knob";
   const readings = path === "/components/loudness-meter" || path === "/components/leveler-readout";
@@ -217,10 +219,10 @@ export function App() {
   const sheets = path === "/components/side-sheet" || path === "/components/bottom-sheet";
   const modals = path === "/components/dialog" || path === "/components/command-palette";
   const waits = path === "/components/progress" || path === "/components/loading-indicator";
-  if (balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  if (controls || balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {controls ? <StripControlStudy key={path} parameter={path === "/components/parameter-row"} {...study}/> : balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -362,8 +364,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/transport-toggles") return <TogglesPage />;
-  if (path === "/components/parameter-row") return <ParameterPage />;
   if (path === "/components/channel-strip") return <ChannelPage />;
   if (path === "/components/strip-bank") return <StripBankPage />;
   if (path === "/components/benchmark") return <BenchmarkPage />;
@@ -591,27 +591,6 @@ function ThemingPage() {
 }
 
 
-function TogglesPage() {
-  const [mute, setMute] = useState(false);
-  const [solo, setSolo] = useState(false);
-  const [bypass, setBypass] = useState(false);
-  const [linked, setLinked] = useState(true);
-  return (
-    <Section title="Toggles">
-      <TransportToggles
-        label="Vocal channel"
-        mute={mute}
-        solo={solo}
-        bypass={bypass}
-        linked={linked}
-        onMuteChange={setMute}
-        onSoloChange={setSolo}
-        onBypassChange={setBypass}
-        onLinkedChange={setLinked}
-      />
-    </Section>
-  );
-}
 
 function ChannelPage() {
   const [fader, setFader] = useState(-6);
@@ -1032,18 +1011,6 @@ function RoutingPage() {
           setRoutes((current) => (routed ? [...current, { source, destination }] : current.filter((route) => route.source !== source || route.destination !== destination)));
         }}
       />
-    </Section>
-  );
-}
-
-function ParameterPage() {
-  const [value, setValue] = useState(-24);
-  return (
-    <Section title="Parameter">
-      <ParameterRow label="Gate" value={`${value} dB`}>
-        <ValueScrubField label="Gate amount" min={-60} max={0} step={1} unit="dB" value={value} onLive={setValue} onCommit={setValue} />
-      </ParameterRow>
-      <Button variant="tonal" onClick={() => setValue(value < -12 ? -6 : -24)}>Recall gate</Button>
     </Section>
   );
 }

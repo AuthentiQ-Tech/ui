@@ -211,10 +211,11 @@ test("touch trim wraps both readings together", async ({ page }) => {
 for (const slug of ["pan", "value-scrub-field", "channel-strip", "parameter-row"]) {
   test(slug + " keeps neighbors still through signed travel", async ({ page }) => {
     await page.goto("./components/" + slug + "/");
-    const study = slug === "pan" || slug === "value-scrub-field";
+    const study = slug === "pan" || slug === "value-scrub-field" || slug === "parameter-row";
     const slider = study ? page.locator(".paper-scene [role=slider]") : page.getByRole("slider").last();
-    const neighbor = study ? page.getByText(/^Commits ·/) : slug === "channel-strip"
-      ? slider.locator("../..").getByRole("group").last() : page.getByRole("button", { name: "Recall gate" });
+    const neighbor = slug === "parameter-row" ? page.getByRole("button", { name: "Recall threshold" })
+      : study ? page.getByText(/^Commits ·/)
+      : slider.locator("../..").getByRole("group").last();
     await page.evaluate(() => document.fonts.ready.then(() => true));
     if (study) {
       await page.getByText("Compact", { exact: true }).click();
@@ -234,3 +235,70 @@ for (const slug of ["pan", "value-scrub-field", "channel-strip", "parameter-row"
     }
   });
 }
+
+test.describe("Strip controls", () => {
+  test.use({ reducedMotion: "no-preference", viewport: { width: 320, height: 840 } });
+
+  test("signed recall and reversal keep the saved reading clear of the field", async ({ page }) => {
+    await page.goto("./components/parameter-row/");
+    await page.getByText("Long label").click();
+    const scene = page.locator(".paper-scene");
+    const slider = scene.getByRole("slider");
+    const saved = scene.locator("bdi");
+    const recall = scene.getByRole("button");
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    for (const width of [320, 411, 412, 413]) {
+      await page.setViewportSize({ width, height: 840 });
+      await slider.focus();
+      const before = await recall.boundingBox();
+      for (const key of ["ArrowUp", "ArrowDown"]) {
+        await slider.press(key);
+        await expect(saved).toHaveText(key === "ArrowUp" ? "−9.9 dB" : "−10.0 dB");
+        await expect(slider).toBeFocused();
+        expect(await recall.boundingBox()).toEqual(before);
+        expect(await saved.evaluate(el => el.getBoundingClientRect().left -
+          el.closest("[data-value-host]")!.querySelector("[role=slider]")!.getBoundingClientRect().right)).toBeGreaterThanOrEqual(12);
+      }
+    }
+    await page.getByText("Load missing value").click();
+    await expect(slider).toHaveAttribute("aria-valuenow", "-60");
+    await slider.press("ArrowUp");
+    await expect(saved).toHaveText("−59.9 dB");
+  });
+
+  test("mute reverses with focus on Solo and linked writes affect both channels", async ({ page }) => {
+    await page.goto("./components/transport-toggles/");
+    await page.getByText("Long label").click();
+    const scene = page.locator(".paper-scene");
+    const solo = scene.getByRole("button", { name: "Solo" });
+    const mute = scene.getByRole("button", { name: "Mute", exact: true });
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    for (const width of [320, 411, 412, 413]) {
+      await page.setViewportSize({ width, height: 840 });
+      await solo.focus();
+      const before = await solo.boundingBox();
+      for (const pressed of ["true", "false"]) {
+        await mute.evaluate(button => (button as HTMLButtonElement).click());
+        await expect(mute).toHaveAttribute("aria-pressed", pressed);
+        await expect(solo).toBeFocused();
+        expect(await solo.boundingBox()).toEqual(before);
+        const button = (await mute.boundingBox())!;
+        const icon = (await mute.locator("svg").boundingBox())!;
+        expect(button.width).toBe(40);
+        expect(icon.x - button.x).toBeCloseTo(8);
+        expect(icon.y - button.y).toBeCloseTo(8);
+      }
+    }
+    const pair = page.getByRole("group", { name: "Linked pair" });
+    await expect(pair.getByRole("button")).toHaveCount(3);
+    await pair.getByLabel("Mute").press("Space");
+    await pair.getByLabel("Bypass").press("Enter");
+    await expect(page.getByText(/On · Processing/)).toHaveCount(2);
+    await pair.getByLabel("Solo").press("Space");
+    await expect(page.getByText("Monitor · Channel 1")).toBeVisible();
+    await pair.getByLabel("Solo").press("Space");
+    await expect(page.getByText("Monitor · Stream")).toBeVisible();
+    await page.getByText("Restore pair").click();
+    await expect(page.getByText("Ch 2 · Muted · Bypassed")).toBeVisible();
+  });
+});
