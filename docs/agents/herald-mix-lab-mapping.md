@@ -12,7 +12,11 @@ The lab lives at `../mix-lab` when both repos are siblings. Components receive p
 
 ### Meter frame to LevelMeter
 
-Lab `ChannelMeter` fields `peak`, `rms`, `reduction`, `stage`, `leveler` map to `LevelMeter` props `peakDbfs`, `rmsDbfs`, `gainReductionDb`, `stageGainDb`, `levelerGainDb`. Clip latch is peak at or above 0 dBFS. Peak hold is 1500 ms in the lab. Match that default.
+Checked sibling revision `5209d94` under `ui/src`. In `lib/socket-binary.ts`, `decodeMeters` from `lib/binary-meters.ts` feeds `lib/meter-buffer.ts` and the playhead store. An invalid packet leaves the previous frame intact. `pushFrame` latches raw peak ≥ 0 dBFS per index and replaces a lower peak after 1500 ms. `shown()` interpolates over 33 ms. Send raw peaks through a signal for transient capture. Do not interpolate a second time.
+
+- `components/strips/strip-canvas.ts` skips absent channels. Map `peak` to `level` in peak mode, −60…0 dBFS. Map positive `reduction` to the 3 px overlay or GainReductionMeter, 0…24 dB. Stage and leveler marks belong to other readouts. Lab colors the whole bar at −18 and −6. The library keeps its segmented −12 and −3 zones.
+- `components/channels/level-meter.tsx` maps `rmsDbfs` to `level`, `peakDbfs` to `peak` and `gainReductionDb` to `reduction`. Missing values default to −120 dBFS and 0 dB. Show attenuation with a minus sign above 0.05 dB and one decimal place.
+- `components/strips/strip-column.tsx` uses a named button. Enter, Space or click clears each grouped slot via `clearClip` and selects the primary index through the session store. Increment the corresponding `resetKey` in the host. No engine command, permission gate, modifiers or draft. The local study isolates reset from selection. Signal holds time the first drop because equal samples can be coalesced.
 
 ### Bus frame to LoudnessMeter and BusSection
 

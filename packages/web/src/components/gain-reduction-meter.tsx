@@ -1,5 +1,5 @@
 import type { LevelSource } from "../audio/read-signal";
-import { LevelMeter } from "./level-meter";
+import { MeterCanvas } from "./level-meter";
 
 /**
  * Gain reduction, drawn with the tertiary zone of the level meter.
@@ -16,7 +16,8 @@ export interface GainReductionMeterProps {
 
 export function GainReductionMeter({ label, reduction, orientation = "vertical", className }: GainReductionMeterProps) {
   return (
-    <LevelMeter
+    <MeterCanvas
+      reductionOnly
       label={label}
       level={-60}
       reduction={reduction}

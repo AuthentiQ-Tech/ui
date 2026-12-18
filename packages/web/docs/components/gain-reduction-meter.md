@@ -32,15 +32,17 @@ related: LevelMeter
 
 ## Variants and states
 
-Vertical or horizontal. The reduction is a positive number of dB. A larger number fills more of the tertiary overlay.
+Vertical fills down from the top. Horizontal fills left from the right edge. Zero leaves an empty track. The meter follows every step and release without hold, latch, spring or easing, including reduced motion. Density changes only the surrounding layout.
+
+This passive readout has no focus, hover, press, selection, drag, disabled or error state. Put keyboard actions on the host.
 
 ## Accessibility
 
-The element is a meter named by `label`.
+The meter reports positive dB of reduction to a tenth, named by `label`. A signed gain label beside it can show −6.0 dB for 6 dB of reduction.
 
 ## Data and real-time
 
-`reduction` accepts a number or a `Signal`. The level meter paints it on the animation frame.
+`reduction` accepts a number or a `Signal`. The next frame paints the latest sample. Missing updates preserve the reading. Send zero to release. Negative and nonfinite values clear the bar.
 
 ## Do / Don't
 
@@ -49,12 +51,12 @@ The element is a meter named by `label`.
 
 ## Spec values used
 
-The overlay uses the tertiary role. The scale matches the level meter, −60 dB to 0 dB.
+AuthentiQ extension. Opaque tertiary over surface-container-highest. Positive magnitudes saturate at 24 dB. No AndroidX meter token applies.
 
 ## Design decisions
 
-This is a level meter with a silent bar and a tertiary reduction overlay, so both meters share one painter.
+Both meters share a painter. Standalone reduction uses the whole width of the lane. On LevelMeter it occupies a 3 px edge.
 
 ## Replaces in herald-mix-lab
 
-The gain-reduction overlay in `strip-canvas.ts`.
+At Lab 5209d94, `ui/src/components/strips/strip-canvas.ts` takes positive reduction from the channel frame. `ui/src/components/channels/level-meter.tsx` displays the corresponding signed gain, with 0.0 for reduction at or below 0.05 dB.

@@ -10,3 +10,13 @@ describe("LevelMeter", () => {
     expect(meter.getAttribute("aria-valuemin")).toBe("-60");
   });
 });
+
+it("keeps zero on either channel and bounds missing levels", () => {
+  const { rerender } = render(<LevelMeter label="Pair" level={-18} levelRight={0} />);
+  const meter = screen.getByRole("meter", { name: "Pair" });
+  expect(meter.getAttribute("aria-valuenow")).toBe("0");
+  rerender(<LevelMeter label="Pair" level={-160} peak={0} mode="peak" />);
+  expect(meter.getAttribute("aria-valuenow")).toBe("0");
+  rerender(<LevelMeter label="Pair" level={NaN} />);
+  expect(meter.getAttribute("aria-valuenow")).toBe("-60");
+});
