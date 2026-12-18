@@ -30,34 +30,49 @@ const start = { type:"abx", version:2, action:"start", a:{tap:"stream"}, b:{tap:
 const cancel = { type:"abx", version:2, action:"cancel" } as const;
 
 function ListeningTest() {
-  const [phase, setPhase] = useState<"idle"|"rendering"|"trial">("idle");
+  const [phase, setPhase] = useState<"idle"|"rendering"|"trial"|"done">("idle");
   const [request, send] = useState<typeof start | typeof cancel>();
   const busy = phase === "rendering";
   return <section className={section}>
     <h2 className="text-headline-small">ABX listening test</h2>
-    <p className={note}>Local Lab simulation · Stream against Radio · 16 trials. Start a render, then cancel it or simulate the first trial arriving.</p>
+    <p className={note}>Stream against Radio · 16 trials. Send a request, then simulate an engine reply below. Only replies change the wait. Nothing leaves this page.</p>
     <div className="flex min-h-12 items-center gap-3">
-      {busy && <LoadingIndicator label="Rendering" contained/>}
-      {busy ? "Rendering" : phase === "trial" ? `Trial 1 of ${start.trials}` : "No test"}
+      <div className="grid size-12 shrink-0 place-items-center">{busy && <LoadingIndicator label="Rendering" contained/>}</div>
+      {busy ? "Rendering" : phase === "trial" ? `Trial 1 of ${start.trials}` : phase === "done" ? `Trial ${start.trials} of ${start.trials}` : "No test"}
     </div>
-    <div className={row}>
-      <Button disabled={busy} onClick={()=>{send(start);setPhase("rendering");}}>Start</Button>
-      <Button variant="tonal" disabled={!busy} onClick={()=>setPhase("trial")}>Receive trial</Button>
-      <Button variant="text" onClick={()=>{send(cancel);setPhase("idle");}}>Cancel</Button>
+    <div className="grid min-w-0 gap-5 rounded-extra-large bg-surface-container-low p-5 sm:grid-cols-2">
+      <div className="grid min-w-0 content-start gap-3">
+        <h3 className="text-title-medium">Request</h3>
+        <div className={row}>
+          <Button disabled={busy} onClick={()=>send(start)}>Start</Button>
+          <Button variant="text" onClick={()=>send(cancel)}>Cancel</Button>
+        </div>
+        <code className="min-w-0 wrap-anywhere text-body-small">{request ? JSON.stringify(request) : "No request sent"}</code>
+      </div>
+      <div className="grid content-start gap-3">
+        <h3 className="text-title-medium">Simulated reply</h3>
+        <div className={row}>
+          <Button variant="tonal" disabled={request !== start || busy} onClick={()=>setPhase("rendering")}>Rendering</Button>
+          <Button variant="tonal" disabled={!busy} onClick={()=>setPhase("trial")}>Receive trial</Button>
+          <Button variant="tonal" disabled={phase !== "trial"} onClick={()=>setPhase("done")}>Finish trials</Button>
+          <Button variant="tonal" disabled={request !== cancel} onClick={()=>setPhase("idle")}>Cancelled</Button>
+        </div>
+      </div>
     </div>
-    {request && <code className="wrap-anywhere text-body-small">{JSON.stringify(request)}</code>}
   </section>;
 }
 
 function Tracks() {
   return <section className={section}>
     <h2 className="text-headline-small">Measured and waiting</h2>
+    <p className={note}>Compare the same 62% reading with an unknown wait. Both wave sizes use a 4 px stroke in a 10 px slot.</p>
     {sizes.map(size=><div key={size} className={section}>
-      <h3 className="text-title-medium">{size==="large"?"Large · 10 px line, 48 px ring":"Default · 4 px line, 40 px ring"}</h3>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <h3 className="text-title-medium">{size==="large"?"Large · 10 px straight line, 48 px ring":"Default · 4 px straight line, 40 px ring"}</h3>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {shapes.map(shape=>[false,true].map(wavy=>
-          <div key={shape+String(wavy)} className="grid content-start gap-4">
-            <Progress label={wavy?"Wave":"Smooth"} shape={shape} size={size} value={62} wavy={wavy}/>
+          <div key={shape+String(wavy)} className="row-span-3 grid min-w-0 grid-rows-subgrid gap-4 rounded-extra-large bg-surface-container-low p-4">
+            <h4 className="text-title-medium">{shape==="linear"?"Line":"Ring"} · {wavy?"Wave":"Smooth"}</h4>
+            <Progress label={shape==="linear"?"Measured":"Measured · 62%"} shape={shape} size={size} value={62} wavy={wavy}/>
             <Progress label="Waiting" shape={shape} size={size} wavy={wavy}/>
           </div>))}
       </div>
@@ -92,21 +107,22 @@ export function WaitStudy({loading,...props}:StudyProps & {loading:boolean}) {
     <div className="grid min-w-0 gap-9" data-still={still||undefined} data-density={compact?"compact":"default"}>
       <section aria-label="Playground" className="grid min-w-0 gap-7 lg:grid-cols-2">
         <Scene>
-          <div className="grid w-full min-w-0 justify-items-center gap-3" dir={rtl?"rtl":"ltr"} key={run}>
+          <div className="grid w-full min-w-0 justify-items-center gap-3" dir={rtl?"rtl":"ltr"}>
             {loading ? <>
-              <div className="grid size-12 place-items-center">{value === undefined && <LoadingIndicator label="Rendering preview" contained={contained}/>}</div>
-              <span className="text-title-medium">{value === undefined?"Rendering preview":"Preview ready"}</span>
-            </> : <Progress label="Preparing the final rehearsal mix for playback" value={value} shape={shape} size={size} wavy={wave}/>}
+              <div className="grid size-12 place-items-center">{value === undefined && <LoadingIndicator key={run} label="Rendering preview" contained={contained}/>}</div>
+              <span className="text-title-medium" dir="auto">{value === undefined?"Rendering preview":"Preview ready"}</span>
+            </> : <Progress key={run} label="Preparing the final rehearsal mix for playback" value={value} shape={shape} size={size} wavy={wave}/>}
           </div>
         </Scene>
-        <div className={section}>
+        <div className={section+" content-center"}>
+          <h2 className="text-headline-small">{loading?"Preview render":"Mix preparation"}</h2>
           {loading ? <Switch checked={contained} onCheckedChange={setContained}>Contained</Switch> : <>
             <Choose label="Shape" values={shapes} value={shape} change={setShape}/>
             <Choose label="Size" values={sizes} value={size} change={setSize}/>
             <Switch checked={wave} onCheckedChange={setWave}>Wavy</Switch>
           </>}
           <div className={row}>
-            <Button onClick={()=>{setValue(undefined);setRun(n=>n+1);}}>Replay wait</Button>
+            <Button onClick={()=>{if (value === undefined) setRun(n=>n+1); setValue(undefined);}}>Replay wait</Button>
             {!loading && [0,38,62].map(n=><Button key={n} variant="tonal" selected={n===value} onClick={()=>setValue(n)}>{n}%</Button>)}
             <Button variant="tonal" onClick={()=>setValue(100)}>Complete</Button>
           </div>
@@ -122,10 +138,17 @@ export function WaitStudy({loading,...props}:StudyProps & {loading:boolean}) {
         <section className={section}>
           <h2 className="text-headline-small">Plain and contained</h2>
           <p className={note}>A 40 px spinner in a 48 px slot. The disc stays still.</p>
-          {["default","compact"].map(d=><div key={d} data-density={d} className={row}>
-            <span className="w-20 text-label-large capitalize">{d}</span>
-            <LoadingIndicator/><LoadingIndicator contained/>
-          </div>)}
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            {["default","compact"].map(d=><div key={d} data-density={d} className="grid gap-4 rounded-extra-large bg-surface-container-low p-4">
+              <h3 className="text-title-medium capitalize">{d} density</h3>
+              <div className="grid grid-cols-2">
+                {[false,true].map(disc=><div key={String(disc)} className="grid justify-items-center gap-2">
+                  <LoadingIndicator contained={disc}/>
+                  <span className="text-label-large">{disc?"Contained":"Plain"}</span>
+                </div>)}
+              </div>
+            </div>)}
+          </div>
         </section>
         <ListeningTest/>
       </> : <><Tracks/><Timeline/></>}
