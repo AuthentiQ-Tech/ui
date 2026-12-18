@@ -425,3 +425,8 @@
 [data-artwork="no-scenes"] > [data-part="body"]:nth-child(2) { --aq-ink: .9; }
 [data-artwork="no-scenes"] > [data-part="mark"]:nth-child(3) { --aq-pose: translateY(-9px); --aq-step: 0.08; }
 [data-artwork="no-scenes"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateY(-15px); --aq-step: 0.16; }
+
+/* Bring the vacant marker point toward the timeline ruler. */
+[data-artwork="no-markers"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleX(.74); --aq-origin: left; }
+[data-artwork="no-markers"] > [data-part="body"]:nth-child(2) { --aq-ink: .94; }
+[data-artwork="no-markers"] > [data-part="mark"] { --aq-pose: translateY(16px); --aq-step: 0.14; --aq-rebound: translateY(-3px); }
