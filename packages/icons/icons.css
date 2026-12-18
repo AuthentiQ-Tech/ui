@@ -589,3 +589,7 @@
 /* Seat the square stop face with a firm short press. */
 [data-artwork="stop"] > [data-part="frame"] { --aq-pose: scale(.86); --aq-rebound: scale(1.02); }
 [data-artwork="stop"] > [data-part="center"] { --aq-pose: none; }
+
+/* Chase the earlier chevron from right to left. */
+[data-artwork="seek-back"] > [data-part="near"] { --aq-pose: translateX(-1.7px); --aq-step: 0.13; }
+[data-artwork="seek-back"] > [data-part="far"] { --aq-pose: translateX(-1.7px); }
