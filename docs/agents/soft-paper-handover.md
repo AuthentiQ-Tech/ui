@@ -1,13 +1,13 @@
 # Soft paper handover
 
-**Awaiting approval · Pair 24 · Pan and ValueScrubField**. Last approved pair 23, Fader and Knob. Stop for explicit approval before pair 25.
+**Awaiting approval · Pair 25 · ParameterRow and TransportToggles**. Last approved pair 24, Pan and ValueScrubField. Stop for explicit approval before pair 26.
 
-- Review commits beee228, e731df1, 026674a, 21a0b00 and 4df5161. See [BalanceStudy](../../apps/docs/src/BalanceStudy.tsx), [Lab mappings](herald-mix-lab-mapping.md), [gesture checks](../../apps/docs/e2e/balance.spec.ts) and [before and after](../../packages/web/docs/review/gallery.md).
-- Review /ui/components/pan/ and /ui/components/value-scrub-field/ with ChannelStrip and ParameterRow. Captures outside git in /private/tmp/new24{pan,value-scrub-field}.png and matching tight.png and states.png files.
-- At 320 px, center → +0.01 → center → −0.01 held both Pan rails 8 px from the handle center. Long labels wrap near 426 px. Saved and Commits stayed on one line with 0 px movement from 9 to 10. Author and independent review passed. Checked reversal past limits, exact values, reset, cancellation, interrupted recall and reduced motion. Compared Lab source and emulated touch. Live Lab, physical touch and screen readers untested.
-- pnpm check and 143 layout checks passed. Full browser run passed 1,003 first try and WebKit Switch on retry. After the last computed-digit fix, all 201 web unit tests, web typecheck and lint, docs build and 60 focused Chromium/WebKit tests passed including Switch.
+- Review 2b5fc36, [StripControlStudy](../../apps/docs/src/StripControlStudy.tsx), [Lab mapping](herald-mix-lab-mapping.md) and [layout checks](../../apps/docs/e2e/layout.spec.ts).
+- [ParameterRow](http://127.0.0.1:4178/ui/components/parameter-row/) and [TransportToggles](http://127.0.0.1:4178/ui/components/transport-toggles/). Captures outside git in /private/tmp/{parameter-row,transport-toggles}25.png with tight25, focus25, dark25 and states25 variants.
+- Author and independent Chromium review passed both. At 320 and 411–413 px, −10.0 → −9.9 → −10.0 dB kept Recall still. Mute preserved Solo focus and position. At compact 320 px the reading gap held at 8 px and button gap at 6 px. Bypass wrapped below at 143 px and beside Solo at 144 px. No blockers. Lab source and local simulation only. Live audio, physical touch and screen readers untested.
+- pnpm check and 145 layout checks passed. Browser suite passed 1,016 first try and eight WebKit retries. All eight and five pair checks passed again in WebKit. Median 48-strip paint was 0.4 ms Chromium and 1 ms WebKit.
 
-After approval, review **pair 25 · ParameterRow and TransportToggles** with the [procedure](soft-paper.md) and [six checks](../../packages/web/docs/review/checklist.md). Open approved frames and gallery. Trace Lab and request fresh read-only review.
-Keep ValueScrubField’s signed reading and IconButton’s centered glyph within fixed targets. At 320 px cross −10.0 to −9.9 beside a long name, then toggle mute with Solo focused. Check internal gaps during transitions and measure the neighboring action on both sides of the wrap.
+After approval, review **pair 26 · ChannelStrip and StripBank** with the [procedure](soft-paper.md) and [six checks](../../packages/web/docs/review/checklist.md). Open approved frames and gallery, trace Lab and request fresh read-only review.
+Preserve TransportToggles’ fixed Solo target and LevelMeter’s aligned peak cap. At 320 px arrow across a group boundary to a long channel name, toggle Mute and resize while levels change. Check that focus stays visible and each painted lane follows its own strip.
 
 Commit focused changes locally. Replace this file with status, evidence, blockers and a short next-pair brief. Retain this instruction and commit the handover separately. Stop for explicit approval before advancing.
