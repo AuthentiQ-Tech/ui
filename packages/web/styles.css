@@ -49,21 +49,22 @@
   opacity: clamp(0, var(--remaining), 1);
 }
 
-@keyframes aq-progress-flow {
-  to { transform: translateX(40px); }
+@property --aq-wave-phase {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
 
-@keyframes aq-progress-ripple {
-  to { transform: rotate(calc(1turn / 7)); }
+@keyframes aq-progress-wave {
+  to { --aq-wave-phase: 1; }
 }
 
 .aq-progress-flow {
-  animation: aq-progress-flow calc(2 * var(--md-sys-motion-slow-spatial-duration)) linear infinite;
+  animation: aq-progress-wave calc(2 * var(--md-sys-motion-slow-spatial-duration)) linear infinite;
 }
-
+.aq-progress-slide .aq-progress-flow,
 .aq-progress-ripple {
-  transform-origin: center;
-  animation: aq-progress-ripple var(--md-sys-motion-slow-spatial-duration) linear infinite;
+  animation: aq-progress-wave var(--md-sys-motion-slow-spatial-duration) linear infinite;
 }
 
 .aq-progress-measured:not([data-running]) :is(.aq-progress-flow, .aq-progress-ripple) {
@@ -97,6 +98,7 @@
 @media (prefers-reduced-motion: reduce) {
   .aq-progress-measured { transition: none; }
   .aq-progress-flow,
+  .aq-progress-slide .aq-progress-flow,
   .aq-progress-ripple,
   .aq-progress-slide,
   .aq-progress-spin {

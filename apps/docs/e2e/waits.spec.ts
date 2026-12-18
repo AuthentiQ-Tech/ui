@@ -105,14 +105,32 @@ for (const shape of ["linear", "circular"]) {
     const choose = (name:string) => study.getByRole("button", {name, exact:true}).click();
     await choose(shape);
     const crest = bar.locator(".aq-progress-flow, .aq-progress-ripple");
-    const frame = (time:number) => crest.evaluate((el, ms) => {
+    const frame = (fraction:number) => crest.evaluate(async (el, fraction) => {
       const wave = el.getAnimations()[0]!;
       wave.pause();
-      wave.currentTime = ms;
-      return getComputedStyle(el).transform;
-    }, time);
+      wave.currentTime = Number(wave.effect!.getTiming().duration) * fraction;
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      const path = el as SVGPathElement;
+      const end = path.getPointAtLength(path.getTotalLength());
+      const start = path.getPointAtLength(0);
+      return { d: path.getAttribute("d"), ends: [start.x, start.y, end.x, end.y] };
+    }, fraction);
+    await expect(crest).toHaveCSS("stroke-linecap","round");
     const first = await frame(0);
-    expect(await frame(250)).not.toBe(first);
+    expect(first.d).toBeTruthy();
+    for (const t of [0.25, 0.5, 0.75]) {
+      const next = await frame(t);
+      expect(next.d).not.toBe(first.d);
+      next.ends.forEach((n,i) => expect(n).toBeCloseTo(first.ends[i]!, 2));
+    }
+    if (shape === "linear") {
+      const width = (await bar.locator("svg").boundingBox())!.width;
+      expect(first.ends.slice(0,2)).toEqual([2,5]);
+      expect(first.ends[2]).toBeCloseTo(width - 2,1);
+      expect(first.ends[3]).toBeCloseTo(5,2);
+    } else {
+      expect(first.ends.slice(0,2)).toEqual([20,4]);
+    }
     await expect(bar).toHaveAttribute("aria-valuenow","62");
 
     // Seek inside the transition without depending on the browser's frame rate.
