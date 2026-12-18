@@ -1481,3 +1481,7 @@
 /* Finish the check before sealing the success ring. */
 [data-artwork="success"] > [data-part="ring"] { --aq-pose: scale(.89); --aq-step: 0.13; --aq-rebound: scale(1.05); }
 [data-artwork="success"] > [data-part="mark"] { --aq-pose: none; --aq-trace: .86; stroke-dasharray: 1; }
+
+/* Tilt the tablet and home indicator as one surface. */
+[data-artwork="tablet"] > [data-part="device"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(2deg); }
+[data-artwork="tablet"] > [data-part="home"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(2deg); }
