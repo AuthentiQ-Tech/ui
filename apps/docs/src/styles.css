@@ -256,3 +256,4 @@
   [data-bar-live][data-slow] :is(.aq-app-bar,.aq-scene) { transition-duration: calc(4 * var(--md-sys-motion-default-effects-duration)); }
   [data-bar-live][data-slow] .aq-scene > svg { transition-duration: calc(4 * var(--md-sys-motion-default-spatial-duration)), calc(4 * var(--md-sys-motion-fast-effects-duration)); }
 }
+[data-bar-live][data-still] { --md-sys-motion-default-spatial-duration: 0ms; }

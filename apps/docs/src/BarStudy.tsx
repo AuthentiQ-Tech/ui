@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { PauseIcon, PlayIcon, SearchIcon } from "@authentiq-tech/icons";
+import { PlayPauseMorph, PlayIcon, SearchIcon } from "@authentiq-tech/icons";
 import { Button, IconButton, NumberField, Switch, TextField, TopAppBar } from "@authentiq-tech/web";
 import { SceneBar } from "@authentiq-tech/web/audio";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
@@ -20,7 +20,8 @@ function Scenes({long, locked}:{long:boolean; locked:boolean}) {
   const items = [base, ...names.map(name=>({id:name, label:long && name==="Music" ? "Music · Opening procession and welcome" : name, disabled:locked && name==="Music"}))];
   function request(next:Request) {
     setPending(next);
-    setResult(JSON.stringify({type:"scene",version:2,...next}));
+    setResult(next.action === "clear" ? "Clear to Base?" :
+      (next.action === "recall" ? "Recall " : names.includes(next.name) ? "Replace " : "Store ") + next.name + "?");
   }
   function reply(accepted:boolean) {
     if (!pending) return;
@@ -50,17 +51,24 @@ function Scenes({long, locked}:{long:boolean; locked:boolean}) {
       </form>
       <div className="w-48"><NumberField label="Scene crossfade ms" size="compact" min={0} max={10000} step={100} snapOnCommit={false} value={fade} onValueChange={v=>setFade(v ?? 0)}/></div>
     </div>
-    <p className="wrap-anywhere text-body-medium" role="status">Active · {active || "Base"} · {fade} ms<br/>{result}</p>
+    <p className="min-w-0 wrap-anywhere text-body-medium" role="status">
+      Active · <bdi>{active || "Base"}</bdi> · {fade} ms<br/><bdi>{result}</bdi>
+    </p>
     <div className={row}>
       <Button disabled={!pending} onClick={()=>reply(true)}>Confirm</Button>
       <Button disabled={!pending} variant="text" onClick={()=>reply(false)}>Reject</Button>
       <Button variant="tonal" onClick={()=>{setActive(active ? "" : "Welcome");setPending(undefined);setResult("Session replay");}}>Replay selection</Button>
     </div>
+    <details className="min-w-0 max-w-full text-body-small text-on-surface-variant">
+      <summary className="focus-ring cursor-pointer">Pending request</summary>
+      <code dir="ltr" className="block wrap-anywhere">{pending ? JSON.stringify({type:"scene",version:2,...pending}) : "None"}</code>
+    </details>
   </>;
 }
 
 function Header({long, locked, search}:{long:boolean; locked:boolean; search:()=>void}) {
   const [playing,setPlaying] = useState(false);
+  const action = playing ? "Pause" : "Play";
   const [raised,setRaised] = useState(false);
   const pane = useRef<HTMLDivElement>(null);
   return <>
@@ -68,7 +76,12 @@ function Header({long, locked, search}:{long:boolean; locked:boolean; search:()=
       <TopAppBar className="sticky top-0 z-10" scrolled={raised} title={long ? "Herald Mix Lab · Sunday rehearsal for the full orchestra and choir" : "Herald Mix Lab"}
         subtitle={locked ? "Offline" : "Connected"}
         leading={<IconButton aria-label="Search docs" icon={<SearchIcon/>} onClick={search}/>}
-        trailing={<Button disabled={locked} variant="tonal" leadingIcon={playing ? <PauseIcon/> : <PlayIcon/>} onClick={()=>setPlaying(!playing)}>{playing ? "Pause" : "Play"}</Button>}/>
+        trailing={<Button disabled={locked} variant="tonal" leadingIcon={<PlayPauseMorph active={playing}/>} onClick={()=>setPlaying(!playing)}>
+          <span className="grid">
+            {["Play","Pause"].map(label => <span key={label} aria-hidden={label !== action}
+              className={"col-start-1 row-start-1 " + (label !== action ? "invisible" : "")}>{label}</span>)}
+          </span>
+        </Button>}/>
       <ol className="grid gap-5 p-5 text-body-large">
         {["Check the stage inputs","Listen to the room microphones","Balance the choir","Set the monitor mix","Run the opening cue","Check the stream return","Save the rehearsal mix","Reset for the service"].map((line,i)=><li key={line}>{i+1} · {line}</li>)}
       </ol>
@@ -105,7 +118,7 @@ export function BarStudy({scene,...props}:StudyProps & {scene:boolean}) {
         <Switch checked={long} onCheckedChange={setLong}>Long labels</Switch>
         <Switch checked={compact} onCheckedChange={setCompact}>Compact</Switch>
         <Switch checked={rtl} onCheckedChange={setRtl}>Right to left</Switch>
-        <Switch checked={slow} onCheckedChange={setSlow}>Quarter speed</Switch>
+        <Switch disabled={still} checked={slow} onCheckedChange={setSlow}>Quarter speed</Switch>
         <Switch checked={still} onCheckedChange={setStill}>Reduced motion</Switch>
         <Switch checked={plain} onCheckedChange={setPlain}>Plain surface</Switch>
       </div>

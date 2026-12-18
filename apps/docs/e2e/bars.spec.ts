@@ -18,10 +18,11 @@ test("scene requests preserve the confirmed mix through rejection and storage", 
   const live = page.locator("[data-bar-live]");
   const button = (name:string)=>live.getByRole("button",{name,exact:true});
   const status = live.getByRole("status");
+  const payload = live.locator("details code");
   await page.getByText("Disable Music").click();
   await expect(button("Music")).toBeDisabled();
   await button("Welcome").press("Space");
-  await expect(status).toContainText('"action":"recall","name":"Welcome"');
+  await expect(payload).toContainText('"action":"recall","name":"Welcome"');
   await expect(button("Base")).toHaveAttribute("aria-pressed","true");
   await button("Reject").click();
   await expect(button("Base")).toHaveAttribute("aria-pressed","true");
@@ -36,7 +37,7 @@ test("scene requests preserve the confirmed mix through rejection and storage", 
   await field.fill("  Encore  ");
   await field.press("Enter");
   await expect(field).toHaveValue("");
-  await expect(status).toContainText('"action":"store","name":"Encore"');
+  await expect(payload).toContainText('"action":"store","name":"Encore"');
   await button("Confirm").click();
   await expect(button("Encore")).toHaveAttribute("aria-pressed","false");
   await button("Welcome").click();
@@ -44,7 +45,7 @@ test("scene requests preserve the confirmed mix through rejection and storage", 
   await button("Confirm").click();
   await expect(button("Encore")).toHaveAttribute("aria-pressed","true");
   await button("Base").click();
-  await expect(status).toContainText('"action":"clear"');
+  await expect(payload).toContainText('"action":"clear"');
   await button("Confirm").click();
   await expect(button("Base")).toHaveAttribute("aria-pressed","true");
   await live.getByLabel("Scene crossfade ms").press("ArrowUp");
@@ -62,7 +63,7 @@ test("selection reverses in its slot and follows narrow RTL layout",async ({page
   await page.goto("./components/scene-bar/");
   await page.getByText("Quarter speed").click();
   const live = page.locator("[data-bar-live]");
-  const target = live.getByRole("button",{name:"Welcome"});
+  const target = live.getByRole("button",{name:"Welcome", exact:true});
   const replay = live.getByText("Replay selection");
   const label = target.locator("span[dir]");
   const before = await label.boundingBox();
@@ -123,3 +124,75 @@ test("sticky header keeps playback focused through scroll and locks offline",asy
   await notes.press("End");
   await expect(live.getByText(/Reset for the service/)).toBeInViewport();
 });
+
+test("playback keeps its bounds across the wrap threshold and morphs in one slot", async ({page}) => {
+  await page.goto("./components/top-app-bar/");
+  const header = page.locator("[data-bar-live] header");
+  const action = header.getByRole("button", {name:/^(Play|Pause)$/});
+  const glyph = action.locator("svg[data-morph]");
+  const path = await glyph.elementHandle();
+  await page.getByText("Long labels").click();
+  for (const width of [400, 320]) {
+    await page.setViewportSize({width, height:640});
+    const before = [await header.boundingBox(), await action.boundingBox(), await glyph.boundingBox()];
+    expect(before[0]!.height === 64).toBe(width === 400);
+    await action.press("Space");
+    await expect(action).toBeFocused();
+    const room = await action.evaluate(el => {
+      const parent = el.closest("header")!.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      return Math.min(box.left - parent.left, parent.right - box.right)
+        - parseFloat(style.outlineWidth) - parseFloat(style.outlineOffset);
+    });
+    expect(room).toBeGreaterThanOrEqual(0);
+    await expect(action).toHaveAccessibleName(width === 400 ? "Pause" : "Play");
+    expect(await glyph.evaluate((svg, original) => svg === original, path)).toBe(true);
+    expect([await header.boundingBox(), await action.boundingBox(), await glyph.boundingBox()]).toEqual(before);
+  }
+  await expect(header).toHaveCSS("gap", "8px");
+  await page.getByRole("switch", {name:"Compact"}).check();
+  await expect(header).toHaveCSS("gap", "4px");
+  await page.getByRole("switch", {name:"High contrast"}).check();
+  await page.getByText("Replay scroll").click();
+  await expect(header).toHaveAttribute("data-scrolled", "true");
+  await expect(header).toHaveCSS("box-shadow", "none");
+});
+
+for (const rtl of [false, true]) {
+  test("Scene focus stays visible before and after a delayed reply, RTL " + rtl, async ({page, browserName}) => {
+    await page.setViewportSize({width:320,height:620});
+    await page.goto("./components/scene-bar/");
+    await page.getByRole("switch", {name:"Long labels"}).check();
+    if (rtl) await page.getByRole("switch", {name:"Right to left"}).check();
+    const live = page.locator("[data-bar-live]");
+    const base = live.getByRole("button", {name:"Base"});
+    const music = live.getByRole("button", {name:/Music/});
+    const inset = () => music.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const bounds = el.parentElement!.getBoundingClientRect();
+      return Math.min(box.left - bounds.left, bounds.right - box.right);
+    });
+    await expect(music).toHaveCSS("padding-inline-start","16px");
+    await page.getByRole("switch", {name:"Compact"}).check();
+    await expect(music).toHaveCSS("padding-inline-start","12px");
+    await expect(music).toHaveCSS("gap","4px");
+    expect(await music.evaluate(el => el.parentElement!.clientWidth - el.clientWidth)).toBeGreaterThan(32);
+    await base.press("Space");
+    const tab = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
+    await page.keyboard.press(tab);
+    await page.keyboard.press("Space");
+    await page.keyboard.press(tab);
+    await expect(music).toBeFocused();
+    expect(await inset()).toBeGreaterThanOrEqual(3);
+    await expect(live.getByRole("status")).toContainText("Recall Welcome?");
+    // Simulate an external change while the operator is reading a different button.
+    await live.getByText("Confirm", {exact:true}).evaluate(el => el.click());
+    await expect(live.getByRole("button", {name:"Welcome", exact:true})).toHaveAttribute("aria-pressed","true");
+    await expect(music).toBeFocused();
+    expect(await inset()).toBeGreaterThanOrEqual(3);
+    await music.press("Space");
+    await expect(live.getByRole("status")).toContainText("Recall Music?");
+    await expect(music).toHaveAttribute("aria-pressed", "false");
+  });
+}

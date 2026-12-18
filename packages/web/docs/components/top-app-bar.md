@@ -32,7 +32,7 @@ related: NavigationRail, IconButton
 
 ## Variants and states
 
-Resting and scrolled. Scrolled swaps the container to surface-container and adds level 2 elevation. The bar grows past 64 when actions wrap. Compact density tightens the row gap. A long title truncates and keeps its full accessible text.
+Resting and scrolled. The raised state uses surface-container and the soft paper shadow. High contrast removes the shadow. The title can truncate beside the actions while retaining its full accessible text. When there is too little space, the actions wrap onto another row and the bar grows past 64 px. Compact density changes the row and action gaps from 8 to 4 px.
 
 The host supplies scrolled from its own scroll region. Background and shadow use default-effects and reverse in place. Reduced motion settles immediately. The opaque header protects the title over moving content. Only the slotted controls receive hover, focus, press, Ripple, selection or disabled states. The header has no drag or error state.
 
@@ -51,7 +51,9 @@ The element is a header. The title is text. Leading and trailing controls keep t
 
 ## Design decisions
 
-The bar is a header, not a toolbar widget. Search and other actions are passed in.
+The host supplies Search and other actions. Keep the widest action label in the layout, especially near the wrap threshold. The live example stacks Play and Pause in the same grid cell, hides the inactive label and keeps one PlayPauseMorph mounted. The button and its accessible name follow playback immediately.
+
+AuthentiQ reserves 6 px at each outer edge to clear the 3 px focus ring and its 2 px offset. It uses --aq-paper-shadow from packages/tokens/src/paper.ts in place of the level 2 shadow. The background stays opaque so moving text cannot show through.
 
 ## Replaces in herald-mix-lab
 
