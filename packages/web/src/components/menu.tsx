@@ -1,99 +1,101 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { menu } from "@authentiq-tech/tokens/meta";
+import * as Dropdown from "@radix-ui/react-dropdown-menu";
+import { ChevronDownIcon } from "@authentiq-tech/icons";
+import { useEffect, useRef, useState, type ComponentPropsWithRef, type ReactElement, type ReactNode } from "react";
 import { cn } from "../lib/cn";
-
-/**
- * M3 menu. MenuTokens: surface-container, corner extra-small, elevation level 2.
- * Items use the 48 list height. The menu token file does not set an item height.
- */
+import { Button, type ButtonProps } from "./button";
+import { Ripple } from "./ripple";
 
 export interface MenuItem {
   value: string;
   label: string;
+  icon?: ReactNode;
   disabled?: boolean;
 }
 
-export interface MenuProps {
-  /** Name of the trigger. */
+export interface MenuProps extends Omit<ComponentPropsWithRef<"div">, "children" | "onSelect"> {
+  /** Accessible name of the trigger. */
   label: string;
+  /** Ordered commands with unique values. */
   items: readonly MenuItem[];
-  /** Called with the item value. */
+  /** Called with the chosen command value. */
   onSelect: (value: string) => void;
-  /** Replaces the text trigger. The label stays the accessible name. */
+  /** Non-interactive content for a custom trigger, such as a More icon. */
   trigger?: ReactNode;
-  className?: string;
+  /** Trigger size. Menu rows keep their 48 px minimum height. */
+  size?: NonNullable<ButtonProps["size"]>;
+  /** Prevent opening the menu. */
+  disabled?: boolean;
+  /** Logical edge of the trigger to align with. */
+  align?: "start" | "end";
 }
 
-export function MenuPanel({
-  id,
-  label,
-  items,
-  onSelect,
-  onClose,
-}: {
-  id: string;
-  label: string;
-  items: readonly MenuItem[];
-  onSelect: (value: string) => void;
-  onClose: () => void;
-}) {
+interface PopupProps extends Pick<MenuProps, "items" | "onSelect"> {
+  children: ReactElement;
+  disabled: boolean;
+  align: "start" | "end";
+}
+
+/** Shared by both triggers. Portal outside scrolling examples but inside the theme. */
+export function MenuPopup({ children, items, onSelect, disabled, align }: PopupProps) {
+  const trigger = useRef<HTMLButtonElement>(null);
+  const inactive = disabled || items.length === 0;
+  const [popup, setPopup] = useState<{
+    open: boolean;
+    container: HTMLElement | null;
+    dir: "ltr" | "rtl";
+  }>({open: false, container: null, dir: "ltr"});
+  function changeOpen(open: boolean) {
+    const anchor = trigger.current;
+    if (open && anchor) {
+      const scope = anchor.closest<HTMLElement>("[data-theme], [data-tenant]");
+      setPopup({open, container: scope === anchor.ownerDocument.documentElement ? null : scope,
+        dir: getComputedStyle(anchor).direction === "rtl" ? "rtl" : "ltr"});
+    } else {
+      setPopup(previous => ({...previous, open: false}));
+    }
+  }
+  useEffect(() => {
+    if (inactive && popup.open) changeOpen(false);
+  }, [inactive, popup.open]);
   return (
-    <ul id={id} role="menu" aria-label={label} className="absolute start-0 top-full z-10 mt-1 min-w-48 rounded-extra-small bg-surface-container py-2 shadow-level2">
-      {items.map((item) => (
-        <li key={item.value} role="presentation">
-          <button
-            type="button"
-            role="menuitem"
-            disabled={item.disabled}
-            className="focus-ring flex min-h-12 w-full items-center px-3 text-start text-body-large text-on-surface disabled:text-on-surface/38"
-            onClick={() => {
-              if (item.disabled) return;
-              onSelect(item.value);
-              onClose();
-            }}
-          >
-            {item.label}
-          </button>
-        </li>
-      ))}
-    </ul>
+    <Dropdown.Root modal={false} open={popup.open && !inactive} onOpenChange={changeOpen} dir={popup.dir}>
+      <Dropdown.Trigger asChild ref={trigger} disabled={inactive}>
+        {children}
+      </Dropdown.Trigger>
+      <Dropdown.Portal container={popup.container}>
+        <Dropdown.Content className="aq-menu aq-paper z-50 rounded-large p-2 outline-none"
+          data-raised="" align={align} sideOffset={menu.offset} collisionPadding={menu.viewportInset} loop>
+          {items.map(item => (
+            <Dropdown.Item asChild key={item.value} textValue={item.label} disabled={item.disabled}
+              onSelect={() => onSelect(item.value)}>
+              <button type="button" disabled={item.disabled} data-disabled={item.disabled || undefined}
+                className="aq-menu-item state-layer focus-ring flex min-h-12 w-full items-center gap-3 rounded-medium px-3 text-start text-body-large disabled:text-on-surface/38">
+                <Ripple disabled={!!item.disabled} />
+                {item.icon && <span aria-hidden="true" className="inline-flex shrink-0 [&_svg]:size-5">{item.icon}</span>}
+                {item.label}
+              </button>
+            </Dropdown.Item>
+          ))}
+        </Dropdown.Content>
+      </Dropdown.Portal>
+    </Dropdown.Root>
   );
 }
 
-export function Menu({ label, items, onSelect, trigger, className }: MenuProps) {
-  const [open, setOpen] = useState(false);
-  const menuId = useId();
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    function onPointerDown(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    }
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
-    }
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
+export function Menu({ label, items, onSelect, trigger, size = "sm", disabled = false, align = "start", className, ...rest }: MenuProps) {
+  const inactive = disabled || items.length === 0;
   return (
-    <div ref={rootRef} className={cn("relative inline-flex w-fit", className)}>
-      <button
-        type="button"
-        className={cn("focus-ring", trigger ? undefined : "state-layer inline-flex h-10 items-center rounded-full bg-secondary-container px-4 text-label-large text-on-secondary-container")}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={menuId}
-        {...(trigger ? { "aria-label": label } : {})}
-        onClick={() => setOpen((value) => !value)}
-      >
-        {trigger ?? label}
-      </button>
-      {open ? <MenuPanel id={menuId} label={label} items={items} onSelect={onSelect} onClose={() => setOpen(false)} /> : null}
+    <div {...rest} className={cn("inline-flex w-fit", className)}>
+      <MenuPopup items={items} onSelect={onSelect} disabled={inactive} align={align}>
+        {trigger != null ?
+          <Button aria-label={label} variant="text" size={size} disabled={inactive} className="aq-menu-custom">
+            {trigger}
+          </Button> :
+          <Button variant="tonal" size={size} disabled={inactive} trailingIcon={<ChevronDownIcon className="aq-chevron" animate={false}/>}>
+            {label}
+          </Button>}
+      </MenuPopup>
     </div>
   );
 }

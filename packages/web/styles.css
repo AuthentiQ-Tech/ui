@@ -210,3 +210,69 @@
   [data-contrast] .aq-segments::before { transition: none; }
   [data-contrast] .aq-segment { transition: none; }
 }
+
+/* SplitButton v41.1.19. Leave the outer arcs intact as the join opens. */
+@layer utilities {
+  .aq-split.aq-connected > .aq-action:not(:only-child) { --aq-join: var(--aq-split-join); }
+  .aq-split.aq-connected > .aq-action:first-child {
+    padding-inline: var(--aq-split-start) var(--aq-split-end);
+  }
+  .aq-split.aq-connected > .aq-action:last-child {
+    width: var(--aq-split-width);
+    padding-inline: 0;
+  }
+  .aq-split > .aq-action .aq-chevron {
+    width: var(--aq-split-glyph);
+    height: var(--aq-split-glyph);
+  }
+  .aq-split.aq-connected > .aq-action:enabled:is(:hover, :active, :focus-visible) {
+    --aq-join: var(--aq-split-active);
+  }
+  .aq-split.aq-connected > .aq-action:enabled[aria-expanded="true"] {
+    --aq-join: var(--aq-action-radius);
+  }
+  .aq-action.aq-menu-custom { padding-inline: 0; min-width: calc(2 * var(--aq-action-radius)); }
+  .aq-action .aq-chevron {
+    transition: rotate var(--aq-resize), width var(--aq-resize), height var(--aq-resize);
+  }
+  .aq-action[aria-expanded="true"] .aq-chevron { rotate: 180deg; }
+  .aq-action[aria-expanded="true"]::before { opacity: var(--md-sys-state-focus-opacity); }
+}
+
+@keyframes aq-menu-enter {
+  from { opacity: 0; transform: scale(var(--aq-menu-enter)); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes aq-menu-exit {
+  to { opacity: 0; transform: scale(var(--aq-menu-exit)); }
+}
+@layer components {
+  .aq-menu {
+    width: max-content;
+    min-width: min(var(--aq-menu-min), var(--radix-dropdown-menu-content-available-width));
+    max-width: min(var(--aq-menu-max), var(--radix-dropdown-menu-content-available-width));
+    max-height: var(--radix-dropdown-menu-content-available-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+  }
+  .aq-menu[data-state="open"] {
+    animation: aq-menu-enter var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+  }
+  .aq-menu[data-state="closed"] {
+    animation: aq-menu-exit var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing) forwards;
+    pointer-events: none;
+  }
+  .aq-menu-item {
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    --aq-highlight: var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
+    transition: color var(--aq-highlight), background-color var(--aq-highlight);
+  }
+  .aq-menu-item:disabled { cursor: default; }
+  .aq-menu-item:focus:not(:focus-visible) { outline: none; }
+  .aq-menu-item[data-highlighted]:enabled {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+}

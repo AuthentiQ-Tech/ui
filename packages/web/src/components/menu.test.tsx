@@ -22,3 +22,22 @@ describe("Menu", () => {
     expect(onSelect).toHaveBeenCalledWith("sermon");
   });
 });
+
+it("labels custom triggers, skips disabled items and restores focus on Escape", async () => {
+  const user = userEvent.setup();
+  const items = [{value:"a",label:"Archive",disabled:true}, {value:"b",label:"Backup"}];
+  render(<Menu label="Actions" trigger="…" items={items} onSelect={vi.fn()}/>);
+  const trigger = screen.getByRole("button", {name:"Actions"});
+  trigger.focus();
+  await user.keyboard("{ArrowDown}");
+  expect(document.activeElement).toBe(screen.getByRole("menuitem", {name:"Backup"}));
+  await user.keyboard("{Escape}");
+  expect(screen.queryByRole("menu")).toBeNull();
+  expect(document.activeElement).toBe(trigger);
+});
+
+it("disables empty menus and explicitly disabled triggers", () => {
+  render(<><Menu label="Empty" items={[]} onSelect={vi.fn()}/>
+    <Menu disabled label="Locked" items={[{value:"a",label:"Archive"}]} onSelect={vi.fn()}/></>);
+  for (const button of screen.getAllByRole("button")) expect(button.hasAttribute("disabled")).toBe(true);
+});
