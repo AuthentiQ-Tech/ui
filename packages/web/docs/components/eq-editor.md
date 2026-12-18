@@ -32,13 +32,13 @@ related: SpectrumAnalyzer, DynamicsEditor
 
 ## Variants and states
 
-Each handle is enabled, hovered, focused, and dragged. Gain stays between −12 and 12 dB. Frequency is placed on a log scale from 20 Hz to 20 kHz.
+Hover changes the cap to secondary. Press and drag use tertiary. Keyboard focus adds a separate ring. These cues change immediately. Set disabled to lock all handles and remove them from Tab order. The host owns selection and error copy. Gain stays between −12 and 12 dB. Frequency is placed on a log scale from 20 Hz to 20 kHz.
 
 Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The curve and handles use the same frame for each band. Keep the band IDs stable. Direct input and reduced motion remain immediate.
 
 ## Accessibility
 
-The editor is a group. Each band is a slider named by its id, with `aria-valuetext` in dB. Arrow Up and Arrow Down step the gain by 1 dB and commit.
+The editor is a group. Each band is a slider named by its id, with `aria-valuetext` in dB. Arrow Up and Arrow Down step the gain by 1 dB and commit. Shift with arrows steps by 0.1 dB. Home and End reach the limits. Drag vertically in tenths, with Shift for fine travel. Release sends live then commit. Escape, blur or lost capture restores the original live value without committing. Alt-click or double-click resets to 0 dB.
 
 ## Data and real-time
 
@@ -51,7 +51,7 @@ The curve is painted on one canvas each frame from the latest `bands`. Handles a
 
 ## Spec values used
 
-Custom. The plot is 192 tall, rounded medium, on surface-container. The curve is a 2px primary stroke. Handles are 24, fully round, primary, elevation level 1.
+Custom. The plot is 192 tall, rounded medium, on surface-container. The curve is a 2px primary stroke. Handles are round 20 px primary marks inside 44 px targets. The curve stops 3 px outside the focus ring.
 
 ## Design decisions
 
@@ -59,4 +59,4 @@ Frequency uses a log map so the low band and the presence band both have room. G
 
 ## Replaces in herald-mix-lab
 
-The EQ panel and its drawn curve.
+The gain edit within the EQ panel. This schematic joins handles, without modeling filters. Nearby handles spread in frequency order to reserve 44 px where possible. Allow 44 px per band or offer numeric fields alongside the plot.

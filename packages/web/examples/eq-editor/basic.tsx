@@ -2,8 +2,8 @@ import { useState } from "react";
 import { EqEditor, type EqBand } from "../../src/components/eq-editor";
 
 const initial: EqBand[] = [
-  { id: "Low", frequency: 120, gain: 2 },
-  { id: "Presence", frequency: 4000, gain: 3 },
+  { id: "Low", frequency: 60, gain: 2 },
+  { id: "Presence", frequency: 62, gain: 3 },
 ];
 
 export function BasicEqEditor() {

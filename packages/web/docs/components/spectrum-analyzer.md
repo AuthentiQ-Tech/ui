@@ -32,7 +32,7 @@ related: EqEditor, LevelMeter
 
 ## Variants and states
 
-The bars fill from −60 dBFS to 0. An empty bin list draws nothing.
+The bars fill from −60 dBFS to 0. The next frame clears old bars when the host supplies an empty list. Label lost input separately from silence. A stopped stream retains its last snapshot until the host clears it. No hold, interpolation or interaction states apply, including in reduced motion.
 
 ## Accessibility
 
@@ -49,7 +49,7 @@ The host is an image with `label` as its name. The canvas is hidden from assisti
 
 ## Spec values used
 
-Custom. The plot is 192 tall, fully rounded medium, on surface-container. Bars use the primary role, with a 2px gap.
+Custom. The plot is 192 tall, rounded medium, on surface-container. Bars use the primary role, with a 2 px gap and 12 px inset. Group adjacent bins when bars would be narrower than 3 px. Paint the highest finite magnitude in each group, including the final bin.
 
 ## Design decisions
 
@@ -57,4 +57,4 @@ One canvas and one animation frame, the same budget as the strip bank. Theme col
 
 ## Replaces in herald-mix-lab
 
-The spectrum overlay drawn inside the EQ panel.
+One ordered series from the EQ inspector. Lab overlays two logarithmic traces with a lower floor.

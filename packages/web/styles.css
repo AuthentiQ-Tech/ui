@@ -1557,3 +1557,20 @@
     & > .aq-number-film { display: none; }
   }
 }
+
+@layer components {
+  .aq-eq-band:not([data-disabled]) { cursor: ns-resize; }
+  .aq-eq-band:focus-visible { outline: none; }
+  .aq-eq-band > span { box-shadow: 0 0 0 4px var(--md-sys-color-surface-container); }
+  [data-eq-frame="Focus"] .aq-eq-band > span,
+  .aq-eq-band:focus-visible > span {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px var(--md-sys-color-surface-container);
+  }
+  [data-eq-frame="Hover"] .aq-eq-band > span,
+  .aq-eq-band:not([data-disabled]):hover > span { background: var(--md-sys-color-secondary) !important; }
+  [data-eq-frame="Pressed"] .aq-eq-band > span,
+  [data-eq-frame="Dragging"] .aq-eq-band > span,
+  .aq-eq-band:is(:active, [data-dragging]):not([data-disabled]) > span { background: var(--md-sys-color-tertiary) !important; }
+}

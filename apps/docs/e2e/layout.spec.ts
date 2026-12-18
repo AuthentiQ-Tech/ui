@@ -511,3 +511,71 @@ test("strip gain rolls on recall and cancels a preview immediately", async ({ pa
   await expect(reading.locator("[data-roll]")).toHaveCount(0);
   await expect(page.getByRole("status")).toContainText("Commits · 0");
 });
+
+test("adjacent EQ bands stay reachable at both limits and cancel after reversal", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("./components/eq-editor/");
+  const adjacent = page.getByRole("switch", { name: "Adjacent bands" });
+  const low = page.getByRole("slider", { name: "Low", exact: true });
+  const body = page.getByRole("slider", { name: "Body", exact: true });
+  const action = page.getByText("Invert gains");
+  await adjacent.evaluate(node => node.scrollIntoView({ block: "start" }));
+  await adjacent.press("Space");
+  await expect(adjacent).toBeFocused();
+  await expect(body).toBeInViewport({ ratio: 1 });
+  for (const width of [321, 320]) {
+    await page.setViewportSize({ width, height: 740 });
+    const before = await action.boundingBox();
+    await low.press("End");
+    await body.press("End");
+    await expect.poll(async () => (await body.boundingBox())!.x - (await low.boundingBox())!.x).toBeGreaterThanOrEqual(44);
+    await expect(body).toBeFocused();
+    await body.press("Home");
+    await expect(body).toHaveAttribute("aria-valuenow", "-12");
+    expect(await action.boundingBox()).toEqual(before);
+  }
+  await body.hover();
+  const box = (await body.boundingBox())!;
+  await page.mouse.down();
+  await page.mouse.move(box.x + 22, box.y - 180);
+  await expect(body).toHaveAttribute("aria-valuenow", "12");
+  await page.mouse.move(box.x + 22, box.y - 170);
+  await expect(body).toHaveAttribute("aria-valuenow", "10.4");
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect(body).toHaveAttribute("aria-valuenow", "-12");
+  await body.press("Shift+ArrowUp");
+  await expect(page.getByText("Last commit · -11.9 dB")).toBeVisible();
+  await page.getByLabel("Low frequency shelf").press("Home");
+  await expect(page.getByText("Channel · -12.0 dB")).toBeVisible();
+  await page.getByText("Clear override").click();
+  await expect(page.getByLabel("Low frequency shelf")).toHaveAttribute("aria-valuenow", "2");
+});
+
+test("spectrum retains the high end and clears stale bins on loss and channel mismatch", async ({ page }) => {
+  await page.goto("./components/spectrum-analyzer/");
+  const pixels = (selector: string) => page.locator(selector).evaluate((canvas: HTMLCanvasElement) => {
+    const { width, height } = canvas;
+    const ctx = canvas.getContext("2d")!;
+    return ctx.getImageData(width - 14 * devicePixelRatio, 0, 1, height).data.filter((v, i) => i % 4 === 3 && v > 0).length / devicePixelRatio;
+  });
+  const plot = ".paper-scene canvas";
+  for (const width of [320, 321, 322, 323, 324, 325]) {
+    await page.setViewportSize({ width, height: 740 });
+    await expect.poll(() => pixels(plot)).toBeGreaterThan(0);
+  }
+  const button = page.getByText("Drop signal");
+  await button.scrollIntoViewIfNeeded();
+  const before = await button.boundingBox();
+  await button.press("Space");
+  await expect.poll(() => pixels(plot)).toBe(0);
+  const restore = page.getByText("Restore signal");
+  await expect(restore).toBeFocused();
+  expect(await restore.boundingBox()).toEqual(before);
+  await restore.press("Space");
+  await expect.poll(() => pixels(plot)).toBeGreaterThan(0);
+  await page.getByText("Select Choir").click();
+  await expect.poll(() => pixels('[aria-label="Choir unavailable"] canvas')).toBe(0);
+  await page.getByText("Select Pulpit").click();
+  await expect.poll(() => pixels('[aria-label="Pulpit post EQ"] canvas')).toBe(168);
+});

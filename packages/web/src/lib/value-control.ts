@@ -22,6 +22,8 @@ export interface ValueControlOptions {
   /** Spoken after the number, for example dB or Hz. */
   unit?: string;
   disabled?: boolean;
+  /** Stationary travel bounds for a moving pointer target. */
+  travelRef?: React.RefObject<HTMLElement | null>;
   gesture?: "rail" | "dial";
   onCancel?: (original: number) => void;
   orientation?: "horizontal" | "vertical";
@@ -128,7 +130,7 @@ export function useValueControl(options: ValueControlOptions) {
   function ratioFrom(event: PointerEvent<HTMLElement>): number {
     const target = event.currentTarget;
     const rail = optionsRef.current.gesture === "rail" && target.querySelector("[data-travel]");
-    const rect = (rail || target).getBoundingClientRect();
+    const rect = (optionsRef.current.travelRef?.current || rail || target).getBoundingClientRect();
     return orientation === "vertical"
       ? 1 - (event.clientY - rect.top) / (rect.height || 1)
       : (event.clientX - rect.left) / (rect.width || 1);

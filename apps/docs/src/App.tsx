@@ -1,3 +1,4 @@
+import { FrequencyStudy } from "./FrequencyStudy";
 import { BankStudy } from "./BankStudy";
 import { StripControlStudy } from "./StripControlStudy";
 import { BalanceStudy } from "./BalanceStudy";
@@ -39,7 +40,7 @@ import {
   themeAttributes,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
-import { BusSection, createSignal, DecisionReadout, DynamicsEditor, EqEditor, Markers, MonitorControls, RecordControls, RoutingMatrix, SceneBar, SpectrumAnalyzer, StripBank, Timeline, Transport, type EqBand, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
+import { BusSection, createSignal, DecisionReadout, DynamicsEditor, Markers, MonitorControls, RecordControls, RoutingMatrix, SceneBar, StripBank, Timeline, Transport, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
 import * as iconModule from "@authentiq-tech/icons";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import * as illustrationModule from "@authentiq-tech/icons/illustrations";
@@ -210,6 +211,7 @@ export function App() {
   const intake = path === "/components/empty-state" || path === "/components/file-drop";
   const messages = path === "/components/banner" || path === "/components/snackbar";
   const scrollView = path === "/components/scroll-view";
+  const frequency = path === "/components/spectrum-analyzer" || path === "/components/eq-editor";
   const strips = path === "/components/channel-strip" || path === "/components/strip-bank";
   const controls = path === "/components/parameter-row" || path === "/components/transport-toggles";
   const balance = path === "/components/pan" || path === "/components/value-scrub-field";
@@ -221,10 +223,10 @@ export function App() {
   const sheets = path === "/components/side-sheet" || path === "/components/bottom-sheet";
   const modals = path === "/components/dialog" || path === "/components/command-palette";
   const waits = path === "/components/progress" || path === "/components/loading-indicator";
-  if (strips || controls || balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  if (frequency || strips || controls || balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {strips ? <BankStudy key={path} bank={path === "/components/strip-bank"} {...study}/> : controls ? <StripControlStudy key={path} parameter={path === "/components/parameter-row"} {...study}/> : balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {frequency ? <FrequencyStudy key={path} eq={path === "/components/eq-editor"} {...study}/> : strips ? <BankStudy key={path} bank={path === "/components/strip-bank"} {...study}/> : controls ? <StripControlStudy key={path} parameter={path === "/components/parameter-row"} {...study}/> : balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -368,8 +370,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/theming") return <ThemingPage />;
 
   if (path === "/components/benchmark") return <BenchmarkPage />;
-  if (path === "/components/spectrum-analyzer") return <SpectrumPage />;
-  if (path === "/components/eq-editor") return <EqPage />;
   if (path === "/components/dynamics-editor") return <DynamicsPage />;
   if (path === "/components/bus-section") return <BusPage />;
   if (path === "/components/decision-readout") return <DecisionsPage />;
@@ -638,34 +638,6 @@ function BenchmarkPage() {
           setMedian(mid);
         }}
       />
-    </Section>
-  );
-}
-
-const spectrumBins = [-48, -42, -36, -28, -22, -16, -12, -18, -24, -30, -38, -46];
-
-function SpectrumPage() {
-  return (
-    <Section title="Spectrum">
-      <SpectrumAnalyzer label="Vocal spectrum" bins={spectrumBins} />
-    </Section>
-  );
-}
-
-function EqPage() {
-  const [bands, setBands] = useState<EqBand[]>([
-    { id: "Low", frequency: 120, gain: 2 },
-    { id: "Presence", frequency: 4000, gain: 3 },
-  ]);
-  return (
-    <Section title="EQ">
-      <EqEditor
-        label="Vocal EQ"
-        bands={bands}
-        onBandLive={(id, gain) => setBands((current) => current.map((band) => (band.id === id ? { ...band, gain } : band)))}
-        onBandCommit={(id, gain) => setBands((current) => current.map((band) => (band.id === id ? { ...band, gain } : band)))}
-      />
-      <Button variant="tonal" onClick={() => setBands(current => current.map(band => ({ ...band, gain: -band.gain })))}>Invert gains</Button>
     </Section>
   );
 }

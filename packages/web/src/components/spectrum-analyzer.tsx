@@ -59,11 +59,20 @@ function drawSpectrum(context: CanvasRenderingContext2D, width: number, height: 
   context.clearRect(0, 0, width, height);
   if (bins.length === 0) return;
   context.fillStyle = theme.color("primary") || "#6750a4";
-  const gap = 2;
-  const bar = Math.max(1, (width - gap * (bins.length - 1)) / bins.length);
-  bins.forEach((value, index) => {
-    const clamped = Math.min(0, Math.max(-60, value));
-    const barHeight = ((clamped + 60) / 60) * height;
-    context.fillRect(index * (bar + gap), height - barHeight, bar, barHeight);
-  });
+  // Keep both ends inside the rounded corners, including single-bin peaks.
+  const span = Math.round(width) - 24;
+  if (span < 1) return;
+  const count = Math.min(bins.length, Math.max(1, Math.floor((span + 2) / 5)));
+  for (let i = 0; i < count; i++) {
+    let peak = -60;
+    const end = Math.floor((i + 1) * bins.length / count);
+    for (let j = Math.floor(i * bins.length / count); j < end; j++) {
+      const value = bins[j]!;
+      if (Number.isFinite(value)) peak = Math.max(peak, value);
+    }
+    const x = Math.round(i * (span + 2) / count);
+    const right = Math.round((i + 1) * (span + 2) / count) - 2;
+    const barHeight = ((Math.min(0, peak) + 60) / 60) * (height - 24);
+    context.fillRect(12 + x, height - 12 - barHeight, right - x, barHeight);
+  }
 }

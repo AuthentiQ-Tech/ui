@@ -1,6 +1,7 @@
 import { useTravel } from "../lib/value-motion";
-import { useEffect, useRef, type HTMLAttributes, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, type HTMLAttributes, type RefObject, type Ref } from "react";
 import { createCanvasTheme, sizeCanvas } from "../audio/canvas-theme";
+import { useValueControl } from "../lib/value-control";
 import { cn } from "../lib/cn";
 
 export interface EqBand {
@@ -31,6 +32,7 @@ export interface EqEditorProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
   /** Accessible name for the editor. */
   label: string;
   bands: readonly EqBand[];
+  disabled?: boolean;
   /** Called while a handle moves. */
   onBandLive?: (id: string, gain: number) => void;
   /** Called when a handle is released or keyed. */
@@ -38,9 +40,10 @@ export interface EqEditorProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
 }
 
 /** An EQ curve with one focusable handle per band. */
-export function EqEditor({ label, bands, onBandLive, onBandCommit, className, ...props }: EqEditorProps) {
+export function EqEditor({ label, bands, onBandLive, onBandCommit, disabled = false, className, ...props }: EqEditorProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const travel = useRef<HTMLDivElement>(null);
   const handles = useRef<Array<HTMLDivElement | null>>([]);
   const { sample, direct } = useTravel(hostRef,
     bands.flatMap(band => [freqRatio(band.frequency), gainTop(band.gain)]),
@@ -62,25 +65,29 @@ export function EqEditor({ label, bands, onBandLive, onBandCommit, className, ..
         context.lineWidth = 2;
         context.beginPath();
         const values = sample();
-        const points = [{ left: 0, top: 0.5 }];
+        const points = [];
         for (let i = 0; i < values.length; i += 2) {
-          const left = values[i] ?? 0;
-          const top = values[i + 1] ?? 0.5;
-          const handle = handles.current[i / 2];
-          if (handle) {
-            handle.style.left = left * 100 + "%";
-            handle.style.top = top * 100 + "%";
-          }
-          points.push({ left, top });
+          points.push({ index: i / 2, left: values[i]!, top: values[i + 1]! });
         }
         points.sort((a, b) => a.left - b.left);
-        points.push({ left: 1, top: 0.5 });
-        points.forEach((point, index) => {
-          const x = point.left * box.width;
-          const y = point.top * box.height;
-          if (index === 0) context.moveTo(x, y);
-          else context.lineTo(x, y);
+        // Reserve a target for every remaining band before placing this one.
+        const span = Math.max(0, box.width - 44);
+        const gap = Math.min(44, span / Math.max(1, points.length - 1));
+        let next = 22;
+        context.moveTo(0, box.height / 2);
+        points.forEach(({ index, left, top }, rank) => {
+          const last = box.width - 22 - gap * (points.length - rank - 1);
+          const x = Math.max(next, Math.min(last, 22 + left * span));
+          const y = 22 + top * (box.height - 44);
+          next = x + gap;
+          const handle = handles.current[index];
+          if (handle) {
+            handle.style.left = x + "px";
+            handle.style.top = y + "px";
+          }
+          context.lineTo(x, y);
         });
+        context.lineTo(box.width, box.height / 2);
         context.stroke();
       }
       frame = requestAnimationFrame(paint);
@@ -92,69 +99,51 @@ export function EqEditor({ label, bands, onBandLive, onBandCommit, className, ..
     };
   }, [sample]);
 
-  function publish(id: string, gain: number, commit: boolean) {
-    const next = Math.min(MAX_DB, Math.max(MIN_DB, gain));
-    direct();
-    onBandLive?.(id, next);
-    if (commit) onBandCommit?.(id, next);
-  }
-
-  function onKeyDown(band: EqBand, event: KeyboardEvent<HTMLDivElement>) {
-    const step = event.key === "ArrowUp" ? 1 : event.key === "ArrowDown" ? -1 : 0;
-    if (step === 0) return;
-    event.preventDefault();
-    publish(band.id, band.gain + step, true);
-  }
-
-  function onPointerDown(band: EqBand, event: PointerEvent<HTMLDivElement>) {
-    const host = hostRef.current;
-    const node = event.currentTarget;
-    if (!host) return;
-    node.setPointerCapture(event.pointerId);
-    const gainAt = (clientY: number) => {
-      const box = host.getBoundingClientRect();
-      const ratio = box.height === 0 ? 0.5 : (clientY - box.top) / box.height;
-      return MAX_DB - ratio * (MAX_DB - MIN_DB);
-    };
-    const move = (pointer: globalThis.PointerEvent) => {
-      publish(band.id, gainAt(pointer.clientY), false);
-    };
-    const up = (pointer: globalThis.PointerEvent) => {
-      if (node.hasPointerCapture(pointer.pointerId)) node.releasePointerCapture(pointer.pointerId);
-      publish(band.id, gainAt(pointer.clientY), true);
-      node.removeEventListener("pointermove", move);
-      node.removeEventListener("pointerup", up);
-    };
-    node.addEventListener("pointermove", move);
-    node.addEventListener("pointerup", up);
-  }
-
   return (
     <div
       ref={hostRef}
       role="group"
       aria-label={label}
-      className={cn("relative h-48 w-full max-w-xl rounded-medium bg-surface-container", className)}
+      className={cn("relative h-48 w-full max-w-xl overflow-clip rounded-medium bg-surface-container", className)}
       {...props}
     >
       <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
+      <div ref={travel} aria-hidden="true" className="pointer-events-none absolute inset-y-5.5" />
       {bands.map((band, index) => (
-        <div
-          key={band.id}
+        <BandHandle key={band.id} band={band} travel={travel} disabled={disabled}
           ref={node => { handles.current[index] = node; }}
-          role="slider"
-          tabIndex={0}
-          aria-label={band.id}
-          aria-valuemin={MIN_DB}
-          aria-valuemax={MAX_DB}
-          aria-valuenow={band.gain}
-          aria-valuetext={`${band.gain} dB`}
-          className="focus-ring absolute size-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-level1"
-          style={{ left: `${freqRatio(band.frequency) * 100}%`, top: `${gainTop(band.gain) * 100}%` }}
-          onKeyDown={(event) => onKeyDown(band, event)}
-          onPointerDown={(event) => onPointerDown(band, event)}
-        />
+          live={gain => { direct(); onBandLive?.(band.id, gain); }}
+          commit={gain => onBandCommit?.(band.id, gain)} />
       ))}
     </div>
   );
+}
+
+function BandHandle({ band, travel, ref, disabled = false, live, commit }: {
+  band: EqBand;
+  travel: RefObject<HTMLDivElement | null>;
+  ref: Ref<HTMLDivElement>;
+  disabled?: boolean;
+  live: (gain: number) => void;
+  commit: (gain: number) => void;
+}) {
+  const control = useValueControl({
+    value: band.gain, min: MIN_DB, max: MAX_DB, defaultValue: 0, step: 0.1, unit: "dB",
+    orientation: "vertical", gesture: "rail", travelRef: travel, disabled, onLive: live, onCommit: commit,
+  });
+  return <div {...control.props} ref={ref} data-cap="" data-dragging={control.dragging || undefined}
+    data-disabled={disabled || undefined} aria-label={band.id} aria-description={band.frequency + " Hz"}
+    className="aq-eq-band absolute grid size-11 -translate-x-1/2 -translate-y-1/2 touch-none select-none place-items-center rounded-full"
+    onKeyDown={event => {
+      const direction = event.key === "ArrowUp" || event.key === "ArrowRight" ? 1 :
+        event.key === "ArrowDown" || event.key === "ArrowLeft" ? -1 : 0;
+      if (!direction || disabled || control.dragging || event.shiftKey) return control.props.onKeyDown(event);
+      event.preventDefault();
+      const gain = Math.max(MIN_DB, Math.min(MAX_DB, Math.round((band.gain + direction) * 10) / 10));
+      if (gain === band.gain) return;
+      live(gain);
+      commit(gain);
+    }}>
+    <span className={cn("size-5 rounded-full", disabled ? "bg-on-surface/38" : "bg-primary")} />
+  </div>;
 }

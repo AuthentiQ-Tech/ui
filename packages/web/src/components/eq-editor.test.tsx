@@ -20,3 +20,19 @@ describe("EqEditor", () => {
     expect(onBandLive).toHaveBeenCalledWith("Presence", 3);
   });
 });
+
+it("previews before committing a fine step and skips a locked band", async () => {
+  const user = userEvent.setup();
+  const events: number[] = [];
+  const props = { label: "Mix", bands: [{ id: "Bass", frequency: 20, gain: 0 }],
+    onBandLive: (_: string, gain: number) => events.push(gain),
+    onBandCommit: (_: string, gain: number) => events.push(gain * 10) };
+  const view = render(<EqEditor {...props} />);
+  await user.tab();
+  await user.keyboard("{Shift>}{ArrowDown}{/Shift}");
+  expect(events).toEqual([-0.1, -1]);
+  view.rerender(<EqEditor {...props} disabled />);
+  expect(screen.getByRole("slider").tabIndex).toBe(-1);
+  await user.keyboard("{End}");
+  expect(events).toHaveLength(2);
+});
