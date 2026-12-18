@@ -162,24 +162,30 @@ export function Slider(props: SliderProps) {
 
   const startPct = percent(start);
   const endPct = percent(end);
-  const activeLeft = range ? Math.min(startPct, endPct) : centered ? Math.min(startPct, 50) : 0;
-  const activeWidth = range ? Math.abs(endPct - startPct) : centered ? Math.abs(startPct - 50) : startPct;
-  const stopCount = marks && step && step > 0 ? Math.round((max - min) / step) : 0;
+  const origin = centered && !range ? 50 : 0;
+  const activeLeft = range ? startPct : Math.min(startPct, origin);
+  const activeRight = range ? endPct : Math.max(startPct, origin);
+  // Extend the two caps past the travel endpoints. Every stop sits inside the paint.
+  const cuts = [0, ...new Set([startPct, endPct, origin].filter(n => n > 0 && n < 100).sort((a,b)=>a-b)), 100];
+  const isThumb = (n: number) => n === startPct || n === endPct;
+  const offset = (n: number) => isThumb(n) ? "var(--clearance)" : n === 0 || n === 100 ? "var(--cap-offset)" : "0px";
+  const stopCount = marks && step && step > 0 ? Math.ceil((max - min) / step) : 0;
   const shown = range && activeThumb === 1 ? end : start;
   const dragging = range ? rangeDragging : control.dragging;
 
   return (
-    <div className={cn("flex w-full min-w-0 flex-col gap-2 compact:gap-1", vertical && "items-center", className)}>
-      <span className="text-label-large wrap-anywhere text-on-surface" id={labelId}>
+    <div className={cn("flex w-full min-w-0 flex-col gap-2 compact:gap-1", vertical && "items-center", showValue && !vertical && "pb-9", className)}>
+      <span className={cn("text-label-large wrap-anywhere", disabled ? "text-on-surface/38" : "text-on-surface")} id={labelId}>
         {label}
       </span>
       <div
         data-disabled={disabled || undefined}
         data-dragging={dragging || undefined}
+        data-vertical={vertical || undefined}
         aria-labelledby={labelId}
         className={cn(
-          "aq-slider focus-ring relative touch-none select-none rounded-full",
-          vertical ? "h-48 w-11" : "h-11 w-full",
+          "aq-slider relative touch-none select-none rounded-full",
+          vertical ? "h-48 w-11 my-2" : "h-11 mx-2",
           disabled && "pointer-events-none",
         )}
         {...(range
@@ -192,28 +198,26 @@ export function Slider(props: SliderProps) {
             }
           : control.props)}
       >
-        <span
-          aria-hidden="true"
-          className={cn(
-            "absolute rounded-full",
-            vertical ? "inset-y-0 left-1/2 w-4 -translate-x-1/2" : "inset-x-0 top-1/2 h-4 -translate-y-1/2",
-            disabled ? "bg-on-surface/12" : "bg-secondary-container",
-          )}
-        >
-          <span
-            className={cn("absolute rounded-full", disabled ? "bg-on-surface/38" : "bg-primary", vertical ? "w-full" : "h-full")}
-            style={vertical ? { bottom: `${activeLeft}%`, height: `${activeWidth}%` } : { left: `${activeLeft}%`, width: `${activeWidth}%` }}
-          />
-        </span>
+        {cuts.slice(1).map((to, i) => {
+          const from = cuts[i] ?? 0;
+          const low = `calc(${from}% + ${offset(from)})`;
+          const high = `calc(${100 - to}% + ${offset(to)})`;
+          return <span key={i} aria-hidden="true" className="aq-track"
+            data-filled={(from >= activeLeft && to <= activeRight) || undefined}
+            data-start={from === 0 && !isThumb(from) || undefined}
+            data-end={to === 100 && !isThumb(to) || undefined}
+            style={vertical ? {bottom:low, top:high} : {left:low, right:high}}/>;
+        })}
         {stopCount > 0
           ? Array.from({ length: stopCount + 1 }, (_, index) => {
               const at = percent(Math.min(max, min + index * (step ?? 0)));
-              const active = at >= activeLeft && at <= activeLeft + activeWidth;
+              if (isThumb(at)) return null;
+              const active = at >= activeLeft && at <= activeRight;
               return (
                 <span
                   key={at}
                   aria-hidden="true"
-                  className={cn("absolute size-1 -translate-x-1/2 -translate-y-1/2 rounded-full",
+                  className={cn("aq-stop absolute -translate-x-1/2 -translate-y-1/2 rounded-full",
                     disabled ? "bg-on-surface/38" : active ? "bg-on-primary" : "bg-on-secondary-container")}
                   style={vertical ? { top: `${100 - at}%`, left: "50%" } : { left: `${at}%`, top: "50%" }}
                 />
@@ -236,14 +240,14 @@ export function Slider(props: SliderProps) {
             } : { "aria-hidden": true })}
             data-active={(!range || activeThumb === index) || undefined}
             className={cn("aq-handle focus-ring absolute -translate-x-1/2 -translate-y-1/2 rounded-full",
-              vertical ? "h-1 w-11" : "h-11 w-1", disabled ? "bg-on-surface/38" : "bg-primary")}
+              disabled ? "bg-on-surface/38" : "bg-primary")}
             style={vertical ? {top: `${100-at}%`, left:"50%"} : {left:`${at}%`, top:"50%"}} />;
         })}
         {showValue && !disabled && (
           <span aria-hidden="true"
             className={cn("aq-value pointer-events-none absolute z-10 rounded-full bg-inverse-surface px-2 py-1 text-label-large whitespace-nowrap text-inverse-on-surface",
-              vertical ? "left-full -translate-y-1/2" : "bottom-full -translate-x-1/2")}
-            style={vertical ? {top:`${100-percent(shown)}%`} : {left:`clamp(4ch, ${percent(shown)}%, 100% - 4ch)`}}>
+              vertical ? "left-full ml-2 -translate-y-1/2" : "top-full mt-2 -translate-x-1/2")}
+            style={vertical ? {top:`${100-percent(shown)}%`} : {left:`clamp(5ch, ${percent(shown)}%, 100% - 5ch)`}}>
             {formatValue(shown, unit)}
           </span>
         )}

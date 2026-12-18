@@ -1,4 +1,4 @@
-import { switchGeometry, chipGeometry, indicatorMotion, hint, fieldGeometry } from "./selection";
+import { switchGeometry, chipGeometry, indicatorMotion, hint, fieldGeometry, sliderGeometry, stepGeometry } from "./selection";
 import { menu } from "./menu";
 import { splitButton } from "./split-button";
 import { paperCss } from "./paper";
@@ -112,6 +112,11 @@ export function renderTokensCss(): string {
     ]),
     block(".aq-choice, .aq-field", [`--aq-choice-press: ${choicePressScale};`]),
     block(".aq-divider", [`--aq-divider-inset: ${px(16)};`]),
+    block(".aq-slider, .aq-stepper", [
+      `--aq-hidden-scale: ${indicatorMotion.hiddenScale};`,
+      ...Object.entries(sliderGeometry).map(([key, n]) => `--aq-slider-${key}: ${px(n)};`),
+      ...Object.entries(stepGeometry).map(([key, n]) => `--aq-step-${key}: ${key === "press" ? n : px(n)};`),
+    ]),
     block(".aq-field, .aq-options", [
       `--aq-field-height: ${px(fieldGeometry.height)};`,
       `--aq-field-compact: ${px(fieldGeometry.compact)};`,

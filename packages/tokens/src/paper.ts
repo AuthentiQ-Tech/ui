@@ -9,31 +9,6 @@ export const paper = {
 } as const;
 
 export const paperCss = `
-.aq-step, .aq-slider {
-  --aq-feedback: var(--md-sys-motion-fast-spatial-duration) var(--md-sys-motion-fast-spatial-easing);
-}
-.aq-disc, .aq-link, .aq-handle, .aq-value {
-  transition: background-color var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing),
-    color var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing),
-    opacity var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing),
-    scale var(--aq-feedback, 0ms);
-}
-.aq-link { clip-path: inset(0 1.25rem); }
-.aq-step:enabled:hover .aq-disc { scale: 1.08; }
-.aq-step:enabled:active .aq-disc { scale: .9; }
-.aq-slider:not([data-disabled]):hover .aq-handle[data-active] {
-  box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--md-sys-color-primary) calc(100% * var(--md-sys-state-hover-opacity)), transparent);
-}
-.aq-slider:is([data-dragging], :focus-visible, :has(:focus-visible)) .aq-handle[data-active] {
-  scale: .5 1;
-}
-.aq-slider[aria-orientation="vertical"]:is([data-dragging], :focus-visible, :has(:focus-visible)) .aq-handle[data-active],
-.aq-slider:has([aria-orientation="vertical"]):is([data-dragging], :has(:focus-visible)) .aq-handle[data-active] {
-  scale: 1 .5;
-}
-.aq-value { opacity: 0; scale: .9; }
-.aq-slider:is([data-dragging], :focus-visible, :has(:focus-visible)) .aq-value { opacity: 1; scale: 1; }
-
 .aq-paper, .aq-action, .aq-fab, .aq-card, .aq-chip, .aq-kbd, .aq-tip {
   --aq-paper-shadow: ${paper.shadow};
   --aq-paper-contact: ${paper.contact};

@@ -32,7 +32,7 @@ related: Dialog, Button
 
 ## Variants and states
 
-Upcoming, current, and complete. Complete steps show a check. The host changes `value` on selection. Hover enlarges the disc, press contracts it and starts the bounded quarter-speed ripple. Release reverses the fast-spatial scale. Disc and connector colors use fast-effects as the index changes. The check and current semantics update immediately. Reduced motion skips movement. Compact density closes the label gap. Labels wrap. Disabled steps suppress activation and feedback. Drag and error states belong to the step content.
+Upcoming, current, and complete. Complete steps show a check. The host changes `value` on selection. Hovering the label tints the circular target. Press contracts the disc with fast-spatial motion and starts a centered quarter-speed ripple. Release restores the disc. A keyboard ring surrounds the target. The current disc softens to a rounded square as the connector fills in reading order. The check and number crossfade with fast-effects and scale with default-spatial motion. The connector and corner changes use default-spatial and reverse on Back. Current semantics change immediately. Reduced motion skips movement. Compact density closes the label gap. Labels wrap. Disabled steps suppress activation and feedback. Drag and error states belong to the step content.
 
 ## Accessibility
 
@@ -40,16 +40,16 @@ The sequence is a group named by `label`. The current step sets `aria-current="s
 
 ## Do / Don't
 
-- Do show one illustration for the current step beside the stepper.
+- Do keep any illustration secondary to the active step.
 - Don't hide later steps. The operator can jump.
 
 ## Spec values used
 
-There is no stepper token file. The current mark is primary and corner full at 32. Complete uses primary-container. The connector is outline-variant ahead of the current step and primary behind it. Upcoming discs use surface-container-high. Keep blur on the surrounding paper.
+There is no stepper token file. The current mark is primary and corner full at 32. Complete uses primary-container. The 2 px connector uses outline-variant and fills with a blend of primary and primary-container. The 44 px target keeps the ripple centered. See stepGeometry in packages/tokens/src/selection.ts. Upcoming discs use surface-container-high. Keep blur on the surrounding paper.
 
 ## Design decisions
 
-The stepper does not import an illustration. The example passes the setup illustrations for the current step.
+The stepper does not import an illustration. The host owns illustrations. The component reserves one grid cell for both number and check. The outer button remains clickable across its label.
 
 ## Replaces in herald-mix-lab
 

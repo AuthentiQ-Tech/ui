@@ -62,3 +62,13 @@ it("finishes a cancelled pointer edit once at its final position", () => {
   fireEvent.pointerUp(slider,{pointerId:1, clientX:60});
   expect(calls).toEqual(["live 30","live 50","commit 50"]);
 });
+
+it("keeps coincident limits keyboard accessible without painting a false interval", () => {
+  const calls: number[][] = [];
+  const {container} = render(<Slider range value={[50,50]} label="Loop" step={10} marks
+    onValueChange={v=>calls.push(v)}/>);
+  expect(container.querySelectorAll(".aq-track[data-filled]")).toHaveLength(0);
+  expect(container.querySelectorAll(".aq-stop")).toHaveLength(10);
+  fireEvent.keyDown(screen.getByRole("slider",{name:"Loop maximum"}), {key:"ArrowRight"});
+  expect(calls).toEqual([[50,60]]);
+});

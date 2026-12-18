@@ -32,7 +32,7 @@ related: NumberField
 
 ## Variants and states
 
-Continuous, discrete (`step` and `marks`), centered, range, and vertical. The track stays 16 px and the target 44 px across default and compact density. Compact reduces the label gap. Vertical travel increases upwards. The active segment shows the selection immediately. Hover adds a state layer. Press or keyboard focus narrows the handle with fast-spatial motion. With `showValue`, the unit label scales and fades in on drag or keyboard focus using fast-spatial and fast-effects. Release or blur reverses the cue. Reduced motion snaps to the result. Disabled controls skip focus and feedback. Keep error text with the surrounding field.
+Continuous, discrete (`step` and `marks`), centered, range, and vertical. The track stays 16 px and the target 44 px across default and compact density. Compact reduces the label gap. Vertical travel increases upwards. The active segment shows the selection immediately. The handle travels between the centers of the end caps. A transparent gap separates each handle from the track. Hover adds a state layer. Press or keyboard focus narrows the handle with fast-spatial motion. With `showValue`, the unit label scales and fades in below the track or beside a vertical track on drag or keyboard focus using fast-spatial and fast-effects. Release or blur reverses the cue. Reduced motion snaps to the result. Disabled controls skip focus and feedback. Keep error text with the surrounding field.
 
 ## Accessibility
 
@@ -49,7 +49,7 @@ AndroidX `SliderTokens.kt` uses `ActiveTrackHeight`, `InactiveTrackHeight`, `Han
 
 ## Design decisions
 
-AuthentiQ keeps the track opaque inside the paper host. A single value uses `useValueControl`. `taper` is linear, log, or fader. Double-click and Alt+click restore `defaultValue`. A range stays linear and moves the thumb closest to the pointer.
+AuthentiQ keeps the track opaque inside the paper host. In packages/tokens/src/selection.ts, sliderGeometry adds a 4 px resting gap on each side of the handle and 3 px inner corners. The outer caps extend 8 px past the travel limits. Reserve space for the indicator so focus leaves the layout unchanged. Keep room on the right of a vertical slider for its longest formatted value. A single value uses `useValueControl`. `taper` is linear, log, or fader. Double-click and Alt+click restore `defaultValue`. A range stays linear and moves the thumb closest to the pointer.
 
 ## Replaces in herald-mix-lab
 

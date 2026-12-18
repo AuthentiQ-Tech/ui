@@ -35,3 +35,16 @@ it("leaves the current step and callback untouched on disabled activation", () =
   expect(calls).toEqual([]);
   expect(screen.getByRole("button",{name:"Start"}).getAttribute("aria-current")).toBe("step");
 });
+
+it("keeps the number and check mounted while progress reverses", () => {
+  render(<Harness/>);
+  const first = screen.getByRole("button",{name:"Name"});
+  const check = first.querySelector("svg");
+  expect(check).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Device"}));
+  expect(first.hasAttribute("data-complete")).toBe(true);
+  expect(first.querySelector("svg")).toBe(check);
+  fireEvent.click(first);
+  expect(first.hasAttribute("data-complete")).toBe(false);
+  expect(first.querySelector("svg")).toBe(check);
+});

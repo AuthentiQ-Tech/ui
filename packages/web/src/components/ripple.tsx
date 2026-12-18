@@ -35,12 +35,16 @@ export function ChoiceRipple(props: RippleProps) {
   return <BoundedRipple {...props} choice/>;
 }
 
-function BoundedRipple({ disabled = false, choice = false }: RippleProps & {choice?: boolean}) {
+export function StepRipple(props: RippleProps) {
+  return <BoundedRipple {...props} step/>;
+}
+
+function BoundedRipple({ disabled = false, choice = false, step = false }: RippleProps & {choice?: boolean; step?: boolean}) {
   const hostRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const host = hostRef.current;
-    const surface = choice ? host?.closest("label") : host?.parentElement;
+    const surface = step ? host?.closest("button") : choice ? host?.closest("label") : host?.parentElement;
     if (!host || !surface || disabled) return;
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     let active: Wave | undefined;
@@ -98,7 +102,7 @@ function BoundedRipple({ disabled = false, choice = false }: RippleProps & {choi
     };
 
     const down = (event: PointerEvent) => {
-      if (event.button === 0 && event.isPrimary !== false) press(event.pointerId, choice ? undefined : event);
+      if (event.button === 0 && event.isPrimary !== false) press(event.pointerId, choice || step ? undefined : event);
     };
     const up = (event: PointerEvent) => release(event.pointerId);
     const keyDown = (event: KeyboardEvent) => {
@@ -126,7 +130,7 @@ function BoundedRipple({ disabled = false, choice = false }: RippleProps & {choi
       reduced?.removeEventListener?.("change", reset);
       reset();
     };
-  }, [disabled, choice]);
+  }, [disabled, choice, step]);
 
   return (
     <span ref={hostRef} aria-hidden="true" data-slot="ripple"

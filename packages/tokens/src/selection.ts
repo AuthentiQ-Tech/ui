@@ -16,3 +16,8 @@ export const hint = { offset: 4, viewportInset: 12, delay: 400, travel: 2 } as c
 
 // Material field height and indicators, plus a compact inspector height.
 export const fieldGeometry = { height: 56, compact: 44, line: 1, focus: 2, outlineMix: 30 } as const;
+
+// SliderTokens.kt and the clear space around the handle on translucent paper.
+export const sliderGeometry = { track: 16, handle: 4, pressed: 2, length: 44, stop: 4, gap: 4, join: 3 } as const;
+// AuthentiQ setup sequence. The disc shares the choice target's centre.
+export const stepGeometry = { disc: 32, target: 44, inset: 30, link: 2, press: 0.92 } as const;

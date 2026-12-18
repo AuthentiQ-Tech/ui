@@ -765,3 +765,175 @@
     .aq-options[data-state] { animation: none; }
   }
 }
+
+@layer components {
+  .aq-stepper, .aq-slider {
+    --aq-quick: var(--md-sys-motion-fast-spatial-duration) var(--md-sys-motion-fast-spatial-easing);
+    --aq-travel: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    --aq-ink: var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
+  }
+  .aq-link {
+    position: absolute;
+    pointer-events: none;
+    top: calc((var(--aq-step-target) - var(--aq-step-link)) / 2);
+    inset-inline-start: calc(var(--aq-step-inset) - 50%);
+    width: max(0px, 100% - 2 * var(--aq-step-inset));
+    height: var(--aq-step-link);
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-outline-variant);
+    overflow: hidden;
+  }
+  .aq-link::before {
+    content: "";
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--md-sys-color-primary) 55%, var(--md-sys-color-primary-container));
+    transform-origin: left;
+    scale: 0 1;
+    transition: scale var(--aq-travel);
+  }
+  .aq-link:dir(rtl)::before { transform-origin: right; }
+  .aq-link[data-filled]::before { scale: 1; }
+  .aq-step {
+    color: var(--md-sys-color-on-surface-variant);
+    transition: color var(--aq-ink);
+  }
+  .aq-step-target {
+    width: var(--aq-step-target);
+    height: var(--aq-step-target);
+    color: var(--md-sys-color-primary);
+    background-color: color-mix(in srgb, currentColor var(--step-layer, 0%), transparent);
+    transition: background-color var(--aq-ink);
+  }
+  .aq-step:focus-visible { outline: none; }
+  .aq-step:focus-visible .aq-step-target {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+  .aq-disc {
+    width: var(--aq-step-disc);
+    height: var(--aq-step-disc);
+    border-radius: calc(var(--aq-step-disc) / 2);
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface-variant);
+    scale: var(--step-scale, 1);
+    transition: background-color var(--aq-ink), color var(--aq-ink), border-radius var(--aq-travel), scale var(--aq-quick);
+  }
+  .aq-step[data-selected] { color: var(--md-sys-color-primary); }
+  .aq-step[data-selected] .aq-disc {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+  .aq-step[data-complete] .aq-disc {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+  .aq-disc > * {
+    grid-area: 1 / 1;
+    transition: opacity var(--aq-ink), scale var(--aq-travel);
+  }
+  .aq-step[data-complete] .aq-disc > span, .aq-step:not([data-complete]) .aq-disc > svg {
+    opacity: 0;
+    scale: var(--aq-hidden-scale);
+  }
+  @media (hover: hover) {
+    .aq-step:enabled:hover { --step-layer: calc(100% * var(--md-sys-state-hover-opacity)); }
+  }
+  .aq-step:enabled:active {
+    --step-layer: calc(100% * var(--md-sys-state-pressed-opacity));
+    --step-scale: var(--aq-step-press);
+  }
+  .aq-step:disabled, .aq-step:disabled .aq-disc {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(100% * var(--md-sys-state-disabled-content-opacity)), transparent);
+  }
+  .aq-step:disabled .aq-disc { background-color: var(--md-sys-color-surface-container-highest); }
+}
+
+/* Only thickness interpolates. Changing axis must never tween a 44 px edge into a 4 px edge. */
+@property --aq-handle-thickness {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@layer components {
+  .aq-slider {
+    --cap: calc(var(--aq-slider-track) / 2);
+    --cap-offset: calc(-1 * var(--cap));
+    --clearance: calc(var(--aq-slider-gap) + var(--aq-slider-handle) / 2);
+    --fill: var(--md-sys-color-primary);
+    --empty: var(--md-sys-color-secondary-container);
+  }
+  .aq-slider[data-disabled] {
+    --fill: color-mix(in srgb, var(--md-sys-color-on-surface) calc(100% * var(--md-sys-state-disabled-content-opacity)), transparent);
+    --empty: color-mix(in srgb, var(--md-sys-color-on-surface) calc(100% * var(--md-sys-state-disabled-container-opacity)), transparent);
+  }
+  .aq-track {
+    --start: var(--aq-slider-join);
+    --end: var(--aq-slider-join);
+    position: absolute;
+    top: calc(50% - var(--cap));
+    height: var(--aq-slider-track);
+    border-radius: var(--start) var(--end) var(--end) var(--start);
+    background: var(--empty);
+  }
+  .aq-track[data-filled] { background: var(--fill); }
+  .aq-track[data-start] { --start: var(--cap); }
+  .aq-track[data-end] { --end: var(--cap); }
+  .aq-slider[data-vertical] .aq-track {
+    height: auto;
+    left: calc(50% - var(--cap));
+    width: var(--aq-slider-track);
+    border-radius: var(--end) var(--end) var(--start) var(--start);
+  }
+  .aq-stop { width: var(--aq-slider-stop); height: var(--aq-slider-stop); }
+  .aq-handle {
+    --aq-handle-thickness: var(--aq-slider-handle);
+    width: var(--aq-handle-thickness);
+    height: var(--aq-slider-length);
+    transition: --aq-handle-thickness var(--aq-quick), box-shadow var(--aq-ink);
+  }
+  .aq-slider[data-vertical] .aq-handle { width: var(--aq-slider-length); height: var(--aq-handle-thickness); }
+  .aq-handle[data-active] {
+    --aq-handle-thickness: var(--active-thickness, var(--aq-slider-handle));
+    z-index: 1;
+    box-shadow: 0 0 0 var(--cap) color-mix(in srgb, var(--fill) var(--handle-layer, 0%), transparent);
+  }
+  .aq-slider:focus-visible { outline: none; }
+  .aq-slider:is(:focus-visible, :has(:focus-visible)) { --clearance: var(--cap); }
+  .aq-slider:focus-visible .aq-handle[data-active] {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+  .aq-value {
+    opacity: var(--show-value, 0);
+    scale: var(--value-scale, var(--aq-hidden-scale));
+    font-variant-numeric: tabular-nums;
+    transform-origin: top;
+    transition: opacity var(--aq-ink), scale var(--aq-quick);
+  }
+  .aq-slider[data-vertical] .aq-value { transform-origin: left; }
+  @media (hover: hover) {
+    .aq-slider:not([data-disabled]):hover { --handle-layer: calc(100% * var(--md-sys-state-hover-opacity)); }
+  }
+  .aq-slider:not([data-disabled]):is([data-dragging], :focus-visible, :has(:focus-visible)) {
+    --active-thickness: var(--aq-slider-pressed);
+    --show-value: 1;
+    --value-scale: 1;
+  }
+  @media (forced-colors: active) {
+    .aq-track, .aq-link, .aq-link::before, .aq-handle, .aq-stop, .aq-disc {
+      forced-color-adjust: none;
+      background: Canvas;
+      outline: 1px solid ButtonText;
+      color: ButtonText;
+    }
+    .aq-track[data-filled], .aq-link::before, .aq-handle, .aq-step[data-selected] .aq-disc {
+      background: Highlight;
+      color: HighlightText;
+    }
+    .aq-step:focus-visible .aq-step-target { outline-color: Highlight; }
+    .aq-step:disabled .aq-disc, .aq-slider[data-disabled] .aq-handle { color: GrayText; outline-color: GrayText; }
+  }
+}
