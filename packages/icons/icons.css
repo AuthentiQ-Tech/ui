@@ -178,7 +178,6 @@
     --aq-lift: -6%;
     --aq-meter: 1.22;
     --aq-turn: 45deg;
-
   }
 
   /* Only custom, unscored SVGs retain the legacy whole-artwork lift. */
@@ -261,6 +260,12 @@
   }
   [data-artwork][data-animate="enter"] { --aq-arrival: aq-arrive; }
 
+  /* Keep the legacy pop prop while letting the status symbol tell the story. */
+  .aq-icon[data-artwork][data-animate="pop"] {
+    animation: none;
+    --aq-arrival: aq-arrive;
+  }
+
   [data-artwork][data-animate="exit"] {
     --aq-beat: var(--md-sys-motion-fast-spatial-duration, 200ms);
     animation: aq-depart var(--aq-beat) both;
@@ -271,13 +276,18 @@
     transform-origin: var(--aq-origin, center);
   }
 
-  /* Preserve explicit legacy draw, loop, pop and idle playback. */
-  [data-artwork]:is(:not([data-animate]), [data-animate="enter"], [data-animate="action"], [data-animate="exit"]) > [data-part]:not([data-idle] > [data-part="idle"]) {
+  /* Loops, stroke drawing and idle tracks own their own clocks. */
+  [data-artwork]:not([data-animate="loop"], [data-animate="draw"]) > [data-part]:not([data-idle] > [data-part="idle"]) {
     animation-name: var(--aq-arrival), var(--aq-feedback);
     animation-duration: var(--aq-beat);
     animation-delay: calc(var(--aq-beat) * var(--aq-step, 0));
     animation-timing-function: var(--md-sys-motion-default-spatial-easing, ease);
     animation-fill-mode: backwards, none;
+  }
+
+  [data-artwork][data-animate="draw"] > .tone-1 {
+    animation-name: aq-icon-draw, var(--aq-feedback);
+    animation-fill-mode: forwards, none;
   }
 
   [data-artwork][data-animate="exit"] > [data-part]:not([data-idle] > [data-part="idle"]) {
