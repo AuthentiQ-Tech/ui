@@ -798,3 +798,7 @@
 [data-artwork="mic.filled"] > [data-part="capsule"] { --aq-pose: scaleY(.76); --aq-origin: bottom; }
 [data-artwork="mic.filled"] > [data-part="cradle"] { --aq-pose: scaleX(1.12); --aq-step: 0.09; }
 [data-artwork="mic.filled"] > [data-part="stem"] { --aq-pose: scaleY(.79); --aq-step: 0.16; --aq-origin: bottom; }
+
+/* Shape a spoken syllable inside the speech bubble. */
+[data-artwork="speech"] > [data-part="bubble"] { --aq-pose: scaleX(.93); --aq-origin: left; }
+[data-artwork="speech"] > [data-part="voice"] { --aq-pose: scaleY(.48); --aq-step: 0.1; --aq-rebound: scaleY(1.12); }
