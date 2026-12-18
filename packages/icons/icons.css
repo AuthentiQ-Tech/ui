@@ -481,3 +481,13 @@
 [data-artwork="license-inactive"] > [data-part="body"]:nth-child(2) { --aq-ink: .93; }
 [data-artwork="license-inactive"] > [data-part="mark"]:nth-child(3) { --aq-pose: scaleX(.6); --aq-step: 0.07; --aq-origin: left; }
 [data-artwork="license-inactive"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateX(-11px) translateY(7px); --aq-step: 0.14; --aq-rebound: rotate(-5deg); }
+
+/* Fracture the application window and its signal along the same seam. */
+[data-artwork="crash"] > [data-part="left-tint"] { --aq-pose: translateX(-9px) translateY(4px); }
+[data-artwork="crash"] > [data-part="right-tint"] { --aq-pose: translateX(9px) translateY(-4px); }
+[data-artwork="crash"] > [data-part="left-frame"] { --aq-pose: translateX(-9px) translateY(4px); }
+[data-artwork="crash"] > [data-part="right-frame"] { --aq-pose: translateX(9px) translateY(-4px); }
+[data-artwork="crash"] > [data-part="left-bar"] { --aq-pose: translateX(-9px) translateY(4px); }
+[data-artwork="crash"] > [data-part="right-bar"] { --aq-pose: translateX(9px) translateY(-4px); }
+[data-artwork="crash"] > [data-part="before"] { --aq-pose: translateX(-9px) translateY(4px); }
+[data-artwork="crash"] > [data-part="after"] { --aq-pose: translateX(9px) translateY(-4px); }
