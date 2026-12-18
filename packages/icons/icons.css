@@ -1505,3 +1505,7 @@
 /* Nod above a steady shoulder line. */
 [data-artwork="user"] > [data-part="head"] { --aq-pose: translateY(.94px); --aq-rebound: translateY(-.44px); }
 [data-artwork="user"] > [data-part="shoulders"] { --aq-pose: scaleX(1.06); --aq-step: 0.09; --aq-origin: bottom; }
+
+/* Extend the video lens from the camera body. */
+[data-artwork="video"] > [data-part="body"] { --aq-pose: scaleX(.92); --aq-origin: left; }
+[data-artwork="video"] > [data-part="lens"] { --aq-pose: scaleX(.72); --aq-step: 0.08; --aq-origin: right; }
