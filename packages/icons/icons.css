@@ -1146,3 +1146,6 @@
 
 /* Retract the minus from both ends. */
 [data-artwork="remove"] > [data-part="minus"] { --aq-pose: scaleX(.57); --aq-rebound: scaleX(1.07); }
+
+/* Hold a partial selection against its left margin. */
+[data-artwork="indeterminate"] > [data-part="dash"] { --aq-pose: scaleX(.5); --aq-origin: left; }
