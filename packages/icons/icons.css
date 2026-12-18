@@ -1038,3 +1038,7 @@
 [data-artwork="report"] > [data-part="level-two"] { --aq-pose: scaleY(.41); --aq-step: 0.07; --aq-origin: bottom; }
 [data-artwork="report"] > [data-part="level-three"] { --aq-pose: scaleY(1.24); --aq-step: 0.13; --aq-origin: bottom; }
 [data-artwork="report"] > [data-part="summary"] { --aq-pose: scaleX(.71); --aq-step: 0.22; --aq-origin: left; }
+
+/* Raise the roof while the walls extend from the doorstep. */
+[data-artwork="home"] > [data-part="edge"] { --aq-pose: translateY(-1.25px); --aq-rebound: translateY(.26px); }
+[data-artwork="home"] > [data-part="frame"] { --aq-pose: scaleY(1.095); --aq-origin: bottom; }
