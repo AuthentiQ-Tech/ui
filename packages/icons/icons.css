@@ -644,3 +644,8 @@
 /* Route around the solid bypass block. */
 [data-artwork="bypass.filled"] > [data-part="stage"] { --aq-pose: scaleY(.56); --aq-step: 0.06; --aq-origin: bottom; }
 [data-artwork="bypass.filled"] > [data-part="detour"] { --aq-pose: none; --aq-trace: .7; stroke-dasharray: 1; }
+
+/* Draw both chain ends onto the center bridge. */
+[data-artwork="link"] > [data-part="left"] { --aq-pose: translateX(1.4px); }
+[data-artwork="link"] > [data-part="right"] { --aq-pose: translateX(-1.4px); }
+[data-artwork="link"] > [data-part="bridge"] { --aq-pose: scaleX(.52); --aq-step: 0.12; --aq-rebound: scaleX(1.1); }
