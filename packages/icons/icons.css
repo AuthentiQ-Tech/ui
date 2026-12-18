@@ -1283,3 +1283,8 @@
 /* Open the scripture binding and reveal the cross. */
 [data-artwork="bible"] > [data-part="binding"] { --aq-pose: scaleX(.92); --aq-origin: right; }
 [data-artwork="bible"] > [data-part="cross"] { --aq-pose: scaleY(.72); --aq-step: 0.12; --aq-origin: top; }
+
+/* Scuttle with alternating pairs of legs. */
+[data-artwork="bug"] > [data-part="body"] { --aq-pose: translateY(-.73px); }
+[data-artwork="bug"] > [data-part="left-legs"] { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 6px 14px; --aq-rebound: rotate(4deg); }
+[data-artwork="bug"] > [data-part="right-legs"] { --aq-pose: rotate(7deg); --aq-step: 0.11; --aq-box: view-box; --aq-origin: 18px 14px; --aq-rebound: rotate(-4deg); }
