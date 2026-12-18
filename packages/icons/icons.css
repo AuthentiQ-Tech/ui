@@ -861,3 +861,7 @@
 [data-artwork="music"] > [data-part="beam"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; }
 [data-artwork="music"] > [data-part="low"] { --aq-pose: scale(1.17); --aq-origin: right; }
 [data-artwork="music"] > [data-part="high"] { --aq-pose: scale(1.16); --aq-step: 0.2; --aq-origin: right; }
+
+/* Quiet the excluded channel under its exclusion mark. */
+[data-artwork="ignore"] > [data-part="channel"] { --aq-pose: scaleX(.82); --aq-step: 0.08; --aq-ink: .54; }
+[data-artwork="ignore"] > [data-part="exclude"] { --aq-pose: rotate(-13deg); }
