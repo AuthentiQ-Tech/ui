@@ -882,3 +882,7 @@
 /* Scrub the playhead across stationary tracks. */
 [data-artwork="timeline"] > [data-part="tracks"] { --aq-ink: .76; }
 [data-artwork="timeline"] > [data-part="playhead"] { --aq-pose: translateX(2.6px); --aq-rebound: translateX(-1.4px); }
+
+/* Drop a cue and seat its center dot. */
+[data-artwork="marker"] > [data-part="cue"] { --aq-pose: translateY(1.15px); --aq-rebound: translateY(-.38px); }
+[data-artwork="marker"] > [data-part="point"] { --aq-pose: scale(.58); --aq-step: 0.12; --aq-rebound: scale(1.16); }
