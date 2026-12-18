@@ -1042,3 +1042,6 @@
 /* Raise the roof while the walls extend from the doorstep. */
 [data-artwork="home"] > [data-part="edge"] { --aq-pose: translateY(-1.25px); --aq-rebound: translateY(.26px); }
 [data-artwork="home"] > [data-part="frame"] { --aq-pose: scaleY(1.095); --aq-origin: bottom; }
+
+/* Settle the selected house on its foundation. */
+[data-artwork="home.filled"] > [data-part="body"] { --aq-pose: scaleY(1.07); --aq-origin: bottom; --aq-rebound: scaleY(.96); }
