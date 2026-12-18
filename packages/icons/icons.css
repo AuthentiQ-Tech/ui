@@ -1171,3 +1171,11 @@
 /* Hinge the lid open over the bin. */
 [data-artwork="delete"] > [data-part="lid"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 20px 6px; }
 [data-artwork="delete"] > [data-part="bin"] { --aq-pose: scaleY(.94); --aq-step: 0.13; --aq-origin: bottom; }
+
+/* Roll opposing grip columns past one another. */
+[data-artwork="drag-handle"] > [data-part="a"] { --aq-pose: translateY(-1.1px); }
+[data-artwork="drag-handle"] > [data-part="b"] { --aq-pose: translateY(-1.1px); --aq-step: 0.06; }
+[data-artwork="drag-handle"] > [data-part="c"] { --aq-pose: translateY(-1.1px); --aq-step: 0.12; }
+[data-artwork="drag-handle"] > [data-part="d"] { --aq-pose: translateY(1.1px); }
+[data-artwork="drag-handle"] > [data-part="e"] { --aq-pose: translateY(1.1px); --aq-step: 0.06; }
+[data-artwork="drag-handle"] > [data-part="f"] { --aq-pose: translateY(1.1px); --aq-step: 0.12; }
