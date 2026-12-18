@@ -4,7 +4,7 @@ Read this when you need the inventory, the batch order, or a locked decision. Up
 
 ## Inventory
 
-Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple already ship. Everything else is `planned` until its batch lands.
+Status values: `planned`, `beta`, `stable`. Shipping status is independent of the [soft paper review sequence](agents/soft-paper.md). Check the [rolling handover](agents/soft-paper-handover.md) for approval and the next pair.
 
 ### Components
 
@@ -20,13 +20,13 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | TextField | `@authentiq-tech/web` | inputs | filled and outlined text field tokens | `ui/input.tsx`, `ui/label.tsx`, `ui/field.tsx` | P0 | stable |
 | NumberField | `@authentiq-tech/web` | inputs | custom, text field plus unit | numeric inspector fields | P0 | stable |
 | Select | `@authentiq-tech/web` | inputs | exposed dropdown menu | `ui/select.tsx`, source and route selects | P0 | stable |
-| Combobox | `@authentiq-tech/web` | inputs | search view | preset search | P1 | stable |
+| Combobox | `@authentiq-tech/web` | inputs | searchable listbox | proposed channel role search | P1 | stable |
 | Checkbox | `@authentiq-tech/web` | inputs | `CheckboxTokens.kt` | setup confirm and archive checks | P0 | stable |
 | RadioGroup | `@authentiq-tech/web` | inputs | `RadioButtonTokens.kt` | `setup/done-step.tsx` | P0 | stable |
 | Switch | `@authentiq-tech/web` | inputs | `SwitchTokens.kt` | `ui/switch.tsx` | P0 | stable |
 | Slider | `@authentiq-tech/web` | inputs | `SliderTokens.kt` | `draft-slider.tsx`, `ui/slider.tsx` | P0 | stable |
-| Chip | `@authentiq-tech/web` | selection | chip tokens | role chips | P0 | stable |
-| Badge | `@authentiq-tech/web` | selection | badge tokens | `ui/badge.tsx` | P0 | stable |
+| Chip | `@authentiq-tech/web` | selection | chip tokens | role filter example only | P0 | stable |
+| Badge | `@authentiq-tech/web` | selection | BadgeTokens.kt + custom text | top bar and recorder readouts | P0 | stable |
 | StatusIndicator | `@authentiq-tech/web` | selection | custom | connection and speech lamps | P0 | stable |
 | Tooltip | `@authentiq-tech/web` | selection | plain and rich tooltip | icon hints | P1 | stable |
 | Kbd | `@authentiq-tech/web` | selection | custom | shortcut hints | P1 | stable |
@@ -42,7 +42,7 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | Dialog | `@authentiq-tech/web` | overlays | dialog tokens | setup frame, evaluate, tune, calibrate, marker menu | P0 | stable |
 | SideSheet | `@authentiq-tech/web` | overlays | navigation drawer / sheet | inspector, settings, guide, versions, license | P0 | stable |
 | BottomSheet | `@authentiq-tech/web` | overlays | bottom sheet tokens | none yet | P1 | stable |
-| Menu | `@authentiq-tech/web` | overlays | menu tokens | `marker-menu.tsx`, context menus | P0 | stable |
+| Menu | `@authentiq-tech/web` | overlays | menu tokens | category commands only, marker dialog stays separate | P0 | stable |
 | CommandPalette | `@authentiq-tech/web` | overlays | search | `command-palette.tsx` | P0 | stable |
 | Tabs | `@authentiq-tech/web` | navigation | tab tokens | inspector pages, guide sections | P0 | stable |
 | TopAppBar | `@authentiq-tech/web` | navigation | top app bar tokens | `top-bar.tsx` frame | P0 | stable |
@@ -279,11 +279,11 @@ Read this when you need the measured result of the library. Written after batch 
 
 ### Counts
 
-62 components.
+63 documented components including Ripple.
 
 | Category | Count |
 | --- | --- |
-| actions | 6 |
+| actions | 7 |
 | audio | 24 |
 | communication | 4 |
 | containment | 5 |
@@ -307,7 +307,7 @@ Icon manifest: 181 icon rows (180 components plus the teaching don't file), 18 f
 
 48-strip median frame time, from `e2e/benchmark.spec.ts`: Chromium 0.3 ms, WebKit 1 ms. Both are under the 33 ms budget. The strip bank reports a frame even when a paint throws, and it keeps scheduling the next frame until unmount.
 
-Agents block: 62 components, 8182 bytes. The limit is 8192. Do not add a component row without shortening a `when` line first.
+Agents block: 63 components, 8090 bytes. The limit is 8192. Do not add a component row without shortening a `when` line first.
 
 Evals: all 12 tasks in [agents/evals.md](agents/evals.md) resolved in one lookup. `on-air` matches `RadioIcon` through its tag. `tone1` matches the theming doc, which shows `<MicIcon tone1="primary" />`. `draft slider` matches Slider. `recordings` returns `NoRecordingsIllustration` and EmptyState.
 

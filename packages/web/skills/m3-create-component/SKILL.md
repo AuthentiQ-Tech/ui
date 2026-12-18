@@ -16,11 +16,7 @@ The product repo only consumes `@authentiq-tech/web`. New components are built i
 The library is `AuthentiQ-Tech/ui`. Work in a local clone next to the product (e.g. `../authentiq-ui`). If it is not there, clone it. Read its `AGENTS.md` before writing code.
 
 ## 2. Get the spec before writing code
-In this order, use whatever is available:
-1. Material Web tokens: `npm view @material/web` → the component's tokens under `tokens/versions/` (heights, paddings, shapes, colors per state).
-2. Figma MCP on the M3 Design Kit frame for the component.
-3. m3.material.io specs page for the component.
-Write down the values you use; they go in the doc.
+Follow `docs/agents/spec-sources.md` in the library. Check AndroidX Compose Material 3 tokens first, then Material Web, the Expressive Figma kit for anatomy, and M3 usage guidance. Record source files and values. Read `packages/web/docs/foundations/paper.md` and `docs/agents/soft-paper.md` for surface, motion, review and audio parity requirements.
 
 ## 3. Behavior from Radix
 Find the Radix primitive (shadcn MCP: view the shadcn component source for wiring only). Use Radix for focus management, keyboard, ARIA. Discard all shadcn class names.
@@ -39,7 +35,7 @@ If a value is missing from the tokens, add it to `packages/tokens` first.
 1. `packages/web/src/components/<name>.tsx` + `<name>.test.tsx` (render, roles, keyboard, disabled, states).
 2. `packages/web/docs/components/<name>.md` with frontmatter `name`, `import`, `summary`, `m3`, plus usage and "Spec values used".
 3. Export from `packages/web/src/index.ts`.
-4. `pnpm changeset` (minor), `pnpm check`, open a PR. Merging publishes.
+4. Update the live docs route and examples. Run `pnpm changeset` (minor), `pnpm check` and `pnpm test:e2e`. During redesign, show the pair for approval before proceeding. Open a PR only when authorized.
 
 ## 6. Use it in the product
 `pnpm up @authentiq-tech/web`, then `pnpm exec authentiq-ui init` to refresh the AGENTS.md index. While waiting for a release, link the local library (`pnpm link ../authentiq-ui/packages/web`) and unlink before committing.

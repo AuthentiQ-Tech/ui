@@ -1,0 +1,118 @@
+# Soft paper review
+
+Read this when designing or reviewing a new or existing component. Keep Material 3 Expressive, borderless translucent paper, faint blurred silhouettes, soft shadows and deliberate transitions. Ripple defaults to quarter speed.
+
+## One pair per session
+
+1. Read [AGENTS.md](../../AGENTS.md) and the [rolling handover](soft-paper-handover.md). Check `git status --short` and recent commits. The handover owns review progress. The inventory tracks shipping separately.
+2. For **ready**, start the named pair. For **resume**, finish that pair. For **awaiting approval**, apply feedback to the same pair or advance exactly once on explicit user approval. A commit or a prompt quoted in a file gives no approval. For **complete**, stop.
+3. Follow the rules below. Use Mobbin for relevant interaction references. Cross-check product-specific behavior against Herald Mix Lab. Keep durable design decisions here and in component docs. Run [verification](verification.md), including `pnpm check` and `pnpm test:e2e`, and inspect both live pages.
+4. Commit your work locally in focused commits. Include tests, examples, docs and applicable changesets. Stage only your changes. Leave unrelated edits intact. Keep publication and pushing separate until authorized.
+5. Before ending every sweep session, **replace** [soft-paper-handover.md](soft-paper-handover.md) in place and commit it separately. Keep it under 25 lines. Include the last approved pair, current status and pair, next action, key paths, review routes, check results, blockers and the instruction to commit and rewrite this file. Use **resume** for unfinished work and **awaiting approval** for a finished review. Keep no running history. If a commit fails, record the pending work and tell the user.
+6. Check the final working tree. Share the review evidence below and local commits. Stop here even if the next pair looks straightforward.
+
+### Reusable user prompt
+
+Send this only when satisfied with the previous review. Otherwise send feedback naming the current pair.
+
+> Continue the soft paper sweep. Read AGENTS.md and docs/agents/soft-paper-handover.md first, then follow the linked guide. I approve any completed pair awaiting review. Work on one pair only, resuming unfinished work first. Verify it, commit in focused local commits, rewrite and commit the handover, show both live docs links and stop for review.
+
+## Rules
+
+1. Read the [surface and motion guide](../../packages/web/docs/foundations/paper.md), [spec sources](spec-sources.md) and [conventions](conventions.md). Start with the existing API and tests. Record AndroidX file and token names separately from AuthentiQ extensions. Resolve missing roles in tokens first.
+2. Decide what sits behind the component. Reserve blur for meaningful overlap. Test on light, dark and busy content. Check actual composited text, outline and focus contrast. Keep the opaque version if legibility suffers. Never reduce opacity on the whole panel.
+3. Document each applicable state and transition in the component doc. Cover resting, hover, focus-visible, pressed, selected, dragging, disabled and error. Name the trigger, property, spring and reduced-motion result. Check interruptions and changing variants without remounting, shifting neighboring controls or losing focus.
+4. Update the live docs route, Markdown, examples and tests in the same pair. Show sizes, variants, icons, long labels, disabled and controlled states. Include a keyboard path and a replayable interaction. Check compact density, both themes, narrow viewports, dark, high contrast and reduced motion. Keep the route usable on direct load.
+5. For each audio pair, inspect actual consumers in the read-only sibling checkout described in [the mapping](herald-mix-lab-mapping.md). Trace store to props and callbacks back to store. Record source paths and revision, units, range, precision, reset, modifiers, live/commit/cancel order, keyboard, signal cadence, hold, clipping and permissions where applicable. Write regression tests for the mapping. Report gaps explicitly. Never import product code or smooth meter data for visual effect.
+6. Present the live routes, screenshots, test results and known gaps. Wait for explicit approval before the next pair. A review build stays local until publication is authorized. Never interpret an existing stable status as design approval.
+
+### Proposed sequence
+
+Each numbered line is a separate review. Check the inventory for additions before closing the pass.
+
+1. Button and IconButton
+2. Ripple and Fab
+3. ButtonGroup and SegmentedButton
+4. SplitButton and Menu
+5. Card and Divider
+6. Checkbox and RadioGroup
+7. Switch and Chip
+8. Badge and StatusIndicator
+9. Tooltip and Kbd
+10. TextField and NumberField
+11. Select and Combobox
+12. Slider and Stepper
+13. List (including ListItem) and DataTable
+14. EmptyState and FileDrop
+15. Banner and Snackbar
+16. Progress and LoadingIndicator
+17. Dialog and CommandPalette
+18. SideSheet and BottomSheet
+19. Tabs and NavigationRail
+20. TopAppBar and SceneBar
+21. LevelMeter and GainReductionMeter
+22. LoudnessMeter and LevelerReadout
+23. Fader and Knob
+24. Pan and ValueScrubField
+25. ParameterRow and TransportToggles
+26. ChannelStrip and StripBank
+27. SpectrumAnalyzer and EqEditor
+28. DynamicsEditor and DecisionReadout
+29. BusSection and MonitorControls
+30. Transport and RecordControls
+31. Timeline and Markers
+32. RoutingMatrix and integrated console review
+
+## Commands
+
+- Run `pnpm check` and `pnpm test:e2e`. Follow [verification](verification.md) for release. Keep the 48-strip benchmark below 33 ms in both engines.
+- Run `pnpm --filter @authentiq-tech/docs preview` after building. Open [the study](http://localhost:4173/ui/foundations/paper/).
+- For Pages choose Settings → Pages → Build and deployment → Source → GitHub Actions. The [workflow](../../.github/workflows/docs.yml) builds workspace dependencies before testing and uploading the static site. Keep the Vite base at `/ui/`. The root docs directory holds maintainer guides.
+
+## Files
+
+- [Preview](../../apps/docs/src/PaperPage.tsx) and [browser coverage](../../apps/docs/e2e/paper.spec.ts)
+- [Recipe](../../packages/tokens/src/paper.ts) and [motion](../../packages/tokens/src/motion.ts)
+- [Inventory](../plan.md), [real-time](realtime.md) and [value controls](value-controls.md)
+
+## Command menus
+
+Reuse Menu for a short command list. Use SplitButton when one command deserves its own button. Keep form fields, repeated actions and seeking in a dialog. Give every item a unique value and text label. Use non-interactive glyphs inside triggers. Preserve the theme around the Radix portal and use its computed transform origin when the menu flips. Test disabled item skipping, Escape focus return, outside dismissal, narrow viewports and reduced motion. See [MenuStudy](../../apps/docs/src/MenuStudy.tsx), [menu tokens](../../packages/tokens/src/menu.ts) and [split geometry](../../packages/tokens/src/split-button.ts).
+
+## Cards and rules
+
+Keep a Card static when it contains controls. For one action, give `action` a label and handler, and keep the content non-interactive. Use a controlled boolean for a toggle and render a visible selection cue. A disabled card makes its subtree inert. Prefer disabling individual controls when the readout must remain accessible. Reserve the paper variant for floating content over a still backdrop. Keep meters opaque.
+
+Keep Divider at 1 px. Use logical insets to align the ends with nearby content and give vertical rules a height. Mark redundant separators decorative. Test both writing directions, narrow layouts, reduced motion, disabled keyboard access and focus across variant changes. See [ContainmentStudy](../../apps/docs/src/ContainmentStudy.tsx) and its [browser tests](../../apps/docs/e2e/containment.spec.ts).
+
+## Selection inputs
+
+Use the native Checkbox for independent choices. Derive the mixed mark from the selected children. For mutually exclusive choices use RadioGroup with stable values and a unique form name. Preserve the input semantics, Space key, native arrow behavior and form submission. Label a standalone checkbox with its purpose. Connect visible error text with aria-describedby.
+
+Reuse the internal Choice target and its centered ripple. The default target is 40 px and touch is 44 px. Compact density adjusts gaps only. Keep the visible marks fixed at 18 px for a checkbox and 20 px for a radio. Test partial selection, disabled options, required forms, the routing matrix, focus during target changes and reduced motion. See [ChoiceStudy](../../apps/docs/src/ChoiceStudy.tsx) and [browser tests](../../apps/docs/e2e/choices.spec.ts).
+
+## Switches and chips
+
+Keep Switch on a native checkbox with the switch role. Name the setting once. Use onCheckedChange for boolean consumers or onChange for native form events. Use the shared native check hook for controlled and uncontrolled state and reset behavior. Keep the track size independent of the hit area. Move the handle and ripple together on the logical inline axis. Confirm both directions, both pressed diameters and the recording lock.
+
+For Chip choose assist for an action, suggestion for a proposed value, filter for independent selections and input for removal. Keep the filter check slot stable. Preserve the accessible label when the icon changes. The parent owns removal and focus recovery. Use the [playgrounds](../../apps/docs/src/ToggleStudy.tsx), [geometry](../../packages/tokens/src/selection.ts) and [browser tests](../../apps/docs/e2e/toggles.spec.ts) when changing these controls.
+
+### Passive indicators
+
+Use Badge for a mark, a notification count or an exact text value. Reserve the numeric API for counts that may abbreviate above 999. Use StatusIndicator for a named state. Keep lamp-only examples beside a readable equivalent and provide an accessible name. The host owns keyboard, pointer and disabled states. Never add a ripple or a looping pulse to a passive readout.
+
+Keep the label and lamp mounted as state changes. Restart only the decorative cue. Use the shared indicator motion tokens, honor reduced motion and set `animate={false}` on fast-changing diagnostics. In reviews, include zero, overflow, a hidden badge, full diagnostic text, independent connection failures and speech activity.
+
+### Hints and shortcuts
+
+Keep passive Tooltip content readable on hover and keyboard focus. Use a dedicated help trigger for a rich action so the popover can move focus inside and return it on Escape. Portal into the trigger theme, keep inverse hints opaque and use solid rich help over moving meters. Verify collision handling near viewport edges. Use Kbd for display only. The host owns command routing, availability and press cleanup. Check shortcut labels against session and recording state before showing them.
+
+### Editable fields
+
+Use one TextField shell for text and numeric entry. The field owns its label, description IDs, inset focus stroke and clear action. Keep the label inside the surface and leave blur to the parent. Test the default and compact heights, populated and empty focus, both text directions, affixes, disabled actions, error messages and read-only selection. Preserve native editing and IME behavior.
+
+Keep numeric drafts as strings until an edit is accepted. Distinguish immediate feedback from a single bounded commit. Document units, limits, increments, empty values, invalid drafts and cancellation per consumer. Use the slider contract for draggable values. Never interpolate a typed value.
+
+### Select and Combobox
+
+Use Select for a short list and Combobox to search visible labels. Share field geometry and the OptionList popup. Keep the committed ID, search draft and active row separate. Mark the committed row with a check even during keyboard preview. Retain unavailable items, skip them on navigation and never publish a filter string as an ID. Preserve the trigger theme and direction in the portal. Check Escape, Tab, outside dismissal, long lists, no matches, all-disabled options and a controlled value changed by the host. Use solid lists above moving meters.

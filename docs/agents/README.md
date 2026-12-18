@@ -19,6 +19,8 @@ Read this when you are about to add or change a component, token, icon, or doc i
 
 | File | Read this when |
 | --- | --- |
+| [soft-paper-handover.md](soft-paper-handover.md) | You are starting or closing a soft paper session. |
+| [soft-paper.md](soft-paper.md) | You are designing a component or reviewing a redesign pair. |
 | [spec-sources.md](spec-sources.md) | You need an M3 size, shape, or color and must not guess. |
 | [conventions.md](conventions.md) | You are adding a component, export, doc, or changeset. |
 | [realtime.md](realtime.md) | The component paints at 15 Hz or faster. |
