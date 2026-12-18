@@ -443,3 +443,13 @@
 [data-artwork="nothing-to-evaluate"] > [data-part="a-right"] { --aq-pose: translateX(-8px); --aq-step: 0.06; }
 [data-artwork="nothing-to-evaluate"] > [data-part="b-left"] { --aq-pose: translateX(8px); --aq-step: 0.24; }
 [data-artwork="nothing-to-evaluate"] > [data-part="b-right"] { --aq-pose: translateX(-8px); --aq-step: 0.24; }
+
+/* Rewind the clock and follow the unconnected revision branch. */
+[data-artwork="no-versions"] > [data-part="body"] { --aq-ink: .72; }
+[data-artwork="no-versions"] > [data-part="clock"] { --aq-ink: .94; }
+[data-artwork="no-versions"] > [data-part="hands"] { --aq-pose: rotate(-64deg); --aq-step: 0.11; --aq-box: view-box; --aq-origin: 208px 139px; --aq-rebound: rotate(6deg); }
+[data-artwork="no-versions"] > [data-part="trunk"] { --aq-ink: .85; }
+[data-artwork="no-versions"] > [data-part="branch"] { --aq-pose: scaleX(.62); --aq-step: 0.04; --aq-origin: left; }
+[data-artwork="no-versions"] > [data-part="top"] { --aq-pose: scale(.8); --aq-step: 0.09; }
+[data-artwork="no-versions"] > [data-part="bottom"] { --aq-pose: scale(.76); --aq-step: 0.16; }
+[data-artwork="no-versions"] > [data-part="end"] { --aq-pose: translateX(-10px); --aq-step: 0.2; --aq-ink: .5; }
