@@ -453,3 +453,12 @@
 [data-artwork="no-versions"] > [data-part="top"] { --aq-pose: scale(.8); --aq-step: 0.09; }
 [data-artwork="no-versions"] > [data-part="bottom"] { --aq-pose: scale(.76); --aq-step: 0.16; }
 [data-artwork="no-versions"] > [data-part="end"] { --aq-pose: translateX(-10px); --aq-step: 0.2; --aq-ink: .5; }
+
+/* Separate both connector halves with their pins and break the signal. */
+[data-artwork="engine-disconnected"] > [data-part="left-band"] { --aq-pose: translateX(-6px); }
+[data-artwork="engine-disconnected"] > [data-part="right-band"] { --aq-pose: translateX(6px); }
+[data-artwork="engine-disconnected"] > [data-part="plug"] { --aq-pose: translateX(-6px); }
+[data-artwork="engine-disconnected"] > [data-part="socket"] { --aq-pose: translateX(6px); }
+[data-artwork="engine-disconnected"] > [data-part="pins"] { --aq-pose: translateX(-6px); }
+[data-artwork="engine-disconnected"] > [data-part="contact"] { --aq-pose: translateX(6px); }
+[data-artwork="engine-disconnected"] > [data-part="idle"] { --aq-pose: scaleX(.65); --aq-step: 0.13; --aq-ink: .48; --aq-rebound: scale(1.1); --aq-idle-pose: scaleX(1.16); }
