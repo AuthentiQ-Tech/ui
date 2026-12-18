@@ -2,7 +2,7 @@ import { ScrollView } from "./scroll-view";
 import { CheckIcon } from "@authentiq-tech/icons";
 import { menu } from "@authentiq-tech/tokens/meta";
 import * as Popover from "@radix-ui/react-popover";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 export interface Option {
   value: string;
@@ -103,12 +103,30 @@ type ListState = ReturnType<typeof useOptions>;
 
 function Rows({list,label,empty,size,solid}:{list:ListState;label:string;empty:string;size:string;solid:boolean}) {
   const panel = useRef<HTMLDivElement>(null);
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
   const anchor = list.anchor;
   const scope = anchor?.closest<HTMLElement>("[data-theme], [data-tenant]");
   const compact = size==="compact" || anchor?.closest('[data-density="compact"]');
-  useEffect(()=>{
-    if (list.activeId) panel.current?.ownerDocument.getElementById(list.activeId)?.scrollIntoView({block:"nearest"});
-  },[list.activeId]);
+  useLayoutEffect(() => {
+    if (!viewport || !list.activeId || !list.open) return;
+    const option = viewport.ownerDocument.getElementById(list.activeId);
+    if (!option || !viewport.contains(option)) return;
+    // A rail or a new collision boundary can rewrap rows after the cursor
+    // changes. Reveal only inside the popup, without moving its trigger.
+    const reveal = () => {
+      const top = option.offsetTop;
+      const bottom = top + option.offsetHeight;
+      if (top < viewport.scrollTop) viewport.scrollTop = top;
+      else if (bottom > viewport.scrollTop + viewport.clientHeight) {
+        viewport.scrollTop = bottom - viewport.clientHeight;
+      }
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(viewport);
+    if (viewport.firstElementChild) observer.observe(viewport.firstElementChild);
+    return () => observer.disconnect();
+  }, [list.activeId, list.open, viewport]);
   return <Popover.Portal container={scope && scope!==anchor?.ownerDocument.documentElement ? scope : null}>
     <Popover.Content role="listbox" aria-label={label} id={list.id} ref={panel}
       tabIndex={-1} dir={anchor?.closest("[dir]")?.getAttribute("dir") ?? undefined}
@@ -125,8 +143,8 @@ function Rows({list,label,empty,size,solid}:{list:ListState;label:string;empty:s
       }}
       onInteractOutside={event=>{if (anchor?.contains(event.target as Node)) event.preventDefault();}}
       onKeyDown={list.editable ? undefined : list.keyDown}>
-      <ScrollView aria-label={label} role="presentation" tabIndex={-1} className="aq-options-scroll"
-        viewportClassName="overscroll-contain" contentClassName="p-1.5">
+      <ScrollView ref={setViewport} aria-label={label} role="presentation" tabIndex={-1} className="aq-options-scroll"
+        viewportClassName="relative overscroll-contain" contentClassName="p-1.5">
         {list.results.length===0 && <div role="status" className="p-3 text-body-medium text-on-surface-variant">{empty}</div>}
         {list.results.map((item,index)=>{
           const selected = item.value===list.value;

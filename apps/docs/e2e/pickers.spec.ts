@@ -78,8 +78,17 @@ for(const slug of ["select","combobox"]) test(slug+" supports compact, RTL, long
   await expect(list).toBeInViewport({ratio:0.99});
   await expect(stage.locator(".aq-field-box")).toHaveCSS("height","44px");
   await expect(page.getByRole("option").first()).toHaveCSS("min-height","40px");
+  const study = page.locator(".aq-doc-page");
+  const before = await study.evaluate(el => el.scrollTop);
   await page.keyboard.press("End");
-  await expect(page.getByRole("option").last()).toBeInViewport();
+  const last = page.getByRole("option").last();
+  await expect(last).toBeInViewport({ratio:0.98});
+  await expect.poll(() => list.locator(".aq-scroll-viewport").evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+  await page.setViewportSize({width:320,height:640});
+  await expect(last).toBeInViewport({ratio:0.98});
+  await page.setViewportSize({width:375,height:812});
+  await expect(last).toBeInViewport({ratio:0.98});
+  expect(await study.evaluate(el => el.scrollTop)).toBe(before);
   await page.keyboard.press("Escape");
   await stage.getByRole("button",{name:"empty",exact:true}).click();
   await trigger.click();
