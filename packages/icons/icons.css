@@ -1216,3 +1216,9 @@
 [data-artwork="sort-up"] > [data-part="medium"] { --aq-pose: scaleX(.78); --aq-step: 0.09; --aq-origin: left; }
 [data-artwork="sort-up"] > [data-part="long"] { --aq-pose: scaleX(.54); --aq-origin: left; }
 [data-artwork="sort-up"] > [data-part="arrow"] { --aq-pose: translateY(-1.6px); }
+
+/* Sort the rows down from the shortest entry. */
+[data-artwork="sort-down"] > [data-part="short"] { --aq-pose: scaleX(1.37); --aq-origin: left; }
+[data-artwork="sort-down"] > [data-part="medium"] { --aq-pose: scaleX(.81); --aq-step: 0.09; --aq-origin: left; }
+[data-artwork="sort-down"] > [data-part="long"] { --aq-pose: scaleX(.6); --aq-step: 0.18; --aq-origin: left; }
+[data-artwork="sort-down"] > [data-part="arrow"] { --aq-pose: translateY(1.6px); }
