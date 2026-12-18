@@ -987,3 +987,8 @@
 [data-artwork="preset-export"] > [data-part="setting"] { --aq-pose: translateX(-.86px); }
 [data-artwork="preset-export"] > [data-part="flow"] { --aq-pose: scaleX(.81); --aq-step: 0.09; --aq-origin: left; }
 [data-artwork="preset-export"] > [data-part="arrow"] { --aq-pose: translateX(-2.45px); --aq-step: 0.09; }
+
+/* Set the preset value and confirm the load. */
+[data-artwork="preset-load"] > [data-part="panel"] { --aq-ink: .93; }
+[data-artwork="preset-load"] > [data-part="setting"] { --aq-pose: translateX(1.14px); --aq-step: 0.02; }
+[data-artwork="preset-load"] > [data-part="apply"] { --aq-pose: none; --aq-step: 0.21; --aq-trace: .74; stroke-dasharray: 1; }
