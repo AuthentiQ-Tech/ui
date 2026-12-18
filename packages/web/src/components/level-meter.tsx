@@ -39,6 +39,10 @@ export interface LevelMeterProps {
   className?: string;
 }
 
+export function meterReading(db: number) {
+  return Number.isFinite(db) ? Math.max(METER_MIN, Math.min(METER_MAX, db)) : METER_MIN;
+}
+
 function ratio(db: number): number {
   return Math.min(1, Math.max(0, (db - METER_MIN) / (METER_MAX - METER_MIN)));
 }
@@ -66,9 +70,10 @@ export function MeterCanvas({
   size = "default",
   className,
   resetKey,
+  resetOnClick = true,
   reductionOnly = false,
   loudness = false,
-}: LevelMeterProps & { reductionOnly?: boolean; loudness?: boolean }) {
+}: LevelMeterProps & { resetOnClick?: boolean; reductionOnly?: boolean; loudness?: boolean }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const history = useRef<{ source: LevelSource; value: number; until: number; clipped: boolean }[]>([]);
@@ -87,7 +92,7 @@ export function MeterCanvas({
     const gr = clamp(raw, 0, GR_MAX);
     const fills = mode === "peak" ? peaks : levels;
     const missing = reductionOnly ? !Number.isFinite(raw) : !fills.some(Number.isFinite);
-    const db = Math.max(...fills.map((v) => clamp(v, METER_MIN, 0)));
+    const db = Math.max(...fills.map(meterReading));
     const value = Number((reductionOnly ? gr : db).toFixed(1));
     const text = missing
       ? "No signal"
@@ -217,7 +222,7 @@ export function MeterCanvas({
       clear();
       schedule();
     };
-    if (sources.length) host.addEventListener("click", reset);
+    if (resetOnClick && sources.length) host.addEventListener("click", reset);
     schedule();
     return () => {
       stops.forEach((stop) => stop?.());
@@ -228,7 +233,7 @@ export function MeterCanvas({
       theme.destroy();
       stopSize();
     };
-  }, [level, levelRight, peak, peakRight, reduction, orientation, mode, scale, hold, reductionOnly, loudness, resetKey]);
+  }, [level, levelRight, peak, peakRight, reduction, orientation, mode, scale, hold, reductionOnly, loudness, resetKey, resetOnClick]);
 
   const initial = reading();
   return (

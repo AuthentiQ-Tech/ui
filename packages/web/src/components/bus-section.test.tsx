@@ -28,3 +28,11 @@ it("returns to the initial snapshot after a live reading changed outside React",
   view.rerender(<BusSection label="Mix" buses={[{...bus, level:-18}]}/>);
   expect(screen.getByText("-18.0 dBFS")).toBeTruthy();
 });
+
+it("keeps the visible reading on the same scale as the accessible meter", () => {
+  render(<BusSection label="Mix" buses={[{id:"a", name:"A", level:-90}, {id:"b", name:"B", level:2}]}/>);
+  for (const [name, db] of [["A", -60], ["B", 0]] as const) {
+    expect(screen.getByText(db.toFixed(1) + " dBFS")).toBeTruthy();
+    expect(screen.getByRole("meter", { name }).getAttribute("aria-valuenow")).toBe(String(db));
+  }
+});

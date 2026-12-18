@@ -14,6 +14,7 @@ export { SpectrumAnalyzer, type SpectrumAnalyzerProps, type SpectrumBins } from 
 export { EqEditor, type EqEditorProps, type EqBand } from "../components/eq-editor";
 export { compressorOutput } from "./compressor";
 export { DynamicsEditor, type DynamicsEditorProps, type CompressorPoint } from "../components/dynamics-editor";
+export type { BroadcastBus, BusFrame } from "../components/broadcast-bus";
 export { BusSection, type BusSectionProps, type BusChannel } from "../components/bus-section";
 export { DecisionReadout, type DecisionReadoutProps, type DecisionFrame } from "../components/decision-readout";
 export { Transport, type TransportProps } from "../components/transport";
