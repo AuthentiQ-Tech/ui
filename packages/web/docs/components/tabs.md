@@ -32,11 +32,13 @@ related: NavigationRail, SideSheet
 
 ## Variants and states
 
-Enabled, hovered, focused, pressed, and disabled. The selected tab is primary and shows the indicator. Arrow keys move among enabled tabs.
+Primary tabs stay 48 px tall. Compact density reduces horizontal padding. Optional decorative icons stay beside labels. The strip scrolls horizontally. A label wider than the strip truncates but retains its accessible name.
+
+Hover changes the state layer with fast-effects. Keyboard focus adds a ring. Press starts a bounded quarter-speed ripple. Release fades it. The controlled value sets selection immediately. The underline expands from the center with default-spatial and contracts on deselection. Color uses fast-effects. Reduced motion snaps to the final state and skips the wave. Disabled buttons skip interaction. There is no drag or error state.
 
 ## Accessibility
 
-The container is a tablist. Each item is a tab with `aria-selected`. Only the selected tab is in the tab order.
+The container is a tablist. Each item is a tab with `aria-selected`. Only one enabled tab is in the tab order. Arrows wrap, skip disabled tabs and activate on focus movement. Left and Right follow writing direction. Home and End select the first and last enabled tabs.
 
 ## Do / Don't
 
@@ -49,8 +51,8 @@ The container is a tablist. Each item is a tab with `aria-selected`. Only the se
 
 ## Design decisions
 
-Tabs are a custom tablist. The package does not import a tabs primitive.
+Keep the host surface visible between controls. Supply panelId on each item and give its panel the matching id and accessible name. Keep inactive panels hidden. Use stable unique values and choose an enabled value when the set changes. With a missing or disabled value the first enabled tab remains reachable without firing a change. Compact spacing, motion and disabled handling are AuthentiQ extensions.
 
 ## Replaces in herald-mix-lab
 
-Inspector pages and guide sections.
+Lab 5209d94, ui/src/components/guide/guide-panel.tsx and ui/src/lib/guides.ts. The guide starts at install. Topic buttons set the local slug immediately. The article reads the current locale and slug. Closing changes guideOpen in the session store and leaves the slug intact. The study substitutes Tabs and sample articles. Disabling the current topic returns to Install in the study.

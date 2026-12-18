@@ -1,7 +1,7 @@
 import { CheckIcon } from "@authentiq-tech/icons";
 import type { ComponentPropsWithRef } from "react";
 import { cn } from "../lib/cn";
-import { StepRipple } from "./ripple";
+import { ButtonMarkRipple } from "./ripple";
 
 export interface Step {
   value: string;
@@ -37,7 +37,7 @@ export function Stepper({ label, steps, value, onValueChange, className, ...rest
                   <span>{index + 1}</span>
                   <CheckIcon animate={false} className="size-5"/>
                 </span>
-                <StepRipple disabled={!!step.disabled}/>
+                <ButtonMarkRipple disabled={!!step.disabled}/>
               </span>
               <span className="max-w-full text-label-medium wrap-anywhere">{step.label}</span>
             </button>

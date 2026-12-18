@@ -26,3 +26,11 @@ describe("NavigationRail", () => {
     expect(screen.getByRole("button", { name: "Library" }).getAttribute("aria-current")).toBe("page");
   });
 });
+
+it("ignores unavailable destinations", () => {
+  const changes: string[] = [];
+  render(<NavigationRail label="Sections" value="one" onValueChange={id => changes.push(id)}
+    items={[{value:"two",label:"Two",icon:null,disabled:true}]}/>);
+  fireEvent.click(screen.getByRole("button", {name:"Two"}));
+  expect(changes).toEqual([]);
+});

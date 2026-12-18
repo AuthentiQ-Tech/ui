@@ -10,6 +10,7 @@ export function BasicTabs() {
       onValueChange={setValue}
       items={[
         { value: "mix", label: "Mix" },
+        { value: "locked", label: "Locked", disabled: true },
         { value: "takes", label: "Takes" },
       ]}
     />

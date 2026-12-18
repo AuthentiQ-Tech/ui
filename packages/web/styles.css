@@ -1333,3 +1333,46 @@
 @starting-style {
   .aq-dialog.aq-paper[data-raised][open] { box-shadow: none; }
 }
+
+@layer components {
+  .aq-tab { @apply px-4; }
+  .aq-rail-item { @apply gap-2; }
+  .aq-tab, .aq-rail-item {
+    --nav-effects: var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
+    transition: color var(--nav-effects);
+  }
+  .aq-nav-mark {
+    transform: scaleX(0);
+    transition: transform var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+  }
+  :is(.aq-tab, .aq-rail-item)[data-selected] .aq-nav-mark { transform: scaleX(1); }
+  .aq-rail-item { color: var(--md-sys-color-on-surface-variant); }
+  .aq-rail-item[data-selected] { color: var(--md-sys-color-secondary); }
+  .aq-rail-item[data-selected] .aq-rail-target { color: var(--md-sys-color-on-secondary-container); }
+  .aq-rail-item:disabled, .aq-rail-item:disabled .aq-rail-target {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  }
+  .aq-rail-target::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity var(--nav-effects);
+  }
+  .aq-rail-item:enabled:hover .aq-rail-target::after { opacity: var(--md-sys-state-hover-opacity); }
+  .aq-rail-item:enabled:active .aq-rail-target::after { opacity: var(--md-sys-state-pressed-opacity); }
+  .aq-rail-item:focus-visible { outline: none; }
+  .aq-rail-item:focus-visible .aq-rail-target {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 0;
+  }
+  [data-density="compact"] .aq-tab { @apply px-3; }
+  [data-density="compact"] .aq-rail-item { @apply gap-1; }
+  @media (forced-colors: active) {
+    .aq-nav-mark { forced-color-adjust: none; background: Highlight; }
+    .aq-rail-item[data-selected] .aq-rail-target { color: HighlightText; }
+  }
+}
+.aq-tab:focus-visible { outline-offset: -3px; }

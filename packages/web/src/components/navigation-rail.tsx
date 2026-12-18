@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ButtonMarkRipple } from "./ripple";
 import { cn } from "../lib/cn";
 
 /**
@@ -10,6 +11,7 @@ export interface NavigationRailItem {
   value: string;
   label: string;
   icon: ReactNode;
+  disabled?: boolean;
   /** Filled glyph used while this destination is selected. */
   selectedIcon?: ReactNode;
 }
@@ -27,7 +29,7 @@ export interface NavigationRailProps {
 
 export function NavigationRail({ label, items, value, onValueChange, header, className }: NavigationRailProps) {
   return (
-    <nav aria-label={label} className={cn("flex w-24 shrink-0 flex-col items-center gap-1 bg-surface pt-11", className)}>
+    <nav aria-label={label} className={cn("flex w-24 shrink-0 flex-col items-center gap-1 pt-11", className)}>
       {header ? <div className="mb-2">{header}</div> : null}
       {items.map((item) => {
         const selected = item.value === value;
@@ -36,19 +38,18 @@ export function NavigationRail({ label, items, value, onValueChange, header, cla
             key={item.value}
             type="button"
             aria-current={selected ? "page" : undefined}
-            className="state-layer focus-ring flex h-16 w-full flex-col items-center justify-center gap-2"
+            disabled={item.disabled}
+            data-disabled={item.disabled ? "" : undefined}
+            data-selected={selected ? "" : undefined}
+            className="aq-rail-item flex h-16 w-full cursor-pointer flex-col items-center justify-center disabled:cursor-default"
             onClick={() => onValueChange(item.value)}
           >
-            <span
-              aria-hidden="true"
-              className={cn(
-                "flex h-8 items-center justify-center rounded-full px-4 [&_svg]:size-6",
-                selected ? "bg-secondary-container text-on-secondary-container" : "text-on-surface-variant",
-              )}
-            >
+            <span aria-hidden="true" className="aq-rail-target relative isolate grid h-8 w-14 place-items-center rounded-full [&_svg]:size-6">
+              <span className="aq-nav-mark absolute inset-0 -z-10 rounded-full bg-secondary-container"/>
+              <ButtonMarkRipple disabled={!!item.disabled}/>
               {selected && item.selectedIcon ? item.selectedIcon : item.icon}
             </span>
-            <span className={cn("text-label-medium", selected ? "text-secondary" : "text-on-surface-variant")}>{item.label}</span>
+            <span dir="auto" title={item.label} className="max-w-full truncate px-1 text-label-medium">{item.label}</span>
           </button>
         );
       })}

@@ -1,3 +1,4 @@
+import { HomeIcon, HomeFilledIcon, DashboardIcon, SettingsIcon } from "@authentiq-tech/icons";
 import { useState } from "react";
 import { NavigationRail } from "../../src/components/navigation-rail";
 
@@ -9,8 +10,9 @@ export function BasicNavigationRail() {
       value={value}
       onValueChange={setValue}
       items={[
-        { value: "board", label: "Board", icon: <span aria-hidden="true">o</span> },
-        { value: "library", label: "Library", icon: <span aria-hidden="true">o</span> },
+        { value: "board", label: "Board", icon: <HomeIcon/>, selectedIcon: <HomeFilledIcon/> },
+        { value: "library", label: "Library", icon: <DashboardIcon/> },
+        { value: "settings", label: "Preferences", icon: <SettingsIcon/>, disabled: true },
       ]}
     />
   );

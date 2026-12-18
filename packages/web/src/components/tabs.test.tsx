@@ -31,3 +31,21 @@ describe("Tabs", () => {
     expect(screen.getByRole("tab", { name: "Mix" }).getAttribute("aria-selected")).toBe("true");
   });
 });
+
+it("keeps a keyboard entry when the controlled tab is unavailable", () => {
+  render(<Tabs label="Guide" value="locked" onValueChange={() => {}} items={[
+    {value:"locked",label:"Locked",disabled:true}, {value:"open",label:"Open"},
+  ]}/>);
+  expect(screen.getByRole("tab", {name:"Open"}).tabIndex).toBe(0);
+});
+
+it("focuses the next enabled tab even with punctuation in its ID", () => {
+  const target = 'a"]';
+  const changes: string[] = [];
+  render(<Tabs label="Topics" value="start" onValueChange={id => changes.push(id)} items={[
+    {value:"start", label:"Start"}, {value:target, label:"Next"},
+  ]}/>);
+  fireEvent.keyDown(screen.getByRole("tab",{name:"Start"}), {key:"ArrowRight"});
+  expect(document.activeElement).toBe(screen.getByRole("tab",{name:"Next"}));
+  expect(changes).toEqual([target]);
+});

@@ -35,7 +35,7 @@ export function ChoiceRipple(props: RippleProps) {
   return <BoundedRipple {...props} choice/>;
 }
 
-export function StepRipple(props: RippleProps) {
+export function ButtonMarkRipple(props: RippleProps) {
   return <BoundedRipple {...props} step/>;
 }
 

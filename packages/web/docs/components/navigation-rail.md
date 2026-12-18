@@ -32,11 +32,13 @@ related: TopAppBar, Tabs
 
 ## Variants and states
 
-Enabled, hovered, focused, and pressed. The selected destination shows `selectedIcon` inside a secondary-container pill and a secondary label.
+The collapsed rail stays 96 px wide. Compact density reduces the icon-to-label gap. An optional header precedes the destinations. The current page has a secondary-container pill. The icon switches immediately to selectedIcon if supplied and otherwise keeps icon.
+
+Hover changes the state layer with fast-effects. Keyboard focus adds a ring. Press starts a bounded quarter-speed ripple. Release fades it. The controlled value sets selection immediately. The pill expands from the center with default-spatial and contracts on deselection. Color uses fast-effects. Reduced motion snaps to the final state and skips the wave. Disabled buttons skip interaction. There is no drag or error state.
 
 ## Accessibility
 
-The element is a navigation landmark named by `label`. The selected destination sets `aria-current="page"`.
+The element is a navigation landmark named by `label`. The selected destination sets `aria-current="page"`. Tab skips disabled destinations. Enter or Space requests the destination value.
 
 ## Do / Don't
 
@@ -49,8 +51,8 @@ The element is a navigation landmark named by `label`. The selected destination 
 
 ## Design decisions
 
-The narrow 80 width is not a separate variant. The rail stays at 96.
+Keep the rail on an opaque page or inside a single paper host. The button owns input across its entire label and the icon pill bounds the ripple, halo and focus ring. Long labels truncate. Keep destination names distinct at this width. Compact spacing, motion and disabled handling are AuthentiQ extensions.
 
 ## Replaces in herald-mix-lab
 
-The docs site uses the rail. The lab does not have one yet.
+Lab 5209d94 has no rail. In apps/docs/src/App.tsx the path determines the section. A new value routes home to /, foundations to /foundations/paper and components to /components/button. Selecting the current section keeps the page. The study previews the route locally until Open page. Disabling the current destination returns to Home in the study.
