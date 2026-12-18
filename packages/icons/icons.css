@@ -996,3 +996,7 @@
 /* Pull a previous revision back into view. */
 [data-artwork="restore"] > [data-part="page"] { --aq-pose: scaleY(.94); --aq-step: 0.13; --aq-origin: bottom; }
 [data-artwork="restore"] > [data-part="return"] { --aq-pose: translateX(-.98px); }
+
+/* Wind both history hands backward within the return arc. */
+[data-artwork="history"] > [data-part="rewind"] { --aq-pose: rotate(-24deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(4deg); }
+[data-artwork="history"] > [data-part="clock"] { --aq-pose: rotate(-64deg); --aq-step: 0.06; --aq-box: view-box; --aq-origin: 12px 12px; }
