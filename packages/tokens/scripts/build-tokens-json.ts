@@ -11,6 +11,7 @@ import { typeUtilityNames } from "../src/typography";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const tokens = [
+  { name: "paper", kind: "surface", utilities: ["aq-paper"] },
   ...allColorRoles.map((name) => ({
     name,
     kind: "color",

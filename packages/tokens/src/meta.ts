@@ -8,3 +8,6 @@ export { motionTokens, type MotionSchemeName, type MotionToken } from "./motion"
 export { shapeNames, type ShapeName } from "./shape";
 export { themeNames, type ThemeName } from "./themes";
 export { typeRoleNames, typeUtilityNames, type TypeRoleName } from "./typography";
+export { rippleRate } from "./state";
+export { menu } from "./menu";
+export { hint } from "./selection";

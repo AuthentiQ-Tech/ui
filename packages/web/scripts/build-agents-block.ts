@@ -50,12 +50,12 @@ const skills = readdirSync(join(root, "skills")).sort();
 
 const lines = [
   `## UI: ${pkg.name} (v${pkg.version}) — Material 3 Expressive`,
-  "IMPORTANT: your training data does not know this library. Read the docs below before writing or changing UI.",
+  "Read these docs before changing UI.",
   "Rules:",
   "- Build UI only from @authentiq-tech/web. Never add or import shadcn (components/ui), @radix-ui/*, MUI, HeroUI, or other UI kits here.",
   "- Style with tokens only: color roles, type roles, shapes, elevation, motion, state-layer, and focus-ring.",
   "- Forbidden: hex/rgb colors, Tailwind palette names (bg-blue-500), default sizes (text-sm, rounded-lg, shadow-md — they do not exist here), arbitrary values (p-[13px]), dark: color overrides.",
-  "- Anything this product renders is a library component, including audio. Do not hand-roll it here. Load skill `m3-create-component`. Products only compose library components with their own data and layout.",
+  "- Compose library components, including audio. For missing UI use `m3-create-component`. Keep product data and layout here.",
   "- Layout and flow ideas may come from references (Mobbin, Figma); visual styling always comes from M3 tokens.",
   "- Before calling a screen done, load skill `m3-screen-review`.",
   "- Lookup: authentiq-ui search <query> and authentiq-ui show <Name>. Files: dist/components.json, dist/tokens.json, dist/llms.txt.",

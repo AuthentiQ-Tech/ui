@@ -16,3 +16,5 @@ Spatial = position, size, shape (can overshoot). Effects = color, opacity (never
 `data-motion="standard"` on `<html>` switches to calmer springs. `prefers-reduced-motion` sets all durations to 0 automatically.
 
 Rules: animate `transform` and `opacity`; avoid animating layout properties on lists. No CSS `ease-in-out`, no custom durations.
+
+Ripple plays expansion and release at ¼ speed. This rate is independent of the spatial and effects durations on its parent. Reduced motion skips waves.

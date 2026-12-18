@@ -66,6 +66,7 @@ function headings(markdown: string): string[] {
 }
 
 const foundationRoutes: Array<[string, string]> = [
+  ["/foundations/paper", "paper.md"],
   ["/foundations/color", "color.md"],
   ["/foundations/type", "typography.md"],
   ["/foundations/shape", "shape-elevation.md"],

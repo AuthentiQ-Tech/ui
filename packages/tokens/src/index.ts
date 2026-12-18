@@ -7,3 +7,6 @@ export { shapeScale } from "./shape";
 export { disabledOpacity, stateLayers } from "./state";
 export { themes, type ThemeDefinition } from "./themes";
 export { typeScale, typefaces, type TypeRole } from "./typography";
+export { paper } from "./paper";
+export { splitButton } from "./split-button";
+export { switchGeometry, chipGeometry, indicatorMotion } from "./selection";

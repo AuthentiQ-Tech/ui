@@ -10,3 +10,9 @@ export const disabledOpacity = {
   container: 0.12,
   content: 0.38,
 } as const;
+
+/** Playback rate for expansion and release, relative to the effects springs. */
+export const rippleRate = 0.25;
+
+/** Selection controls retain their target size while the mark settles under pressure. */
+export const choicePressScale = 0.92;

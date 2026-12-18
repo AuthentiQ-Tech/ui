@@ -1,9 +1,13 @@
+import { switchGeometry, chipGeometry, indicatorMotion, hint, fieldGeometry } from "./selection";
+import { menu } from "./menu";
+import { splitButton } from "./split-button";
+import { paperCss } from "./paper";
 import { generateScheme, type ColorScheme } from "./color";
 import { allColorRoles, contrastLevels, modes, type ContrastLevel, type Mode, type SchemeVariant } from "./roles";
 import { elevationLevels, elevationNames } from "./elevation";
 import { motionSchemes, motionTokens, springSettleMs, springToCssEasing, type MotionSchemeName } from "./motion";
 import { shapeNames, shapeScale } from "./shape";
-import { disabledOpacity, stateLayers } from "./state";
+import { choicePressScale, disabledOpacity, stateLayers } from "./state";
 import { themeNames, themes } from "./themes";
 import { typeRoleNames, typeScale, typefaces } from "./typography";
 
@@ -78,6 +82,7 @@ function staticDeclarations(): string[] {
     decls.push(`--md-sys-elevation-${name}: ${elevationLevels[name]};`);
   }
   decls.push(
+    `--aq-segment-label-shift: ${px((18 + 8) / 2)};`,
     `--md-sys-state-hover-opacity: ${stateLayers.hover};`,
     `--md-sys-state-focus-opacity: ${stateLayers.focus};`,
     `--md-sys-state-pressed-opacity: ${stateLayers.pressed};`,
@@ -93,10 +98,38 @@ export function renderTokensCss(): string {
   const parts: string[] = [
     "/* @authentiq-tech/tokens — generated, do not edit. */",
     block(":root", staticDeclarations()),
+    paperCss,
+    block(".aq-badge, .aq-status", [
+      `--aq-halo-scale: ${indicatorMotion.haloScale};`,
+      `--aq-hidden-scale: ${indicatorMotion.hiddenScale};`,
+    ]),
+    ...Object.entries(switchGeometry).map(([size, spec]) =>
+      block(`.aq-switch[data-size="${size}"]`, Object.entries(spec).map(([key, value]) => `--aq-switch-${key}: ${px(value)};`))),
+    block(".aq-chip", [
+      `--aq-chip-shift: ${px((chipGeometry.icon + chipGeometry.gap) / 2)};`,
+      `--aq-chip-height: ${px(chipGeometry.height)};`,
+      `--aq-chip-touch: ${px(chipGeometry.touch)};`,
+    ]),
+    block(".aq-choice, .aq-field", [`--aq-choice-press: ${choicePressScale};`]),
+    block(".aq-divider", [`--aq-divider-inset: ${px(16)};`]),
+    block(".aq-field, .aq-options", [
+      `--aq-field-height: ${px(fieldGeometry.height)};`,
+      `--aq-field-compact: ${px(fieldGeometry.compact)};`,
+      `--aq-field-outline-mix: ${fieldGeometry.outlineMix}%;`,
+      `--aq-field-line: ${px(fieldGeometry.line)};`,
+      `--aq-field-focus: ${px(fieldGeometry.focus)};`,
+    ]),
+    block(".aq-kbd", [`--aq-key-travel: ${px(hint.travel)};`]),
+    block(".aq-menu, .aq-tip, .aq-options", [
+      `--aq-menu-min: ${px(menu.minWidth)};`,
+      `--aq-menu-max: ${px(menu.maxWidth)};`,
+      `--aq-menu-enter: ${menu.enterScale};`,
+      `--aq-menu-exit: ${menu.exitScale};`,
+    ]),
     block('[data-motion="standard"]', motionDeclarations("standard")),
     "@media (prefers-reduced-motion: reduce) {\n" +
       block(
-        ":root",
+        ':root, [data-motion="standard"]',
         motionTokens.map((t) => `--md-sys-motion-${t}-duration: 0ms;`),
       ).replace(/^/gm, "  ") +
       "\n}",
@@ -173,6 +206,19 @@ export function renderTailwindThemeCss(): string {
     outline-offset: 2px;
   }
 }`,
+    ...Object.entries(splitButton).map(([size, spec]) => `@utility aq-split-${size} {
+  --aq-split-start: ${px(spec.start)};
+  --aq-split-end: ${px(spec.end)};
+  --aq-split-width: ${px(spec.glyph + 2 * spec.inset)};
+  --aq-split-glyph: ${px(spec.glyph)};
+  --aq-split-join: var(--md-sys-shape-corner-${spec.join});
+  --aq-split-active: var(--md-sys-shape-corner-${spec.active});
+}`),
+    ...Object.entries({ xs: 32, sm: 40, md: 56, lg: 96, xl: 136 }).map(([size, height]) =>
+      `@utility aq-action-${size} {
+  --aq-action-radius: ${px(height / 2)};
+  --aq-action-pressed: var(--md-sys-shape-corner-${height <= 40 ? "small" : height === 56 ? "medium" : "large"});
+}`),
     ...motionTokens.map(
       (t) => `@utility motion-${t} {
   transition-timing-function: var(--md-sys-motion-${t}-easing);
