@@ -1,3 +1,4 @@
+import { DragHandleIcon } from "@authentiq-tech/icons";
 import { readingWidth, RollingNumber } from "../lib/rolling-number";
 import { cn } from "../lib/cn";
 import { formatValue, useValueControl, type Taper } from "../lib/value-control";
@@ -11,6 +12,7 @@ export interface ValueScrubFieldProps {
   value: number;
   onLive: (value: number) => void;
   onCommit: (value: number) => void;
+  onCancel?: (original: number) => void;
   min?: number;
   max?: number;
   step?: number;
@@ -26,6 +28,7 @@ export function ValueScrubField({
   value,
   onLive,
   onCommit,
+  onCancel,
   min = 0,
   max = 100,
   step,
@@ -46,21 +49,32 @@ export function ValueScrubField({
     ...(unit !== undefined ? { unit } : {}),
     defaultValue,
     disabled,
+    gesture: "dial",
+    ...(onCancel ? { onCancel } : {}),
     orientation: "horizontal",
   });
+  // Keep decimal places aligned when a fractional step lands on a whole number.
+  const precision = step && step > 0 ? [0, 1, 2, 3].find(n => Number(step.toFixed(n)) === step) : undefined;
+  const reading = precision && Number(value.toFixed(precision)) === value
+    ? value.toFixed(precision) + (unit ? " " + unit : "")
+    : formatValue(value, unit);
   return (
     <div
+      data-disabled={disabled || undefined}
       data-dragging={control.dragging || undefined}
       {...control.props}
       aria-label={label}
+      aria-valuetext={reading}
       className={cn(
-        "focus-ring inline-flex min-w-24 cursor-ew-resize touch-none select-none items-center justify-end self-start rounded-small bg-surface-container px-3 py-2 text-title-small tabular-nums text-on-surface",
+        "aq-scrub state-layer focus-ring relative inline-flex shrink-0 min-h-11 min-w-24 gap-2 cursor-ew-resize touch-none select-none items-center justify-between self-start rounded-medium bg-surface-container-high px-3 py-2 text-title-small tabular-nums text-on-surface",
         disabled && "pointer-events-none text-on-surface/38",
         className,
       )}
     >
-      <span className="aq-reading-slot" data-measure={readingWidth(min, max, step, unit)}>
-        <RollingNumber animate={!control.dragging}>{formatValue(value, unit)}</RollingNumber>
+      <DragHandleIcon aria-hidden="true" className="pointer-events-none size-4 shrink-0" />
+      <span className="aq-reading-slot pointer-events-none whitespace-nowrap" data-measure={readingWidth(min, max, step, unit)}>
+        {/* A cancelled drag must not roll from the discarded preview. */}
+        <RollingNumber key={control.dragging ? "live" : "saved"} animate={!control.dragging}>{reading}</RollingNumber>
       </span>
     </div>
   );

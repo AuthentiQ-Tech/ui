@@ -1,3 +1,4 @@
+import { SliderTrack } from "./slider-track";
 import { readingWidth, RollingNumber } from "../lib/rolling-number";
 import { useDisplayValues } from "../lib/value-motion";
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
@@ -169,10 +170,6 @@ export function Slider(props: SliderProps) {
   const origin = centered && !range ? 50 : 0;
   const activeLeft = range ? startPct : Math.min(startPct, origin);
   const activeRight = range ? endPct : Math.max(startPct, origin);
-  // Extend the two caps past the travel endpoints. Every stop sits inside the paint.
-  const cuts = [0, ...new Set([startPct, endPct, origin].filter(n => n > 0 && n < 100).sort((a,b)=>a-b)), 100];
-  const isThumb = (n: number) => n === startPct || n === endPct;
-  const offset = (n: number) => isThumb(n) ? "var(--clearance)" : n === 0 || n === 100 ? "var(--cap-offset)" : "0px";
   const stopCount = marks && step && step > 0 ? Math.ceil((max - min) / step) : 0;
   const shownPct = range && activeThumb === 1 ? endPct : startPct;
   const shown = range && activeThumb === 1 ? end : start;
@@ -203,20 +200,11 @@ export function Slider(props: SliderProps) {
             }
           : control.props)}
       >
-        {cuts.slice(1).map((to, i) => {
-          const from = cuts[i] ?? 0;
-          const low = `calc(${from}% + ${offset(from)})`;
-          const high = `calc(${100 - to}% + ${offset(to)})`;
-          return <span key={i} aria-hidden="true" className="aq-track"
-            data-filled={(from >= activeLeft && to <= activeRight) || undefined}
-            data-start={from === 0 && !isThumb(from) || undefined}
-            data-end={to === 100 && !isThumb(to) || undefined}
-            style={vertical ? {bottom:low, top:high} : {left:low, right:high}}/>;
-        })}
+        <SliderTrack {...{ startPct, endPct, origin, activeLeft, activeRight, vertical }} />
         {stopCount > 0
           ? Array.from({ length: stopCount + 1 }, (_, index) => {
               const at = percent(Math.min(max, min + index * (step ?? 0)));
-              if (isThumb(at)) return null;
+              if (at === startPct || at === endPct) return null;
               const active = at >= activeLeft && at <= activeRight;
               return (
                 <span

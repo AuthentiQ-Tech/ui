@@ -93,6 +93,7 @@ export function useValueControl(options: ValueControlOptions) {
     position: number;
     target: HTMLElement;
     moved: boolean;
+    relative: boolean;
   } | null>(null);
   const taper = options.taper ?? "linear";
   const orientation = options.orientation ?? "horizontal";
@@ -136,7 +137,7 @@ export function useValueControl(options: ValueControlOptions) {
     const position = ratioFrom(event);
     const delta = position - drag.position;
     if (delta !== 0) drag.moved = true;
-    if (!drag.moved && current.gesture === "dial") return;
+    if (!drag.moved && drag.relative) return;
     const ratio = drag.ratio + delta * (event.shiftKey ? 0.1 : 1);
     // Releasing Shift must not rescale distance already previewed.
     if (current.gesture) {
@@ -178,13 +179,17 @@ export function useValueControl(options: ValueControlOptions) {
           return;
         }
         const target = event.currentTarget;
-        if (current.gesture) target.focus({ preventScroll: true });
+        if (current.gesture) {
+          // WebKit can move focus back to the text on Shift-press, cancelling capture.
+          event.preventDefault();
+          target.focus({ preventScroll: true });
+        }
         target.setPointerCapture(event.pointerId);
         const position = ratioFrom(event);
         const relative = current.gesture === "dial" || (current.gesture === "rail" &&
-          (event.shiftKey || (event.target instanceof Element && event.target.closest("[data-cap]"))));
+          (event.shiftKey || (event.target instanceof Element && event.target.closest("[data-cap]") !== null)));
         const start = relative ? valueToRatio(current.value, current.min, current.max, taper) : position;
-        active.current = { id: event.pointerId, value: current.value, ratio: start, position, target, moved: false };
+        active.current = { id: event.pointerId, value: current.value, ratio: start, position, target, relative, moved: false };
         setDragging(true);
         if (!relative) apply(event, false);
       },

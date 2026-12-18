@@ -32,13 +32,15 @@ related: Fader, Slider
 
 ## Variants and states
 
-Enabled, hover, focus-visible, dragged, and disabled. The track is centered. L and R share a separate row below the focus ring. Keep their physical order in both writing directions.
+The Slider rail fills from zero toward the handle. Keep L and R in physical order in both writing directions. The middle reading gives the exact side even when the fill is shorter than the handle gap.
 
-Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The handle crosses the fixed center mark. Direct input and reduced motion remain immediate.
+Hover adds a halo. Press or keyboard focus narrows the handle with fast-spatial and focus adds a ring. Grab the handle for relative motion or press the rail to seek. Shift starts fine movement from the current position. Release commits once. [Preset motion](../foundations/value-controls.md#presets-and-resets) uses slow-effects for the handle and both gaps. The reading updates immediately.
+
+Release Shift to resume normal speed from the last preview. Escape, lost capture, blur or disabling during a drag restores the initial value through `onLive`, then calls `onCancel` without committing. Disabled controls dim and skip focus. Reduced motion shows the final state immediately. Selection and errors belong to the host.
 
 ## Accessibility
 
-Role is `slider`. `aria-valuetext` is `center`, `left N`, or `right N`. Arrow keys step. Double-click and Alt+click restore center.
+Role is `slider`. `aria-valuetext` is `center`, `left N`, or `right N`. Arrows step, Page keys move ten steps and Home or End selects a limit. Double-click the handle or Alt-click anywhere to restore `defaultValue` (center by default). A click elsewhere on the rail seeks immediately.
 
 ## Do / Don't
 
@@ -47,7 +49,7 @@ Role is `slider`. `aria-valuetext` is `center`, `left N`, or `right N`. Arrow ke
 
 ## Spec values used
 
-Custom. Track matches the slider: secondary-container, 16 tall, fully round. Thumb is primary, 4 by 44. The center mark is outline.
+AuthentiQ extension of AndroidX `SliderTokens.kt` geometry (`ActiveTrackHeight`, `InactiveTrackHeight`, `HandleWidth`, `HandleHeight`, `PressedHandleWidth` and `FocusHandleWidth`). Shared `--aq-slider-track`, `--aq-slider-gap` and `--aq-slider-handle` give a 16 px track and a 4 by 44 px handle at rest. Primary marks the active span and secondary-container the remainder.
 
 ## Design decisions
 

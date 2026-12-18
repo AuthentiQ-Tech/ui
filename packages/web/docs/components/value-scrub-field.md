@@ -6,7 +6,7 @@ when: Drag a number
 category: audio
 status: stable
 m3: custom
-replaces: param-row.tsx number inputs
+replaces: param-row.tsx compressor slider
 related: Knob, ParameterRow, NumberField
 ---
 
@@ -32,15 +32,15 @@ related: Knob, ParameterRow, NumberField
 
 ## Variants and states
 
-Enabled, hover, focus-visible, dragged, and disabled. `taper` is linear, log, or fader.
+Press anywhere on the field and drag horizontally from the current value. A stationary click leaves it alone. One field width spans the linear, log or fader taper. Release commits once. Fractional steps reserve matching decimal places.
 
-Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). Direct input and reduced motion remain immediate.
+Hover, keyboard focus, press and drag change the state layer with fast-effects. Keyboard focus also adds an outline. Discrete increases roll up and decreases roll down with slow-effects. See [rolling digits](../foundations/value-controls.md#rolling-digits). Dragging updates directly.
 
-Increases roll up and decreases roll down. The reading tracks a drag directly. See [rolling digits](../foundations/value-controls.md#rolling-digits).
+Release Shift to resume normal speed from the last preview. Escape, lost capture, blur or disabling during a drag restores the initial value through `onLive`, then calls `onCancel` without committing. Disabled controls dim and skip focus. Reduced motion shows the final state immediately. Selection and errors belong to the host.
 
 ## Accessibility
 
-Role is `slider`, named by `label`. The visible text is the value. Arrow keys step. Double-click and Alt+click restore `defaultValue`. Shift-drag scales the move by 0.1.
+Role is `slider`, named by `label`. The visible text is the value. Arrows step, Page keys move ten steps and Home or End selects a limit. Double-click and Alt+click restore `defaultValue`. Shift-drag scales the move by 0.1.
 
 ## Do / Don't
 
@@ -49,7 +49,7 @@ Role is `slider`, named by `label`. The visible text is the value. Arrow keys st
 
 ## Spec values used
 
-Custom. The field is surface-container, small corners, title-small, padding 12 by 8.
+AuthentiQ extension without an AndroidX component token file. Surface-container-high, medium corners, title-small, a 44 px minimum height and 12 by 8 px padding.
 
 ## Design decisions
 
@@ -57,4 +57,4 @@ Custom. The field is surface-container, small corners, title-small, padding 12 b
 
 ## Replaces in herald-mix-lab
 
-The number inputs in `param-row.tsx`.
+Proposed alternative to the compressor DraftSlider in `inspector/param-row.tsx`. Keep a separate reset action for removing the channel override.

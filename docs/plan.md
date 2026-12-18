@@ -57,7 +57,7 @@ Status values: `planned`, `beta`, `stable`. Shipping status is independent of th
 | Fader | `@authentiq-tech/web/audio` | audio | custom | strip trim slider | P0 | stable |
 | Knob | `@authentiq-tech/web/audio` | audio | custom | trim and gain knobs | P0 | stable |
 | Pan | `@authentiq-tech/web/audio` | audio | custom | strip pan slider | P0 | stable |
-| ValueScrubField | `@authentiq-tech/web/audio` | audio | custom | `param-row.tsx` number inputs | P0 | stable |
+| ValueScrubField | `@authentiq-tech/web/audio` | audio | custom | `param-row.tsx` compressor slider | P0 | stable |
 | ChannelStrip | `@authentiq-tech/web/audio` | audio | custom | `strip-column.tsx` | P0 | stable |
 | StripBank | `@authentiq-tech/web/audio` | audio | custom | `strip-bank.tsx` | P0 | stable |
 | TransportToggles | `@authentiq-tech/web/audio` | audio | custom | mute, solo, bypass, link buttons | P0 | stable |

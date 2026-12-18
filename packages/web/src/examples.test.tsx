@@ -200,7 +200,7 @@ describe("doc examples", () => {
     expect(screen.getByRole("slider", { name: "Trim 1" }).getAttribute("aria-valuenow")).toBe("-3");
     expect(screen.getByText("-3 dB")).toBeTruthy();
     expect(screen.getByRole("slider", { name: "Pan" }).getAttribute("aria-valuetext")).toBe("center");
-    expect(screen.getAllByRole("slider", { name: "Threshold" }).some((node) => node.textContent === "-6 dB")).toBe(true);
+    expect(screen.getAllByRole("slider", { name: "Threshold" }).some((node) => node.textContent === "-6.0 dB")).toBe(true);
     expect(screen.getByRole("group", { name: "Vocal channel" })).toBeTruthy();
     expect(screen.getByText("Gate")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Pulpit" })).toBeTruthy();
