@@ -793,3 +793,8 @@
 [data-artwork="mic-off"] > [data-part="cradle"] { --aq-pose: scaleX(.9); --aq-step: 0.12; }
 [data-artwork="mic-off"] > [data-part="stem"] { --aq-pose: scaleY(.87); --aq-step: 0.18; --aq-origin: bottom; }
 [data-artwork="mic-off"] > [data-part="slash"] { --aq-pose: none; --aq-trace: .56; stroke-dasharray: 1; }
+
+/* Pulse the active microphone down into its stand. */
+[data-artwork="mic.filled"] > [data-part="capsule"] { --aq-pose: scaleY(.76); --aq-origin: bottom; }
+[data-artwork="mic.filled"] > [data-part="cradle"] { --aq-pose: scaleX(1.12); --aq-step: 0.09; }
+[data-artwork="mic.filled"] > [data-part="stem"] { --aq-pose: scaleY(.79); --aq-step: 0.16; --aq-origin: bottom; }
