@@ -1,23 +1,31 @@
+import * as Separator from "@radix-ui/react-separator";
+import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentPropsWithRef } from "react";
 import { cn } from "../lib/cn";
 
-/**
- * M3 divider. DividerTokens: 1dp outline-variant.
- */
+const dividerVariants = cva("aq-divider relative shrink-0", {
+  variants: {
+    orientation: { horizontal: "h-px w-full", vertical: "h-full w-px self-stretch" },
+    variant: { full: "", inset: "aq-divider-inset", middle: "aq-divider-middle" },
+  },
+  defaultVariants: { orientation: "horizontal", variant: "full" },
+});
 
-export interface DividerProps extends Omit<ComponentPropsWithRef<"div">, "role"> {
-  /** Horizontal spans the width. Vertical spans the height. */
+export interface DividerProps extends Omit<ComponentPropsWithRef<"div">, "role" | "children"> {
+  /** Axis of the rule. Vertical needs a parent with height. */
   orientation?: "horizontal" | "vertical";
+  /** Full length, inset at the start, or inset at both ends. */
+  variant?: NonNullable<VariantProps<typeof dividerVariants>["variant"]>;
+  /** Remove redundant separators from the accessibility tree. */
+  decorative?: boolean;
 }
 
-export function Divider({ orientation = "horizontal", className, ...rest }: DividerProps) {
-  const vertical = orientation === "vertical";
+export function Divider({ orientation = "horizontal", variant = "full", decorative = false, className, ...rest }: DividerProps) {
   return (
-    <div
-      {...rest}
-      role="separator"
-      aria-orientation={vertical ? "vertical" : "horizontal"}
-      className={cn("shrink-0 bg-outline-variant", vertical ? "h-full w-px" : "h-px w-full", className)}
-    />
+    <Separator.Root {...rest} orientation={orientation} decorative={decorative}
+      aria-orientation={decorative ? undefined : orientation}
+      data-slot="divider" className={cn(dividerVariants({orientation, variant}), className)}>
+      <span aria-hidden="true" className="absolute rounded-full bg-outline-variant"/>
+    </Separator.Root>
   );
 }

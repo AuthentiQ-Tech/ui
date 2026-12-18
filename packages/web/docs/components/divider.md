@@ -31,25 +31,28 @@ related: Card
 
 ## Variants and states
 
-Horizontal and vertical. The rule is outline-variant at 1. There is no disabled state.
+Use `horizontal` (default) or `vertical`. The full rule spans the parent. `inset` trims the logical start. `middle` trims both ends. Horizontal start follows reading direction. Vertical start is the top in horizontal writing.
+
+The rule has one weight and no input states. Hover, focus, press, drag, selection, disabled and error treatments belong to adjacent controls. Semantic and decorative modes look identical.
 
 ## Accessibility
 
-The element is `role="separator"` with `aria-orientation`. It is not focusable.
+Radix Separator supplies `role="separator"` and the axis is exposed with `aria-orientation`. Use `decorative` for visual grouping that is already clear from surrounding semantics. Neither mode participates in keyboard navigation.
 
 ## Do / Don't
 
-- Do use one weight. The token is 1.
-- Don't use a divider as a progress bar.
+- Use full rules between sections and insets within a list.
+- Set a parent height or a class such as `h-6` for vertical rules.
+- Don't use Divider as a draggable splitter, meter or progress indicator.
 
 ## Spec values used
 
-`DividerTokens`: color outline-variant, thickness 1.
+AndroidX `DividerTokens.kt` defines outline-variant and 1 px thickness. The AuthentiQ inset in `packages/tokens/src/css.ts` is 16 px per trimmed edge, capped at 25% of length to keep short rules visible.
 
 ## Design decisions
 
-A vertical divider fills the height of its parent. Give that parent a height.
+A stable outer box preserves space when the inner line retracts. Endpoint and length changes use default spatial motion. Reduced motion snaps to the final length. Forced colors use CanvasText.
 
 ## Replaces in herald-mix-lab
 
-`ui/separator.tsx`.
+Maps to `ui/src/components/ui/separator.tsx` at `5209d94`. Pass `decorative` explicitly to match that wrapper's default. The `transport/transport-card.tsx` excerpt uses a vertical 24 px rule from the small breakpoint up. Live input removes the duration, rule and Loop switch. On recorded material the callback spans frames zero through the recording length. The docs simulate this locally.

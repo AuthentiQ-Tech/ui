@@ -276,3 +276,59 @@
     color: var(--md-sys-color-on-secondary-container);
   }
 }
+
+/* Containment. Static groups never lift in response to a child control. */
+.aq-card {
+  --aq-card-space: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+  --aq-card-paint: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+  transition: padding var(--aq-card-space), translate var(--aq-card-space),
+    border-radius var(--aq-card-space), background-color var(--aq-card-paint),
+    outline-color var(--aq-card-paint), box-shadow var(--aq-card-paint), color var(--aq-card-paint);
+}
+.aq-card-elevated { box-shadow: var(--aq-paper-contact); }
+.aq-card.aq-paper { box-shadow: var(--aq-paper-shadow); }
+.aq-card-target {
+  transition: background-color var(--aq-card-paint);
+}
+.aq-card[data-selected] > .aq-card-target {
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) calc(var(--md-sys-state-focus-opacity) * 100%), transparent);
+}
+.aq-card:has(> .aq-card-target:where(:enabled:hover)) { box-shadow: var(--aq-paper-shadow); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .aq-card:has(> .aq-card-target:enabled:hover:not(:active)) { translate: 0 calc(-1 * var(--aq-surface-lift)); }
+}
+.aq-card:has(> .aq-card-target:where(:active)) {
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: var(--aq-paper-contact);
+}
+.aq-card[data-disabled] {
+  box-shadow: none;
+  color: var(--md-sys-color-on-surface-variant);
+  background-color: var(--md-sys-color-surface-container);
+}
+[data-contrast] .aq-card { box-shadow: none; }
+@media (forced-colors: active), (prefers-contrast: more) {
+  .aq-card[data-variant] { box-shadow: none; }
+}
+.aq-divider {
+  --aq-start: 0px;
+  --aq-end: 0px;
+  --aq-length: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+}
+.aq-divider-inset, .aq-divider-middle { --aq-start: var(--aq-divider-inset); }
+.aq-divider-middle { --aq-end: var(--aq-divider-inset); }
+.aq-divider > span {
+  inset: 0;
+  transition: inset var(--aq-length);
+}
+.aq-divider[data-orientation="horizontal"] > span {
+  inset-inline: min(25%, var(--aq-start)) min(25%, var(--aq-end));
+}
+.aq-divider[data-orientation="vertical"] > span {
+  inset-block: min(25%, var(--aq-start)) min(25%, var(--aq-end));
+}
+@media (forced-colors: active) {
+  .aq-divider > span { background-color: CanvasText; }
+}
+.aq-divider[data-orientation="horizontal"] { transition: width var(--aq-length); }
+.aq-divider[data-orientation="vertical"] { transition: height var(--aq-length); }
