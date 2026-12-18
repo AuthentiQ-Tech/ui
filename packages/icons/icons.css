@@ -491,3 +491,10 @@
 [data-artwork="crash"] > [data-part="right-bar"] { --aq-pose: translateX(9px) translateY(-4px); }
 [data-artwork="crash"] > [data-part="before"] { --aq-pose: translateX(-9px) translateY(4px); }
 [data-artwork="crash"] > [data-part="after"] { --aq-pose: translateX(9px) translateY(-4px); }
+
+/* Land the update arrow in its receiving tray. */
+[data-artwork="update-available"] > [data-part="body"]:nth-child(1) { --aq-step: 0.2; --aq-ink: .68; }
+[data-artwork="update-available"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="update-available"] > [data-part="shaft"] { --aq-pose: translateY(12px); --aq-rebound: translateY(-5px); }
+[data-artwork="update-available"] > [data-part="head"] { --aq-pose: translateY(12px); --aq-rebound: translateY(-5px); }
+[data-artwork="update-available"] > [data-part="tray"] { --aq-pose: translateY(5px); --aq-step: 0.14; }
