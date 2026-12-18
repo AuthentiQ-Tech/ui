@@ -1244,3 +1244,6 @@
 /* Lower the closed lid together with its lashes. */
 [data-artwork="visibility-off"] > [data-part="lid"] { --aq-pose: translateY(1.08px); --aq-rebound: translateY(-.26px); }
 [data-artwork="visibility-off"] > [data-part="iris"] { --aq-pose: translateY(1.08px); --aq-rebound: translateY(-.26px); }
+
+/* Blink the solid eye without filling its pupil. */
+[data-artwork="visibility.filled"] > [data-part="body"] { --aq-pose: scaleY(.32); --aq-rebound: scaleY(1.07); }
