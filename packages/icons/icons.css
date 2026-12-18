@@ -1429,3 +1429,7 @@
 
 /* Rock the handset around its midpoint for an incoming call. */
 [data-artwork="phone"] > [data-part="handset"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(7deg); }
+
+/* Adjust the lectern microphone on its gooseneck. */
+[data-artwork="pulpit"] > [data-part="lectern"] { --aq-ink: .93; }
+[data-artwork="pulpit"] > [data-part="gooseneck"] { --aq-pose: rotate(-15deg); --aq-box: view-box; --aq-origin: 8px 9px; --aq-rebound: rotate(4deg); }
