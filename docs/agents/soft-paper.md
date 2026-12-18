@@ -174,3 +174,7 @@ For destinations, Tab through the enabled buttons and activate with Space or Ent
 Use [BarStudy](../../apps/docs/src/BarStudy.tsx) and [browser checks](../../apps/docs/e2e/bars.spec.ts). Scroll the notes while Play has focus. Keep the title opaque over moving text. Resize with a long title and check the wrapped action. For scene recall, compare the pressed button before and after the reply. Reject a request and store a new name. Neither changes the active mix. Measure the last button against the row after resizing in RTL, including the inset needed by the round ends.
 
 Check [the wrap threshold](visual-reference.md#test-the-width-where-a-row-wraps) and compare computed density gaps. Reserve enough space for both action labels and use the existing PlayPauseMorph. Keep the scrolled surface opaque with the paper shadow. On a delayed reply, update the confirmed scene and preserve the operator's current keyboard target. Keep the pending command, focused scene and confirmed scene distinct in the study and example.
+
+### Fader and Knob
+
+Compare the [gain studies](../../apps/docs/src/GainStudy.tsx) against Slider at both stops. Drag the cap off center and start a dial adjustment near its edge. Keep the reading under direct control. Hold Shift, reverse and press Escape before release. Check the saved value and commit count, then recover with a keyboard step. Compare both sides of the channel label wrap with [layout checks](../../apps/docs/e2e/layout.spec.ts).

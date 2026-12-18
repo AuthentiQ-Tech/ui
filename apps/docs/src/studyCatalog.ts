@@ -8,6 +8,7 @@ function pair<A extends string, B extends string>(a: A, first: string, b: B, sec
 
 export const studies = {
   "scroll-view": { label: "ScrollView", peer: "dialog", peerLabel: "Dialog" },
+  ...pair("fader", "Fader", "knob", "Knob"),
   ...pair("loudness-meter", "LoudnessMeter", "leveler-readout", "LevelerReadout"),
   ...pair("level-meter", "LevelMeter", "gain-reduction-meter", "GainReductionMeter"),
   ...pair("top-app-bar", "TopAppBar", "scene-bar", "SceneBar"),

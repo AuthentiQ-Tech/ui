@@ -15,7 +15,7 @@ describe("Fader", () => {
     const slider = screen.getByRole("slider", { name: "Channel" });
     expect(slider.getAttribute("aria-valuenow")).toBe("-12");
     expect(slider.getAttribute("aria-valuetext")).toBe("-12 dB");
-    expect(container.querySelectorAll(".bg-outline").length).toBe(1);
+    expect(container.querySelectorAll(".bg-on-surface-variant").length).toBe(2);
     slider.focus();
     await userEvent.keyboard("{ArrowUp}");
     expect(slider.getAttribute("aria-valuenow")).toBe("-11");

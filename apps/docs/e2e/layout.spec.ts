@@ -167,3 +167,43 @@ test("corrections · all four pairs load and lead to real examples", async ({ pa
     await expect(gallery.locator('a[href$="/components/' + slug + '/"]')).toHaveCount(1);
   }
 });
+
+for (const slug of ["fader", "knob"]) {
+  test(slug + " keeps channel readings and the next row fixed through zero", async ({ page }) => {
+    await page.goto("./components/" + slug + "/");
+    await page.getByRole("switch", { name: "Long label" }).click();
+    const host = page.getByRole("group", { name: "Channel", exact: true });
+    const slider = host.getByRole("slider");
+    await checkLayout({
+      host,
+      widths: slug === "fader" ? [320, 395, 396, 680] : [320, 331, 332, 335, 336, 342, 343, 428, 429, 680],
+      resize: width => page.setViewportSize({ width, height: 900 }),
+      states: ["Home", "Zero", "End"].map(name => ({
+        name,
+        apply: async () => {
+          if (name === "Zero") await slider.click({ modifiers: ["Alt"] });
+          else await slider.press(name);
+          await expect(slider).toHaveAttribute("aria-valuenow", name === "Zero" ? "0" : name === "End" ? "24" : slug === "fader" ? "-24" : "-12");
+        },
+      })),
+      landmarks: { '[role="slider"]': bounds, p: bounds, "p bdi": ["top", "right"] },
+    });
+  });
+}
+
+test("touch trim wraps both readings together", async ({ page }) => {
+  await page.goto("./components/fader/");
+  await page.getByRole("switch", { name: "Touch", exact: true }).click();
+  await page.getByRole("switch", { name: "Long label" }).click();
+  const group = page.getByRole("group", { name: "Channel", exact: true });
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  for (const width of [320, 321, 322, 323, 324, 328, 340]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const key of ["Home", "End"]) {
+      await group.getByRole("slider").press(key);
+      const [preview, saved] = await group.locator("p bdi").evaluateAll(nodes =>
+        nodes.map(node => [node.parentElement?.offsetHeight, node.getBoundingClientRect().right]));
+      expect(preview).toEqual(saved);
+    }
+  }
+});

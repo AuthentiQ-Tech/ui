@@ -3,7 +3,7 @@ import { cn } from "../lib/cn";
 import { useValueControl, valueToRatio, type Taper } from "../lib/value-control";
 
 /**
- * A channel fader. 0 dB sits at 75% of the travel. A ghost mark stays at unity.
+ * A channel fader. 0 dB sits at 75% of the travel. Pass ghost={0} to mark unity.
  */
 
 export interface FaderProps {
@@ -12,7 +12,7 @@ export interface FaderProps {
   value: number;
   onLive: (value: number) => void;
   onCommit: (value: number) => void;
-  /** Lowest dB. */
+  onCancel?: (original: number) => void;
   min?: number;
   /** Highest dB. */
   max?: number;
@@ -23,7 +23,7 @@ export interface FaderProps {
   ghost?: number;
   unit?: string;
   taper?: Taper;
-  /** Touch makes the travel 44 wide. */
+  /** Touch makes the target 56 wide and 256 tall. */
   size?: "default" | "touch";
   disabled?: boolean;
   className?: string;
@@ -34,6 +34,7 @@ export function Fader({
   value,
   onLive,
   onCommit,
+  onCancel,
   min = -60,
   max = 12,
   step,
@@ -57,43 +58,51 @@ export function Fader({
     unit,
     defaultValue,
     disabled,
+    gesture: "rail",
+    ...(onCancel ? { onCancel } : {}),
     orientation: "vertical",
   });
   const ghostRatio = ghost === undefined ? undefined : valueToRatio(ghost, min, max, taper);
 
   return (
-    <div className={cn("inline-flex flex-col items-center gap-1 self-start", className)}>
+    <div className={cn("inline-flex max-w-full flex-col items-center gap-3 self-start text-center compact:gap-2", className)}>
       <div
         {...control.props}
+        data-dragging={control.dragging || undefined}
+        data-disabled={disabled || undefined}
         aria-labelledby={labelId}
         className={cn(
-          "focus-ring relative touch-none select-none",
+          "state-layer focus-ring relative cursor-ns-resize text-primary touch-none select-none rounded-medium",
           size === "touch" ? "h-64 w-14" : "h-48 w-11",
           disabled && "pointer-events-none",
         )}
       >
-        <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-4 -translate-x-1/2 rounded-full bg-surface-container-highest">
-          <span
-            className={cn("absolute inset-x-0 bottom-0 rounded-full", disabled ? "bg-on-surface/38" : "bg-primary")}
-            style={{ height: `${control.ratio * 100}%` }}
-          />
-        </span>
-        {ghostRatio !== undefined ? (
-          <span aria-hidden="true" className="absolute left-1/2 -translate-x-1/2" style={{ bottom: `${ghostRatio * 100}%` }}>
-            <span className="block h-1 w-8 -translate-y-1/2 rounded-full bg-outline" />
+        <span data-travel="" aria-hidden="true" className="absolute inset-y-3 left-1/2 w-4 -translate-x-1/2">
+          <span className="absolute inset-x-0 -inset-y-2 overflow-hidden rounded-full">
+            <span className="absolute inset-x-0 inset-y-2">
+              <span className="absolute inset-x-0 -top-2 rounded-full bg-secondary-container"
+                style={{ bottom: `calc(${control.ratio * 100}% + 1rem)` }} />
+              <span className={cn("absolute inset-x-0 -bottom-2 rounded-full", disabled ? "bg-on-surface/38" : "bg-primary")}
+                style={{ top: `calc(${(1 - control.ratio) * 100}% + 1rem)` }} />
+            </span>
           </span>
-        ) : null}
-        <span aria-hidden="true" className="absolute left-1/2 -translate-x-1/2" style={{ bottom: `${control.ratio * 100}%` }}>
-          <span
-            className={cn(
-              "block h-6 w-8 -translate-y-1/2 rounded-small shadow-level1",
-              disabled ? "bg-on-surface/38" : "bg-primary",
-            )}
-          />
+          {ghostRatio !== undefined && (
+            <span className="absolute left-1/2 h-1 flex w-10 -translate-x-1/2 translate-y-1/2 justify-between"
+              style={{ bottom: `${ghostRatio * 100}%` }}>
+              <span className="w-2 rounded-full bg-on-surface-variant" />
+              <span className="w-2 rounded-full bg-on-surface-variant" />
+            </span>
+          )}
+          <span data-cap="" className={cn(
+            "absolute left-1/2 grid h-6 w-8 -translate-x-1/2 translate-y-1/2 place-items-center rounded-small shadow-level1",
+            disabled ? "bg-on-surface/38" : "bg-primary",
+          )} style={{ bottom: `${control.ratio * 100}%` }}>
+            <span className="h-1 w-5 rounded-full bg-on-primary" />
+          </span>
         </span>
       </div>
-      <span id={labelId} className="text-label-medium text-on-surface">
-        {label}
+      <span id={labelId} className="max-w-full wrap-anywhere text-label-medium text-on-surface">
+        {label || "Fader"}
       </span>
     </div>
   );

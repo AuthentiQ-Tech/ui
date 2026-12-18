@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 
 /**
  * Shared contract for sliders, faders, knobs, and other dragged values.
@@ -22,6 +22,8 @@ export interface ValueControlOptions {
   /** Spoken after the number, for example dB or Hz. */
   unit?: string;
   disabled?: boolean;
+  gesture?: "rail" | "dial";
+  onCancel?: (original: number) => void;
   orientation?: "horizontal" | "vertical";
 }
 
@@ -29,7 +31,7 @@ export function snapValue(value: number, min: number, max: number, step: number 
   const clamped = Math.min(max, Math.max(min, value));
   if (step === undefined || step <= 0) return clamped;
   const steps = Math.round((clamped - min) / step);
-  return Math.min(max, Math.max(min, min + steps * step));
+  return Math.min(max, Math.max(min, Number((min + steps * step).toPrecision(14))));
 }
 
 function faderFloor(min: number): number {
@@ -84,26 +86,66 @@ export function useValueControl(options: ValueControlOptions) {
   const optionsRef = useRef(options);
   optionsRef.current = options;
   const [dragging, setDragging] = useState(false);
-  const origin = useRef(0);
+  const active = useRef<{
+    id: number;
+    value: number;
+    ratio: number;
+    position: number;
+    target: HTMLElement;
+    moved: boolean;
+  } | null>(null);
   const taper = options.taper ?? "linear";
   const orientation = options.orientation ?? "horizontal";
 
-  function apply(ratio: number, shift: boolean, commit: boolean) {
-    const current = optionsRef.current;
-    const scaled = origin.current + (ratio - origin.current) * (shift ? 0.1 : 1);
-    const next = snapValue(ratioToValue(scaled, current.min, current.max, current.taper ?? "linear"), current.min, current.max, current.step);
-    current.onLive(next);
-    if (commit) current.onCommit(next);
+  function cancel() {
+    const drag = active.current;
+    if (!drag) return;
+    active.current = null;
+    setDragging(false);
+    if (drag.target.hasPointerCapture(drag.id)) drag.target.releasePointerCapture(drag.id);
+    const { onLive, onCancel } = optionsRef.current;
+    onLive(drag.value);
+    onCancel?.(drag.value);
   }
 
+  useEffect(() => {
+    if (!options.gesture) return;
+    if (options.disabled) cancel();
+    window.addEventListener("blur", cancel);
+    return () => window.removeEventListener("blur", cancel);
+  }, [options.disabled, options.gesture]);
+
   function ratioFrom(event: PointerEvent<HTMLElement>): number {
-    const rect = event.currentTarget.getBoundingClientRect();
-    if ((optionsRef.current.orientation ?? "horizontal") === "vertical") {
-      const height = rect.height || 1;
-      return 1 - (event.clientY - rect.top) / height;
+    const target = event.currentTarget;
+    const rail = optionsRef.current.gesture === "rail" && target.querySelector("[data-travel]");
+    const rect = (rail || target).getBoundingClientRect();
+    return orientation === "vertical"
+      ? 1 - (event.clientY - rect.top) / (rect.height || 1)
+      : (event.clientX - rect.left) / (rect.width || 1);
+  }
+
+  function apply(event: PointerEvent<HTMLElement>, commit: boolean) {
+    const drag = active.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    const current = optionsRef.current;
+    if (current.disabled) return cancel();
+    if (commit) {
+      active.current = null;
+      setDragging(false);
     }
-    const width = rect.width || 1;
-    return (event.clientX - rect.left) / width;
+    const position = ratioFrom(event);
+    const delta = position - drag.position;
+    if (delta !== 0) drag.moved = true;
+    if (!drag.moved && current.gesture === "dial") return;
+    const ratio = drag.ratio + delta * (event.shiftKey ? 0.1 : 1);
+    // Releasing Shift must not rescale distance already previewed.
+    if (current.gesture) {
+      drag.ratio = ratio;
+      drag.position = position;
+    }
+    const next = snapValue(ratioToValue(ratio, current.min, current.max, current.taper), current.min, current.max, current.step);
+    current.onLive(next);
+    if (commit) current.onCommit(next);
   }
 
   function reset() {
@@ -126,38 +168,52 @@ export function useValueControl(options: ValueControlOptions) {
       "aria-disabled": options.disabled || undefined,
       onPointerDown(event: PointerEvent<HTMLElement>) {
         const current = optionsRef.current;
-        if (current.disabled) return;
+        if (current.disabled || active.current || event.button !== 0) return;
         if (event.altKey) {
           event.preventDefault();
           reset();
           return;
         }
-        event.currentTarget.setPointerCapture(event.pointerId);
-        const ratio = ratioFrom(event);
-        origin.current = ratio;
+        const target = event.currentTarget;
+        if (current.gesture) target.focus({ preventScroll: true });
+        target.setPointerCapture(event.pointerId);
+        const position = ratioFrom(event);
+        const relative = current.gesture === "dial" || (current.gesture === "rail" &&
+          (event.shiftKey || (event.target instanceof Element && event.target.closest("[data-cap]"))));
+        const start = relative ? valueToRatio(current.value, current.min, current.max, taper) : position;
+        active.current = { id: event.pointerId, value: current.value, ratio: start, position, target, moved: false };
         setDragging(true);
-        apply(ratio, event.shiftKey, false);
+        if (!relative) apply(event, false);
       },
       onPointerMove(event: PointerEvent<HTMLElement>) {
-        if (!dragging || optionsRef.current.disabled) return;
-        apply(ratioFrom(event), event.shiftKey, false);
+        apply(event, false);
       },
       onPointerUp(event: PointerEvent<HTMLElement>) {
-        if (!dragging) return;
-        setDragging(false);
-        apply(ratioFrom(event), event.shiftKey, true);
+        apply(event, true);
       },
       onPointerCancel(event: PointerEvent<HTMLElement>) {
-        if (!dragging) return;
-        setDragging(false);
-        apply(ratioFrom(event), event.shiftKey, true);
+        if (options.gesture) {
+          if (active.current?.id === event.pointerId) cancel();
+        } else apply(event, true);
       },
+      onLostPointerCapture(event: PointerEvent<HTMLElement>) {
+        if (options.gesture && active.current?.id === event.pointerId) cancel();
+      },
+      onBlur: options.gesture ? cancel : undefined,
       onDoubleClick() {
         if (!optionsRef.current.disabled) reset();
       },
       onKeyDown(event: KeyboardEvent<HTMLElement>) {
         const current = optionsRef.current;
         if (current.disabled) return;
+        if (current.gesture && active.current) {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            event.stopPropagation();
+            cancel();
+          }
+          return;
+        }
         const delta = current.step && current.step > 0 ? current.step : (current.max - current.min) / 100;
         let next = current.value;
         if (event.key === "ArrowRight" || event.key === "ArrowUp") next += delta;

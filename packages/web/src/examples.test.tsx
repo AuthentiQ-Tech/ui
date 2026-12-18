@@ -197,7 +197,7 @@ describe("doc examples", () => {
     expect(screen.getByRole("meter", { name: "Compressor" }).getAttribute("aria-valuenow")).toBe("6");
     expect(screen.getByText("−3.2 dB")).toBeTruthy();
     expect(screen.getByText("−16.0 LUFS")).toBeTruthy();
-    expect(screen.getByRole("slider", { name: "Channel" }).getAttribute("aria-valuenow")).toBe("-12");
+    expect(screen.getByRole("slider", { name: "Trim 1" }).getAttribute("aria-valuenow")).toBe("-3");
     expect(screen.getByText("-3 dB")).toBeTruthy();
     expect(screen.getByRole("slider", { name: "Pan" }).getAttribute("aria-valuetext")).toBe("center");
     expect(screen.getAllByRole("slider", { name: "Threshold" }).some((node) => node.textContent === "-6 dB")).toBe(true);

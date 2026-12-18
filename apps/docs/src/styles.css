@@ -270,3 +270,14 @@
 [data-scroll-frame="Dragging"] .aq-scroll-thumb::before { opacity: 1; }
 
 .aq-doc-page:focus-visible { outline-offset: -3px; }
+
+.gain-frames [data-frame="Hover"] .state-layer::before { opacity: var(--md-sys-state-hover-opacity); }
+.gain-frames [data-frame="Press"] .state-layer::before { opacity: var(--md-sys-state-pressed-opacity); }
+.gain-frames [data-frame="Drag"] .state-layer::before { opacity: var(--md-sys-state-dragged-opacity); }
+.gain-frames [data-frame="Focus"] .state-layer::before { opacity: var(--md-sys-state-focus-opacity); }
+.gain-frames [data-frame="Focus"] .focus-ring {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+
+.gain-channel { grid-template-columns: auto 1fr; }

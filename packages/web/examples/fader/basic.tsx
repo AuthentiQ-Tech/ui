@@ -2,6 +2,13 @@ import { useState } from "react";
 import { Fader } from "../../src/components/fader";
 
 export function BasicFader() {
-  const [value, setValue] = useState(-12);
-  return <Fader label="Channel" value={value} onLive={setValue} onCommit={setValue} step={1} ghost={0} />;
+  const [saved, save] = useState(-3);
+  const [value, preview] = useState(saved);
+  return (
+    <div>
+      <Fader label="Trim 1" min={-24} max={24} step={0.5} taper="linear" ghost={0}
+        value={value} onLive={preview} onCommit={save} />
+      <p>Saved {saved.toFixed(1)} dB</p>
+    </div>
+  );
 }

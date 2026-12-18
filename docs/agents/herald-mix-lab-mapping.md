@@ -61,3 +61,11 @@ At 5209d94, use scene.name for both id and label. Map null activeScene to Base. 
 - [../plan.md](../plan.md) for the full file-to-component table.
 - [realtime.md](realtime.md)
 - [value-controls.md](value-controls.md)
+
+### Trim and makeup
+
+Checked Lab `5209d94`, paths under `ui/src`. These are proposed replacements for sliders. No Lab rotary gesture, reset, Shift modifier, explicit Escape path, meter cadence, clip hold or field permission check in these views.
+
+- `components/strips/strip-column.tsx` reads channel.trimDb or zero. Use Fader with linear −24…24 dB, step 0.5, ghost and reset at zero. Round to tenths for `channels.<index>.trimDb`.
+- `components/inspector/channel-page.tsx` uses `scopedValue` in `components/inspector/fields.ts`. Use Knob with linear −12…24 dB, step 0.1. Channel scope reads `overrides.<index>.makeupDb` then `roles.<role>.compressor.makeupDb` then zero. Role scope skips the override. Reset sets zero. It does not remove the override.
+- `components/draft-slider.tsx` holds a local draft. The views preview each change and preview the final value before finish. In `lib/edit-param.ts`, previewParam reads the session store, opens a gesture, applies locally and dispatches. finishParam records only changed edits. The library already sends final live before commit. Connect live to preview and commit to finish. On cancellation restore live then close the unchanged gesture. Preserve the original path and absence of overrides separately if the displayed fallback differs from stored data. The study simulates numeric edits locally without a socket or history.

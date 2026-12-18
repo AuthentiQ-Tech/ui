@@ -34,9 +34,13 @@ related: Fader, ValueScrubField
 
 Enabled, hover, focus-visible, dragged, and disabled. `taper` is linear, log, or fader. The readout under the dial includes the unit.
 
+The state layer fades with fast-effects on hover, keyboard focus, press and drag. Reduced motion removes the fade. Compact spacing keeps the ring clear of the label. Disabled controls leave the tab order. Selection and errors belong to the host.
+
+The parent echoes each `onLive` value immediately. Release sends the final preview then one `onCommit`. Escape, lost capture, blur and disabling during a drag restore the starting preview then call `onCancel` if supplied. Discard the open edit in that callback. A later release does nothing.
+
 ## Accessibility
 
-Role is `slider`. Drag is vertical. Arrow keys step. Double-click and Alt+click restore `defaultValue`. Shift-drag scales the move by 0.1.
+Role is `slider`. Drag vertically from anywhere on the dial. One diameter covers the range. Home and End reach limits. Page Up and Page Down take ten steps. Arrow keys step. Double-click and Alt+click restore `defaultValue`. Shift-drag scales the move by 0.1.
 
 ## Do / Don't
 
@@ -45,7 +49,7 @@ Role is `slider`. Drag is vertical. Arrow keys step. Double-click and Alt+click 
 
 ## Spec values used
 
-Custom. Dial is 64, fully round, surface-container-highest, outline-variant stroke. Tick is primary, 16 by 4. The sweep is 270 degrees, from −135 to 135.
+Custom. Dial is 64, fully round, primary with level 1 shadow. Tick is on-primary, 16 by 4. The sweep is 270 degrees, from −135 to 135.
 
 ## Design decisions
 
@@ -53,4 +57,4 @@ Custom. Dial is 64, fully round, surface-container-highest, outline-variant stro
 
 ## Replaces in herald-mix-lab
 
-Trim and gain knobs on the strip and the inspector.
+Proposed alternative to the inspector makeup slider. Use −12 to +24 dB in 0.1 dB steps. Read the override, then role preset, then zero.
