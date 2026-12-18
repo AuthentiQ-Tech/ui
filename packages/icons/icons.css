@@ -1149,3 +1149,6 @@
 
 /* Hold a partial selection against its left margin. */
 [data-artwork="indeterminate"] > [data-part="dash"] { --aq-pose: scaleX(.5); --aq-origin: left; }
+
+/* Write the short downstroke before finishing the long check. */
+[data-artwork="check"] > [data-part="mark"] { --aq-pose: none; --aq-trace: .84; stroke-dasharray: 1; }
