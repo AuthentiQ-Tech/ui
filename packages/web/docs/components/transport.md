@@ -32,11 +32,11 @@ related: RecordControls, TransportToggles
 
 ## Variants and states
 
-A button renders only when its callback is set. Play is pressed while playing and reads Pause. Loop is pressed while looping.
+A button renders only when its callback is set. While playing, the primary action reads Pause. Loop is pressed while looping.
 
 ## Accessibility
 
-The row is a group. Each button is named Skip start, Seek back, Play or Pause, Stop, Seek forward, or Loop. Play and Loop expose `aria-pressed`.
+The row is a group. Tab order follows the visual order. Play or Pause, Stop and Loop form the first group. Skip start, Seek back and Seek forward form the second. Only Loop exposes `aria-pressed`. Play and Pause name the next command.
 
 ## Do / Don't
 
@@ -51,7 +51,7 @@ Custom grouping of IconButton (IconButtonTokens.kt). Each 40 px target centers a
 
 Hover and focus show a state layer. Press triggers Ripple and a corner change. IconButton uses default-spatial for radius. Switch ink and fill together to preserve contrast through a reversal. Space or Enter requests one change. The mounted glyph follows confirmed props through reversals. Reduced motion snaps to the result without ripple. No drag state.
 
-Play uses a filled toggle with PlayPauseMorph. Loop uses a tonal toggle. Commands wrap before shrinking. Use disabled for an offline group and omit unavailable commands. Keep the previous playing and looping props when a command fails.
+Play uses a filled command with PlayPauseMorph. Loop uses a tonal toggle. The two groups wrap as units, then their buttons wrap on very narrow hosts. Put Play first so removing file commands preserves its position. Reserve the wrapped row height when switching input in a centered panel. Use disabled for an offline group and omit unavailable commands. Keep the previous playing and looping props when a command fails.
 
 ## Replaces in herald-mix-lab
 

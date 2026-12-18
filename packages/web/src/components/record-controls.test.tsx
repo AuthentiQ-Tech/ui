@@ -28,6 +28,7 @@ describe("RecordControls", () => {
     await user.tab();
     await user.keyboard("{Enter} ");
     expect(send).not.toHaveBeenCalled();
+    expect(screen.getByRole("button").hasAttribute("aria-pressed")).toBe(false);
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Stop recording" }));
     rerender(<RecordControls label="Take" recording onRecordChange={send} />);
     await user.keyboard(" ");

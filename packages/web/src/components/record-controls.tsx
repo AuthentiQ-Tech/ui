@@ -1,4 +1,4 @@
-import { IconButton } from "./icon-button";
+import { CommandIconButton } from "./icon-button";
 import { RecordStopMorph } from "@authentiq-tech/icons";
 import type { ComponentPropsWithRef } from "react";
 import { cn } from "../lib/cn";
@@ -13,13 +13,13 @@ export interface RecordControlsProps extends Omit<ComponentPropsWithRef<"div">, 
   onRecordChange?: (recording: boolean) => void;
 }
 
-/** Arm and stop a recording. The record ring becomes a stop square while recording. */
+/** Start and stop a recording. The record ring becomes a stop square while recording. */
 export function RecordControls({ label, disabled, pending, recording = false, onRecordChange, className, ...props }: RecordControlsProps) {
   return (
     <div role="group" aria-label={label} className={cn("inline-flex items-center gap-3 compact:gap-2 self-start", className)} {...props}>
-      <IconButton
+      <CommandIconButton
         aria-label={recording ? "Stop recording" : "Record"}
-        selected={recording}
+        active={recording}
         disabled={disabled || !onRecordChange}
         aria-disabled={pending || undefined}
         onClick={() => { if (!pending) onRecordChange?.(!recording); }}

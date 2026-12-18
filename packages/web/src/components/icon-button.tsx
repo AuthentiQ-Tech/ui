@@ -81,7 +81,17 @@ export interface IconButtonProps
   selectedIcon?: ReactNode;
 }
 
-export function IconButton({
+export function IconButton(props: IconButtonProps) {
+  return renderIconButton(props, props.selected);
+}
+
+// Commands change their name to the next action. Only stable-name toggles
+// announce a pressed state, even when the two share visual treatment.
+export function CommandIconButton({ active, ...props }: Omit<IconButtonProps, "selected" | "selectedIcon"> & { active: boolean }) {
+  return renderIconButton({ ...props, selected: active }, undefined);
+}
+
+function renderIconButton({
   icon,
   selectedIcon,
   selected,
@@ -91,14 +101,14 @@ export function IconButton({
   disabled = false,
   className,
   ...rest
-}: IconButtonProps) {
+}: IconButtonProps, pressed: boolean | undefined) {
   const isToggle = selected !== undefined;
   return (
     <button
       type="button"
       {...rest}
       disabled={disabled}
-      aria-pressed={isToggle ? selected : undefined}
+      aria-pressed={pressed}
       data-toggle={isToggle ? "" : undefined}
       data-selected={selected ? "" : undefined}
       data-disabled={disabled ? "" : undefined}

@@ -32,11 +32,11 @@ related: Transport, Markers
 
 ## Variants and states
 
-Ready while stopped. Recording, with the button pressed, while rolling. The button shows the action available next.
+Ready while stopped. Recording while rolling. The button shows the action available next.
 
 ## Accessibility
 
-The group is named by `label`. The button is Record while stopped and Stop recording while rolling. It exposes `aria-pressed`.
+The group is named by `label`. The button is Record while stopped and Stop recording while rolling. The adjacent status announces the current state. The changing command name conveys the next action without a pressed state.
 
 ## Do / Don't
 
@@ -51,8 +51,8 @@ Custom grouping of IconButton (IconButtonTokens.kt). Each 40 px target centers a
 
 Hover and focus show a state layer. Press triggers Ripple and a corner change. IconButton uses default-spatial for radius. Switch ink and fill together to preserve contrast through a reversal. Space or Enter requests one change. The mounted glyph follows confirmed props through reversals. Reduced motion snaps to the result without ripple. No drag state.
 
-Reserve the Recording width even at rest. Use pending during a request to suppress repeat presses while keeping focus. Starting and Stopping leave the confirmed pressed state intact. Keep failures beside the action and clear pending on rejection. Without a handler or when disabled, the button is unavailable. Recording remains visible during connection loss.
+Reserve the Recording width even at rest. Use pending during a request to suppress repeat presses while keeping focus. Starting and Stopping leave the confirmed take intact. Keep failures beside the action and clear pending on rejection. Without a handler or when disabled, the button is unavailable. Recording remains visible during connection loss.
 
 ## Replaces in herald-mix-lab
 
-The command in components/record/record-bar.tsx. The host owns arming, start options, engine replies and errors. Only a connected live source with armed channels can start.
+The command in components/record/record-bar.tsx. The host owns arming, start options, engine replies and errors. Only a connected live source with armed channels can start. A confirmed recording can stop while connected regardless of arming. If stopping fails, retain Recording and offer Stop recording again. Invalidate pending replies on disconnect. Reconcile with the engine snapshot on reconnect before accepting another request.

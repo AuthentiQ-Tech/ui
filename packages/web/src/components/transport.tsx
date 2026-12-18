@@ -1,4 +1,4 @@
-import { IconButton } from "./icon-button";
+import { CommandIconButton, IconButton } from "./icon-button";
 import { LoopIcon, PlayPauseMorph, SeekBackIcon, SeekForwardIcon, SkipStartIcon, StopIcon } from "@authentiq-tech/icons";
 import type { ComponentPropsWithRef } from "react";
 import { cn } from "../lib/cn";
@@ -34,21 +34,29 @@ export function Transport({
 }: TransportProps) {
   return (
     <div role="group" aria-label={label} className={cn("inline-flex max-w-full flex-wrap items-center gap-3 compact:gap-2 self-start", className)} {...props}>
-      {onSkipStart ? <IconButton disabled={disabled} aria-label="Skip start" onClick={onSkipStart} icon={<SkipStartIcon className="size-6" />} /> : null}
-      {onSeekBack ? <IconButton disabled={disabled} aria-label="Seek back" onClick={onSeekBack} icon={<SeekBackIcon className="size-6" />} /> : null}
-      {onPlayChange ? (
-        <IconButton disabled={disabled}
-          aria-label={playing ? "Pause" : "Play"}
-          selected={playing}
-          onClick={() => onPlayChange(!playing)}
-          className="aq-playback-action" variant="filled" icon={<PlayPauseMorph active={playing} />}
-        />
-      ) : null}
-      {onStop ? <IconButton disabled={disabled} aria-label="Stop" onClick={onStop} icon={<StopIcon className="size-6" />} /> : null}
-      {onSeekForward ? <IconButton disabled={disabled} aria-label="Seek forward" onClick={onSeekForward} icon={<SeekForwardIcon className="size-6" />} /> : null}
-      {onLoopChange ? (
-        <IconButton disabled={disabled} className="aq-playback-action" variant="tonal" aria-label="Loop" selected={looping} onClick={() => onLoopChange(!looping)} icon={<LoopIcon className="size-6" />} />
-      ) : null}
+      {(onPlayChange || onStop || onLoopChange) && (
+        <div className="flex max-w-full flex-wrap gap-3 compact:gap-2">
+          {onPlayChange ? (
+            <CommandIconButton disabled={disabled}
+              aria-label={playing ? "Pause" : "Play"}
+              active={playing}
+              onClick={() => onPlayChange(!playing)}
+              className="aq-playback-action" variant="filled" icon={<PlayPauseMorph active={playing} />}
+            />
+          ) : null}
+          {onStop ? <IconButton disabled={disabled} aria-label="Stop" onClick={onStop} icon={<StopIcon className="size-6" />} /> : null}
+          {onLoopChange ? (
+            <IconButton disabled={disabled} className="aq-playback-action" variant="tonal" aria-label="Loop" selected={looping} onClick={() => onLoopChange(!looping)} icon={<LoopIcon className="size-6" />} />
+          ) : null}
+        </div>
+      )}
+      {(onSkipStart || onSeekBack || onSeekForward) && (
+        <div className="flex max-w-full flex-wrap gap-3 compact:gap-2">
+          {onSkipStart ? <IconButton disabled={disabled} aria-label="Skip start" onClick={onSkipStart} icon={<SkipStartIcon className="size-6" />} /> : null}
+          {onSeekBack ? <IconButton disabled={disabled} aria-label="Seek back" onClick={onSeekBack} icon={<SeekBackIcon className="size-6" />} /> : null}
+          {onSeekForward ? <IconButton disabled={disabled} aria-label="Seek forward" onClick={onSeekForward} icon={<SeekForwardIcon className="size-6" />} /> : null}
+        </div>
+      )}
     </div>
   );
 }

@@ -25,6 +25,7 @@ describe("Transport", () => {
     expect(play).toHaveBeenCalledWith(true);
     rerender(<Transport label="Session" playing onPlayChange={play} />);
     expect(document.activeElement?.querySelector("svg")).toBe(glyph);
+    expect(screen.getByRole("button", { name: "Pause" }).hasAttribute("aria-pressed")).toBe(false);
     await user.keyboard("{Enter}");
     expect(play).toHaveBeenLastCalledWith(false);
     rerender(<Transport label="Session" disabled onPlayChange={play} />);
