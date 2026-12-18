@@ -11,9 +11,8 @@ import { Ripple } from "./ripple";
 export const fabVariants = cva(
   [
     "state-layer focus-ring relative inline-flex shrink-0 cursor-pointer items-center justify-center",
-    "shadow-level3 hover:shadow-level4 active:shadow-level3",
-    "transition-[box-shadow,background-color,color] motion-fast-spatial",
-    "data-disabled:pointer-events-none data-disabled:cursor-default data-disabled:bg-on-surface/12 data-disabled:text-on-surface/38 data-disabled:shadow-none",
+    "aq-fab",
+    "data-disabled:pointer-events-none data-disabled:cursor-default data-disabled:bg-on-surface/12 data-disabled:text-on-surface/38",
   ],
   {
     variants: {

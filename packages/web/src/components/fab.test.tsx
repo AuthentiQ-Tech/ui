@@ -13,7 +13,7 @@ describe("Fab", () => {
     const button = screen.getByRole("button", { name: "Add member" });
     expect(button.className).toContain("bg-primary");
     expect(button.className).toContain("size-14");
-    expect(button.className).toContain("shadow-level3");
+    expect(button.className).toContain("aq-fab");
     expect(button.className).toContain("rounded-large");
   });
 
@@ -23,6 +23,15 @@ describe("Fab", () => {
     expect(button.className).toContain("bg-secondary-container");
     expect(button.className).toContain("size-24");
     expect(button.className).toContain("rounded-extra-large");
+  });
+
+  it("activates once per keyboard press and keeps focus", async () => {
+    const onClick = vi.fn();
+    render(<Fab aria-label="Add" icon={<Mark />} onClick={onClick} />);
+    await userEvent.tab();
+    await userEvent.keyboard("{Enter} ");
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Add" }));
+    expect(onClick).toHaveBeenCalledTimes(2);
   });
 
   it("does not activate while disabled", async () => {

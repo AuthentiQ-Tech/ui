@@ -7,7 +7,7 @@ category: actions
 status: stable
 m3: FabPrimaryTokens.kt
 replaces: none
-related: Button, IconButton
+related: Button, IconButton, Ripple
 ---
 
 # Fab
@@ -26,6 +26,7 @@ related: Button, IconButton
 ## Examples
 
 <!-- example: basic -->
+<!-- example: container -->
 
 ## Props
 
@@ -33,7 +34,19 @@ related: Button, IconButton
 
 ## Variants and states
 
-`primary`, `primary-container`, and `secondary-container`. Sizes are 40, 56, 80, and 96. Enabled, hover, focus-visible, pressed, and disabled. Hover raises elevation from level 3 to level 4. Pressed returns to level 3.
+`primary`, `primary-container`, and `secondary-container`. Sizes are 40, 56, 80, and 96. The live docs compare all twelve combinations.
+
+| Size | Footprint | Glyph | Corner |
+| --- | --- | --- | --- |
+| sm | 40 | 24 | 12 |
+| md | 56 | 24 | 16 |
+| lg | 80 | 28 | 20 |
+| xl | 96 | 36 | 28 |
+
+- Rest uses a diffuse shadow. Hover lifts the button by 2px and broadens its shadow. Keyboard focus shows an immediate ring.
+- Pointer press settles the button onto a contact shadow. Space and Enter start a centered ripple. Release restores the current elevation.
+- Disabled suppresses motion feedback, shadow and activation. Contrast themes suppress shadows. Reduced motion removes lift, ripple and transition time.
+- FAB performs one action. It has no drag or selection mode.
 
 ## Accessibility
 
@@ -50,7 +63,7 @@ Role is `button`. `aria-label` is required because there is no visible text. Key
 
 ## Design decisions
 
-The default size is the 56 baseline, named `md`, so it lines up with Button and IconButton size names. An extended FAB with a label is a later component.
+The default size is the 56 baseline, named `md`, so it lines up with Button and IconButton size names. Default-spatial interpolates the footprint, corners and glyph. Default-effects handles paint. The paper shadow, floating shadow and pressed contact shadow replace the baseline elevation recipe for a softer edge. Render the FAB over content without filtering the pixels underneath it. An extended FAB with a label is a later component.
 
 ## Replaces in herald-mix-lab
 

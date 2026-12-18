@@ -92,3 +92,37 @@
 .aq-action:not([data-disabled]) > .aq-action-glyph {
   animation: aq-glyph-in var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
 }
+
+@layer components {
+  .aq-ripple-wave {
+    position: absolute;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: var(--md-sys-state-pressed-opacity);
+  }
+  .aq-fab {
+    --aq-fab-spatial: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    --aq-fab-paint: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+    box-shadow: var(--aq-paper-shadow);
+    transition: translate var(--aq-fab-spatial), border-radius var(--aq-fab-spatial),
+      width var(--aq-fab-spatial), height var(--aq-fab-spatial),
+      color var(--aq-fab-paint), background-color var(--aq-fab-paint), box-shadow var(--aq-fab-paint);
+  }
+  .aq-fab svg { transition: width var(--aq-fab-spatial), height var(--aq-fab-spatial); }
+  @media (hover: hover) {
+    .aq-fab:enabled:hover {
+      translate: 0 calc(-1 * var(--aq-fab-lift));
+      box-shadow: var(--aq-fab-floating);
+    }
+  }
+  .aq-fab:enabled:is(:active, [data-ripple]) {
+    translate: 0 0;
+    box-shadow: var(--aq-paper-contact);
+    transition-duration: var(--md-sys-motion-fast-effects-duration);
+    transition-timing-function: var(--md-sys-motion-fast-effects-easing);
+  }
+  .aq-fab:disabled, [data-contrast] .aq-fab:is(:enabled, :disabled) { box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .aq-fab:enabled:hover { translate: none; }
+  }
+}
