@@ -1279,3 +1279,7 @@
 [data-artwork="barcode"] > [data-part="bar-five"] { --aq-step: 0.24; --aq-ink: .56; }
 [data-artwork="barcode"] > [data-part="bar-six"] { --aq-step: 0.3; --aq-ink: .57; }
 [data-artwork="barcode"] > [data-part="digits"] { --aq-pose: scaleX(.58); --aq-step: 0.34; }
+
+/* Open the scripture binding and reveal the cross. */
+[data-artwork="bible"] > [data-part="binding"] { --aq-pose: scaleX(.92); --aq-origin: right; }
+[data-artwork="bible"] > [data-part="cross"] { --aq-pose: scaleY(.72); --aq-step: 0.12; --aq-origin: top; }
