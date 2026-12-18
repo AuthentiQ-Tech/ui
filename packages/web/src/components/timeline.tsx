@@ -1,4 +1,7 @@
-import type { HTMLAttributes } from "react";
+import { useLayoutEffect, useRef } from "react";
+import { readSignal, type LevelSource } from "../audio/read-signal";
+import { Cue } from "./cue";
+import type { ComponentPropsWithRef } from "react";
 import { cn } from "../lib/cn";
 
 export interface TimelineClip {
@@ -11,38 +14,62 @@ export interface TimelineClip {
   end: number;
 }
 
-export interface TimelineProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "onSelect"> {
+export interface TimelineProps extends Omit<ComponentPropsWithRef<"div">, "children" | "onSelect"> {
   /** Names the timeline. */
   label: string;
   clips: readonly TimelineClip[];
   /** Playhead position, from 0 to 1. */
-  playhead?: number;
+  playhead?: LevelSource;
+  selectedId?: string | undefined;
+  disabled?: boolean;
   onSelect?: (id: string) => void;
 }
 
-/** Lanes of clips with a playhead. Each clip is a button. */
-export function Timeline({ label, clips, playhead = 0, onSelect, className, ...props }: TimelineProps) {
-  const lanes = [...new Set(clips.map((clip) => clip.lane))];
+function fraction(value: number) {
+  return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
+}
+
+/** One full target per clip, including short or overlapping intervals. */
+export function Timeline({ label, clips, playhead = 0, selectedId, disabled, onSelect, className, ...props }: TimelineProps) {
+  const tracks = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    let frame = 0;
+    function paint() {
+      frame = 0;
+      tracks.current?.style.setProperty("--cue-position", fraction(readSignal(playhead)).toString());
+    }
+    paint();
+    if (typeof playhead === "number") return;
+    const unsubscribe = playhead.subscribe(() => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    });
+    return () => { unsubscribe(); cancelAnimationFrame(frame); };
+  }, [playhead]);
+
+  const lanes = [...new Set(clips.map(clip => clip.lane))];
   return (
-    <div role="group" aria-label={label} className={cn("relative h-40 w-full max-w-xl overflow-hidden rounded-medium bg-surface-container", className)} {...props}>
-      {lanes.map((lane) => (
-        <div key={lane} className="text-label-small text-on-surface-variant px-2 pt-2">{lane}</div>
-      ))}
-      {clips.map((clip) => {
-        const laneIndex = lanes.indexOf(clip.lane);
-        return (
-          <button
-            key={clip.id}
-            type="button"
-            onClick={() => onSelect?.(clip.id)}
-            className="state-layer focus-ring absolute flex h-8 items-center overflow-hidden rounded-small bg-primary-container px-2 text-label-medium text-on-primary-container"
-            style={{ left: `${clip.start * 100}%`, width: `${Math.max(0, clip.end - clip.start) * 100}%`, top: `${laneIndex * 48 + 28}px` }}
-          >
-            {clip.label}
-          </button>
-        );
-      })}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-1 bg-primary" style={{ left: `${playhead * 100}%` }} />
+    <div role="group" aria-label={label} className={cn("w-full min-w-0 max-w-xl", className)} {...props}>
+      <div ref={tracks} className="grid gap-4 compact:gap-3">
+        {lanes.map(lane => (
+          <div key={lane} role="group" aria-label={lane} className="grid min-w-0 gap-2 compact:gap-1">
+            <span className="wrap-anywhere text-label-medium text-on-surface-variant">{lane}</span>
+            {clips.filter(clip => clip.lane === lane).map(clip => {
+              const start = fraction(clip.start);
+              return (
+                <Cue key={clip.id} id={clip.id} label={clip.label} selectedId={selectedId}
+                  disabled={disabled} onSelect={onSelect} track={
+                    <span aria-hidden="true" dir="ltr" className="relative my-1 block h-2 rounded-full bg-surface-container-highest">
+                      <span className="absolute inset-y-0 rounded-full bg-primary"
+                        style={{left: start * 100 + "%", width: Math.max(0, fraction(clip.end) - start) * 100 + "%"}}/>
+                      <span className="absolute -inset-y-1 w-1 rounded-full bg-on-surface ring-2 ring-surface-container"
+                        style={{left: "calc((100% - 0.25rem) * var(--cue-position))"}}/>
+                    </span>
+                  }/>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

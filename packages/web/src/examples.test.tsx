@@ -212,7 +212,7 @@ describe("doc examples", () => {
     expect(screen.getByRole("status", { name: "Decisions" }).textContent).toContain("Speech Active");
     expect(screen.getByRole("group", { name: "Session transport" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Record" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Sermon start" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Sermon start\s*0:12/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Welcome" }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("group", { name: "Session timeline" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Calibrate" })).toBeTruthy();

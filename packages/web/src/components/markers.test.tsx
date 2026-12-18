@@ -11,4 +11,23 @@ describe("Markers", () => {
     await user.click(screen.getByRole("button", { name: "Sermon start" }));
     expect(onSelect).toHaveBeenCalledWith("sermon");
   });
+
+  it("locks an existing focus and resumes keyboard jumps", async () => {
+    const user = userEvent.setup();
+    const jump = vi.fn();
+    const view = (disabled: boolean) => <Markers label="Take" markers={[{ id: "a", label: "Start", kind: "note" }]}
+      selectedId="a" disabled={disabled} onSelect={jump}/>;
+    const { rerender } = render(view(false));
+    const cue = screen.getByRole("button", { current: true });
+    await user.tab();
+    rerender(view(true));
+    expect(document.activeElement).toBe(cue);
+    await user.keyboard("{Enter} ");
+    expect(jump).not.toHaveBeenCalled();
+    rerender(view(false));
+    await user.keyboard(" ");
+    expect(jump).toHaveBeenCalledWith("a");
+    rerender(<Markers label="Take" markers={[{ id: "a", label: "Start", kind: "note" }]}/>);
+    expect(cue.getAttribute("aria-disabled")).toBe("true");
+  });
 });

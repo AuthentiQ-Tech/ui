@@ -1,3 +1,4 @@
+import { Cue } from "./cue";
 import {
   MarkerAnnouncementsIcon,
   MarkerBadIcon,
@@ -10,13 +11,13 @@ import {
   MarkerSermonIcon,
   MarkerWorshipIcon,
 } from "@authentiq-tech/icons";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 import { cn } from "../lib/cn";
 
 export type MarkerKind = "marker" | "lead" | "bad" | "good" | "worship" | "sermon" | "prayer" | "announcements" | "other" | "note";
 
 function markerIcon(kind: MarkerKind): ReactNode {
-  const className = "size-6";
+  const className = "size-6 shrink-0";
   if (kind === "lead") return <MarkerLeadIcon className={className} hover="parent" />;
   if (kind === "bad") return <MarkerBadIcon className={className} hover="parent" />;
   if (kind === "good") return <MarkerGoodIcon className={className} hover="parent" />;
@@ -33,29 +34,26 @@ export interface MarkerItem {
   id: string;
   kind: MarkerKind;
   label: string;
+  /** Formatted file position. */
+  time?: string;
 }
 
-export interface MarkersProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "onSelect"> {
+export interface MarkersProps extends Omit<ComponentPropsWithRef<"div">, "children" | "onSelect"> {
   /** Names the marker row. */
   label: string;
   markers: readonly MarkerItem[];
+  selectedId?: string | undefined;
+  disabled?: boolean;
   onSelect?: (id: string) => void;
 }
 
-/** A row of marker jumps. Each kind uses its own icon. */
-export function Markers({ label, markers, onSelect, className, ...props }: MarkersProps) {
+/** Named jumps with a kind icon and optional time. */
+export function Markers({ label, markers, selectedId, disabled, onSelect, className, ...props }: MarkersProps) {
   return (
-    <div role="group" aria-label={label} className={cn("inline-flex max-w-xl flex-wrap items-center gap-1 self-start", className)} {...props}>
-      {markers.map((marker) => (
-        <button
-          key={marker.id}
-          type="button"
-          onClick={() => onSelect?.(marker.id)}
-          className="state-layer focus-ring inline-flex h-10 items-center gap-2 rounded-full bg-surface-container px-3 text-label-large text-on-surface"
-        >
-          {markerIcon(marker.kind)}
-          {marker.label}
-        </button>
+    <div role="group" aria-label={label} className={cn("grid w-full min-w-0 max-w-xl gap-2 compact:gap-1", className)} {...props}>
+      {markers.map(marker => (
+        <Cue key={marker.id} id={marker.id} label={marker.label} leading={markerIcon(marker.kind)}
+          time={marker.time} selectedId={selectedId} disabled={disabled} onSelect={onSelect}/>
       ))}
     </div>
   );

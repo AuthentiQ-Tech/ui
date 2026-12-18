@@ -15,7 +15,7 @@ related: Markers, Transport
 ## When to use / when not to use
 
 - Use Timeline to show clips on lanes and jump to one.
-- Use Markers for a row of named cues.
+- Use Markers for named cues.
 - Use Transport to move the playhead.
 
 ## Import
@@ -32,11 +32,11 @@ related: Markers, Transport
 
 ## Variants and states
 
-Each clip is enabled and focused. The playhead marks `playhead` from 0 to 1.
+Set selectedId to the last accepted jump. Each button reserves a check and exposes aria-current immediately. The fill and ink use default effects. Hover, focus and press use the shared fast state layer and press ripple. Reduced motion keeps the final colors. Disabled or missing onSelect locks activation and removes the jump from Tab order while preserving existing focus. A lock replaces the check while unavailable. The current cue keeps its tint and uses a filled lock. Keep the last file selection during live input. The host supplies empty and error messages.
 
 ## Accessibility
 
-The timeline is a group. Each clip is a button named by its label.
+Use Tab, then Enter or Space. Group clips by lane and provide a readable position beside the timeline. Time runs left to right even in RTL. The track is decorative.
 
 ## Do / Don't
 
@@ -45,12 +45,12 @@ The timeline is a group. Each clip is a button named by its label.
 
 ## Spec values used
 
-Custom. The timeline is 160 tall, surface-container, rounded medium. Clips are 32 tall, primary-container, rounded small. The playhead is 4 wide and primary.
+Custom audio control. No AndroidX component token file. Uses surface-container, secondary-container, large corners, label-large and a 3 px inset focus ring. Rows start at 56 px or 48 compact. The 8 px track uses primary for the interval and a 4 px on-surface playhead.
 
 ## Design decisions
 
-Positions are fractions of the timeline so the component does not own the session clock. The product maps time onto 0 to 1.
+Each clip gets its own proportional track and full row so tiny and overlapping clips remain reachable. Positions are fractions clamped to 0…1. A number updates directly. A Signal coalesces to the latest reading per animation frame without easing or React state. The host controls the clock and converts cue IDs to frames. Drag loops and zoom belong to the editor.
 
 ## Replaces in herald-mix-lab
 
-The timeline panel and its lanes.
+Named jumps within the timeline panel.

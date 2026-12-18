@@ -1603,3 +1603,29 @@
     .aq-eq-fields > :first-child { grid-column: auto; }
   }
 }
+
+@layer components {
+  .aq-cue[data-disabled] { color: var(--md-sys-color-on-surface-variant); }
+  @media (prefers-reduced-motion: no-preference) {
+    .aq-cue {
+      transition: background-color var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing),
+        color var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+    }
+  }
+}
+
+@layer utilities {
+  .aq-cue:focus-visible { outline-offset: -3px; }
+  .aq-cue-line bdi { max-width: 40%; }
+  @container (width < 16rem) {
+    .aq-cue-line:has(bdi) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      row-gap: 0;
+    }
+    .aq-cue-line > svg:first-child,
+    .aq-cue-line:has(bdi) > svg:last-of-type { grid-row: 1 / 3; }
+    .aq-cue-line:has(bdi) > svg:last-of-type { grid-column: 3; }
+    .aq-cue-line bdi { grid-column: 2; justify-self: start; max-width: 100%; }
+  }
+}
