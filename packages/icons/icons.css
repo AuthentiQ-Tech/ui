@@ -636,3 +636,7 @@
 /* Bring the active solo strip forward alone. */
 [data-artwork="solo.filled"] > [data-part="channel"] { --aq-pose: scaleY(1.09); --aq-rebound: scaleX(1.12); }
 [data-artwork="solo.filled"] > [data-part="neighbors"] { --aq-pose: scaleX(.78); --aq-ink: .28; }
+
+/* Trace the detour above the inactive processing stage. */
+[data-artwork="bypass"] > [data-part="stage"] { --aq-pose: scale(.8); --aq-step: 0.1; --aq-ink: .58; }
+[data-artwork="bypass"] > [data-part="detour"] { --aq-pose: none; --aq-trace: .57; stroke-dasharray: 1; }
