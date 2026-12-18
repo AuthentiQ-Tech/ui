@@ -1329,3 +1329,7 @@
 /* Refuse the action with a compact horizontal shake. */
 [data-artwork="error"] > [data-part="ring"] { --aq-pose: translateX(-.82px); --aq-rebound: translateX(.82px); }
 [data-artwork="error"] > [data-part="mark"] { --aq-pose: translateX(-.82px); --aq-rebound: translateX(.82px); }
+
+/* Stamp the event date on the calendar. */
+[data-artwork="event"] > [data-part="page"] { --aq-pose: scaleY(.96); --aq-origin: top; }
+[data-artwork="event"] > [data-part="date"] { --aq-pose: translateY(1px) scale(1.24); --aq-step: 0.12; --aq-rebound: translateY(-.31px); }
