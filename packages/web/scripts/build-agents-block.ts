@@ -50,7 +50,7 @@ const skills = readdirSync(join(root, "skills")).sort();
 
 const lines = [
   `## UI: ${pkg.name} (v${pkg.version}) — Material 3 Expressive`,
-  "Read creation.md under the docs root before adding components, icons or illustrations. Build missing UI in AuthentiQ-Tech/ui.",
+  "For every UI change read creation.md under the docs root. Open its approved images and compare two live examples before editing. Review the render again, fix, recheck and show screenshots. Build missing UI in AuthentiQ-Tech/ui.",
   "Rules:",
   "- Build UI only from @authentiq-tech/web. Never add or import shadcn (components/ui), @radix-ui/*, MUI, HeroUI, or other UI kits here.",
   "- Style with tokens only: color roles, type roles, shapes, elevation, motion, state-layer, and focus-ring.",

@@ -160,6 +160,8 @@ const llms = [
   "",
   "> Material 3 Expressive components and tokens. Look up with `authentiq-ui search` and `authentiq-ui show`.",
   "",
+  "For any screen, component, icon or illustration change, follow docs/creation.md in @authentiq-tech/web. Open its approved images and compare two live examples before editing. Critique the render, fix issues and show the verified result.",
+  "",
   "## Components",
   "",
   ...components.map((component) => `- [${component.name}](${component.doc}): ${component.when}`),

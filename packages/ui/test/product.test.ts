@@ -17,7 +17,7 @@ it("a product with only web installed can find its creation guide, components an
         cpSync(join(packages, name, file), join(target, file), { recursive: true });
       }
     }
-    install("web", web, ["docs", "skills", "dist/agents-block.md", "dist/components.json"]);
+    install("web", web, ["docs", "skills", "dist/agents-block.md", "dist/components.json", "dist/llms.txt", "dist/llms-full.txt"]);
     install("tokens", join(web, "node_modules/@authentiq-tech/tokens"), ["dist/tokens.json"]);
     install("icons", join(web, "node_modules/@authentiq-tech/icons"), ["dist/manifest.json"]);
     const result = init(app);
@@ -25,6 +25,17 @@ it("a product with only web installed can find its creation guide, components an
     const docs = join(app, block.match(/\[Docs\]\|root: (.+)/)?.[1] ?? "");
     expect(realpathSync(docs)).toBe(realpathSync(join(web, "docs")));
     expect(block).toContain("creation.md");
+    expect(block).toContain("approved images");
+    for (const index of ["llms.txt", "llms-full.txt"]) {
+      expect(readFileSync(join(web, "dist", index), "utf8")).toContain("docs/creation.md");
+    }
+    const review = readFileSync(join(docs, "creation.md"), "utf8");
+    const frames = Array.from(review.matchAll(/!\[[^\]]*\]\((approved\/[^)]+\.png)\)/g), match => match[1]);
+    for (const slug of ["slider", "progress", "top-app-bar", "empty-state"]) {
+      const frame = `approved/approved-${slug}.png`;
+      expect(frames).toContain(frame);
+      expect(readFileSync(join(docs, frame)).subarray(1, 4).toString()).toBe("PNG");
+    }
     for (const skill of result.skills) {
       const path = realpathSync(join(app, skill.path, "SKILL.md"));
       const guide = readFileSync(path, "utf8").match(/\[creation.md\]\((.+?)\)/)?.[1];
