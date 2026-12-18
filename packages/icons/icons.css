@@ -1257,3 +1257,8 @@
 /* Turn the access key around the bow. */
 [data-artwork="access-token"] > [data-part="key"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 7.5px 15.5px; --aq-rebound: rotate(3deg); }
 [data-artwork="access-token"] > [data-part="hole"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 7.5px 15.5px; --aq-rebound: rotate(3deg); }
+
+/* Present the account portrait within its ring. */
+[data-artwork="account"] > [data-part="profile"] { --aq-pose: scale(.95); --aq-step: 0.11; }
+[data-artwork="account"] > [data-part="head"] { --aq-pose: translateY(-.85px); }
+[data-artwork="account"] > [data-part="shoulders"] { --aq-pose: scaleY(.73); --aq-step: 0.07; --aq-origin: bottom; }
