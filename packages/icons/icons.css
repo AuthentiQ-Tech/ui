@@ -1079,3 +1079,9 @@
 /* Gather both bends toward the folded section. */
 [data-artwork="collapse"] > [data-part="north"] { --aq-pose: translateY(.86px); }
 [data-artwork="collapse"] > [data-part="south"] { --aq-pose: translateY(-.86px); }
+
+/* Pull all four viewport corners outward. */
+[data-artwork="fullscreen"] > [data-part="nw"] { --aq-pose: translateX(-.9px) translateY(-.9px); }
+[data-artwork="fullscreen"] > [data-part="ne"] { --aq-pose: translateX(.9px) translateY(-.9px); }
+[data-artwork="fullscreen"] > [data-part="sw"] { --aq-pose: translateX(-.9px) translateY(.9px); }
+[data-artwork="fullscreen"] > [data-part="se"] { --aq-pose: translateX(.9px) translateY(.9px); }
