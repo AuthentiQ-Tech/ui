@@ -1306,7 +1306,7 @@
 [data-artwork="chart"] > [data-part="series"] { --aq-pose: none; --aq-step: 0.04; --aq-trace: .73; stroke-dasharray: 1; }
 
 /* Raise the steeple over the church nave. */
-[data-artwork="church"] > [data-part="steeple"] { --aq-pose: scaleY(1.076); --aq-origin: bottom; }
+[data-artwork="church"] > [data-part="steeple"] { --aq-pose: scaleY(1.042); --aq-origin: bottom; }
 [data-artwork="church"] > [data-part="nave"] { --aq-pose: scaleX(1.07); --aq-step: 0.08; --aq-origin: bottom; }
 
 /* Advance the clock hands one division. */
