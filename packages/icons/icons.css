@@ -327,7 +327,7 @@
 [data-artwork="setup-done"] > [data-part="upper-thumb"] { --aq-pose: translateX(6px); --aq-step: 0.07; }
 [data-artwork="setup-done"] > [data-part="lower-thumb"] { --aq-pose: translateX(-7px); --aq-step: 0.18; }
 [data-artwork="setup-done"] > [data-part="seal"] { --aq-pose: scale(.9); --aq-step: 0.26; --aq-rebound: scale(1.02); }
-[data-artwork="setup-done"] > [data-part="check"] { --aq-pose: scaleX(.12); --aq-step: 0.34; --aq-origin: left; --aq-rebound: scaleX(1.05); }
+[data-artwork="setup-done"] > [data-part="check"] { --aq-pose: translateY(-2px); --aq-step: 0.34; --aq-trace: .72; stroke-dasharray: 1; }
 
 /* Swing the recording tag around its punched eye. */
 [data-artwork="recording-label"] > [data-part="tag"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 8px 8px; --aq-rebound: rotate(4deg); }
