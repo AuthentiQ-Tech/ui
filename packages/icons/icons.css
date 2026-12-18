@@ -1253,3 +1253,7 @@
 
 /* Fill out the selected heart from its point. */
 [data-artwork="favorite.filled"] > [data-part="body"] { --aq-pose: scale(.81); --aq-origin: bottom; --aq-rebound: scale(1.1); }
+
+/* Turn the access key around the bow. */
+[data-artwork="access-token"] > [data-part="key"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 7.5px 15.5px; --aq-rebound: rotate(3deg); }
+[data-artwork="access-token"] > [data-part="hole"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 7.5px 15.5px; --aq-rebound: rotate(3deg); }
