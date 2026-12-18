@@ -1421,3 +1421,8 @@
 /* Cut across a fading wireless signal. */
 [data-artwork="offline"] > [data-part="signal"] { --aq-step: 0.09; --aq-ink: .38; }
 [data-artwork="offline"] > [data-part="slash"] { --aq-pose: none; --aq-trace: .47; stroke-dasharray: 1; }
+
+/* Gather the directory portraits around the center. */
+[data-artwork="people"] > [data-part="center"] { --aq-pose: translateY(-.71px); --aq-step: 0.1; }
+[data-artwork="people"] > [data-part="left"] { --aq-pose: translateX(.92px); }
+[data-artwork="people"] > [data-part="right"] { --aq-pose: translateX(-.92px); --aq-step: 0.21; }
