@@ -820,3 +820,8 @@
 [data-artwork="bass"] > [data-part="body"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; }
 [data-artwork="bass"] > [data-part="neck"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; }
 [data-artwork="bass"] > [data-part="pickup"] { --aq-pose: translateX(-.6px) translateY(.5px); --aq-step: 0.07; --aq-rebound: translateX(.45px) translateY(-.45px); }
+
+/* Strum across the guitar sound hole. */
+[data-artwork="guitar"] > [data-part="body"] { --aq-pose: rotate(5deg); --aq-box: view-box; --aq-origin: 11px 13px; }
+[data-artwork="guitar"] > [data-part="neck"] { --aq-pose: rotate(5deg); --aq-box: view-box; --aq-origin: 11px 13px; }
+[data-artwork="guitar"] > [data-part="hole"] { --aq-pose: scale(1.16); --aq-step: 0.09; }
