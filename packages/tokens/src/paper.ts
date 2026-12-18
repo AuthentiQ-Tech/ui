@@ -4,6 +4,10 @@ export const paper = {
   blur: 18,
   lift: 2,
   dialogTravel: 8,
+  dialogFallbackTint: 94,
+  dialogScale: 0.98,
+  scrimBlur: 4,
+  scrimOpacity: 32,
   commandListMaxDvh: 40,
   floating: "0 4px 10px rgb(from var(--md-sys-color-shadow) r g b / 0.06), 0 16px 40px -8px rgb(from var(--md-sys-color-shadow) r g b / 0.16)",
   contact: "0 2px 8px rgb(from var(--md-sys-color-shadow) r g b / 0.08)",
@@ -15,7 +19,13 @@ export const paperCss = `
   --aq-paper-shadow: ${paper.shadow};
   --aq-paper-contact: ${paper.contact};
 }
-.aq-dialog { --aq-dialog-travel: ${paper.dialogTravel}px; --aq-command-max: ${paper.commandListMaxDvh}dvh; }
+.aq-dialog, .aq-dialog::backdrop {
+  --aq-dialog-travel: ${paper.dialogTravel}px;
+  --aq-dialog-scale: ${paper.dialogScale};
+  --aq-scrim-blur: ${paper.scrimBlur}px;
+  --aq-scrim-opacity: ${paper.scrimOpacity}%;
+  --aq-command-max: ${paper.commandListMaxDvh}dvh;
+}
 .aq-card {
   --aq-surface-lift: ${paper.lift}px;
 }
@@ -29,6 +39,10 @@ export const paperCss = `
   background-color: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
   border: 0;
+}
+/* Some engines accept the filter but paint the native top layer unblurred. */
+@supports not (overlay: auto) {
+  .aq-paper.aq-dialog { --aq-paper-tint: ${paper.dialogFallbackTint}%; }
 }
 .aq-paper[data-raised] { box-shadow: var(--aq-paper-shadow); }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {

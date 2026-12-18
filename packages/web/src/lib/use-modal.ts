@@ -1,36 +1,56 @@
-import { useEffect, useRef, type SyntheticEvent } from "react";
+import { useLayoutEffect, useRef, type SyntheticEvent, type PointerEvent } from "react";
 
 /** Keeps a native dialog in sync with `open`. jsdom has no showModal, so the attribute is the fallback. */
-export function useModal(open: boolean, onOpenChange: (open: boolean) => void) {
+export function useModal(open: boolean, onOpenChange: (open: boolean) => void, { fade = false } = {}) {
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  const outside = useRef(false);
+
+  useLayoutEffect(() => {
     const node = ref.current;
     if (!node) return;
-    if (open && !node.open) {
+    if (open && node.open && fade && !node.contains(document.activeElement)) {
+      // A controlled reopen interrupted the inert phase before native close.
+      node.querySelector("button")?.focus();
+    } else if (open && !node.open) {
       try {
         node.showModal();
       } catch {
         node.setAttribute("open", "");
       }
     } else if (!open && node.open) {
+      // Without discrete overlay transitions, close() tears down both layers
+      // immediately. Keep the inert dialog until the actual fade settles.
+      const exit = fade && !globalThis.CSS?.supports?.("(overlay: auto) and (transition-behavior: allow-discrete)")
+        ? node.getAnimations?.().find(a => (a as CSSTransition).transitionProperty === "opacity")
+        : undefined;
+      if (exit) {
+        let current = true;
+        const finish = () => { if (current && node.open) node.close(); };
+        void exit.finished.then(finish, finish);
+        return () => { current = false; };
+      }
       if (node.close) node.close();
       else node.removeAttribute("open");
     }
-  }, [open]);
+  }, [open, fade]);
 
   return {
     ref,
     onCancel: (event: SyntheticEvent<HTMLDialogElement>) => {
       event.preventDefault();
-      onOpenChange(false);
+      if (open) onOpenChange(false);
     },
     // close() queues an event which can arrive after a controlled reopen.
     onClose: (event: SyntheticEvent<HTMLDialogElement>) => {
       if (open && !event.currentTarget.open) onOpenChange(false);
     },
+    onPointerDown: (event: PointerEvent<HTMLDialogElement>) => {
+      outside.current = event.target === event.currentTarget;
+    },
     onClick: (event: SyntheticEvent<HTMLDialogElement>) => {
-      if (event.target === event.currentTarget) onOpenChange(false);
+      if (open && (!fade || outside.current) && event.target === event.currentTarget) onOpenChange(false);
+      outside.current = false;
     },
   };
 }

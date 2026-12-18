@@ -28,20 +28,22 @@ export interface DialogProps {
 
 export function Dialog({ open, onOpenChange, title, children, actions, solid, className }: DialogProps) {
   const titleId = useId();
-  const modal = useModal(open, onOpenChange);
+  const modal = useModal(open, onOpenChange, { fade: true });
   return (
     <dialog
       ref={modal.ref}
       inert={!open}
+      data-closing={!open || undefined}
       data-raised=""
       data-solid={solid || undefined}
       aria-labelledby={titleId}
       className={cn(
-        "aq-dialog aq-paper fixed inset-0 m-auto h-fit w-full rounded-extra-large p-0 wrap-anywhere backdrop:bg-scrim/32",
+        "aq-dialog aq-paper fixed inset-0 m-auto h-fit w-full rounded-extra-large p-0 wrap-anywhere",
         className,
       )}
       onCancel={modal.onCancel}
       onClose={modal.onClose}
+      onPointerDown={modal.onPointerDown}
       onClick={modal.onClick}
     >
       <div className="flex flex-col gap-4 p-6 compact:gap-3 compact:p-4">

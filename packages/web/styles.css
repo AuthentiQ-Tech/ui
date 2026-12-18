@@ -1234,28 +1234,65 @@
   }
 }
 
-/* Native close releases focus immediately. Supporting browsers retain only
-   the painted top layer until the spatial transition finishes. */
+/* Keep the paper blur steady. The scrim and panel fade together, while
+   only the panel moves. Native close retains the top layer where supported. */
 @layer components {
+  html:has(.aq-dialog:modal) { overflow: hidden; }
   .aq-command-list { max-height: var(--aq-command-max); }
   .aq-dialog {
     max-inline-size: min(36rem, 100% - 2rem);
     max-block-size: calc(100dvh - 2rem);
     overscroll-behavior: contain;
     translate: 0 var(--aq-dialog-travel);
-    transition:
-      translate var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing),
-      box-shadow var(--md-sys-motion-slow-effects-duration) var(--md-sys-motion-slow-effects-easing),
-      display var(--md-sys-motion-default-spatial-duration) allow-discrete,
-      overlay var(--md-sys-motion-default-spatial-duration) allow-discrete;
+    scale: var(--aq-dialog-scale);
   }
-  .aq-dialog[open] { translate: 0; }
-  .aq-dialog:not([open]), .aq-dialog:not([open])::backdrop { pointer-events: none; }
+  .aq-dialog::backdrop {
+    background-color: color-mix(in srgb, var(--md-sys-color-scrim) var(--aq-scrim-opacity), transparent);
+  }
+  @media screen {
+    .aq-dialog:where(:not([data-solid], [data-contrast] *))::backdrop {
+      -webkit-backdrop-filter: blur(var(--aq-scrim-blur));
+      backdrop-filter: blur(var(--aq-scrim-blur));
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active), (prefers-contrast: more) {
+    .aq-dialog::backdrop {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  .aq-dialog, .aq-dialog::backdrop {
+    opacity: 0;
+    pointer-events: none;
+    --aq-modal-fade: var(--md-sys-motion-slow-effects-duration) var(--md-sys-motion-slow-effects-easing);
+    --aq-modal-lift: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    transition: opacity var(--aq-modal-fade);
+  }
+  .aq-dialog {
+    transition: opacity var(--aq-modal-fade), box-shadow var(--aq-modal-fade),
+      translate var(--aq-modal-lift), scale var(--aq-modal-lift);
+  }
+  @supports (overlay: auto) and (transition-behavior: allow-discrete) {
+    .aq-dialog, .aq-dialog::backdrop {
+      transition: opacity var(--aq-modal-fade), box-shadow var(--aq-modal-fade),
+        translate var(--aq-modal-lift), scale var(--aq-modal-lift),
+        display var(--aq-modal-fade) allow-discrete, overlay var(--aq-modal-fade) allow-discrete;
+    }
+  }
+  .aq-dialog[open]:not([data-closing]), .aq-dialog[open]:not([data-closing])::backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .aq-dialog[open]:not([data-closing]) { translate: 0; scale: 1; }
   @starting-style {
-    .aq-dialog[open] { translate: 0 var(--aq-dialog-travel); }
+    .aq-dialog[open]:not([data-closing]), .aq-dialog[open]:not([data-closing])::backdrop { opacity: 0; }
+    .aq-dialog[open]:not([data-closing]) {
+      translate: 0 var(--aq-dialog-travel);
+      scale: var(--aq-dialog-scale);
+    }
   }
 }
-.aq-dialog.aq-paper[data-raised]:not([open]) { box-shadow: none; }
+.aq-dialog.aq-paper[data-raised][data-closing] { box-shadow: none; }
 @starting-style {
   .aq-dialog.aq-paper[data-raised][open] { box-shadow: none; }
 }

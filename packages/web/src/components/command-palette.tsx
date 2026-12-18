@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { SearchIcon } from "@authentiq-tech/icons";
 import { Ripple } from "./ripple";
 import { Command, defaultFilter } from "cmdk";
@@ -33,7 +33,7 @@ export function CommandPalette({ open, onOpenChange, label, items, solid, onSele
   if (open !== session.open) {
     setSession({open, id: session.id + Number(open)});
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (open) input.current?.focus();
   }, [open]);
   return (
