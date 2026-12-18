@@ -512,3 +512,8 @@
 [data-artwork="welcome"] > [data-part="body"]:nth-child(2) { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 167px 184px; --aq-rebound: rotate(5deg); }
 [data-artwork="welcome"] > [data-part="mark"] { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 167px 184px; --aq-rebound: rotate(5deg); }
 [data-artwork="welcome"] > [data-part="idle"] { --aq-pose: translateX(6px) translateY(-4px); --aq-step: 0.13; --aq-ink: .5; --aq-idle-pose: rotate(5deg); }
+
+/* Draw the success check inside a settling seal. */
+[data-artwork="success-state"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleY(.71); --aq-step: 0.07; --aq-origin: bottom; }
+[data-artwork="success-state"] > [data-part="body"]:nth-child(2) { --aq-pose: scale(.92); --aq-rebound: scale(1.03); }
+[data-artwork="success-state"] > [data-part="mark"] { --aq-pose: none; --aq-step: 0.13; --aq-trace: .92; stroke-dasharray: 1; }
