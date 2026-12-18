@@ -1,12 +1,19 @@
 import { SpeakerMuteMorph } from "@authentiq-tech/icons";
-import type { HTMLAttributes } from "react";
+import type { ComponentPropsWithRef } from "react";
+import { Button } from "./button";
+import { IconButton } from "./icon-button";
 import { cn } from "../lib/cn";
 import { ValueScrubField } from "./value-scrub-field";
 
-export interface MonitorControlsProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+export interface MonitorControlsProps extends Omit<ComponentPropsWithRef<"div">, "children"> {
   /** Names the monitor controls. */
   label: string;
   level: number;
+  disabled?: boolean;
+  maxLevel?: number;
+  levelStep?: number;
+  defaultLevel?: number;
+  onLevelCancel?: (original: number) => void;
   muted?: boolean;
   onLevelLive?: (value: number) => void;
   onLevelCommit?: (value: number) => void;
@@ -18,6 +25,11 @@ export interface MonitorControlsProps extends Omit<HTMLAttributes<HTMLDivElement
 export function MonitorControls({
   label,
   level,
+  disabled = false,
+  maxLevel = 0,
+  levelStep = 1,
+  defaultLevel = 0,
+  onLevelCancel,
   muted = false,
   onLevelLive,
   onLevelCommit,
@@ -27,24 +39,20 @@ export function MonitorControls({
   ...props
 }: MonitorControlsProps) {
   return (
-    <div role="group" aria-label={label} className={cn("inline-flex max-w-xl items-center gap-3 self-start", className)} {...props}>
-      <ValueScrubField label="Monitor level" min={-60} max={0} step={1} unit="dB" value={level} onLive={(value) => onLevelLive?.(value)} onCommit={(value) => onLevelCommit?.(value)} />
-      {onMutedChange ? (
-        <button
-          type="button"
-          aria-label={muted ? "Unmute monitor" : "Mute monitor"}
-          aria-pressed={muted}
-          onClick={() => onMutedChange(!muted)}
-          className="state-layer focus-ring inline-flex size-10 items-center justify-center rounded-full text-on-surface-variant aria-pressed:bg-error-container aria-pressed:text-on-error-container"
-        >
-          <SpeakerMuteMorph active={muted} hover="parent" className="size-6" />
-        </button>
-      ) : null}
-      {onCalibrate ? (
-        <button type="button" onClick={onCalibrate} className="state-layer focus-ring inline-flex h-10 items-center rounded-full bg-secondary-container px-4 text-label-large text-on-secondary-container">
-          Calibrate
-        </button>
-      ) : null}
+    <div role="group" aria-label={label} className={cn("flex w-full max-w-xl flex-wrap items-center gap-3 compact:gap-2", className)} {...props}>
+      <div className="flex flex-wrap items-center gap-3 compact:gap-2">
+        <ValueScrubField label="Monitor level" min={-60} max={maxLevel} step={levelStep} defaultValue={defaultLevel}
+          unit="dB" value={level} disabled={disabled}
+          onLive={value => onLevelLive?.(value)} onCommit={value => onLevelCommit?.(value)}
+          {...(onLevelCancel && { onCancel: onLevelCancel })}/>
+        {onMutedChange && (
+          <IconButton aria-label={muted ? "Unmute monitor" : "Mute monitor"} selected={muted}
+            disabled={disabled} onClick={() => onMutedChange(!muted)}
+            className="data-selected:bg-error-container data-selected:text-on-error-container"
+            icon={<SpeakerMuteMorph active={muted} hover="parent" className="size-6" />}/>
+        )}
+      </div>
+      {onCalibrate && <Button variant="tonal" disabled={disabled} onClick={onCalibrate}>Calibrate</Button>}
     </div>
   );
 }

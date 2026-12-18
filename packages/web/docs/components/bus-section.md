@@ -1,7 +1,7 @@
 ---
 name: BusSection
 import: import { BusSection } from "@authentiq-tech/web/audio"
-summary: A labeled row of bus meters.
+summary: Named horizontal output meters with independent peaks.
 when: Show bus meters
 category: audio
 status: stable
@@ -32,7 +32,9 @@ related: LevelMeter, StripBank
 
 ## Variants and states
 
-Each bus shows its meter and its name. The section is a group named by `label`.
+Use a stable ID per bus. Send numbers for snapshots or signals for live data. The fill and one-decimal reading follow level immediately. The optional peak line holds for 1.5 seconds. A sample at or above 0 dBFS latches the cap. Change that bus’s resetKey to clear the cap without clearing the hold.
+
+For explicit loss send NaN for level and peak. No signal replaces the number in its reserved slot. Silence is a real reading. A skipped update retains the last sample. An empty list shows No outputs. This passive group has no pointer, keyboard, disabled, selection or decorative motion states. Reduced motion keeps every reading.
 
 ## Accessibility
 
@@ -45,7 +47,7 @@ The section is a group. Each meter keeps its own name, which is the bus name.
 
 ## Spec values used
 
-Custom. The section is surface-container-low, padding 12, rounded medium. The title is title-small. Bus names are label-small.
+AuthentiQ extension without an AndroidX token file. Surface-container-low with large corners. Padding and row gap are 16 px or 12 px compact. Names use label-large. LevelMeter paints the −60 to 0 dBFS scale.
 
 ## Design decisions
 
@@ -53,4 +55,4 @@ The meters are LevelMeter, so bus levels follow the same scale, zones, and canva
 
 ## Replaces in herald-mix-lab
 
-The bus section under the console.
+Proposed output level view. Lab reports loudness and true peak separately. Use LoudnessMeter for LUFS. The study simulates RMS and sample peaks in dBFS.

@@ -26,3 +26,19 @@ describe("MonitorControls", () => {
     expect(wave?.getAttribute("d")).not.toBe(before);
   });
 });
+
+it("previews before saving a half step and locks all actions", async () => {
+  const user = userEvent.setup();
+  const events: number[] = [];
+  const props = {label:"Cue", level:0, maxLevel:12, levelStep:0.5,
+    onLevelLive:(v:number) => events.push(v), onLevelCommit:(v:number) => events.push(v),
+    onMutedChange:vi.fn(), onCalibrate:vi.fn()};
+  const {rerender} = render(<MonitorControls {...props}/>);
+  await user.tab();
+  await user.keyboard("{ArrowRight}{End}");
+  expect(events).toEqual([0.5, 0.5, 12, 12]);
+  rerender(<MonitorControls {...props} disabled/>);
+  await user.keyboard("{Home}");
+  for (const button of screen.getAllByRole("button")) expect(button.hasAttribute("disabled")).toBe(true);
+  expect(events).toHaveLength(4);
+});
