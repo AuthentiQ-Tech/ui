@@ -122,3 +122,14 @@ List the last confirmed state, the next available action and the visible result 
 Record both outcomes with the action and its neighbor visible. For static work without requests, replace the surrounding content and then restore it. Check the same identifying mark in both contexts.
 
 Repeat the check from the opposite end of the screen. At 320×300, focus a setting below the preview and change it with Space. Before moving focus or scrolling, verify that the switch and its consequence are both readable. The switch position alone may not explain which actions are now locked, which icon is active or why a scene disappeared. When the preview is out of view, give the setting a nearby, concise result. Check the longest outcome with the last switch focused.
+
+## Interrupt held input
+
+Start a press with Space. Remove permission or change the source, restore it while Space is still down, then release. Repeat with a pointer. Inspect the result before focusing or scrolling anything. A release from the old context must never commit in the restored one. Activate again and verify exactly one change. A disabled-state screenshot cannot catch this failure.
+
+- **Component.** In a timeline, hold the 0:16 jump while the file is at 0:07. Switch file → live → file before release. The file must still be at 0:07. Compare clicks at both ends and the midpoint with the painted ticks, including any inset. During text entry, type a shortcut letter and check that only the draft changes.
+- **Icon.** Check the lock, selection mark and accessible action through the same interruption. Repeat on two items with identical labels and times. Reorder them. Check that selection and focus follow the intended ID and the correct glyph returns.
+- **Illustration.** Interrupt a retry while its scene is being replaced. Restore the first scene before release. Look for duplicate actions, stale artwork and a focus ring behind the new layer. For a passive image, interrupt its host instead.
+- **Confirmation.** On a 320×300 screen, submit enough items to push the newest result outside the viewport. Measure both the focused field and the confirmation after each submission. Neither may clip. Keep a stable result near the action. Label separate simulations and state which updates they share.
+
+Test the smallest positive value next to zero. Put a one-frame clip under the playhead, a tiny icon detail under a state layer or the edge of an illustration behind a foreground element. Check the painted result at 1×. If a minimum visible size is needed, preserve the actual value and keep the empty case distinct.
