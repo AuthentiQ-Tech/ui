@@ -45,7 +45,8 @@ export function useTravel<T extends number[]>(
       speed: host.current?.closest("[data-slow]") ? 4 : 1,
     };
   });
-  return { sample, direct };
+  const moving = useCallback(() => motion.current.from !== motion.current.to, []);
+  return { sample, direct, moving };
 }
 
 /** Finite control transitions only. Live signals bypass React frame updates. */

@@ -32,17 +32,17 @@ related: SpectrumAnalyzer, DynamicsEditor
 
 ## Variants and states
 
-Hover changes the cap to secondary. Press and drag use tertiary. Keyboard focus adds a separate ring. These cues change immediately. Set disabled to lock all handles and remove them from Tab order. The host owns selection and error copy. Gain stays between −12 and 12 dB. Frequency is placed on a log scale from 20 Hz to 20 kHz.
+Hover changes the cap to secondary. Press and drag use tertiary. Keyboard focus adds a separate ring. Color changes use fast-effects. Set `activeId` to mark the band described by the host readout. The center dot persists when focus moves to an action. A locked handle mixes its muted tone against the plot surface so the trace cannot show through. Set disabled to lock all handles and remove them from Tab order. The host owns selection and error copy. Gain stays between −12 and 12 dB. Frequency is placed on a log scale from 20 Hz to 20 kHz.
 
 Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The curve and handles use the same frame for each band. Keep the band IDs stable. Direct input and reduced motion remain immediate.
 
 ## Accessibility
 
-The editor is a group. Each band is a slider named by its id, with `aria-valuetext` in dB. Arrow Up and Arrow Down step the gain by 1 dB and commit. Shift with arrows steps by 0.1 dB. Home and End reach the limits. Drag vertically in tenths, with Shift for fine travel. Release sends live then commit. Escape, blur or lost capture restores the original live value without committing. Alt-click or double-click resets to 0 dB.
+The editor is a group. Each band is a slider named by its id, with `aria-valuetext` in dB. Arrow Up and Arrow Down step the gain by 1 dB and commit. Shift with arrows steps by 0.1 dB. Home and End reach the limits. Drag vertically in tenths, with Shift for fine travel. Release sends live then commit. Escape, blur or lost capture restores the original live value without committing. After restoring the starting value through `onBandLive`, `onBandCancel` lets the host discard its draft and restore an inherited value. Alt-click or double-click resets to 0 dB.
 
 ## Data and real-time
 
-The curve is painted on one canvas each frame from the latest `bands`. Handles are DOM, so focus and keyboard stay outside the canvas.
+The curve paints on input, resize, theme changes and each frame of a recall. Painting stops at rest. Keep saved gains by band ID, including when tabbing during a recall. Handles are DOM, so focus and keyboard stay outside the canvas.
 
 ## Do / Don't
 
@@ -51,7 +51,7 @@ The curve is painted on one canvas each frame from the latest `bands`. Handles a
 
 ## Spec values used
 
-Custom. The plot is 192 tall, rounded medium, on surface-container. The curve is a 2px primary stroke. Handles are round 20 px primary marks inside 44 px targets. The curve stops 3 px outside the focus ring.
+Custom. The plot is 192 tall, rounded medium, on surface-container. The curve is a 2 px primary stroke with an 8% primary fill toward the zero line. Each segment uses horizontal tangents at both ends, keeping it within the gains it joins. Handles are round 20 px primary marks inside 44 px targets. The curve stops 3 px outside the focus ring.
 
 ## Design decisions
 

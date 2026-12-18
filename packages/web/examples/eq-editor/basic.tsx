@@ -7,10 +7,13 @@ const initial: EqBand[] = [
 ];
 
 export function BasicEqEditor() {
+  const [active, select] = useState("Low");
   const [bands, setBands] = useState(initial);
   return (
     <EqEditor
       label="Vocal EQ"
+      activeId={active}
+      onFocus={event => select(event.target.getAttribute("aria-label") ?? active)}
       bands={bands}
       onBandLive={(id, gain) => setBands((current) => current.map((band) => (band.id === id ? { ...band, gain } : band)))}
       onBandCommit={(id, gain) => setBands((current) => current.map((band) => (band.id === id ? { ...band, gain } : band)))}

@@ -36,3 +36,11 @@ it("previews before committing a fine step and skips a locked band", async () =>
   await user.keyboard("{End}");
   expect(events).toHaveLength(2);
 });
+
+it("marks only the band associated with the host reading after a reorder", () => {
+  const bands = [{ id: "Low", frequency: 60, gain: 2 }, { id: "Body", frequency: 62, gain: -1 }];
+  const view = render(<EqEditor label="Mix" bands={bands} activeId="Body" />);
+  view.rerender(<EqEditor label="Mix" bands={[...bands].reverse()} activeId="Body" disabled />);
+  expect(screen.getByRole("slider", { name: "Body" }).hasAttribute("data-selected")).toBe(true);
+  expect(screen.getByRole("slider", { name: "Low" }).hasAttribute("data-selected")).toBe(false);
+});
