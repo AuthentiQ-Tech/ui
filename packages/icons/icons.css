@@ -517,3 +517,9 @@
 [data-artwork="success-state"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleY(.71); --aq-step: 0.07; --aq-origin: bottom; }
 [data-artwork="success-state"] > [data-part="body"]:nth-child(2) { --aq-pose: scale(.92); --aq-rebound: scale(1.03); }
 [data-artwork="success-state"] > [data-part="mark"] { --aq-pose: none; --aq-step: 0.13; --aq-trace: .92; stroke-dasharray: 1; }
+
+/* Turn the wrench about its jaws above the hardware. */
+[data-artwork="maintenance"] > [data-part="body"]:nth-child(1) { --aq-step: 0.15; --aq-ink: .66; }
+[data-artwork="maintenance"] > [data-part="body"]:nth-child(2) { --aq-ink: .91; }
+[data-artwork="maintenance"] > [data-part="mark"]:nth-child(3) { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 181px 60px; --aq-rebound: rotate(5deg); }
+[data-artwork="maintenance"] > [data-part="mark"]:nth-child(4) { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 181px 60px; --aq-rebound: rotate(5deg); }
