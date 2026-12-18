@@ -787,3 +787,9 @@
 [data-artwork="mic"] > [data-part="cradle"] { --aq-pose: scaleX(1.08); --aq-step: 0.07; }
 [data-artwork="mic"] > [data-part="stem"] { --aq-pose: scaleY(.72); --aq-step: 0.12; --aq-origin: bottom; }
 [data-artwork="mic"] > [data-part="slash"] { --aq-pose: none; }
+
+/* Draw the microphone cutoff before damping the capsule. */
+[data-artwork="mic-off"] > [data-part="capsule"] { --aq-pose: scaleY(.9); --aq-step: 0.08; --aq-origin: bottom; }
+[data-artwork="mic-off"] > [data-part="cradle"] { --aq-pose: scaleX(.9); --aq-step: 0.12; }
+[data-artwork="mic-off"] > [data-part="stem"] { --aq-pose: scaleY(.87); --aq-step: 0.18; --aq-origin: bottom; }
+[data-artwork="mic-off"] > [data-part="slash"] { --aq-pose: none; --aq-trace: .56; stroke-dasharray: 1; }
