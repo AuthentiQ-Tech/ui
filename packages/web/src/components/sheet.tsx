@@ -25,12 +25,15 @@ export function Sheet({ edge, open, onOpenChange, title, solid, className, child
         className,
       )}
     >
-      <div className="flex min-h-full flex-col gap-4 p-6 compact:gap-3 compact:p-4">
+      <div className="grid h-full max-h-dvh grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-4 p-6 compact:gap-3 compact:p-4">
         <div className="flex items-center gap-4">
           <h2 id={titleId} className="min-w-0 flex-1 text-title-large">{title}</h2>
           <IconButton icon={<CloseIcon />} aria-label="Close" onClick={() => onOpenChange(false)} />
         </div>
-        <div className="flex-1 text-body-medium text-on-surface">{children}</div>
+        {/* Leave room inside the scroll clip for focus rings and state layers. */}
+        <div className="-m-2 min-h-12 overflow-auto p-2 text-body-medium text-on-surface">
+          {children}
+        </div>
       </div>
     </dialog>
   );

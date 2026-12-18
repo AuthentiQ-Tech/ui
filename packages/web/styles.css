@@ -1247,6 +1247,8 @@
     scale: var(--aq-edge-scale, var(--aq-dialog-scale));
   }
   .aq-dialog[data-edge] {
+    /* A spatial spring overshoots the viewport seam. Settle with the fade. */
+    --aq-modal-travel: var(--aq-modal-fade);
     --aq-edge-scale: 1;
     max-inline-size: 100%;
     max-block-size: 100dvh;
@@ -1282,12 +1284,12 @@
   }
   .aq-dialog {
     transition: opacity var(--aq-modal-fade), box-shadow var(--aq-modal-fade),
-      translate var(--aq-modal-lift), scale var(--aq-modal-lift);
+      translate var(--aq-modal-travel, var(--aq-modal-lift)), scale var(--aq-modal-lift);
   }
   @supports (overlay: auto) and (transition-behavior: allow-discrete) {
     .aq-dialog, .aq-dialog::backdrop {
       transition: opacity var(--aq-modal-fade), box-shadow var(--aq-modal-fade),
-        translate var(--aq-modal-lift), scale var(--aq-modal-lift),
+        translate var(--aq-modal-travel, var(--aq-modal-lift)), scale var(--aq-modal-lift),
         display var(--aq-modal-fade) allow-discrete, overlay var(--aq-modal-fade) allow-discrete;
     }
   }
