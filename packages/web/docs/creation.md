@@ -117,6 +117,18 @@ Pick two states that can coexist in the product. Capture each alone, both togeth
 
 If two marks collide, reserve space or simplify secondary detail. Recheck the same combination in the shared export and product host. Record the failing size, the event sequence and what stayed fixed so another agent can repeat the test.
 
+## Test inherited behavior
+
+When borrowing a pattern, write down what should stay and what belongs only to the original. Run the same event on both. Compare the first frame, the settled result and the state after recovery. A similar silhouette can hide a different contract.
+
+| Reuse | Keep | Try to expose a mistake |
+| --- | --- | --- |
+| A level rail for loudness | Quiet track and readable end value | Cross zero, lose input and recover. Only the peak meter may retain a clip. At the label wrap threshold compare the **next row’s** position too. |
+| A toggle glyph for a command | Size, stroke and optical center | Invoke, blur and return. Check for a leftover selected fill or pressed state. Verify the command has one accessible name. |
+| A failure scene for an empty result | Perspective, spacing and palette | Replace failure with a successful empty response during entry. Check the warning detail, description and recovery action all leave together. |
+
+Make each example independently reproducible. A control named Missing must remove the featured reading. Show unrelated changes in a separately named scenario. Verify discovery by the exact export or registered meaning in the consuming catalog. Report the sequence that exposed the defect and the evidence that it cleared.
+
 ## Check the actual result
 
 - Start with the real task. Match the data contract in a runnable example and test the failure path. For example, a browser filename cannot fill a desktop calibration path. Preserve manual input, prove which file wins and wait for Measure. Label simulated work and keep the demo local.
