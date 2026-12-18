@@ -1462,3 +1462,7 @@
 /* Dim the console while holding outputs disconnected. */
 [data-artwork="shadow-mode"] > [data-part="console"] { --aq-ink: .68; }
 [data-artwork="shadow-mode"] > [data-part="isolated"] { --aq-pose: rotate(26deg); --aq-step: 0.09; --aq-rebound: scale(1.08); }
+
+/* Close the protective shell before tracing verification. */
+[data-artwork="shield"] > [data-part="shell"] { --aq-pose: scaleX(.91); --aq-origin: top; }
+[data-artwork="shield"] > [data-part="check"] { --aq-pose: none; --aq-step: 0.13; --aq-trace: .85; stroke-dasharray: 1; }
