@@ -1316,3 +1316,8 @@
 /* Rotate the sync arrows beneath a lifting cloud. */
 [data-artwork="cloud-sync"] > [data-part="cloud"] { --aq-pose: translateY(-.66px); }
 [data-artwork="cloud-sync"] > [data-part="sync"] { --aq-pose: rotate(134deg); --aq-box: view-box; --aq-origin: 12px 15.5px; }
+
+/* Acquire the wireless bands before confirming connection. */
+[data-artwork="connected"] > [data-part="far"] { --aq-pose: scale(.85); --aq-step: 0.12; --aq-origin: bottom; --aq-ink: .66; }
+[data-artwork="connected"] > [data-part="near"] { --aq-pose: scale(.82); --aq-origin: bottom; }
+[data-artwork="connected"] > [data-part="check"] { --aq-pose: none; --aq-step: 0.23; --aq-trace: .6; stroke-dasharray: 1; }
