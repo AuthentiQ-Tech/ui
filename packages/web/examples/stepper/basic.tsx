@@ -2,7 +2,7 @@ import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration 
 import { useState } from "react";
 import { Stepper } from "../../src/components/stepper";
 
-const steps = [
+const setup = [
   { value: "name", label: "Name" },
   { value: "device", label: "Device" },
   { value: "roles", label: "Roles" },
@@ -20,7 +20,7 @@ export function BasicStepper() {
     );
   return (
     <div className="flex flex-col items-start gap-4">
-      <Stepper label="Setup" steps={steps} value={value} onValueChange={setValue} />
+      <Stepper label="Setup" steps={setup.map(step => ({ ...step, disabled: step.value === "roles" && value === "name" }))} value={value} onValueChange={setValue} />
       {art}
     </div>
   );

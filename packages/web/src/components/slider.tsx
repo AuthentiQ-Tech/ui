@@ -1,6 +1,6 @@
-import { useId, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "../lib/cn";
-import { useValueControl, valueToRatio, type Taper } from "../lib/value-control";
+import { formatValue, snapValue, useValueControl, valueToRatio, type Taper } from "../lib/value-control";
 
 /**
  * M3 expressive slider. SliderTokens: 16dp track, 4×44 handle, primary active
@@ -53,13 +53,6 @@ export type SliderProps = SliderBase &
       }
   );
 
-function snap(value: number, min: number, max: number, step: number | undefined) {
-  const clamped = Math.min(max, Math.max(min, value));
-  if (step === undefined || step <= 0) return clamped;
-  const steps = Math.round((clamped - min) / step);
-  return Math.min(max, Math.max(min, min + steps * step));
-}
-
 export function Slider(props: SliderProps) {
   const {
     label,
@@ -83,6 +76,7 @@ export function Slider(props: SliderProps) {
   const labelId = useId();
   const [activeThumb, setActiveThumb] = useState<0 | 1>(0);
   const [rangeDragging, setRangeDragging] = useState(false);
+  const thumbs = useRef<Array<HTMLSpanElement | null>>([]);
   const control = useValueControl({
     value: start,
     min,
@@ -116,35 +110,24 @@ export function Slider(props: SliderProps) {
     const ratio = vertical
       ? 1 - (event.clientY - rect.top) / rect.height
       : (event.clientX - rect.left) / rect.width;
-    return snap(min + Math.min(1, Math.max(0, ratio)) * (max - min), min, max, step);
+    return snapValue(min + Math.min(1, Math.max(0, ratio)) * (max - min), min, max, step);
   }
 
-  function commitPair(nextStart: number, nextEnd: number, commit: boolean) {
-    if (!range) {
-      props.onValueChange(nextStart);
-      if (commit) props.onCommit?.(nextStart);
-      return;
-    }
-    const pair: [number, number] = nextStart <= nextEnd ? [nextStart, nextEnd] : [nextEnd, nextStart];
+  function move(next: number, commit: boolean, thumb = activeThumb) {
+    if (!props.range) return;
+    const pair: [number, number] = thumb === 0 ? [Math.min(next, end), end] : [start, Math.max(start, next)];
     props.onValueChange(pair);
     if (commit) props.onCommit?.(pair);
-  }
-
-  function move(next: number, commit: boolean, thumb: 0 | 1 = activeThumb) {
-    if (range) {
-      if (thumb === 0) commitPair(next, end, commit);
-      else commitPair(start, next, commit);
-      return;
-    }
-    commitPair(next, next, commit);
   }
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     if (disabled) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     const next = fromPointer(event);
-    const thumb: 0 | 1 = range && Math.abs(next - start) > Math.abs(next - end) ? 1 : 0;
-    if (range) setActiveThumb(thumb);
+    const upper = start === end ? next > end : Math.abs(next - start) > Math.abs(next - end);
+    const thumb = upper ? 1 : 0;
+    thumbs.current[thumb]?.focus({ preventScroll: true });
+    setActiveThumb(thumb);
     setRangeDragging(true);
     move(next, false, thumb);
   }
@@ -160,10 +143,10 @@ export function Slider(props: SliderProps) {
     move(fromPointer(event), true);
   }
 
-  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+  function onKeyDown(event: KeyboardEvent<HTMLSpanElement>, thumb: 0 | 1) {
     if (disabled) return;
     const delta = step && step > 0 ? step : (max - min) / 100;
-    const current = range && activeThumb === 1 ? end : start;
+    const current = thumb === 1 ? end : start;
     const key = event.key;
     let next = current;
     if (key === "ArrowRight" || key === "ArrowUp") next = current + delta;
@@ -174,44 +157,38 @@ export function Slider(props: SliderProps) {
     else if (key === "End") next = max;
     else return;
     event.preventDefault();
-    move(snap(next, min, max, step), true);
+    move(snapValue(next, min, max, step), true, thumb);
   }
 
   const startPct = percent(start);
   const endPct = percent(end);
   const activeLeft = range ? Math.min(startPct, endPct) : centered ? Math.min(startPct, 50) : 0;
   const activeWidth = range ? Math.abs(endPct - startPct) : centered ? Math.abs(startPct - 50) : startPct;
-  const stopCount = step && step > 0 ? Math.round((max - min) / step) : 0;
+  const stopCount = marks && step && step > 0 ? Math.round((max - min) / step) : 0;
   const shown = range && activeThumb === 1 ? end : start;
   const dragging = range ? rangeDragging : control.dragging;
 
   return (
-    <div className={cn("flex w-full min-w-40 flex-col gap-1", vertical && "h-48 w-11", className)}>
-      <span className="text-label-large text-on-surface" id={labelId}>
+    <div className={cn("flex w-full min-w-0 flex-col gap-2 compact:gap-1", vertical && "items-center", className)}>
+      <span className="text-label-large wrap-anywhere text-on-surface" id={labelId}>
         {label}
       </span>
       <div
+        data-disabled={disabled || undefined}
+        data-dragging={dragging || undefined}
         aria-labelledby={labelId}
         className={cn(
-          "focus-ring relative touch-none select-none",
-          vertical ? "h-full w-11" : "h-11 w-full",
+          "aq-slider focus-ring relative touch-none select-none rounded-full",
+          vertical ? "h-48 w-11" : "h-11 w-full",
           disabled && "pointer-events-none",
         )}
         {...(range
           ? {
-              role: "slider" as const,
-              tabIndex: disabled ? -1 : 0,
-              "aria-valuemin": min,
-              "aria-valuemax": max,
-              "aria-valuenow": shown,
-              "aria-valuetext": `${start} to ${end}`,
-              "aria-orientation": vertical ? ("vertical" as const) : ("horizontal" as const),
-              ...(disabled ? { "aria-disabled": true as const } : {}),
+              role: "group" as const,
               onPointerDown,
               onPointerMove,
               onPointerUp,
               onPointerCancel: onPointerUp,
-              onKeyDown,
             }
           : control.props)}
       >
@@ -228,43 +205,49 @@ export function Slider(props: SliderProps) {
             style={vertical ? { bottom: `${activeLeft}%`, height: `${activeWidth}%` } : { left: `${activeLeft}%`, width: `${activeWidth}%` }}
           />
         </span>
-        {marks && stopCount > 0
+        {stopCount > 0
           ? Array.from({ length: stopCount + 1 }, (_, index) => {
-              const at = (index / stopCount) * 100;
+              const at = percent(Math.min(max, min + index * (step ?? 0)));
+              const active = at >= activeLeft && at <= activeLeft + activeWidth;
               return (
                 <span
                   key={at}
                   aria-hidden="true"
-                  className="absolute size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-on-secondary-container"
-                  style={vertical ? { bottom: `${at}%`, left: "50%" } : { left: `${at}%`, top: "50%" }}
+                  className={cn("absolute size-1 -translate-x-1/2 -translate-y-1/2 rounded-full",
+                    disabled ? "bg-on-surface/38" : active ? "bg-on-primary" : "bg-on-secondary-container")}
+                  style={vertical ? { top: `${100 - at}%`, left: "50%" } : { left: `${at}%`, top: "50%" }}
                 />
               );
             })
           : null}
-        <Thumb percent={startPct} vertical={vertical} disabled={disabled} />
-        {range ? <Thumb percent={endPct} vertical={vertical} disabled={disabled} /> : null}
-        {showValue && dragging ? (
-          <span
-            className="absolute -translate-x-1/2 rounded-extra-small bg-inverse-surface px-2 py-1 text-label-large text-inverse-on-surface"
-            style={vertical ? { bottom: `${percent(shown)}%`, left: "100%" } : { left: `${percent(shown)}%`, bottom: "100%" }}
-          >
-            {shown}
+        {([0, 1] as const).slice(0, range ? 2 : 1).map(index => {
+          const at = index === 0 ? startPct : endPct;
+          return <span key={index}
+            ref={node => { thumbs.current[index] = node; }}
+            {...(range ? {
+              role: "slider", tabIndex: disabled ? -1 : 0,
+              "aria-label": label + (index ? " maximum" : " minimum"),
+              "aria-valuemin": index ? start : min, "aria-valuemax": index ? max : end,
+              "aria-valuenow": index ? end : start,
+              "aria-valuetext": formatValue(index ? end : start, unit),
+              "aria-orientation": orientation, "aria-disabled": disabled || undefined,
+              onFocus: () => setActiveThumb(index),
+              onKeyDown: (event: KeyboardEvent<HTMLSpanElement>) => onKeyDown(event, index),
+            } : { "aria-hidden": true })}
+            data-active={(!range || activeThumb === index) || undefined}
+            className={cn("aq-handle focus-ring absolute -translate-x-1/2 -translate-y-1/2 rounded-full",
+              vertical ? "h-1 w-11" : "h-11 w-1", disabled ? "bg-on-surface/38" : "bg-primary")}
+            style={vertical ? {top: `${100-at}%`, left:"50%"} : {left:`${at}%`, top:"50%"}} />;
+        })}
+        {showValue && !disabled && (
+          <span aria-hidden="true"
+            className={cn("aq-value pointer-events-none absolute z-10 rounded-full bg-inverse-surface px-2 py-1 text-label-large whitespace-nowrap text-inverse-on-surface",
+              vertical ? "left-full -translate-y-1/2" : "bottom-full -translate-x-1/2")}
+            style={vertical ? {top:`${100-percent(shown)}%`} : {left:`clamp(4ch, ${percent(shown)}%, 100% - 4ch)`}}>
+            {formatValue(shown, unit)}
           </span>
-        ) : null}
+        )}
       </div>
     </div>
-  );
-}
-
-function Thumb({ percent, vertical, disabled }: { percent: number; vertical: boolean; disabled: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "absolute h-11 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full",
-        disabled ? "bg-on-surface/38" : "bg-primary",
-      )}
-      style={vertical ? { bottom: `${percent}%`, left: "50%", transform: "translate(-50%, 50%)" } : { left: `${percent}%`, top: "50%" }}
-    />
   );
 }

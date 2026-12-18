@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
@@ -27,4 +27,38 @@ describe("Slider", () => {
     await userEvent.keyboard("{ArrowUp}");
     expect(calls).toEqual([]);
   });
+});
+
+it("previews monitorDb before finishing a keyboard edit and reset", async () => {
+  const events: string[] = [];
+  render(<Slider label="Monitor" min={-60} max={12} step={0.5} defaultValue={-20}
+    unit="dB" value={-18} onValueChange={v => events.push("preview " + v)}
+    onCommit={v => events.push("finish " + v)}/>);
+  const slider = screen.getByRole("slider");
+  slider.focus();
+  await userEvent.keyboard("{ArrowDown}");
+  fireEvent.doubleClick(slider);
+  expect(events).toEqual(["preview -18.5","finish -18.5","preview -20","finish -20"]);
+});
+
+it("keeps the range ordered and announces each limit in seconds", async () => {
+  const calls: number[][] = [];
+  render(<Slider range label="Loop" unit="s" value={[20,70]} onValueChange={v=>calls.push(v)} onCommit={v=>calls.push(v)}/>);
+  const upper = screen.getByRole("slider", {name:"Loop maximum"});
+  expect(upper.getAttribute("aria-valuetext")).toBe("70 s");
+  upper.focus();
+  await userEvent.keyboard("{Home}");
+  expect(calls).toEqual([[20,20],[20,20]]);
+});
+
+it("finishes a cancelled pointer edit once at its final position", () => {
+  const calls: string[] = [];
+  render(<Slider label="Level" value={10} onValueChange={v=>calls.push("live " + v)} onCommit={v=>calls.push("commit " + v)}/>);
+  const slider = screen.getByRole("slider");
+  slider.setPointerCapture = () => {};
+  slider.getBoundingClientRect = () => new DOMRect(0,0,100,44);
+  fireEvent.pointerDown(slider,{pointerId:1, clientX:30});
+  fireEvent.pointerCancel(slider,{pointerId:1, clientX:50});
+  fireEvent.pointerUp(slider,{pointerId:1, clientX:60});
+  expect(calls).toEqual(["live 30","live 50","commit 50"]);
 });

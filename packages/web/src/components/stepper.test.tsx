@@ -26,3 +26,12 @@ describe("Stepper", () => {
     expect(screen.getByRole("button", { name: "Device" }).getAttribute("aria-current")).toBe("step");
   });
 });
+
+it("leaves the current step and callback untouched on disabled activation", () => {
+  const calls: string[] = [];
+  render(<Stepper label="Setup" steps={[{value:"a",label:"Start"},{value:"b",label:"Finish",disabled:true}]}
+    value="a" onValueChange={v=>calls.push(v)}/>);
+  fireEvent.click(screen.getByRole("button",{name:"Finish"}));
+  expect(calls).toEqual([]);
+  expect(screen.getByRole("button",{name:"Start"}).getAttribute("aria-current")).toBe("step");
+});

@@ -172,7 +172,7 @@ describe("doc examples", () => {
     expect(screen.getByRole("button", { name: "Channel" })).toHaveProperty("disabled", false);
     expect(screen.getByText("Sunday mix")).toBeTruthy();
     expect(screen.getByRole("separator")).toBeTruthy();
-    expect(screen.getByRole("slider", { name: "Trim" }).getAttribute("aria-valuenow")).toBe("40");
+    expect(screen.getByRole("slider", { name: "Studio monitor level" }).getAttribute("aria-valuenow")).toBe("-20");
     expect(screen.getByRole("button", { name: /Source/ }).textContent).toContain("Mic");
     expect(screen.getByRole("combobox", { name: "Preset" })).toHaveProperty("value", "Hall");
     expect(screen.getByRole("button", { name: "Vocal" }).getAttribute("aria-pressed")).toBe("true");

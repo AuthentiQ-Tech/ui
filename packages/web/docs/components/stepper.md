@@ -32,11 +32,11 @@ related: Dialog, Button
 
 ## Variants and states
 
-Upcoming, current, and complete. Complete steps show a check. Choosing a step moves the current index.
+Upcoming, current, and complete. Complete steps show a check. The host changes `value` on selection. Hover enlarges the disc, press contracts it and starts the bounded quarter-speed ripple. Release reverses the fast-spatial scale. Disc and connector colors use fast-effects as the index changes. The check and current semantics update immediately. Reduced motion skips movement. Compact density closes the label gap. Labels wrap. Disabled steps suppress activation and feedback. Drag and error states belong to the step content.
 
 ## Accessibility
 
-The sequence is a group named by `label`. The current step sets `aria-current="step"`. Each step is a button.
+The sequence is a group named by `label`. The current step sets `aria-current="step"`. Tab moves between enabled buttons with a visible focus ring. Enter or Space requests a step. Set `disabled` on a destination to skip it.
 
 ## Do / Don't
 
@@ -45,7 +45,7 @@ The sequence is a group named by `label`. The current step sets `aria-current="s
 
 ## Spec values used
 
-There is no stepper token file. The current mark is primary and corner full at 32. Complete uses primary-container. The connector is outline-variant.
+There is no stepper token file. The current mark is primary and corner full at 32. Complete uses primary-container. The connector is outline-variant ahead of the current step and primary behind it. Upcoming discs use surface-container-high. Keep blur on the surrounding paper.
 
 ## Design decisions
 
@@ -53,4 +53,4 @@ The stepper does not import an illustration. The example passes the setup illust
 
 ## Replaces in herald-mix-lab
 
-`step-frame.tsx` and `setup-wizard.tsx`.
+At Lab revision `5209d94`, `ui/src/components/setup/setup-wizard.tsx` owns an index from 0 to 7, resets on open and bounds Back and Next. `step-frame.tsx` hosts step content. Map indices to stable IDs and keep validation in the host. The short example allows direct navigation. The eight-step study limits moves to adjacent steps and runs without engine actions.

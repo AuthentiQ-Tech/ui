@@ -32,11 +32,11 @@ related: NumberField
 
 ## Variants and states
 
-Continuous, discrete (`step` and `marks`), centered, range, and vertical. Enabled, hover, focus-visible, dragged, and disabled. `showValue` draws the value indicator while dragging.
+Continuous, discrete (`step` and `marks`), centered, range, and vertical. The track stays 16 px and the target 44 px across default and compact density. Compact reduces the label gap. Vertical travel increases upwards. The active segment shows the selection immediately. Hover adds a state layer. Press or keyboard focus narrows the handle with fast-spatial motion. With `showValue`, the unit label scales and fades in on drag or keyboard focus using fast-spatial and fast-effects. Release or blur reverses the cue. Reduced motion snaps to the result. Disabled controls skip focus and feedback. Keep error text with the surrounding field.
 
 ## Accessibility
 
-Role is `slider`. The label is the name. `aria-valuetext` includes both ends of a range. Arrow keys step, PageUp and PageDown take a larger step, Home and End go to the ends.
+A scalar has role `slider`. A range groups two sliders named minimum and maximum. Tab between them. Each announces its own value and unit and stops at the other endpoint. Arrow keys step, PageUp and PageDown take a larger step, Home and End go to the ends.
 
 ## Do / Don't
 
@@ -45,12 +45,16 @@ Role is `slider`. The label is the name. `aria-valuetext` includes both ends of 
 
 ## Spec values used
 
-`SliderTokens`: active track primary, inactive track secondary-container, both 16 tall and fully round. Handle primary, 4 by 44, fully round. Stops 4. Value indicator inverse-surface, label-large, inverse-on-surface. Disabled active track and handle on-surface 0.38. Disabled inactive track on-surface 0.12.
+AndroidX `SliderTokens.kt` uses `ActiveTrackHeight`, `InactiveTrackHeight`, `HandleWidth`, `HandleHeight`, `StopIndicatorSize` and 2 px `PressedHandleWidth` and `FocusHandleWidth`. The active track is primary, inactive track secondary-container, both 16 tall and fully round. Handle primary, 4 by 44, fully round. Stops 4. Value indicator inverse-surface, label-large, inverse-on-surface. Disabled active track and handle on-surface 0.38. Disabled inactive track on-surface 0.12.
 
 ## Design decisions
 
-A single value uses `useValueControl`. `taper` is linear, log, or fader. Double-click and Alt+click restore `defaultValue`. A range stays linear and moves the thumb closest to the pointer.
+AuthentiQ keeps the track opaque inside the paper host. A single value uses `useValueControl`. `taper` is linear, log, or fader. Double-click and Alt+click restore `defaultValue`. A range stays linear and moves the thumb closest to the pointer.
 
 ## Replaces in herald-mix-lab
 
 `draft-slider.tsx` and `ui/slider.tsx`.
+
+At Lab revision `5209d94`, `ui/src/components/monitor/monitor-bar.tsx` reads `session.monitorDb` (fallback −20 dB, linear −60 to +12 in 0.5 dB steps). `components/draft-slider.tsx` holds a local draft. Mirror it in `onValueChange` and call `previewParam`. On commit preview the final tenth-rounded value then call `finishParam`. Under `ui/src/lib`, `engine.ts` delegates to `edit-param.ts` which applies and dispatches previews and records one undo entry at finish. For `components/channels/channel-table.tsx`, keep previews local and send only committed trim (−60 to +12 dB, 0.1) or pan (−1 to 1, 0.01).
+
+AuthentiQ sends a final change then one commit on release, pointer cancellation or keyboard adjustment. Shift scales scalar drag distance by 0.1. Reset and fine adjustment are library extensions. The Lab wrapper supplies no explicit cancellation or reset callback. Values are event driven. The host owns edit permissions.
