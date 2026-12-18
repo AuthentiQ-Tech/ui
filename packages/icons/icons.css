@@ -1458,3 +1458,7 @@
 [data-artwork="schedule"] > [data-part="agenda"] { --aq-ink: .94; }
 [data-artwork="schedule"] > [data-part="dial"] { --aq-pose: scale(.94); }
 [data-artwork="schedule"] > [data-part="hands"] { --aq-pose: rotate(-50deg); --aq-step: 0.08; --aq-box: view-box; --aq-origin: 16.5px 16px; --aq-rebound: rotate(6deg); }
+
+/* Dim the console while holding outputs disconnected. */
+[data-artwork="shadow-mode"] > [data-part="console"] { --aq-ink: .68; }
+[data-artwork="shadow-mode"] > [data-part="isolated"] { --aq-pose: rotate(26deg); --aq-step: 0.09; --aq-rebound: scale(1.08); }
