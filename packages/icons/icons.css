@@ -1380,3 +1380,7 @@
 [data-artwork="live"] > [data-part="source"] { --aq-pose: scale(.67); --aq-rebound: scale(1.14); }
 [data-artwork="live"] > [data-part="inner"] { --aq-pose: scaleX(.84); --aq-step: 0.08; --aq-ink: .68; }
 [data-artwork="live"] > [data-part="broadcast"] { --aq-pose: scaleX(.93); --aq-step: 0.17; --aq-ink: .45; }
+
+/* Land the location pin on its center point. */
+[data-artwork="location"] > [data-part="pin"] { --aq-pose: translateY(-1.5px); --aq-rebound: translateY(.48px); }
+[data-artwork="location"] > [data-part="position"] { --aq-pose: scale(.6); --aq-step: 0.1; --aq-rebound: scale(1.12); }
