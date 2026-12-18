@@ -1110,3 +1110,9 @@
 [data-artwork="tune"] > [data-part="lower-end"] { --aq-pose: scaleX(1.4); --aq-step: 0.14; --aq-origin: right; }
 [data-artwork="tune"] > [data-part="upper"] { --aq-pose: translateX(1.2px); }
 [data-artwork="tune"] > [data-part="lower"] { --aq-pose: translateX(-1.2px); --aq-step: 0.14; }
+
+/* Redistribute the dashboard panels clockwise. */
+[data-artwork="dashboard"] > [data-part="left-main"] { --aq-pose: scaleY(.77); --aq-step: 0.02; --aq-origin: top; }
+[data-artwork="dashboard"] > [data-part="top"] { --aq-pose: scaleX(.65); --aq-step: 0.09; --aq-origin: left; }
+[data-artwork="dashboard"] > [data-part="left-foot"] { --aq-pose: translateY(-1.4px); --aq-step: 0.22; }
+[data-artwork="dashboard"] > [data-part="right-main"] { --aq-pose: scaleY(1.17); --aq-step: 0.15; --aq-origin: bottom; }
