@@ -5,6 +5,9 @@
   <path class="tone-1" data-part="ground" d="M54 185 H87 V196 H54 Z M233 185 H266 V196 H233 Z" fill="currentColor" stroke="none" />
   <path class="tone-1" data-part="mark" d="M98 140 A20 20 0 1 1 58 140 A20 20 0 1 1 98 140 Z M158 140 A20 20 0 1 1 118 140 A20 20 0 1 1 158 140 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="mark" d="M85 140 A7 7 0 1 1 71 140 A7 7 0 1 1 85 140 Z M145 140 A7 7 0 1 1 131 140 A7 7 0 1 1 145 140 Z" fill="currentColor" stroke="none" />
-  <path class="tone-1" data-part="meter" d="M185 154 V143 M206 154 V125 M227 154 V135 M248 154 V116" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="meter" d="M185 154 V143" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="level-two" d="M206 154 V125" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="level-three" d="M227 154 V135" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="level-four" d="M248 154 V116" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="signal" d="M108 18 V67 M90 49 L103 62 Q108 67 113 62 L126 49" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

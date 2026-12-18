@@ -332,3 +332,16 @@
 /* Swing the recording tag around its punched eye. */
 [data-artwork="recording-label"] > [data-part="tag"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 8px 8px; --aq-rebound: rotate(4deg); }
 [data-artwork="recording-label"] > [data-part="eye"] { --aq-pose: scale(.75); --aq-step: 0.04; --aq-rebound: scale(1.08); }
+
+/* Plug the input into the interface before the meters respond. */
+[data-artwork="setup-device"] > [data-part="body"]:nth-child(1) { --aq-step: 0.04; --aq-ink: .7; }
+[data-artwork="setup-device"] > [data-part="body"]:nth-child(2) { --aq-step: 0.05; --aq-ink: .9; }
+[data-artwork="setup-device"] > [data-part="body"]:nth-child(3) { --aq-ink: .94; }
+[data-artwork="setup-device"] > [data-part="ground"] { --aq-ink: .85; }
+[data-artwork="setup-device"] > [data-part="mark"]:nth-child(5) { --aq-pose: scale(.84); --aq-step: 0.14; --aq-rebound: scale(1.05); }
+[data-artwork="setup-device"] > [data-part="mark"]:nth-child(6) { --aq-pose: scale(.55); --aq-step: 0.18; }
+[data-artwork="setup-device"] > [data-part="meter"] { --aq-pose: scaleY(.6); --aq-step: 0.25; --aq-origin: bottom; --aq-rebound: scaleY(1.2); }
+[data-artwork="setup-device"] > [data-part="level-two"] { --aq-pose: scaleY(1.32); --aq-step: 0.3; --aq-origin: bottom; --aq-rebound: scaleY(.7); }
+[data-artwork="setup-device"] > [data-part="level-three"] { --aq-pose: scaleY(.4); --aq-step: 0.35; --aq-origin: bottom; --aq-rebound: scaleY(1.4); }
+[data-artwork="setup-device"] > [data-part="level-four"] { --aq-pose: scaleY(1.12); --aq-step: 0.4; --aq-origin: bottom; --aq-rebound: scaleY(.6); }
+[data-artwork="setup-device"] > [data-part="signal"] { --aq-pose: translateY(10px); --aq-rebound: translateY(-1px); }
