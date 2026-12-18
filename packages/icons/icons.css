@@ -945,3 +945,8 @@
 /* Separate the program and radio stems vertically. */
 [data-artwork="stems"] > [data-part="stream"] { --aq-pose: translateY(-1px); --aq-rebound: scaleY(.86); }
 [data-artwork="stems"] > [data-part="radio"] { --aq-pose: translateY(1px); --aq-step: 0.12; --aq-rebound: scaleY(.86); }
+
+/* Lift a single scene clear of the stack. */
+[data-artwork="scene"] > [data-part="layer"] { --aq-pose: translateY(-1.43px); }
+[data-artwork="scene"] > [data-part="middle"] { --aq-pose: translateY(-.73px); --aq-step: 0.08; }
+[data-artwork="scene"] > [data-part="bottom"] { --aq-step: 0.16; --aq-ink: .83; }
