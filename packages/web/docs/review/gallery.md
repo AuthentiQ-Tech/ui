@@ -26,4 +26,10 @@ Compare at 1× before drawing. These are historical implementations rendered in 
 
 **Include the recovery action.** A drawing can be accurate in isolation and consume the room needed for the task. Check the folder detail and the entire button together. EmptyState implementations from `086fb10` and `c422328` share an intentionally constrained 184 × 248 px compact host.
 
+| Earlier | Corrected |
+| --- | --- |
+| ![Left rail reaches the ring](panBefore.png) | ![Two clear gaps around the ring](panAfter.png) |
+
+**Check one step past center.** In a 208 px Pan, select Center and press ArrowRight once. Both panels use the same current control and +0.01 reading. The first reproduces the rail offset from `422f9ec`. The left rail stopped 1 px from the middle of the handle and touched the ring. Both rails now stop 8 px away. Compare the same distances at −0.01. The label and the next row held still even in the broken version.
+
 For a new recurring failure, capture both versions in the same fixture. Record the source revisions, size, trigger and invariant. Use only public synthetic data. Add a regression test. Keep these examples separate from approval baselines.

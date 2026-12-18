@@ -7,6 +7,8 @@ import iconBefore from "../../../packages/web/docs/review/iconBefore.png";
 import iconAfter from "../../../packages/web/docs/review/iconAfter.png";
 import emptyBefore from "../../../packages/web/docs/review/emptyBefore.png";
 import emptyAfter from "../../../packages/web/docs/review/emptyAfter.png";
+import panBefore from "../../../packages/web/docs/review/panBefore.png";
+import panAfter from "../../../packages/web/docs/review/panAfter.png";
 
 const cases = [
   ["One reading, one rail", "level-meter", meterBefore, meterAfter, 320, 168,
@@ -21,6 +23,9 @@ const cases = [
   ["Leave room to recover", "empty-state", emptyBefore, emptyAfter, 216, 280,
     "The button falls outside the panel", "The folder and action both fit",
     "The folder fits in both panels. Only the compact illustration leaves enough room for the full action in a 184 × 248 px slot."],
+  ["Check one step past center", "pan", panBefore, panAfter, 240, 136,
+    "At +0.01 the left rail touches the focus ring", "Both rails leave equal space for the focused handle",
+    "Look at the left edge of the ring. At zero and both limits the gap looked right. One step to the right revealed that the left rail still reached the center. Both ends now clear the handle by the same amount."],
 ] as const;
 
 export function ReviewGallery() {

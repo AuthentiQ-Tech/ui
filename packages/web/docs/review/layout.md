@@ -32,3 +32,15 @@ test("gain keeps neighboring tracks aligned", async ({ page }) => {
 - The first state establishes a fresh baseline per width. Each callback must put the UI in the named state and verify it. Wait for a meaningful end state or explicitly pause motion at the desired frame. The helper waits for fonts and two paints. It reports missing landmarks, changes in count, containment failures, overflow and drift over 0.5 CSS px. It compares matched nodes in DOM order relative to the host. Use stable selectors for items that reorder. Choose an outer host to catch movement of the whole group.
 - For an icon measure its target, SVG slot and sibling label through both directions. For an illustration measure the scene, caption and recovery action in the enclosing panel. Exclude intentional movement from fixed axes. Use a bounded host inside a scrolling space. Check scroll boundaries separately.
 - Confirm the test fails with a known defect. Check the actual ink separately. A stable SVG box can still contain a crooked symbol. A stable canvas can display the wrong data. See the [gallery](gallery.md).
+
+## Test both sides of a change
+
+A fixed outer box can hide a lost gap, a merged stroke or a clipped cue. Pick the point where two parts come closest. At the smallest real size, capture just before it, at it and just after it. Reverse there. Keep the same instance and the same focus. Check one internal distance or distinguishing detail and one external neighbor.
+
+| Item | Try | Evidence |
+| --- | --- | --- |
+| Control | Select center, step once right, back to zero and once left. Drag beyond a limit, reverse one step and cancel. | Measure the painted rail ends against the handle center and focus ring. Check the saved value, commit count and next action. See [Pan](gallery.md). |
+| Icon or morph | At 16 px and the actual action size, pause where the strokes approach, then a frame on each side. Reverse from there. | Keep the opening that distinguishes the action visible until its intended closure. Check the optical center against the button and the neighbor label. For a static glyph, use the host's pressed and focused states. |
+| Illustration | At the tightest crop, seek to the first frame where the identifying object meets an edge or another layer. Replay with long copy and reduced motion. | Check the object's outline and the recovery action at the same time. For static art use widths either side of the crop or text wrap. |
+
+Name the state, host size, measured relationship and expected outcome in the test. Use rendered geometry for DOM controls. For paths and masked or clipped art, inspect the rendered pixels at 1×. A box comparison alone cannot see the lost detail.
