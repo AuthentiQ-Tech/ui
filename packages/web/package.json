@@ -25,6 +25,10 @@
       "types": "./dist/audio.d.ts",
       "import": "./dist/audio.js"
     },
+    "./review": {
+      "types": "./docs/review/layout.d.mts",
+      "import": "./docs/review/layout.mjs"
+    },
     "./styles.css": "./styles.css",
     "./package.json": "./package.json"
   },

@@ -1,0 +1,169 @@
+import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { checkLayout } from "@authentiq-tech/web/review";
+import manifest from "@authentiq-tech/icons/manifest.json" with { type: "json" };
+
+const { components } = JSON.parse(readFileSync("../../packages/web/dist/components.json", "utf8")) as {
+  components: { slug: string }[];
+};
+const bounds = ["left", "top", "width", "height"] as const;
+test.use({ reducedMotion: "reduce" });
+
+for (const { slug } of components) {
+  test("component host fits across widths · " + slug, async ({ page }) => {
+    await page.goto("./components/" + slug + "/");
+    const main = page.locator("main");
+    await expect(main.locator("h1").first()).toBeVisible();
+    await expect(main.locator("h1").first()).not.toHaveText("Inventory");
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    let baseline: number[][] | undefined;
+    for (const width of [320, 350, 411, 768, 1024, 320]) {
+      await page.setViewportSize({ width, height: 740 });
+      const errors = await main.evaluate(root => [root, ...root.querySelectorAll(".paper-scene")]
+        .flatMap(el => el.scrollWidth > el.clientWidth + 1 || !el.clientWidth
+          ? [[el.tagName, el.clientWidth, el.scrollWidth]] : []));
+      expect(errors, slug + " at " + width).toEqual([]);
+      if (width === 320) {
+        // Resize the mounted example back to its original width. Measure the
+        // sections and stage rather than live ink, which may legitimately move.
+        const layout = await main.evaluate(async root => {
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const box = root.getBoundingClientRect();
+          return [...root.querySelectorAll(":scope > *, .paper-scene")].map(item => {
+            const rect = item.getBoundingClientRect();
+            return [rect.left - box.left, rect.top - box.top, rect.width, rect.height];
+          });
+        });
+        baseline ??= layout;
+        expect(layout, slug + " after returning to 320px").toEqual(baseline);
+      }
+    }
+  });
+}
+
+for (const scenes of [false, true]) {
+  const route = scenes ? "illustrations" : "icons";
+  test(route + " · every export fits its slot with room for its caption", async ({ page }) => {
+    await page.goto("./" + route);
+    const figures = page.locator("figure");
+    // The rejected teaching SVG must never become a product export.
+    expect(manifest.icons.filter(item => "file" in item).map(item => item.name)).toEqual(["style-dont"]);
+    const names = manifest.icons.filter(item => !("file" in item) && ("illustrationGroup" in item) === scenes)
+      .map(item => item.import.split(" ")[2]).sort();
+    await expect(figures).toHaveCount(names.length);
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    for (const width of [320, 350, 639, 640, 768, 1024]) {
+      await page.setViewportSize({ width, height: 740 });
+      const results = await figures.evaluateAll(nodes => nodes.map(el => {
+        const slot = el.getBoundingClientRect();
+        const caption = el.querySelector("figcaption")!;
+        const art = el.querySelector("svg")!.getBoundingClientRect();
+        const box = caption.getBoundingClientRect();
+        return {
+          name: caption.querySelector("span")!.textContent!.replace(/^\d+\. /, ""),
+          fits: art.width > 0 && art.height > 0 && art.left >= slot.left - 0.5 &&
+            art.right <= slot.right + 0.5 && art.top >= slot.top - 0.5 && art.bottom <= box.top + 0.5 &&
+            box.bottom <= slot.bottom + 0.5 && el.scrollWidth <= el.clientWidth + 1,
+        };
+      }));
+      expect(results.map(item => item.name).sort()).toEqual(names);
+      expect(results.filter(item => !item.fits), route + " at " + width).toEqual([]);
+    }
+  });
+}
+
+test("gain · changing the value keeps every baseline and end aligned", async ({ page }) => {
+  await page.goto("./components/leveler-readout/");
+  await page.getByText("Long label", { exact: true }).click();
+  const host = page.locator(".paper-scene");
+  const values = { Mix: "−3.2 dB", Neutral: "0.0 dB", "Near Zero": "0.0 dB", Missing: "No signal", Boost: "+4.8 dB" };
+  await checkLayout({
+    host, widths: [320, 344, 350, 356, 362, 370, 380, 420],
+    resize: width => page.setViewportSize({ width, height: 740 }),
+    states: Object.entries(values).map(([name, text]) => ({ name, apply: async () => {
+      await page.getByRole("button", { name: new RegExp("^" + name + "$", "i") }).click();
+      await expect(host.locator("bdi").first()).toHaveText(text);
+    }})),
+    landmarks: { bdi: ["top", "right"], p: bounds },
+  });
+});
+
+test("icon · action, glyph and title keep their slots across the wrap", async ({ page }) => {
+  await page.goto("./components/top-app-bar/");
+  const host = page.locator("[data-bar-live] header");
+  await page.getByText("Long labels").click();
+  await checkLayout({
+    host, widths: [320, 364, 372, 378, 384, 392, 400, 420],
+    resize: width => page.setViewportSize({ width, height: 740 }),
+    states: ["Play", "Pause", "Play"].map(name => ({ name, apply: async () => {
+      const button = host.getByRole("button", { name: /^(Play|Pause)$/ });
+      if ((await button.innerText()).trim() !== name) await button.press("Space");
+      await expect(button).toHaveAccessibleName(name);
+    }})),
+    landmarks: { "button:has(svg[data-morph])": bounds, "svg[data-morph]": bounds, p: bounds },
+  });
+});
+
+test("illustration · replay leaves the scene and its neighbors in place", async ({ page }) => {
+  await page.goto("./illustrations");
+  const replay = page.getByRole("button", { name: "Replay NoRecordingsIllustration" });
+  const host = page.locator("figure").filter({ has: replay });
+  await checkLayout({
+    host, widths: [320, 350, 639, 640, 768, 1024],
+    resize: width => page.setViewportSize({ width, height: 740 }),
+    states: [
+      { name: "rest", apply: async () => {
+        const groups = page.getByRole("group", { name: "Illustration groups" });
+        await groups.getByRole("button", { name: "Setup" }).click();
+        await expect(replay).toHaveCount(0);
+        await groups.getByRole("button", { name: "All" }).click();
+        await replay.focus();
+        await expect(replay.locator("svg")).not.toHaveAttribute("data-animate", "enter");
+      } },
+      { name: "replay", apply: async () => {
+        await replay.press("Enter");
+        await expect(replay.locator("svg")).toHaveAttribute("data-animate", "enter");
+        await expect(replay.locator("svg")).toBeVisible();
+        await expect(replay).toBeFocused();
+      } },
+    ],
+    landmarks: { svg: bounds, button: bounds, figcaption: bounds },
+  });
+});
+
+test("guard detects a moved neighbor even with the same right edge", async ({ page }) => {
+  await page.setContent('<section><div style="height:35px">Channel</div><p>Choir</p></section>');
+  const host = page.locator("section");
+  await expect(checkLayout({
+    host, widths: [350], resize: width => page.setViewportSize({ width, height: 740 }),
+    states: [
+      { name: "cut", apply: async () => {} },
+      { name: "zero", apply: () => host.locator("div").evaluate(el => { el.style.height = "20px"; }) },
+    ],
+    landmarks: { p: ["right", "top"] },
+  })).rejects.toThrow(/350px.*zero.*top changed/);
+});
+
+test("corrections · all four pairs load and lead to real examples", async ({ page }) => {
+  await page.goto("./foundations/paper/#corrections");
+  const gallery = page.getByRole("region", { name: "Before and after" });
+  await expect(gallery.getByRole("article")).toHaveCount(4);
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 760 });
+    const pictures = gallery.getByRole("img");
+    await expect(pictures).toHaveCount(8);
+    for (const image of await pictures.all()) {
+      await image.scrollIntoViewIfNeeded();
+      const matches = await image.evaluate(async (img: HTMLImageElement) => {
+        await img.decode();
+        return Number(img.getAttribute("width")) === img.naturalWidth &&
+          Number(img.getAttribute("height")) === img.naturalHeight;
+      });
+      expect(matches, "Reserve the correct space before loading each frame").toBe(true);
+    }
+    expect(await gallery.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+  for (const slug of ["level-meter", "leveler-readout", "top-app-bar", "empty-state"]) {
+    await expect(gallery.locator('a[href$="/components/' + slug + '/"]')).toHaveCount(1);
+  }
+});

@@ -245,24 +245,6 @@ test("LUFS saturates without inheriting a clip cap, reset or stale value", async
   await expect(stage.getByText("−16.0 LUFS")).toHaveCount(0);
 });
 
-test("signed gain cannot rewrap its label or move adjacent rows at the wrap threshold", async ({ page }) => {
-  await page.goto("./components/leveler-readout/");
-  await page.getByText("Long label", { exact: true }).click();
-  await page.evaluate(() => document.fonts.ready.then(() => true));
-  const stage = page.locator(".paper-scene");
-  for (const width of [350, 362, 320]) {
-    await page.setViewportSize({ width, height: 740 });
-    const rows = () => stage.locator("bdi").evaluateAll(els =>
-      els.map(el => el.getBoundingClientRect().top - el.closest(".paper-scene")!.getBoundingClientRect().top));
-    const initial = await rows();
-    for (const [name, text] of [["Neutral", "0.0 dB"], ["Near Zero", "0.0 dB"], ["Missing", "No signal"], ["Mix", "−3.2 dB"]] as const) {
-      await page.getByRole("button", { name: new RegExp("^" + name + "$", "i") }).click();
-      await expect(stage.locator("bdi").first()).toHaveText(text);
-      expect(await rows()).toEqual(initial);
-    }
-  }
-});
-
 test("docs search finds both reading exports by their complete names", async ({ page }) => {
   await page.goto("./components/loudness-meter/");
   for (const name of ["LevelerReadout", "LoudnessMeter"]) {
