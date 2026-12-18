@@ -32,11 +32,13 @@ related: BusSection, Checkbox
 
 ## Variants and states
 
-Each cell is a checkbox, checked when that route is in `routes`.
+Each cell reflects membership in `routes`. Return the next list after a change. Use distinct nonempty labels on each axis. A missing handler, a disabled matrix or an individual lock disables the native input. Keep scrolling available during loss. Render EmptyState instead when no devices exist.
+
+Hover and press anywhere on the cell label. Checkbox centers its state layer and ripple around the mark. Keyboard focus draws the same circular ring as standalone Checkbox. Selection updates immediately and uses the shared Checkbox mark transition. Reduced motion leaves the final mark without travel. A lock replaces the affected target so releasing a held press after recovery cannot publish a change. There is no drag or error mode. Keep rejection details in the host and preserve the last accepted list.
 
 ## Accessibility
 
-The matrix is a group. Each checkbox is named `source to destination`, such as Pulpit to House.
+The matrix is a group. Each checkbox is named `source to destination`, such as Pulpit to House. Tab moves between available routes and Space requests the opposite value. Header cells identify both axes. Keep the source column pinned and provide room for at least one whole destination alongside it.
 
 ## Do / Don't
 
@@ -45,7 +47,7 @@ The matrix is a group. Each checkbox is named `source to destination`, such as P
 
 ## Spec values used
 
-Custom. Cells use Checkbox. Headers are label-small. Source names are label-medium.
+Custom grid. AndroidX `CheckboxTokens.kt` supplies the 18 px box and 40 px state layer through Checkbox. AuthentiQ adds the 44 px touch option. The grid reserves 104 px for label-medium sources and 80 px for label-small destinations. Compact spacing leaves 6 px above and below each target.
 
 ## Design decisions
 
@@ -55,4 +57,4 @@ The matrix does not own the route list. `onToggle` tells the product the next st
 
 ## Replaces in herald-mix-lab
 
-The output routes grid.
+Lab uses device and channel selectors in `components/monitor/output-routes.tsx`. A matrix is an alternative for a single interface. Keep the left and right channels distinct, reserve occupied numbers and turn off the device separately. Independent sends in the basic example have no such constraint.
