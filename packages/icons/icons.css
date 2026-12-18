@@ -918,3 +918,7 @@
 /* Bring the praying hands inward over their cue. */
 [data-artwork="marker-prayer"] > [data-part="palms"] { --aq-pose: scaleX(.84); --aq-origin: top; }
 [data-artwork="marker-prayer"] > [data-part="point"] { --aq-pose: translateY(.48px); --aq-step: 0.18; }
+
+/* Lean the sermon microphone above the pulpit. */
+[data-artwork="marker-sermon"] > [data-part="pulpit"] { --aq-pose: scaleY(.95); --aq-origin: bottom; }
+[data-artwork="marker-sermon"] > [data-part="gooseneck"] { --aq-pose: rotate(14deg); --aq-box: view-box; --aq-origin: 8px 9px; }
