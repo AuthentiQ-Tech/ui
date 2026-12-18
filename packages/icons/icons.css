@@ -981,3 +981,9 @@
 [data-artwork="preset-import"] > [data-part="setting"] { --aq-pose: translateX(.85px); --aq-step: 0.17; }
 [data-artwork="preset-import"] > [data-part="flow"] { --aq-pose: translateX(-1.8px); }
 [data-artwork="preset-import"] > [data-part="arrow"] { --aq-pose: translateX(-1.8px); }
+
+/* Extend the preset out of the panel. */
+[data-artwork="preset-export"] > [data-part="panel"] { --aq-ink: .9; }
+[data-artwork="preset-export"] > [data-part="setting"] { --aq-pose: translateX(-.86px); }
+[data-artwork="preset-export"] > [data-part="flow"] { --aq-pose: scaleX(.81); --aq-step: 0.09; --aq-origin: left; }
+[data-artwork="preset-export"] > [data-part="arrow"] { --aq-pose: translateX(-2.45px); --aq-step: 0.09; }
