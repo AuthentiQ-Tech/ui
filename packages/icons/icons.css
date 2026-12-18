@@ -361,3 +361,14 @@
 [data-artwork="setup-roles"] > [data-part="mark"]:nth-child(5) { --aq-pose: scaleY(.8); --aq-step: 0.2; --aq-origin: bottom; }
 [data-artwork="setup-roles"] > [data-part="voice-check"] { --aq-pose: none; --aq-step: 0.17; --aq-trace: .81; stroke-dasharray: 1; }
 [data-artwork="setup-roles"] > [data-part="keys-check"] { --aq-pose: none; --aq-step: 0.36; --aq-trace: .82; stroke-dasharray: 1; }
+
+/* Catch both halves of the stereo link and lift the paired faders. */
+[data-artwork="setup-link"] > [data-part="left-level"] { --aq-pose: scaleY(.72); --aq-step: 0.16; --aq-origin: bottom; }
+[data-artwork="setup-link"] > [data-part="right-level"] { --aq-pose: scaleY(.72); --aq-step: 0.22; --aq-origin: bottom; }
+[data-artwork="setup-link"] > [data-part="body"]:nth-child(3) { --aq-ink: .93; }
+[data-artwork="setup-link"] > [data-part="body"]:nth-child(4) { --aq-ink: .87; }
+[data-artwork="setup-link"] > [data-part="left-cap"] { --aq-pose: translateY(-4px); --aq-step: 0.13; }
+[data-artwork="setup-link"] > [data-part="right-cap"] { --aq-pose: translateY(-4px); --aq-step: 0.13; }
+[data-artwork="setup-link"] > [data-part="left-link"] { --aq-pose: translateX(7px); }
+[data-artwork="setup-link"] > [data-part="right-link"] { --aq-pose: translateX(-7px); }
+[data-artwork="setup-link"] > [data-part="bridge"] { --aq-pose: scaleX(.2); --aq-step: 0.22; }
