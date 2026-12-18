@@ -48,6 +48,9 @@ test("the strip cap stays inside its target without moving Pan", async ({ page }
   const pan = page.getByRole("slider", { name: "Pulpit pan" });
   await fader.focus();
   await page.evaluate(() => document.fonts.ready.then(() => true));
+  const unitEdge = () => page.locator(".paper-scene [data-gain-reading] .aq-number")
+    .evaluate(el => el.getBoundingClientRect().right);
+  const right = await unitEdge();
   const before = await pan.boundingBox();
   for (const key of ["Home", "End"]) {
     await fader.press(key);
@@ -55,6 +58,7 @@ test("the strip cap stays inside its target without moving Pan", async ({ page }
     const cap = (await fader.locator("[data-cap]").boundingBox())!;
     expect(cap.y - rail.y).toBeCloseTo(key === "Home" ? rail.height - cap.height : 0);
     expect(await pan.boundingBox()).toEqual(before);
+    expect(await unitEdge()).toBeCloseTo(right, 1);
   }
 });
 

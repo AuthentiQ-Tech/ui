@@ -1,5 +1,5 @@
 import { ScrollView } from "./scroll-view";
-import { useLayoutEffect, useEffect, useRef } from "react";
+import { type Ref, useImperativeHandle, useLayoutEffect, useEffect, useRef } from "react";
 import { createCanvasTheme, observeCanvasSize, sizeCanvas } from "../audio/canvas-theme";
 import { readSignal, type LevelSource } from "../audio/read-signal";
 import { cn } from "../lib/cn";
@@ -27,7 +27,24 @@ export interface StripGroup {
   channels: StripChannel[];
 }
 
+export interface StripBankHandle {
+  /** Reveal one strip without selecting it or moving focus. */
+  reveal: (id: string) => void;
+}
+
+function revealChannel(node: HTMLElement | null, target?: Element | null) {
+  const strip = target?.closest("[data-channel]");
+  if (!node || !strip || !node.contains(strip)) return;
+  const bounds = node.getBoundingClientRect();
+  const box = strip.getBoundingClientRect();
+  if (box.left < bounds.left) node.scrollLeft += box.left - bounds.left;
+  else if (box.right > bounds.right) node.scrollLeft += box.right - bounds.right;
+}
+
 export interface StripBankProps {
+  ref?: Ref<StripBankHandle>;
+  /** Active inspector channel. Moving focus alone leaves selection unchanged. */
+  selectedId?: string;
   label: string;
   groups: StripGroup[];
   trim?: boolean;
@@ -45,6 +62,8 @@ export interface StripBankProps {
 }
 
 export function StripBank({
+  ref,
+  selectedId,
   label,
   groups,
   trim = false,
@@ -93,19 +112,13 @@ export function StripBank({
   }, [groups]);
 
   const viewport = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => ({
+    reveal: id => revealChannel(viewport.current, names.current.get(id)),
+  }), []);
   useLayoutEffect(() => {
     const node = viewport.current;
     if (!node) return;
-    const reveal = () => {
-      const active = document.activeElement;
-      if (!(active instanceof HTMLElement) || !node.contains(active)) return;
-      const strip = active.closest("[data-channel]");
-      if (!strip) return;
-      const bounds = node.getBoundingClientRect();
-      const box = strip.getBoundingClientRect();
-      if (box.left < bounds.left) node.scrollLeft += box.left - bounds.left;
-      else if (box.right > bounds.right) node.scrollLeft += box.right - bounds.right;
-    };
+    const reveal = () => revealChannel(node, document.activeElement);
     node.addEventListener("focusin", reveal);
     const observer = new ResizeObserver(reveal);
     observer.observe(node);
@@ -206,6 +219,7 @@ export function StripBank({
                 <div key={channel.id} data-channel="" className="relative">
                   <ChannelStrip
                     name={channel.name.trim() || channel.id}
+                    selected={selectedId === channel.id}
                     trim={trim}
                     onSelect={() => { clips.current.delete(channel.id); onSelect?.(channel.id); }}
                     level={channel.level}

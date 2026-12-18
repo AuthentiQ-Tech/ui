@@ -1,4 +1,5 @@
 import { useState, type Ref } from "react";
+import { RollingNumber } from "../lib/rolling-number";
 import { cn } from "../lib/cn";
 import type { LevelSource } from "../audio/read-signal";
 import { Fader } from "./fader";
@@ -15,6 +16,8 @@ export interface ChannelStripProps {
   name: string;
   /** Use linear ±24 dB trim with half-decibel steps. */
   trim?: boolean;
+  /** Current inspector target, independent of keyboard focus and solo. */
+  selected?: boolean;
   /** Activating the name clears the clip and optionally selects the channel. */
   onSelect?: () => void;
   level: LevelSource;
@@ -42,6 +45,7 @@ export function ChannelStrip({
   name: rawName,
   trim = false,
   onSelect,
+  selected,
   level,
   fader,
   onFaderLive,
@@ -61,18 +65,21 @@ export function ChannelStrip({
   className,
 }: ChannelStripProps) {
   const [reset, clear] = useState(0);
+  const [cancelled, cancel] = useState(0);
   const name = rawName.trim() || "Channel";
   const touch = size === "touch";
   return (
-    <div className={cn("flex shrink-0 flex-col items-center gap-2 self-start rounded-medium bg-surface-container-low p-2 compact:gap-1", touch ? "w-32" : "w-28", className)}>
+    <div data-value-host="" className={cn("flex shrink-0 flex-col items-center gap-2 self-start rounded-medium bg-surface-container-low p-2 compact:gap-1", touch ? "w-32" : "w-28", className)}>
       <button
         type="button"
         ref={nameRef}
         title={name}
+        aria-current={selected || undefined}
+        data-selected={selected || undefined}
         onClick={() => { clear(n => n + 1); onSelect?.(); }}
-        className="focus-ring state-layer relative h-10 w-full truncate rounded-small text-label-large text-on-surface"
+        className="focus-ring state-layer relative h-10 w-full truncate px-1 compact:mb-1 data-selected:bg-secondary-container data-selected:text-on-secondary-container aq-channel-name rounded-small text-label-large text-on-surface"
         onKeyDown={(event) => {
-          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          if (onNameKeyDown && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
             event.preventDefault();
             onNameKeyDown?.(event.key);
           }
@@ -94,9 +101,11 @@ export function ChannelStrip({
           />
         )}
         <Fader label={`${name} fader`} value={fader} onLive={onFaderLive} onCommit={onFaderCommit} size={size}
-          className="[&>span]:sr-only" {...(trim ? { min: -24, max: 24, step: 0.5, taper: "linear", ghost: 0 } as const : {})} />
+          onCancel={() => cancel(n => n + 1)} className="[&>span]:sr-only" {...(trim ? { min: -24, max: 24, step: 0.5, taper: "linear", ghost: 0 } as const : {})} />
       </div>
-      <span aria-hidden="true" className="text-label-medium tabular-nums text-on-surface">{fader.toFixed(1).replace("-", "−")} dB</span>
+      <span aria-hidden="true" dir="ltr" data-gain-reading="" data-measure="−00.0 dB" className="aq-reading-slot compact:mt-1 text-label-medium tabular-nums text-on-surface">
+        <RollingNumber key={cancelled}>{fader.toFixed(1).replace("-", "−") + " dB"}</RollingNumber>
+      </span>
       <Pan {...(trim ? { step: 1 } : {})} label={`${name} pan`} value={pan} onLive={onPanLive} onCommit={onPanCommit} className="[&>span]:sr-only [&_.aq-reading-slot]:justify-items-center gap-1" />
       <TransportToggles label={name} mute={mute} solo={solo} onMuteChange={onMuteChange} onSoloChange={onSoloChange} />
     </div>

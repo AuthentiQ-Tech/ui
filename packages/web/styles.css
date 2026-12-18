@@ -1472,6 +1472,11 @@
     --aq-grip-scale: .75;
   }
   @media (prefers-reduced-motion: no-preference) {
+    .aq-channel-name {
+      transition-property: background-color, color;
+      transition-duration: var(--md-sys-motion-default-effects-duration);
+      transition-timing-function: var(--md-sys-motion-default-effects-easing);
+    }
     .aq-dial-face, .aq-fader-grip {
       transition: scale var(--md-sys-motion-fast-spatial-duration) var(--md-sys-motion-fast-spatial-easing);
     }

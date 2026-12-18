@@ -7,6 +7,7 @@ const start: StripChannel[] = [
 ];
 
 export function BasicStripBank() {
+  const [selected, select] = useState("aisle");
   const [channels, setChannels] = useState(start);
   function patch(id: string, next: Partial<StripChannel>) {
     setChannels((current) => current.map((channel) => (channel.id === id ? { ...channel, ...next } : channel)));
@@ -14,6 +15,8 @@ export function BasicStripBank() {
   return (
     <StripBank
       label="Channels"
+      selectedId={selected}
+      onSelect={select}
       trim
       groups={[{ id: "room", label: "Room", channels: channels.slice(0, 1) },
         { id: "stage", label: "Stage", channels: channels.slice(1) }]}

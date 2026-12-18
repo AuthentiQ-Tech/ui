@@ -36,7 +36,7 @@ Groups scroll sideways. Each ChannelStrip keeps its name, fader, pan and toggle 
 
 ## Accessibility
 
-The bank is a group. Each channel name is a button. ArrowLeft and ArrowRight move focus to the next name. The direction follows the visual order across groups. Moving focus reveals the strip without selecting it. Enter or Space clears that input’s clip and calls `onSelect(id)`. Use unique, stable IDs across groups. A missing name falls back to the ID.
+The bank is a group. Each channel name is a button. ArrowLeft and ArrowRight move focus to the next name. The direction follows the visual order across groups. Moving focus reveals the strip without selecting it. Enter or Space clears that input’s clip and calls `onSelect(id)`. Pass `selectedId` to identify the current channel independently of focus. For an explicit request outside the viewport, use a `ref` of type `StripBankHandle` and call `ref.current?.reveal(id)`. It scrolls just the bank without selecting, moving focus or clearing a clip. Missing IDs do nothing. Never follow incoming samples automatically. Use unique, stable IDs across groups. A missing name falls back to the ID.
 
 Each meter slot keeps `role="meter"` and the canvas updates its value without rendering React.
 

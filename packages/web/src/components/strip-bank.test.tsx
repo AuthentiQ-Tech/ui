@@ -22,6 +22,7 @@ describe("StripBank", () => {
         label="Channels"
         groups={groups}
         onSelect={select}
+        selectedId="aisle"
         trim
         onFaderLive={() => undefined}
         onFaderCommit={() => undefined}
@@ -36,6 +37,8 @@ describe("StripBank", () => {
     await userEvent.keyboard("{ArrowRight}");
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Boom" }));
     expect(select).not.toHaveBeenCalled();
+    expect(aisle.getAttribute("aria-current")).toBe("true");
+    expect(document.activeElement?.hasAttribute("aria-current")).toBe(false);
     await userEvent.keyboard("{Enter}");
     expect(select).toHaveBeenCalledWith("boom");
     const fader = screen.getByRole("slider", { name: "Boom fader" });

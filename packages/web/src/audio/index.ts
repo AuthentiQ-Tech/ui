@@ -9,7 +9,7 @@ export { ChannelStrip, type ChannelStripProps } from "../components/channel-stri
 export { Fader, type FaderProps } from "../components/fader";
 export { Knob, type KnobProps } from "../components/knob";
 export { Pan, type PanProps } from "../components/pan";
-export { StripBank, type StripBankProps, type StripChannel, type StripGroup } from "../components/strip-bank";
+export { StripBank, type StripBankProps, type StripBankHandle, type StripChannel, type StripGroup } from "../components/strip-bank";
 export { SpectrumAnalyzer, type SpectrumAnalyzerProps, type SpectrumBins } from "../components/spectrum-analyzer";
 export { EqEditor, type EqEditorProps, type EqBand } from "../components/eq-editor";
 export { DynamicsEditor, type DynamicsEditorProps } from "../components/dynamics-editor";
