@@ -248,3 +248,11 @@
     transition-duration: calc(4 * var(--md-sys-motion-fast-effects-duration));
   }
 }
+
+.action-study [data-frame="Hover"] .aq-scene::before { opacity: var(--md-sys-state-hover-opacity); }
+.action-study [data-frame="Pressed"] .aq-scene::before { opacity: var(--md-sys-state-pressed-opacity); }
+.action-study [data-frame="Focus"] .aq-scene { outline: 3px solid var(--md-sys-color-secondary); outline-offset: -3px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-bar-live][data-slow] :is(.aq-app-bar,.aq-scene) { transition-duration: calc(4 * var(--md-sys-motion-default-effects-duration)); }
+  [data-bar-live][data-slow] .aq-scene > svg { transition-duration: calc(4 * var(--md-sys-motion-default-spatial-duration)), calc(4 * var(--md-sys-motion-fast-effects-duration)); }
+}

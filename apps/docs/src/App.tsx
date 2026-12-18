@@ -1,3 +1,4 @@
+import { BarStudy } from "./BarStudy";
 import { NavigationStudy } from "./NavigationStudy";
 import { SheetStudy } from "./SheetStudy";
 import { ModalStudy } from "./ModalStudy";
@@ -199,14 +200,15 @@ export function App() {
   const table = path === "/components/data-table";
   const intake = path === "/components/empty-state" || path === "/components/file-drop";
   const messages = path === "/components/banner" || path === "/components/snackbar";
+  const bars = path === "/components/top-app-bar" || path === "/components/scene-bar";
   const navigation = path === "/components/tabs" || path === "/components/navigation-rail";
   const sheets = path === "/components/side-sheet" || path === "/components/bottom-sheet";
   const modals = path === "/components/dialog" || path === "/components/command-palette";
   const waits = path === "/components/progress" || path === "/components/loading-indicator";
-  if (navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  if (bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -356,7 +358,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/top-app-bar") return <TopAppBarPage />;
   if (path === "/components/level-meter") return <LevelMeterPage />;
   if (path === "/components/gain-reduction-meter") return <GainReductionPage />;
   if (path === "/components/leveler-readout") return <LevelerPage />;
@@ -378,7 +379,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/transport") return <TransportPage />;
   if (path === "/components/record-controls") return <RecordPage />;
   if (path === "/components/markers") return <MarkersPage />;
-  if (path === "/components/scene-bar") return <ScenesPage />;
   if (path === "/components/timeline") return <TimelinePage />;
   if (path === "/components/monitor-controls") return <MonitorPage />;
   if (path === "/components/routing-matrix") return <RoutingPage />;
@@ -593,14 +593,6 @@ function ThemingPage() {
   );
 }
 
-
-function TopAppBarPage() {
-  return (
-    <Section title="Top app bar">
-      <TopAppBar title="Rehearsal" subtitle="Sunday" />
-    </Section>
-  );
-}
 
 function LevelMeterPage() {
   return (
@@ -887,23 +879,6 @@ function MarkersPage() {
   return (
     <Section title="Markers">
       <Markers label="Cues" markers={[{ id: "sermon", kind: "sermon", label: "Sermon start" }, { id: "prayer", kind: "prayer", label: "Prayer" }]} onSelect={() => undefined} />
-    </Section>
-  );
-}
-
-function ScenesPage() {
-  const [selected, setSelected] = useState("welcome");
-  return (
-    <Section title="Scenes">
-      <SceneBar
-        label="Service"
-        selected={selected}
-        onSelect={setSelected}
-        scenes={[
-          { id: "welcome", label: "Welcome" },
-          { id: "message", label: "Message" },
-        ]}
-      />
     </Section>
   );
 }
