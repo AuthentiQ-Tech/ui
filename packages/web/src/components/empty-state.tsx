@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -6,7 +6,7 @@ import { cn } from "../lib/cn";
  * takes an illustration from @authentiq-tech/icons/illustrations.
  */
 
-export interface EmptyStateProps {
+export interface EmptyStateProps extends Omit<ComponentPropsWithRef<"div">, "title" | "children"> {
   /** Illustration or icon. */
   media?: ReactNode;
   /** Short title. */
@@ -18,13 +18,13 @@ export interface EmptyStateProps {
   className?: string;
 }
 
-export function EmptyState({ media, title, supporting, action, className }: EmptyStateProps) {
+export function EmptyState({ media, title, supporting, action, className, ...rest }: EmptyStateProps) {
   return (
-    <div className={cn("flex flex-col items-center gap-4 px-6 py-10 text-center", className)}>
-      {media ? <div className="text-on-surface-variant [&_.aq-illustration]:w-40">{media}</div> : null}
-      <div className="flex flex-col gap-1">
-        <p className="text-title-medium text-on-surface">{title}</p>
-        {supporting ? <p className="text-body-medium text-on-surface-variant">{supporting}</p> : null}
+    <div {...rest} className={cn("flex min-w-0 wrap-anywhere compact:gap-3 compact:px-3 compact:py-5 flex-col items-center gap-4 px-6 py-10 text-center", className)}>
+      {media ? <div className="aq-empty-media max-w-full text-on-surface-variant [&_.aq-illustration]:w-40 [&_svg]:max-w-full compact:[&_.aq-illustration]:w-24">{media}</div> : null}
+      <div className="flex max-w-full flex-col gap-1">
+        <p dir="auto" className="text-title-medium text-on-surface">{title}</p>
+        {supporting ? <p dir="auto" className="text-body-medium text-on-surface-variant">{supporting}</p> : null}
       </div>
       {action}
     </div>

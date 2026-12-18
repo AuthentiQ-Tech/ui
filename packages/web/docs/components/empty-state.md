@@ -32,7 +32,9 @@ related: Banner
 
 ## Variants and states
 
-The media slot takes an illustration. The title is title-medium. Supporting text is body-medium. The action is whatever control you pass.
+One layout, with optional media, help and action. Compact density reduces padding and illustration width. Width follows the default spatial spring. Illustrations own entry motion and can render their final frame with `animate={false}`. Reduced motion skips interpolation.
+
+The panel stays passive. The action owns hover, focus, press, selection and disabled feedback. Keep the same control mounted when help changes. Use FileDrop for dragging and Banner for errors.
 
 ## Accessibility
 
@@ -45,7 +47,7 @@ The title is text, not a live region. Put the next action in `action` so it stay
 
 ## Spec values used
 
-There is no empty-state token. Title is title-medium on-surface. Supporting text is body-medium on-surface-variant. Padding is 24 by 40.
+Custom composition with no AndroidX component token. Use title-medium on-surface and body-medium on-surface-variant. Default padding is 24 by 40 with a 160 px illustration. Compact uses 12 by 20 and 96 px.
 
 ## Design decisions
 

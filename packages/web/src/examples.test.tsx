@@ -103,7 +103,7 @@ describe("doc examples", () => {
         <BasicChip />
         <BasicList />
         <BasicDataTable />
-        <BasicEmptyState />
+        <BasicEmptyState arm={() => undefined} />
         <BasicBanner />
         <BasicFileDrop />
         <BasicSnackbar />
@@ -178,7 +178,7 @@ describe("doc examples", () => {
     expect(screen.getByRole("button", { name: "Vocal" }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("button", { name: /Lead vocal/ }).getAttribute("aria-current")).toBe("true");
     expect(screen.getByRole("cell", { name: "Main" })).toBeTruthy();
-    expect(screen.getByText("Nothing recorded")).toBeTruthy();
+    expect(screen.getByText("No recordings")).toBeTruthy();
     expect(screen.getByText("Autosave is off")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Save take" })).toBeTruthy();
     expect(screen.getByRole("progressbar", { name: "Analysis" }).getAttribute("aria-valuenow")).toBe("40");
@@ -217,6 +217,6 @@ describe("doc examples", () => {
     expect(screen.getByRole("group", { name: "Session timeline" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Calibrate" })).toBeTruthy();
     expect(screen.getByRole("checkbox", { name: "Pulpit to House" })).toBeTruthy();
-    expect(screen.getByLabelText(/Session file/)).toBeTruthy();
+    expect(screen.getByLabelText(/Drop or choose a recording/)).toBeTruthy();
   });
 });

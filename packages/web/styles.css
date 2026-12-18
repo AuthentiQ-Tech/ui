@@ -1098,3 +1098,44 @@
     .aq-list-item:disabled, .aq-sort:disabled { color: GrayText; }
   }
 }
+
+@layer utilities {
+  .aq-drop .aq-drop-icon { color: var(--md-sys-color-primary); }
+  .aq-drop .aq-drop-hint { color: var(--md-sys-color-on-surface-variant); }
+  .aq-drop[data-error] :is(.aq-drop-error,.aq-drop-icon) { color: var(--md-sys-color-error); }
+  .aq-drop:has(input:focus-visible) {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+  .aq-drop:not([data-disabled]):active {
+    border-radius: var(--md-sys-shape-corner-small);
+  }
+  .aq-drop[data-dragging] {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    transition: none;
+  }
+  .aq-drop[data-dragging] .aq-drop-icon { translate: 0 calc(-1 * var(--spacing)); }
+  .aq-drop[data-disabled] {
+    cursor: default;
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(100% * var(--md-sys-state-disabled-content-opacity)), transparent);
+  }
+  .aq-drop:is([data-dragging],[data-disabled]) :is(.aq-drop-icon,.aq-drop-hint,.aq-drop-error) { color: inherit; }
+  @media (prefers-reduced-motion: no-preference) {
+    .aq-drop:not([data-disabled],[data-dragging]) {
+      transition: background-color var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing),
+        border-radius var(--md-sys-motion-fast-spatial-duration) var(--md-sys-motion-fast-spatial-easing);
+    }
+    .aq-drop:not([data-disabled],[data-dragging]) .aq-drop-icon {
+      transition: translate var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    }
+    .aq-empty-media .aq-illustration {
+      transition: width var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
+    }
+  }
+  @media (forced-colors: active) {
+    .aq-drop { outline: 1px dashed ButtonText; }
+    .aq-drop[data-dragging] { outline: 2px solid Highlight; }
+    .aq-drop[data-disabled] { color: GrayText; }
+  }
+}

@@ -1,7 +1,7 @@
 ---
 name: FileDrop
 import: import { FileDrop } from "@authentiq-tech/web"
-summary: A dashed target for a dropped or chosen file.
+summary: A keyboard-accessible target for a dropped or chosen file.
 when: Bring in a file
 category: inputs
 status: stable
@@ -31,11 +31,13 @@ related: Button
 
 ## Variants and states
 
-Resting outline is a dashed outline stroke. Dragging over the target fills secondary-container. The hidden file input is the click target.
+One target with default and compact spacing. Hover tints the surface with fast effects. Press rounds toward the small corner with fast spatial motion and starts Ripple. Keyboard focus outlines the full target immediately. File drag lifts the arrow and applies secondary-container immediately. Leave or drop returns the arrow with default spatial motion and clears the tint with fast effects. Reduced motion shows final frames.
+
+Use children for the chosen name, error for rejection and disabled to lock both paths. The host owns selection and validation. The picker resets after delivery so the same file can be retried. The accept filter does not validate drops.
 
 ## Accessibility
 
-The control is a label around a file input. The label text is the name. Keyboard users activate the file picker.
+The control is a label around a file input. The label text is the name. Tab to the input and press Space or Enter. Hint, chosen name and error describe the input. Keep nested content passive.
 
 ## Do / Don't
 
@@ -44,7 +46,7 @@ The control is a label around a file input. The label text is the name. Keyboard
 
 ## Spec values used
 
-There is no file-drop token. The target is at least 128 tall, corner large, dashed outline. The drag state is secondary-container. The label is title-small and the hint is body-medium.
+Custom composition with no AndroidX component token. Use corner-large, surface-container-high, title-small, body-medium and a 24 px upload icon. Minimum height is 128 px. Padding is 24 by 32 or 12 by 16 in compact density.
 
 ## Design decisions
 
@@ -52,4 +54,4 @@ There is no file-drop token. The target is at least 128 tall, corner large, dash
 
 ## Replaces in herald-mix-lab
 
-The calibrate drop target.
+The calibration panel consumes the first file and needs a desktop path. Keep manual path entry available in browsers. A filename alone cannot identify a local path.
