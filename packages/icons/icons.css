@@ -560,3 +560,10 @@
 [data-artwork="icons-header"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateX(6px); --aq-step: 0.15; }
 [data-artwork="icons-header"] > [data-part="body"]:nth-child(5) { --aq-pose: scale(1.12); --aq-step: 0.23; --aq-rebound: scale(.96); }
 [data-artwork="icons-header"] > [data-part="mark"]:nth-child(6) { --aq-pose: scale(1.12); --aq-step: 0.23; --aq-rebound: scale(.96); }
+
+/* Reveal the second drawing and raise the sun above the ridge. */
+[data-artwork="illustrations-header"] > [data-part="ground"] { --aq-pose: translateX(6px) translateY(6px); }
+[data-artwork="illustrations-header"] > [data-part="body"]:nth-child(2) { --aq-step: 0.15; --aq-ink: .78; }
+[data-artwork="illustrations-header"] > [data-part="body"]:nth-child(3) { --aq-ink: .94; }
+[data-artwork="illustrations-header"] > [data-part="mark"]:nth-child(4) { --aq-step: 0.16; --aq-ink: .82; }
+[data-artwork="illustrations-header"] > [data-part="mark"]:nth-child(5) { --aq-pose: translateY(-10px); --aq-step: 0.05; --aq-rebound: translateY(2px); }
