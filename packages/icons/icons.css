@@ -372,3 +372,13 @@
 [data-artwork="setup-link"] > [data-part="left-link"] { --aq-pose: translateX(7px); }
 [data-artwork="setup-link"] > [data-part="right-link"] { --aq-pose: translateX(-7px); }
 [data-artwork="setup-link"] > [data-part="bridge"] { --aq-pose: scaleX(.2); --aq-step: 0.22; }
+
+/* Sample the microphone and hold the peak above the four readings. */
+[data-artwork="setup-soundcheck"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleY(.56); --aq-origin: bottom; }
+[data-artwork="setup-soundcheck"] > [data-part="body"]:nth-child(2) { --aq-ink: .93; }
+[data-artwork="setup-soundcheck"] > [data-part="mark"]:nth-child(3) { --aq-step: 0.06; --aq-ink: .76; }
+[data-artwork="setup-soundcheck"] > [data-part="meter"] { --aq-pose: scaleY(1.48); --aq-step: 0.09; --aq-origin: bottom; --aq-rebound: scaleY(.68); }
+[data-artwork="setup-soundcheck"] > [data-part="level-two"] { --aq-pose: scaleY(.42); --aq-step: 0.15; --aq-origin: bottom; --aq-rebound: scaleY(1.1); }
+[data-artwork="setup-soundcheck"] > [data-part="level-three"] { --aq-pose: scaleY(1.42); --aq-step: 0.2; --aq-origin: bottom; --aq-rebound: scaleY(.5); }
+[data-artwork="setup-soundcheck"] > [data-part="level-four"] { --aq-pose: scaleY(1.9); --aq-step: 0.24; --aq-origin: bottom; --aq-rebound: scaleY(.71); }
+[data-artwork="setup-soundcheck"] > [data-part="mark"]:nth-child(8) { --aq-pose: translateY(-7px); --aq-step: 0.32; --aq-rebound: translateY(2px); }
