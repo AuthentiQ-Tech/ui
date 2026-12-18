@@ -1,13 +1,13 @@
 # Soft paper handover
 
-**Awaiting approval · Pair 28 · DynamicsEditor and DecisionReadout**. Last approved pair 27, SpectrumAnalyzer and EqEditor. Stop for explicit approval before pair 29.
+**Awaiting approval · Pair 29 · BusSection and MonitorControls**. Last approved pair 28, DynamicsEditor and DecisionReadout. Stop for explicit approval before pair 30.
 
-- Review 9dd1159, 2024522, 8f3e0c9 and afbd531 after da91644. Port 4188 at /ui/components/dynamics-editor/, /ui/components/decision-readout/ and /ui/foundations/paper/#corrections. See the [study](../../apps/docs/src/DynamicsStudy.tsx), [tests](../../apps/docs/e2e/dynamics.spec.ts) and [Lab mapping](herald-mix-lab-mapping.md). Captures at /private/tmp/{dynamics-editor,decision-readout}-{review,live,phone,loss}28.png.
-- Both passed author and independent Chromium review. At 320×300 Live, Loss and the full result fit together. Compact Switch now clears the label by 3 px. At 479→480 px the inline readout changes from three rows to one. The next action moved 0 px on loss and recovery at either width. On short screens Recall keeps the saved values visible while the heading can scroll away.
-- Matched 57,696 compressor outputs to Lab 5209d94. Emulated touch previewed −10.3 dB, cancelled to −18 and committed on release. The live demo simulates steady state and 20 Hz decisions. Physical touch, screen readers and live engine untested.
-- pnpm check and 169 layout checks passed. Full browser run passed 1,119 of 1,120. WebKit command palette entry timed out twice in parallel and passed both isolated reruns. All pair checks passed first try. 48-strip medians 0.5 and 1 ms.
+- Review 8074701 at [BusSection](http://127.0.0.1:4189/ui/components/bus-section/) and [MonitorControls](http://127.0.0.1:4189/ui/components/monitor-controls/). See [OutputStudy](../../apps/docs/src/OutputStudy.tsx), [browser checks](../../apps/docs/e2e/outputs.spec.ts) and [Lab mapping](herald-mix-lab-mapping.md). Captures in /private/tmp/{bus-section,monitor-controls}{680,320}-29.png and /private/tmp/sav29after.png.
+- Both passed author and independent Chromium review including the updated build. At 320×300 Radio → Tab → End keeps the saved value at y=276–292 and focus on the slider. Stream loss and recovery moved the next action 0 px. Radio held −24 dBFS. Calibrate joins the row at 379 px or 371 compact. The compact field ring clears the wrapped action by 3 px.
+- Lab 5209d94 has LUFS and true peak. The 20 Hz dBFS source, mute and calibration fallback are simulations. Physical touch, screen readers and live engine untested. No blockers.
+- pnpm check, 173 layout checks and all 1,144 browser checks passed with three workers. Five unrelated WebKit failures on the initial run passed individually and in the final run. 48-strip medians 0.4 and 1 ms.
 
-After approval review **pair 29 · BusSection and MonitorControls** using the [procedure](soft-paper.md) and [six checks](../../packages/web/docs/review/checklist.md). Open approved images and gallery, trace Lab and request fresh independent review.
-Preserve LevelMeter’s independent peak and clip indications and DecisionReadout’s stable rows on loss. At 320 px interrupt a monitor adjustment with missing bus data. Check the selected output, saved level and next action on recovery. Combine compact spacing and focus. Measure the painted gap to the first letter or icon stroke.
+After approval review **pair 30 · Transport and RecordControls** using the [procedure](soft-paper.md) and [six checks](../../packages/web/docs/review/checklist.md). Open approved images and gallery, trace Lab and request fresh independent review.
+Preserve TopAppBar’s fixed Play/Pause target through reversals and MonitorControls’ visible confirmation beside the focused control. At 320×300 interrupt playback with a rejected recording request. Check focus, the confirmed recording state and the next action through retry and stop.
 
 Commit focused changes locally. Replace this file with status, evidence, blockers and a short next-pair brief. Retain this instruction and commit the handover separately. Stop for explicit approval before advancing.
