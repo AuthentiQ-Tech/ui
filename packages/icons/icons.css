@@ -954,3 +954,8 @@
 /* Seat the base scene against the ground line. */
 [data-artwork="scene-base"] > [data-part="base"] { --aq-pose: translateY(2px); --aq-rebound: translateY(-.7px); }
 [data-artwork="scene-base"] > [data-part="ground"] { --aq-pose: scaleX(1.09); --aq-step: 0.12; }
+
+/* Land a stored scene on the stack. */
+[data-artwork="scene-store"] > [data-part="layers"] { --aq-pose: scaleY(.73); --aq-step: 0.15; --aq-origin: bottom; }
+[data-artwork="scene-store"] > [data-part="flow"] { --aq-pose: translateY(1.45px); }
+[data-artwork="scene-store"] > [data-part="arrow"] { --aq-pose: translateY(1.45px); }
