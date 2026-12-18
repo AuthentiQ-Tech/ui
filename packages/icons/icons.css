@@ -831,3 +831,8 @@
 [data-artwork="keys"] > [data-part="first"] { --aq-pose: scaleY(1.2); --aq-origin: top; }
 [data-artwork="keys"] > [data-part="second"] { --aq-pose: scaleY(1.18); --aq-step: 0.17; --aq-origin: top; }
 [data-artwork="keys"] > [data-part="dividers"] { --aq-ink: .88; }
+
+/* Strike the kick head with the pedal. */
+[data-artwork="kick"] > [data-part="head"] { --aq-pose: scale(1.06); --aq-step: 0.09; --aq-rebound: scale(.97); }
+[data-artwork="kick"] > [data-part="feet"] { --aq-step: 0.12; --aq-ink: .9; }
+[data-artwork="kick"] > [data-part="pedal"] { --aq-pose: scaleY(.63); --aq-origin: bottom; --aq-rebound: scaleY(1.09); }
