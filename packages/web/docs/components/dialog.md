@@ -36,7 +36,9 @@ Keep the controlled dialog mounted. Escape, the backdrop and Close request false
 
 Use paper over still content and solid over moving content. Increased contrast and reduced transparency select solid automatically. One responsive size caps at 36 rem with a 1 rem viewport inset. Compact density reduces padding from 24 to 16 px and gaps from 16 to 12 px.
 
-Opening lifts the panel 8 px with default-spatial and builds the shadow with slow-effects. Closing returns focus immediately. Browsers with discrete display and overlay transitions can finish the exit in the top layer. Reopen to reverse the lift. Reduced motion snaps to the endpoint. Close uses IconButton hover, focus ring, fast-spatial press and quarter-speed Ripple.
+The panel rises 8 px from 98% to full size with default-spatial. Panel, shadow and stationary scrim fade together with slow-effects. On dismissal the content becomes inert and the motion reverses. Keep the opener mounted. Native close returns focus immediately where discrete overlay transitions work. Other browsers close when the fade finishes. A controlled reopen cancels that pending close. Reduced motion snaps to the endpoint.
+
+Press and release on the backdrop to dismiss. A drag from inside the panel leaves the draft intact. Close uses IconButton hover, focus ring, fast-spatial press and quarter-speed Ripple.
 
 ## Accessibility
 
@@ -49,11 +51,11 @@ The element is a native dialog. `showModal` traps focus. The title names it. Clo
 
 ## Spec values used
 
-`DialogTokens.kt` (41.1.19): container surface-container-high, shape corner extra-large, headline headline-small, supporting text body-medium on-surface-variant, icon 24, elevation level 3. The scrim is scrim at 32 percent.
+`DialogTokens.kt` (41.1.19): container surface-container-high, shape corner extra-large, headline headline-small, supporting text body-medium on-surface-variant, icon 24, elevation level 3. Use the scrim role at 32 percent.
 
 ## Design decisions
 
-AuthentiQ replaces the container fill and elevation with one raised paper layer. The 40 px Close target surrounds a 24 px glyph. Keep the opener mounted so the native dialog can restore focus.
+AuthentiQ replaces the container fill and elevation with one raised paper layer. The 40 px Close target surrounds a 24 px glyph. Paper adds a steady 4 px blur behind the scrim. Solid removes both blurs. Browsers without overlay support use a 94% panel tint to protect text when filters fail to paint. See packages/tokens/src/paper.ts.
 
 ## Replaces in herald-mix-lab
 

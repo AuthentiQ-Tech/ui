@@ -32,9 +32,9 @@ related: Dialog, Menu
 
 ## Variants and states
 
-Opening focuses search and starts with a fresh query and highlight. Supply unique nonempty values, readable labels and optional disabled flags. Search matches labels. Hover or arrows preview an enabled command immediately. Enter or click passes its value once before requesting close. Escape, Close and the backdrop cancel. No matches and disabled rows cannot commit.
+Opening focuses search and starts with a fresh query and highlight. Supply unique nonempty values, readable labels and optional disabled flags. Search uses fuzzy matching on labels. Hover or arrows preview an enabled command immediately. Enter or click passes its value once before requesting close. Escape, Close and the backdrop cancel. No matches and disabled rows cannot commit.
 
-Use Dialog paper or solid. The same responsive width, compact insets, default-spatial lift, slow-effects shadow and reduced-motion endpoint apply. Search keeps its focus ring and position as the list filters. Rows use state layers and quarter-speed Ripple on press. There is no persistent selection, dragging or validation state.
+Use Dialog paper or solid. Dialog owns the responsive width, compact insets, lift and synchronized panel and backdrop fade. Keep the palette mounted and leave the filtered rows intact through exit. Reset on the next open. Reduced motion skips both fades. Search keeps its focus ring and position as the list filters. Rows use state layers and quarter-speed Ripple on press. There is no persistent selection, dragging or validation state.
 
 ## Accessibility
 

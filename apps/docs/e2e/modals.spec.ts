@@ -92,3 +92,53 @@ test("lift can reverse while the native dialog returns focus",async ({page})=>{
   await expect(panel.getByRole("button",{name:"Close",exact:true})).toBeFocused();
   await expect.poll(()=>panel.evaluate(el=>getComputedStyle(el).translate)).toMatch(/^0px( 0px)?$/);
 });
+
+for (const slug of ["dialog", "command-palette"]) {
+  test(slug + " fades the panel and stationary backdrop together in both directions", async ({page}) => {
+    await page.goto("./components/" + slug + "/");
+    await page.getByRole("switch", {name:"Quarter speed"}).press("Space");
+    const opener = page.getByRole("button", {name:/^Open /});
+    const panel = page.locator("main dialog").first();
+    const checkFade = async (closing:boolean) => {
+      // Sample both layers on the same frame. The native open attribute can
+      // already be gone in engines which retain the top layer through exit.
+      await expect.poll(() => panel.evaluate((el, inert) => {
+        const paper = getComputedStyle(el);
+        const scrim = getComputedStyle(el, "::backdrop");
+        const alpha = Number(paper.opacity);
+        return el.hasAttribute("inert") === inert && paper.display !== "none" &&
+          alpha > 0 && alpha < 1 && Math.abs(alpha - Number(scrim.opacity)) < 0.01 &&
+          scrim.backdropFilter === "blur(4px)" && scrim.translate === "none";
+      }, closing), {intervals:[20], timeout:2500}).toBe(true);
+    };
+    await opener.press("Space");
+    await checkFade(false);
+    await expect(panel).toHaveCSS("opacity", "1");
+    await expect(panel).toHaveCSS("scale", "1");
+    await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
+    await page.screenshot({path:test.info().outputPath(slug + "-open.png")});
+
+    // A gesture that started on the title must not count as a backdrop click.
+    await panel.locator("h2").hover();
+    await page.mouse.down();
+    await page.mouse.move(5,5);
+    await page.mouse.up();
+    await expect(panel).toHaveAttribute("open","");
+    await page.keyboard.press("Escape");
+    await checkFade(true);
+    await expect(panel).toBeHidden();
+    await expect(opener).toBeFocused();
+    await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
+
+    for (const name of ["Reduced motion", "Solid"]) {
+      await page.getByRole("switch", {name}).press("Space");
+    }
+    await opener.press("Space");
+    expect(await panel.evaluate(el => [
+      getComputedStyle(el).backdropFilter, getComputedStyle(el, "::backdrop").backdropFilter,
+      getComputedStyle(el, "::backdrop").opacity, el.getAnimations().length,
+    ])).toEqual(["none","none","1",0]);
+    await page.mouse.click(5,5);
+    await expect(opener).toBeFocused();
+  });
+}

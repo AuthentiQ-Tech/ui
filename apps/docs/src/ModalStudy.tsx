@@ -26,6 +26,7 @@ export function ModalStudy({palette, ...props}:StudyProps & {palette:boolean}) {
   const [solid,setSolid] = useState(false);
   const [compact,setCompact] = useState(false);
   const [rtl,setRtl] = useState(false);
+  const [slow,setSlow] = useState(false);
   const [still,setStill] = useState(false);
   const [long,setLong] = useState(false);
   const [choice,setChoice] = useState("");
@@ -44,7 +45,7 @@ export function ModalStudy({palette, ...props}:StudyProps & {palette:boolean}) {
   const modal = {open, onOpenChange:setOpen, solid};
   return <StudyLayout {...props} slug={palette?"command-palette":"dialog"}>
     <header className="grid gap-2">
-      <h1 className="text-display-small">{palette?"CommandPalette":"Dialog"}</h1>
+      <h1 className="text-display-small wrap-anywhere">{palette?"CommandPalette":"Dialog"}</h1>
       <p className="text-body-large">{palette?"Find a command by name. Preview with the arrows and run it with Enter.":"Keep a settings draft separate from the last saved value."}</p>
     </header>
     <div data-density={compact?"compact":"default"} data-still={still||undefined} className="grid min-w-0 gap-9">
@@ -63,12 +64,13 @@ export function ModalStudy({palette, ...props}:StudyProps & {palette:boolean}) {
             <Switch checked={compact} onCheckedChange={setCompact}>Compact</Switch>
             <Switch checked={long} onCheckedChange={setLong}>{palette?"Long list":"Long title"}</Switch>
             <Switch checked={rtl} onCheckedChange={setRtl}>Right to left</Switch>
+            <Switch checked={slow} disabled={still} onCheckedChange={setSlow}>Quarter speed</Switch>
             <Switch checked={still} onCheckedChange={setStill}>Reduced motion</Switch>
           </div>
-          <p className={note}>Tab to the opener and press Space. Close with Escape or the backdrop. Press Space again to replay the lift.</p>
+          <p className={note}>Press Space on the opener, then Escape to close. Watch the panel lift and settle as the backdrop fades in place. Try Solid to remove both blurs.</p>
         </div>
       </section>
-      <div dir={rtl?"rtl":"ltr"}>
+      <div data-modal-slow={slow||undefined} dir={rtl?"rtl":"ltr"}>
         {palette ? <CommandPalette {...modal} label="Commands" items={items} onSelect={setChoice}/> :
           <Dialog {...modal} title={title} actions={<>
             <Button variant="text" onClick={()=>setOpen(false)}>Close settings</Button>

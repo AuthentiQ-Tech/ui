@@ -215,4 +215,11 @@
 .action-study [data-frame="Focus"] :is(.aq-snack, .aq-banner) .aq-action { outline-color: currentColor; }
 
 /* Show the closed native elements in flow without entering the top layer. */
-.modal-sample[data-ready] dialog { display: block; position: static; translate: none; }
+.modal-sample[data-ready] dialog { display: block; position: static; translate: none; scale: none; opacity: 1; transition: none; }
+[data-still] .aq-dialog::backdrop { transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-modal-slow] .aq-dialog, [data-modal-slow] .aq-dialog::backdrop {
+    --aq-modal-fade: calc(4 * var(--md-sys-motion-slow-effects-duration)) var(--md-sys-motion-slow-effects-easing);
+    --aq-modal-lift: calc(4 * var(--md-sys-motion-default-spatial-duration)) var(--md-sys-motion-default-spatial-easing);
+  }
+}

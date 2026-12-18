@@ -44,3 +44,9 @@ Use one title role, body for explanation and label for actions. Align icons, tex
 | Disabled or reduced motion | Suppress interactive feedback when disabled. Reduced motion shows the final state immediately. |
 
 Use explicit transition properties and the duration/easing pairs from the motion foundation. Never transition all properties. Reverse from the current position on interruption. Keep selection, focus and live values synchronous. Test both motion schemes, rapid reversals and reduced motion.
+
+### Modal paper
+
+Keep one stationary scrim behind a single raised panel. Dialog and CommandPalette use the scrim role at 32% with 4 px blur over a still page. Fade the panel and scrim together on entry and exit. Only the panel travels. Keep filter radii constant and preserve the panel tint at rest. Use Solid over moving content, retaining the dimming and removing both filters. Increased contrast and reduced transparency also remove blur.
+
+Try Quarter speed in the Dialog study. Open with Space, dismiss with Escape and replay. Look for page text competing with the title, a hard cut on dismissal or a flash of unfiltered content. Repeat in CommandPalette with a query and with Reduced motion enabled.
