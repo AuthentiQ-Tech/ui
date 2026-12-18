@@ -159,3 +159,56 @@ test("the compact recording scene retains its cue and action when motion stops m
   await expect(action).toBeFocused();
   expect(await action.boundingBox()).toEqual(before);
 });
+
+for (const route of ["icons", "illustrations"]) {
+  test(`${route} · every named path participates in the gesture without moving the caption`, async ({ page }) => {
+    await page.goto("./" + route);
+    const drawings = page.locator("figure svg[data-artwork]");
+    await expect(drawings.first()).toBeVisible();
+    expect(await drawings.count()).toEqual(await page.locator("figure").count());
+    const failures = await drawings.evaluateAll((nodes) => {
+      const cases = nodes.map((svg) => {
+        const caption = svg.closest("figure")!.querySelector("figcaption")!;
+        const rect = caption.getBoundingClientRect();
+        return { svg, caption, rect };
+      });
+      for (const { svg } of cases) svg.setAttribute("data-animate", "action");
+      for (const animation of document.getAnimations()) {
+        if (!(animation instanceof CSSAnimation) || animation.animationName !== "aq-gesture") continue;
+        animation.pause();
+        const { duration, delay } = animation.effect!.getTiming();
+        animation.currentTime = Number(duration) * 0.42 + Number(delay);
+      }
+      return cases.flatMap(({ svg, caption, rect }) => {
+        const styles = Array.from(svg.children, (child) => getComputedStyle(child));
+        const covered = styles.every((style) =>
+          style.animationName.includes("aq-gesture") &&
+          (style.getPropertyValue("--aq-pose") || style.getPropertyValue("--aq-ink")));
+        const moved = styles.some((style) => style.transform !== "none" ||
+          Number(style.opacity) < 1 || parseFloat(style.strokeDashoffset) > 0);
+        const after = caption.getBoundingClientRect();
+        return covered && moved && after.x === rect.x && after.y === rect.y
+          ? [] : [svg.getAttribute("data-artwork")];
+      });
+    });
+    expect(failures).toEqual([]);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(() => drawings.evaluateAll((nodes) =>
+      nodes.reduce((sum, svg) => sum + svg.getAnimations({ subtree: true }).length, 0),
+    )).toBe(0);
+  });
+}
+
+test("recording, preset and label use different moving details", async ({ page }) => {
+  await page.goto("./illustrations");
+  const take = page.locator('figure [data-artwork="setup-record"]');
+  const confirm = page.locator('figure [data-artwork="setup-done"]');
+  await take.hover();
+  await expect(take.locator('[data-part="sample-three"]')).toHaveCSS("--aq-pose", "scaleY(.49)");
+  await confirm.hover();
+  await expect(confirm.locator('[data-part="check"]')).toHaveCSS("--aq-trace", ".72");
+  await page.goto("./icons");
+  const tag = page.locator('figure [data-artwork="recording-label"]');
+  await tag.hover();
+  await expect(tag.locator('[data-part="tag"]')).toHaveCSS("transform-origin", "8px 8px");
+});
