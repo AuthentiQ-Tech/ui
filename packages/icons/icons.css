@@ -640,3 +640,7 @@
 /* Trace the detour above the inactive processing stage. */
 [data-artwork="bypass"] > [data-part="stage"] { --aq-pose: scale(.8); --aq-step: 0.1; --aq-ink: .58; }
 [data-artwork="bypass"] > [data-part="detour"] { --aq-pose: none; --aq-trace: .57; stroke-dasharray: 1; }
+
+/* Route around the solid bypass block. */
+[data-artwork="bypass.filled"] > [data-part="stage"] { --aq-pose: scaleY(.56); --aq-step: 0.06; --aq-origin: bottom; }
+[data-artwork="bypass.filled"] > [data-part="detour"] { --aq-pose: none; --aq-trace: .7; stroke-dasharray: 1; }
