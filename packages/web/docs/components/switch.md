@@ -58,7 +58,7 @@ Use `onChange` for the native event or `onCheckedChange` for a boolean. Supplyin
 
 ## Design decisions
 
-The handle moves on the logical inline axis so right-to-left layouts reverse naturally. The target height is 40 px or 44 px with `targetSize="touch"`. The quarter-speed ripple follows the handle. Default spatial motion handles travel and resizing. Default effects blend colors. Reduced motion applies final values immediately.
+Compact spacing keeps 8 px between the track and its label so the 5 px focus treatment has 3 px of clearance. The handle moves on the logical inline axis so right-to-left layouts reverse naturally. The target height is 40 px or 44 px with `targetSize="touch"`. The quarter-speed ripple follows the handle. Default spatial motion handles travel and resizing. Default effects blend colors. Reduced motion applies final values immediately.
 
 ## Replaces in herald-mix-lab
 

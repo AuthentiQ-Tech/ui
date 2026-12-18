@@ -28,7 +28,7 @@ export function Switch({ disabled = false, className, children, ref, size = "def
   targetSize = "default", icons = "none", onCheckedChange, ...rest }: SwitchProps) {
   const {inputRef, selected, change} = useNativeCheck(ref, rest);
   return (
-    <label className={cn("aq-switch inline-flex w-fit max-w-full items-center gap-3 compact:gap-1 text-body-large text-on-surface", className)}
+    <label className={cn("aq-switch inline-flex w-fit max-w-full items-center gap-3 compact:gap-2 text-body-large text-on-surface", className)}
       data-size={size === "sm" ? "sm":"default"} data-icons={icons}
       data-disabled={disabled ? "" : undefined} data-selected={selected ? "" : undefined}>
       <span className={switchTarget({targetSize})}>
