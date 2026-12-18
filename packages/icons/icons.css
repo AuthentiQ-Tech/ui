@@ -755,3 +755,9 @@
 [data-artwork="radio"] > [data-part="source"] { --aq-pose: scale(1.25); }
 [data-artwork="radio"] > [data-part="signal"] { --aq-pose: scale(1.1); --aq-step: 0.09; --aq-ink: .72; }
 [data-artwork="radio"] > [data-part="broadcast"] { --aq-pose: scale(1.07); --aq-step: 0.21; --aq-ink: .4; }
+
+/* Sum three incoming paths into a single bus. */
+[data-artwork="bus"] > [data-part="upper"] { --aq-pose: scaleX(.63); --aq-step: 0.04; --aq-origin: right; }
+[data-artwork="bus"] > [data-part="lower"] { --aq-pose: scaleX(.59); --aq-step: 0.1; --aq-origin: right; }
+[data-artwork="bus"] > [data-part="middle"] { --aq-pose: scaleX(.45); --aq-step: 0.16; --aq-origin: right; }
+[data-artwork="bus"] > [data-part="sum"] { --aq-pose: translateX(1.1px); --aq-step: 0.22; }
