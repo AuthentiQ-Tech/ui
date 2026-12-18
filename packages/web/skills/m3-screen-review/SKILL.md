@@ -5,7 +5,7 @@ description: Use before declaring any UI screen or component done in a project t
 
 # Review a screen against M3
 
-Read [creation.md](../../docs/creation.md) first. Use the installed docs root in AGENTS.md if opening this skill through a symlink.
+Follow the visual review in [creation.md](../../docs/creation.md) for every request. Open the approved images before editing. Compare the main task and recovery path with two live screens or component examples. Inspect the final screen again after fixes. Show screenshots or report the visual review as incomplete. Use the installed docs root in AGENTS.md if opening this skill through a symlink.
 
 Work through every check. Fix what fails, then report what you verified and what you could not.
 
@@ -36,4 +36,4 @@ For each interactive element and data area: hover, keyboard focus (visible ring)
 4. Compare with the Figma frame if one was given.
 
 ## Report
-List: checks passed, fixes made, anything not verified and why.
+Show the final screen, the observed comparison, the stress case, fixes, checks and any remaining gaps.

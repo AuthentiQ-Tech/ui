@@ -2,7 +2,7 @@
 
 Read this when you draw or change an illustration. Read [icons.md](icons.md) first. Illustrations use the same tone language at a larger canvas.
 
-Use the [shared creation guide](../../packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
+Follow the [shared visual review](../../packages/web/docs/creation.md#visual-review-for-every-change) even for one-off changes. View the approved images before editing and critique the result in its real host after implementation.
 
 ## Rules
 

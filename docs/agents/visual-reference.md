@@ -1,6 +1,6 @@
 # Visual reference for soft paper
 
-Read this when designing or critiquing a pair. Open `/ui/foundations/paper/#visual-reference` in the built preview. The [live reference](../../apps/docs/src/PaperPage.tsx) renders approved controls with the current tokens. Use the [paper recipe](../../packages/web/docs/foundations/paper.md) for contrast and motion. Keep new studies out of this reference until approved.
+Read this for any new or changed UI, including standalone components, icons and illustrations. Open `/ui/foundations/paper/#visual-reference` in the built preview. The [live reference](../../apps/docs/src/PaperPage.tsx) renders approved controls with the current tokens. Use the [paper recipe](../../packages/web/docs/foundations/paper.md) for contrast and motion. Keep new studies out of this reference until approved.
 
 Use the [shared creation guide](../../packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
 
@@ -10,19 +10,19 @@ Open these PNGs in an image viewer at actual size. A text reader only shows thei
 
 **Slider · light.** Follow the outer edges from label and value down to the rail. Compare the breathing room around the thumb with the tight spacing inside each mark. At rest the rail reads as one control. Carry those relationships into dense work without copying the stage padding.
 
-![Slider with aligned readout and separated thumb](approved/approved-slider.png)
+![Slider with aligned readout and separated thumb](../../packages/web/docs/approved/approved-slider.png)
 
 **Progress · dark.** The value is easy to find without a badge. The track recedes. The wave ends cleanly inside a fixed footprint. Play the live study to judge its movement. A meter needs the alignment and quiet track, with truthful live data in place of decorative waves.
 
-![Progress with a quiet remaining track](approved/approved-progress.png)
+![Progress with a quiet remaining track](../../packages/web/docs/approved/approved-progress.png)
 
 **TopAppBar · dark.** Look at the ink of Search and Play relative to their targets and text. The opaque reading surface keeps scrolling copy clear. Toggle playback near the row break. A one-line label change once made this header grow from 64 to 108 px.
 
-![TopAppBar with stable playback action](approved/approved-top-app-bar.png)
+![TopAppBar with stable playback action](../../packages/web/docs/approved/approved-top-app-bar.png)
 
 **EmptyState · light.** The folder and recording marks explain the empty state. The action remains easy to find. Inspect at compact size too. Preserve that order with longer translated copy and at the smallest illustration size.
 
-![Empty recording folder and recovery action](approved/approved-empty-state.png)
+![Empty recording folder and recovery action](../../packages/web/docs/approved/approved-empty-state.png)
 
 ## Match an approved interaction
 

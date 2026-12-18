@@ -5,7 +5,7 @@ description: Choose, draw, or animate an AuthentiQ icon or illustration from a p
 
 # Match the meaning first
 
-Read [creation.md](../../docs/creation.md) first. Use the installed docs root in AGENTS.md if opening this skill through a symlink.
+Follow the visual review in [creation.md](../../docs/creation.md) for every request. Open the approved images before editing. Compare a sibling and the closest confusing concept. Recheck the smallest drawing in its host after fixes. Show screenshots or report the visual review as incomplete. Use the installed docs root in AGENTS.md if opening this skill through a symlink.
 
 1. Write one sentence naming the object, action, and state. Inspect the product control, accessible label, handler and surrounding text. For a toggle, draw the action available now. Record whether a use is observed or proposed.
 2. Run `pnpm exec authentiq-ui search "<action>"` in the product or inspect `@authentiq-tech/icons/manifest.json`. Check the actual drawing in the docs. Reuse only when meaning and visible cues agree. Back returns to a previous view. Seek back moves through audio. A left chevron advances through adjacent items in reverse order.

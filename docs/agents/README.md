@@ -2,7 +2,7 @@
 
 Read this when you are about to add or change a component, token, icon, or doc in this repo. For a sweep, start with the [handover](soft-paper-handover.md) and follow the linked review steps. For a single lookup, read the matching guide. Do not load the whole directory.
 
-Use the [shared creation guide](../../packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
+Follow the [shared visual review](../../packages/web/docs/creation.md#visual-review-for-every-change) even for one-off changes. View the approved images before editing and critique the result in its real host after implementation.
 
 ## Rules
 

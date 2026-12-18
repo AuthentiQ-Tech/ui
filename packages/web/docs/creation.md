@@ -1,6 +1,27 @@
-# Creating missing UI from a product
+# Creating and reviewing UI
 
 Read this before extending a screen, a control or artwork. This guide ships with @authentiq-tech/web. In a product, use the docs root in AGENTS.md and the skills beside that directory. In AuthentiQ-Tech/ui the same files live under `packages/web`.
+
+## Visual review for every change
+
+Apply this to standalone work, additions to existing controls, product screens, audio UI, icons, morphs and illustrations. The same standard applies inside and outside a redesign. Only a scheduled sweep uses its pair order, rolling handover and approval between pairs.
+
+1. **Before editing, open the four images below in an image viewer.** Resolve the paths relative to this guide. Then inspect two close live examples at the intended size. Tell the user briefly which detail to keep from each and where this task differs. Proceed with the work.
+2. **Render the default first.** Inspect the export alone on a plain surface and inside the smallest real slot with neighboring content. For a screen, inspect the primary task in a realistic populated layout and its fallback. Use one borderless paper layer for meaningful overlap. Keep the actual task clearer than its surround.
+3. **Take a second look as a reviewer.** Set the code aside. View the candidate and relatives at 1× in matching conditions. What reads first? Check optical center, gaps, clipped edges and the smallest distinguishing mark. Compare narrow, dark and high-contrast renders. Watch what stays fixed at the midpoint and during interruption. Try a failure from the tables below. Fix visible defects at their source and inspect the same views again.
+4. **Show the result.** Include a final screenshot in context and a working preview link when available. For artwork show the smallest size alongside its nearest alternative. For motion include replay instructions. Name the comparison, the stress case and the outcome. If you cannot inspect the render, finish the available checks and report the visual review as incomplete. Never infer visual approval from a test pass.
+
+### Approved images included in this package
+
+These are fixed examples from the approved library at 1×. Use them for visual relationships. Use live controls for motion and current behavior. In a product without the library preview, render installed exports in a local fixture or use matching examples in the product. Keep private product captures local.
+
+![Slider in light mode showing aligned label, value and track](approved/approved-slider.png)
+
+![Progress in dark mode showing a quiet remainder and contained wave](approved/approved-progress.png)
+
+![TopAppBar showing icon and label balance in a compact action](approved/approved-top-app-bar.png)
+
+![EmptyState showing a two-tone illustration, explanation and recovery action](approved/approved-empty-state.png)
 
 ## Establish the need
 
@@ -10,7 +31,7 @@ Read this before extending a screen, a control or artwork. This guide ships with
 
 ## Compare before drawing
 
-Run the library docs and open `/ui/foundations/paper/#visual-reference`, `/ui/icons/` or `/ui/illustrations/` as appropriate. Choose two neighbors. Name a detail to keep from each and one difference the task requires. Compare at the same size, density, theme and backdrop. Mobbin can inform interaction and layout. Use the [paper recipe](foundations/paper.md) for the rendered surface.
+In the library, run the docs and open `/ui/foundations/paper/#visual-reference`, `/ui/icons/` or `/ui/illustrations/` as appropriate. Choose two neighbors. Name a detail to keep from each and one difference the task requires. Compare at the same size, density, theme and backdrop. Mobbin can inform interaction and layout. Use the [paper recipe](foundations/paper.md) for the rendered surface.
 
 | Need | Where to work | What to inspect |
 | --- | --- | --- |
@@ -86,4 +107,4 @@ Find the width at which one more word sends an action to a new row. Try the shor
 - Inspect at rest on a plain surface and in context. Use one borderless paper parent over meaningful overlap. Keep live meters opaque. Use role pairs, soft elevation only for overlap and quarter-speed Ripple on pressable controls.
 - Inspect start, halfway, end and a quick reversal. State which part moves and which stays fixed. Keep input and live values immediate. Check keyboard focus, disabled and retry paths, pointer boundaries, long text, mixed writing directions, 320 px, desktop, both densities, light, dark, high contrast and reduced motion where relevant. Compare the same shots again after fixes.
 - For new library work follow the source guides, update public docs, examples or meanings, tests, exports and changeset. Run `pnpm check` and `pnpm test:e2e`. Open the built route directly and verify search. Review the consuming screen with `m3-screen-review` using a compatible package or reversible local preview. Run the product checks. Remove temporary links before committing. After an authorized package upgrade refresh with `pnpm exec authentiq-ui init`.
-- Report the source evidence, two comparisons, smallest rendered example, a tested failure or interruption, links or screenshots, checks and any unverified behavior. Distinguish local preview from released integration. Keep pushes, publication and the next sweep pair subject to explicit approval.
+- Report the source evidence, two comparisons, smallest rendered example, a tested failure or interruption, rendered evidence, available links, checks and any unverified behavior. Distinguish local preview from released integration. Keep pushes, publication and the next sweep pair subject to explicit approval.

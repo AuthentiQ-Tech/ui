@@ -2,7 +2,9 @@
 
 This repo is the design system. Product repos consume it. They never fork components. Anything a product uses is added here, including audio, icons, and illustrations.
 
-Use the [shared creation guide](packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
+## Visual review for all UI work
+
+For any new or changed screen, component, icon, illustration or motion, follow the [shared visual review](packages/web/docs/creation.md#visual-review-for-every-change), including one-off product requests. Open the pinned images before editing, inspect two live relatives, then critique, fix and recheck the actual render. Show visual evidence. Outside a sweep, skip pair sequencing, handover edits and sweep approval.
 
 ## Layout
 
@@ -16,7 +18,7 @@ Use the [shared creation guide](packages/web/docs/creation.md) for product evide
 
 ## Soft paper sweep
 
-Start with the [handover](docs/agents/soft-paper-handover.md) and [one-pair procedure](docs/agents/soft-paper.md). **Before editing, open the [pinned images](docs/agents/visual-reference.md#approved-frames) as images and inspect two related live controls.** State what to preserve and what this pair needs to do differently. After implementation, review both renders again as a designer, fix issues and inspect the result. Show actual screenshots alongside both live links. If you cannot inspect the renders, leave the pair at **resume**. Commit locally, rewrite and commit the handover separately, then stop.
+Start with the [handover](docs/agents/soft-paper-handover.md) and [one-pair procedure](docs/agents/soft-paper.md). Apply the visual review above to each item. Show both screenshots and both live links. If you cannot inspect the renders, leave the pair at **resume**. Commit locally, rewrite and commit the handover separately, then stop.
 
 ## Adding a component
 

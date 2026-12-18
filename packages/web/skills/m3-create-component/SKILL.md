@@ -5,7 +5,7 @@ description: Use when a screen needs a UI component that @authentiq-tech/web doe
 
 # Create a missing M3 component
 
-Read [creation.md](../../docs/creation.md) first. Use the installed docs root in AGENTS.md if opening this skill through a symlink.
+Follow the visual review in [creation.md](../../docs/creation.md) for every request. Open the approved images before editing. Compare geometry and behavior with two live relatives. Recheck the unmodified export in the smallest real group after fixes. Show screenshots or report the visual review as incomplete. Use the installed docs root in AGENTS.md if opening this skill through a symlink.
 
 The product repo only consumes `@authentiq-tech/web`. New components are built in the library so every product gets the same one.
 
