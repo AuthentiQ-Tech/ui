@@ -21,3 +21,10 @@ describe("ParameterRow", () => {
     expect(screen.getByText("-6 dB")).toBeTruthy();
   });
 });
+
+it("reserves the widest value without putting it in the reading", () => {
+  const { container } = render(<ParameterRow label="Cutoff" value="9999.9 Hz" valueMeasure="20000.0 Hz">control</ParameterRow>);
+  const reading = container.querySelector("bdi");
+  expect(reading?.getAttribute("data-measure")).toBe("20000.0 Hz");
+  expect(reading?.textContent).toBe("9999.9 Hz");
+});

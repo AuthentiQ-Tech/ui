@@ -34,7 +34,7 @@ related: ValueScrubField, Knob
 
 The row is presentational. The child control owns enabled, hover, focus, drag, and disabled.
 
-Pass `valueLabel="Saved"` to distinguish the last commit from the live child. Omit both props when the control alone tells the story. The caption only appears with a value. The name wraps first. If less than 96 px remains for it, the control and reading move below as a unit. Wider content can wrap again.
+Pass `valueLabel="Saved"` to distinguish the last commit from the live child. Omit both props when the control alone tells the story. The caption only appears with a value. The name wraps first. If less than 96 px remains for it, the control and reading move below as a unit. Wider content can wrap again. For readings wider than the default slot, pass a constant formatted sample such as `valueMeasure="20000.0 Hz"`. Include the widest sign, fraction and unit. The sample only sizes the slot. Change 9999.9 Hz to 10000.0 Hz and check that the control and following row stay still.
 
 On a discrete change the affected digits roll with slow-effects. Reduced motion shows the final number immediately. The row has no selection or error state. A captured scrub inside the row keeps both readings immediate. See [rolling digits](../foundations/value-controls.md#rolling-digits).
 

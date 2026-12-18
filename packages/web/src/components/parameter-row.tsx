@@ -12,11 +12,13 @@ export interface ParameterRowProps {
   value?: string;
   /** Short caption above the optional reading. */
   valueLabel?: string;
+  /** Widest formatted reading to reserve, including the sign and unit. */
+  valueMeasure?: string;
   children: ReactNode;
   className?: string;
 }
 
-export function ParameterRow({ label, value, valueLabel, children, className }: ParameterRowProps) {
+export function ParameterRow({ label, value, valueLabel, valueMeasure, children, className }: ParameterRowProps) {
   return (
     <div data-value-host="" className={cn("flex min-h-12 w-full max-w-sm flex-wrap items-center gap-3 compact:gap-2", className)}>
       <span className="min-w-0 grow basis-24 wrap-anywhere text-label-large text-on-surface">{label}</span>
@@ -25,7 +27,7 @@ export function ParameterRow({ label, value, valueLabel, children, className }: 
         {value !== undefined ? (
           <span className="grid min-w-18 max-w-full wrap-anywhere text-end text-title-small tabular-nums text-secondary">
             {valueLabel && <span className="text-label-medium text-on-surface-variant">{valueLabel}</span>}
-            <bdi dir="ltr"><RollingNumber>{value}</RollingNumber></bdi>
+            <bdi dir="ltr" className="aq-reading-slot" data-measure={valueMeasure}><RollingNumber>{value}</RollingNumber></bdi>
           </span>
         ) : null}
       </div>
