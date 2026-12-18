@@ -1013,3 +1013,8 @@
 [data-artwork="recording-folder"] > [data-part="two"] { --aq-pose: scaleY(.47); --aq-step: 0.1; }
 [data-artwork="recording-folder"] > [data-part="three"] { --aq-pose: scaleY(1.7); --aq-step: 0.2; }
 [data-artwork="recording-folder"] > [data-part="four"] { --aq-pose: scaleY(.57); --aq-step: 0.3; }
+
+/* Write a disk block before the activity lamp blinks. */
+[data-artwork="disk"] > [data-part="drive"] { --aq-pose: scaleY(.95); --aq-origin: bottom; }
+[data-artwork="disk"] > [data-part="slot"] { --aq-pose: scaleX(.52); --aq-step: 0.04; --aq-origin: left; }
+[data-artwork="disk"] > [data-part="light"] { --aq-pose: scale(1.45); --aq-step: 0.17; --aq-ink: .45; }
