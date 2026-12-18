@@ -585,3 +585,7 @@
 
 /* Pulse the active record light. */
 [data-artwork="record.filled"] > [data-part="body"] { --aq-pose: scale(.84); --aq-ink: .74; --aq-rebound: scale(1.07); }
+
+/* Seat the square stop face with a firm short press. */
+[data-artwork="stop"] > [data-part="frame"] { --aq-pose: scale(.86); --aq-rebound: scale(1.02); }
+[data-artwork="stop"] > [data-part="center"] { --aq-pose: none; }
