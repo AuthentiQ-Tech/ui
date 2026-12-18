@@ -898,3 +898,8 @@
 /* Reject a take with a restrained cross shake. */
 [data-artwork="marker-bad"] > [data-part="cue"] { --aq-pose: translateX(-.72px); --aq-rebound: translateX(.64px); }
 [data-artwork="marker-bad"] > [data-part="symbol"] { --aq-pose: rotate(-26deg); --aq-step: 0.04; --aq-rebound: scale(1.12); }
+
+/* Write both lines of the note in order. */
+[data-artwork="marker-note"] > [data-part="cue"] { --aq-ink: .91; }
+[data-artwork="marker-note"] > [data-part="first-line"] { --aq-pose: none; --aq-step: 0.05; --aq-trace: .82; stroke-dasharray: 1; }
+[data-artwork="marker-note"] > [data-part="second-line"] { --aq-pose: none; --aq-step: 0.22; --aq-trace: .71; stroke-dasharray: 1; }
