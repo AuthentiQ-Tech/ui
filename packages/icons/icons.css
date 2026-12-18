@@ -1357,3 +1357,8 @@
 /* Bring a second member alongside the group lead. */
 [data-artwork="group"] > [data-part="lead"] { --aq-pose: translateX(.82px); }
 [data-artwork="group"] > [data-part="member"] { --aq-pose: translateX(-1.14px); --aq-step: 0.1; }
+
+/* Tilt the question and bounce its dot. */
+[data-artwork="help"] > [data-part="ring"] { --aq-pose: scale(.97); }
+[data-artwork="help"] > [data-part="hook"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 12px 10px; --aq-rebound: rotate(5deg); }
+[data-artwork="help"] > [data-part="dot"] { --aq-pose: translateY(.96px); --aq-step: 0.12; }
