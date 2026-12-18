@@ -1045,3 +1045,7 @@
 
 /* Settle the selected house on its foundation. */
 [data-artwork="home.filled"] > [data-part="body"] { --aq-pose: scaleY(1.07); --aq-origin: bottom; --aq-rebound: scaleY(.96); }
+
+/* Pull the arrowhead left while the tail holds. */
+[data-artwork="back"] > [data-part="edge"] { --aq-pose: translateX(-1.4px); --aq-rebound: translateX(.3px); }
+[data-artwork="back"] > [data-part="frame"] { --aq-pose: scaleX(1.08); --aq-origin: right; }
