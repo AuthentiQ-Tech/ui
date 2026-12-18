@@ -138,3 +138,7 @@ Use [IntakeStudy](../../apps/docs/src/IntakeStudy.tsx) to compare the native pic
 ### Banner and Snackbar
 
 Keep persistent errors in Banner. Inspect a full stack. Place severity color in the mark so standard actions remain readable without a consumer override. Give each condition its own ID and dismiss only that ID. Leave the action mounted when changing tone. Use a single Snackbar host for temporary confirmations. Start each timeout on display, suspend it while the tab is hidden and restart only once visible without hover or focus. Test a queued confirmation behind an indefinite action and leave the pointer over the replacement. See [MessageStudy](../../apps/docs/src/MessageStudy.tsx) and [browser tests](../../apps/docs/e2e/messages.spec.ts).
+
+### Progress and LoadingIndicator
+
+Keep reported values synchronous. Use a single repeating wave across the available width and check both endpoints at zero and completion. Keep unknown waits visible throughout the loop and in reduced motion. Test completing a hidden view and switching the container without replacing the arc. Only the host actions take focus. See [WaitStudy](../../apps/docs/src/WaitStudy.tsx) and [browser tests](../../apps/docs/e2e/waits.spec.ts).

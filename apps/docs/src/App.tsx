@@ -1,3 +1,4 @@
+import { WaitStudy } from "./WaitStudy";
 import { MessageStudy } from "./MessageStudy";
 import { IntakeStudy } from "./IntakeStudy";
 import { ListStudy, TableStudy } from "./CollectionStudy";
@@ -22,9 +23,7 @@ import {
   Dialog,
   List,
   ListItem,
-  LoadingIndicator,
   NavigationRail,
-  Progress,
   SideSheet,
   Tabs,
   TopAppBar,
@@ -94,7 +93,7 @@ const pages = [
   ["/components/file-drop", "File drop"],
   ["/components/snackbar", "Snackbar"],
   ["/components/progress", "Progress"],
-  ["/components/loading-indicator", "Loading"],
+  ["/components/loading-indicator", "LoadingIndicator"],
   ["/components/dialog", "Dialog"],
   ["/components/menu", "Menu"],
   ["/components/side-sheet", "Side sheet"],
@@ -201,10 +200,11 @@ export function App() {
   const table = path === "/components/data-table";
   const intake = path === "/components/empty-state" || path === "/components/file-drop";
   const messages = path === "/components/banner" || path === "/components/snackbar";
-  if (messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  const waits = path === "/components/progress" || path === "/components/loading-indicator";
+  if (waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -354,8 +354,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/progress") return <ProgressPage />;
-  if (path === "/components/loading-indicator") return <LoadingIndicatorPage />;
   if (path === "/components/dialog") return <DialogPage />;
   if (path === "/components/side-sheet") return <SideSheetPage />;
   if (path === "/components/bottom-sheet") return <BottomSheetPage />;
@@ -599,30 +597,6 @@ function ThemingPage() {
   );
 }
 
-
-function ProgressPage() {
-  return (
-    <Section title="Progress">
-      <div className="flex max-w-sm flex-col gap-6">
-        <Progress label="Analysis" value={40} />
-        <Progress label="Mixdown" value={55} wavy size="large" />
-        <Progress label="Export" />
-        <Progress label="Bounce" value={70} shape="circular" />
-      </div>
-    </Section>
-  );
-}
-
-function LoadingIndicatorPage() {
-  return (
-    <Section title="Loading">
-      <div className="flex gap-4">
-        <LoadingIndicator label="Rendering" />
-        <LoadingIndicator label="Contained" contained />
-      </div>
-    </Section>
-  );
-}
 
 function DialogPage() {
   const [open, setOpen] = useState(false);
