@@ -941,3 +941,7 @@
 [data-artwork="dropout"] > [data-part="before"] { --aq-pose: scaleY(.4); }
 [data-artwork="dropout"] > [data-part="after"] { --aq-pose: scaleY(.49); --aq-step: 0.18; }
 [data-artwork="dropout"] > [data-part="gap"] { --aq-pose: rotate(-9deg); --aq-step: 0.08; --aq-rebound: rotate(4deg); }
+
+/* Separate the program and radio stems vertically. */
+[data-artwork="stems"] > [data-part="stream"] { --aq-pose: translateY(-1px); --aq-rebound: scaleY(.86); }
+[data-artwork="stems"] > [data-part="radio"] { --aq-pose: translateY(1px); --aq-step: 0.12; --aq-rebound: scaleY(.86); }
