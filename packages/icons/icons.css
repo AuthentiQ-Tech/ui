@@ -628,3 +628,7 @@
 [data-artwork="mute.filled"] > [data-part="cone"] { --aq-pose: scaleX(.8); --aq-origin: right; }
 [data-artwork="mute.filled"] > [data-part="near"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 19px 12px; }
 [data-artwork="mute.filled"] > [data-part="far"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 19px 12px; }
+
+/* Isolate the center strip by quieting its neighbors. */
+[data-artwork="solo"] > [data-part="channel"] { --aq-pose: scaleX(1.28); }
+[data-artwork="solo"] > [data-part="neighbors"] { --aq-pose: scaleX(.84); --aq-step: 0.07; --aq-ink: .34; }
