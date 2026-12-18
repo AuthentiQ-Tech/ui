@@ -32,7 +32,7 @@ related: Banner
 
 ## Variants and states
 
-One layout, with optional media, help and action. Compact density reduces padding and illustration width. Width follows the default spatial spring. Illustrations own entry motion and can render their final frame with `animate={false}`. Reduced motion skips interpolation.
+One layout, with optional media, help and action. Compact density reduces padding and illustration width. Padding and gaps use fast spatial motion. Illustration width follows the default spatial spring. Illustrations own entry motion and can render their final frame with `animate={false}`. Reduced motion skips interpolation.
 
 The panel stays passive. The action owns hover, focus, press, selection and disabled feedback. Keep the same control mounted when help changes. Use FileDrop for dragging and Banner for errors.
 
@@ -55,4 +55,4 @@ The illustration comes from `@authentiq-tech/icons/illustrations` and is passed 
 
 ## Replaces in herald-mix-lab
 
-`ui/empty.tsx`, inspector empty, and the crash empty.
+At Lab revision `5209d94`, `ui/src/components/inspector/channel-page.tsx` shows “Select a channel.” when selection is absent or the channel no longer exists. Render the title alone there. The recording library example demonstrates a separate, optional action.

@@ -1,6 +1,6 @@
 import { MicIcon, RefreshIcon } from "@authentiq-tech/icons";
 import { NoRecordingsIllustration } from "@authentiq-tech/icons/illustrations";
-import { Button, EmptyState, FileDrop, Switch } from "@authentiq-tech/web";
+import { Button, EmptyState, FileDrop, Switch, TextField } from "@authentiq-tech/web";
 import { useState } from "react";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
 import { Choose, Scene, Usage } from "./StudySamples";
@@ -25,6 +25,37 @@ function Recording({disabled, long}: {disabled:boolean; long:boolean}) {
   </FileDrop>;
 }
 
+function Calibration() {
+  const [path, setPath] = useState("");
+  const [needsPath, setNeedsPath] = useState(false);
+  const [measuring, setMeasuring] = useState("");
+  function update(value: string) {
+    setNeedsPath(false);
+    setPath(value);
+  }
+  return <section aria-label="Calibration" className={section}>
+    <h2 className={heading}>Herald Mix · calibration</h2>
+    <p className={note}>The desktop host can supply a path for the first file. In a browser, type the path below. Measure previews the busy state locally. Finish preview to reset it.</p>
+    <div className={sample+" md:grid-cols-2 md:items-center"}>
+      <FileDrop label="Drop the Ecamm recording"
+        hint="Only the first file supplies a path" onFiles={files => {
+          const first = files.item(0) as (File & {path?: string}) | null;
+          if (first?.path) update(first.path);
+          else setNeedsPath(true);
+        }} />
+      <div className="grid min-w-0 gap-4">
+        <TextField label="Recording path" value={path} onChange={event => update(event.target.value)} />
+        {needsPath && <p role="status" className="text-body-medium">No desktop path available. The field is unchanged.</p>}
+        <div className={row}>
+          <Button variant="outlined" disabled={!!measuring || !path.trim()} onClick={() => setMeasuring(path.trim())}>Measure</Button>
+          {measuring && <Button variant="text" onClick={() => setMeasuring("")}>Finish preview</Button>}
+        </div>
+        {measuring && <p role="status" className="wrap-anywhere text-body-medium">Previewing <bdi>{measuring}</bdi></p>}
+      </div>
+    </div>
+  </section>;
+}
+
 function DropFrame({frame}:{frame:typeof frames[number]}) {
   return <FileDrop label="Choose a take" hint="WAV" data-frame={frame.toLowerCase()}
     data-dragging={frame==="Drag" || undefined} disabled={frame==="Disabled"}
@@ -39,6 +70,8 @@ export function IntakeStudy({drop,...props}:StudyProps & {drop:boolean}) {
   const [disabled, lock] = useState(false);
   const [long, lengthen] = useState(false);
   const [rtl, reverse] = useState(false);
+  const [help, showHelp] = useState(true);
+  const [action, showAction] = useState(true);
   const [armed, arm] = useState(false);
   const [still, reduce] = useState(false);
   const [drag, hover] = useState(false);
@@ -56,34 +89,38 @@ export function IntakeStudy({drop,...props}:StudyProps & {drop:boolean}) {
           {drop ? <Recording disabled={disabled} long={long}/> :
             <EmptyState media={art==="illustration"?<NoRecordingsIllustration/>:art==="icon"?<MicIcon className="size-8"/>:null}
               title={long?"No recordings for the evening rehearsal":"No recordings yet"}
-              supporting={armed?"Lead vocal is ready to record.":"Arm a channel to start recording."}
-              action={<Button variant="tonal" disabled={disabled} selected={armed} onClick={()=>arm(!armed)}>Arm channel</Button>}/>}
+              {...(help && {supporting: armed?"Lead vocal is ready to record.":"Arm a channel to start recording."})}
+              action={action && <Button variant="tonal" disabled={disabled} selected={armed} onClick={()=>arm(!armed)}>Arm channel</Button>}/>}
         </div>
       </Scene>
       <div className="grid content-center gap-4">
-        <h2 className={heading}>{drop?"Calibration recording":"Recording library"}</h2>
+        <h2 className={heading}>{drop?"Recording import":"Recording library"}</h2>
         {!drop && <Choose label="Media" values={media} value={art} change={choose}/>}
         <Choose label="Density" values={densities} value={density} change={resize}/>
         <div className={row}>
-          <Switch checked={disabled} onCheckedChange={lock}>Disabled</Switch>
+          {!drop && <>
+            <Switch checked={help} onCheckedChange={showHelp}>Help</Switch>
+            <Switch checked={action} onCheckedChange={showAction}>Action</Switch>
+          </>}
+          <Switch disabled={!drop && !action} checked={disabled} onCheckedChange={lock}>Disabled</Switch>
           <Switch checked={long} onCheckedChange={lengthen}>Long label</Switch>
           <Switch checked={rtl} onCheckedChange={reverse}>Right to left</Switch>
         </div>
-        <p className={note}>{drop?"Tab to the target and press Enter to browse. Drop a different format to see the error. Only the first filename is shown. Nothing is uploaded.":"Tab to Arm channel and press Space twice. The message changes while focus stays on the action."}</p>
+        <p className={note}>{drop?"Tab to the target and press Enter to browse. Drop a different format to see the error. Only the first filename is shown. Nothing is uploaded.":!action?"The panel has no tab stop.":disabled?"Enable the action to try it.":"Tab to Arm channel and press Space twice. Focus stays on the action."}</p>
       </div>
     </section>
     <section className={section}>
       <h2 className={heading}>{drop?"Target states":"Empty panels"}</h2>
       {drop ? <>
-        <p className={note}>Simulated frames. Use the calibration target above to try a file.</p>
+        <p className={note}>Simulated frames. Use the recording target above to try a file.</p>
         <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {frames.map(frame=><div key={frame} inert className="grid min-w-0 gap-2">
+          {frames.map(frame=><div key={frame} inert className="flex min-w-0 flex-col gap-2 [&>.aq-drop]:grow">
             <p className="text-label-large">{frame}</p><DropFrame frame={frame}/>
           </div>)}
         </div>
       </> : <div className="grid min-w-0 gap-4 md:grid-cols-3">
         <div className={sample}><p className="text-label-large">Inspector · compact</p>
-          <div data-density="compact"><EmptyState title="Select a channel"/></div></div>
+          <div data-density="compact"><EmptyState title="Select a channel."/></div></div>
         <div className={sample}><p className="text-label-large">Search · default</p>
           <EmptyState media={<MicIcon className="size-8"/>} title="No matching channels" supporting="Try a shorter name."/></div>
         <div className={sample}><p className="text-label-large">Locked · compact</p>
@@ -101,6 +138,19 @@ export function IntakeStudy({drop,...props}:StudyProps & {drop:boolean}) {
           </div>)}
       </div>
     </section>}
+    <section aria-label="Density comparison" className={section}>
+      <h2 className={heading}>Density</h2>
+      <div className="grid min-w-0 gap-4 md:grid-cols-2">
+        {densities.map(size => <div key={size} className={sample}>
+          <p className="text-label-large">{size==="default"?"Default":"Compact"} · {drop ? (size==="default"?44:40):(size==="default"?160:96)} px {drop?"icon background":"illustration"}</p>
+          <div data-density={size} inert>
+            {drop ? <DropFrame frame="Rest"/> :
+              <EmptyState media={<NoRecordingsIllustration animate={false}/>} title="No recordings yet"/>}
+          </div>
+        </div>)}
+      </div>
+    </section>
+    {drop && <Calibration/>}
     <section aria-label="Motion" className={section}>
       <h2 className={heading}>{drop?"Drag and release":"Illustration entry"}</h2>
       <p className={note}>{drop?"Toggle the simulated drag to lift the arrow. Reverse it mid-release to interrupt the return.":"Replay the drawing while the title stays in place. The panel itself is passive."}</p>
