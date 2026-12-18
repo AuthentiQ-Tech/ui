@@ -44,3 +44,12 @@ it("previews before committing tenths and skips locked controls", async () => {
   expect(calls).toEqual(["live -17.9", "commit -17.9"]);
   expect(screen.getAllByRole("slider").every(el => el.tabIndex === -1)).toBe(true);
 });
+
+it("draws the exact soft knee, even when the visible range cuts it in half", () => {
+  const view = render(<DynamicsEditor label="Mix" threshold={-30} ratio={4} kneeDb={24}/>);
+  const path = () => view.container.querySelector("path:last-child")!.getAttribute("d");
+  expect(path()).toBe("M0 60L18 42Q30 30 42 27L60 22.5");
+  expect(screen.getByRole("slider", { name: "Threshold" }).style.top).toBe("53.75%");
+  view.rerender(<DynamicsEditor key="end" label="Mix" threshold={0} ratio={4} kneeDb={24}/>);
+  expect(path()).toBe("M0 60L48 12Q54 6 60 2.25L60 2.25");
+});

@@ -159,7 +159,7 @@ export function EqEditor({ label, bands, activeId, onActiveChange, onEditLive, o
           </div>
           <div {...highPass.props} ref={cutoff} aria-label="High-pass cutoff" data-cap=""
             data-dragging={highPass.dragging || undefined} data-disabled={disabled || undefined}
-            className="aq-eq-band absolute grid size-11 -ml-5.5 -mt-5.5 touch-none select-none place-items-center rounded-full">
+            className="aq-eq-band aq-plot-handle absolute grid size-11 -ml-5.5 -mt-5.5 touch-none select-none place-items-center rounded-full">
             <span className="size-4 rounded-extra-small" />
           </div>
         </>}

@@ -79,7 +79,7 @@ export function EqHandle({ band, full, active, disabled, select, register, live,
     aria-description={band.frequency + " Hz" + (full ? ", Q " + (band.q ?? 1) + ". Left and right change frequency. Page up and down change Q." : "")}
     data-cap="" data-dragging={dragging || undefined} data-selected={active || undefined}
     data-disabled={disabled || undefined} data-parametric={full || undefined}
-    className="aq-eq-band absolute grid size-11 -ml-5.5 -mt-5.5 touch-none select-none place-items-center rounded-full"
+    className="aq-eq-band aq-plot-handle absolute grid size-11 -ml-5.5 -mt-5.5 touch-none select-none place-items-center rounded-full"
     onFocus={() => { if (!disabled) select(); }}
     onBlur={() => finish(!!gesture.current?.pointer)}
     onPointerDown={e => {

@@ -32,11 +32,21 @@ related: MonitorControls
 
 ## Variants and states
 
-Speech, Duck and Ride stay mounted. Missing or blank strings read “No data”. Zero is a valid reading. Changes are immediate in every motion mode. The passive rows have no interaction or disabled states.
+Speech, Duck and Ride stay mounted. Missing or blank strings read “No data”. Zero is a valid reading. Changes are immediate in every motion mode. The passive rows have no interaction or disabled states. The default stacked layout fits an inspector. Use `layout="inline"` in a monitor bar. It switches to three columns at 28 rem of inner width. Compact density tightens row spacing.
 
 ## Accessibility
 
-The readout is a status named by `label`. The lines are plain text. Use aria-live="off" for continuous telemetry and announce meaningful events separately.
+The readout is a status named by `label`. The lines are plain text. Signal input defaults to `aria-live="off"` so frequent readings stay quiet. Announce meaningful events separately. Set the same attribute on duplicate views.
+
+## Data and real-time
+
+Pass `frame` as a complete `DecisionFrame` or `Signal<DecisionFrame | null>`. This takes precedence over the three text props. Use the text props for partial or translated reports.
+
+- `speechActive` selects Active or Idle.
+- `duckDepth` displays two decimal places with no unit.
+- `vocalRideDb` displays signed tenths in dB. Nonfinite values and readings at or below −100 display −∞ dB.
+
+Updates coalesce before paint. An idle source retains the last frame. Send null on explicit loss to clear all three values together. Replace the signal when switching sources. The first new snapshot replaces the previous one immediately.
 
 ## Do / Don't
 
@@ -45,7 +55,7 @@ The readout is a status named by `label`. The lines are plain text. Use aria-liv
 
 ## Spec values used
 
-Custom. Surface-container, padding 16, rounded medium, body-medium.
+Custom. Surface-container, padding 16, rounded medium, label-medium and title-small.
 
 ## Design decisions
 

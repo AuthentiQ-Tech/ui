@@ -20,3 +20,15 @@ it("clears stale decisions while preserving a measured zero", () => {
   expect(screen.queryByText("Active")).toBeNull();
   expect(screen.queryByText("-3.2 dB")).toBeNull();
 });
+
+it("formats complete Lab frames and distinguishes silence, idle and missing", () => {
+  const frame = { speechActive: false, duckDepth: 0, vocalRideDb: -100 };
+  const view = render(<DecisionReadout label="Mix" frame={frame}/>);
+  expect(screen.getByText("Idle")).toBeTruthy();
+  expect(screen.getByText("−∞ dB")).toBeTruthy();
+  view.rerender(<DecisionReadout label="Mix" frame={null}/>);
+  expect(screen.getAllByText("No data")).toHaveLength(3);
+  view.rerender(<DecisionReadout label="Mix" frame={{ ...frame, vocalRideDb: 2.4 }}/>);
+  expect(screen.getByText("+2.4 dB")).toBeTruthy();
+  expect(screen.getByText("0.00")).toBeTruthy();
+});

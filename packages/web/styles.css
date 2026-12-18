@@ -1559,41 +1559,41 @@
 }
 
 @layer components {
-  .aq-eq-band:not([data-disabled]) { cursor: ns-resize; }
-  .aq-eq-band:focus-visible { outline: none; }
-  .aq-eq-band > span { background: var(--md-sys-color-primary); box-shadow: 0 0 0 4px var(--md-sys-color-surface-container); }
-  .aq-eq-band[data-disabled] > span {
+  .aq-plot-handle:not([data-disabled]) { cursor: ns-resize; }
+  .aq-plot-handle:focus-visible { outline: none; }
+  .aq-plot-handle > span { background: var(--md-sys-color-primary); box-shadow: 0 0 0 4px var(--md-sys-color-surface-container); }
+  .aq-plot-handle[data-disabled] > span {
     background: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, var(--md-sys-color-surface-container));
   }
-  .aq-eq-band[data-selected] > span::after {
+  .aq-plot-handle[data-selected] > span::after {
     content: "";
     @apply m-1.5 block size-2 rounded-full bg-surface-container;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .aq-eq-band > span {
+    .aq-plot-handle > span {
       transition: background-color var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
     }
   }
-  [data-eq-frame="Focus"] .aq-eq-band > span,
-  .aq-eq-band:focus-visible > span {
+  [data-eq-frame="Focus"] .aq-plot-handle > span,
+  .aq-plot-handle:focus-visible > span {
     outline: 3px solid var(--md-sys-color-secondary);
     outline-offset: 2px;
     box-shadow: 0 0 0 8px var(--md-sys-color-surface-container);
   }
-  [data-eq-frame="Hover"] .aq-eq-band > span,
-  .aq-eq-band:not([data-disabled]):hover > span { background: var(--md-sys-color-secondary); }
-  [data-eq-frame="Pressed"] .aq-eq-band > span,
-  [data-eq-frame="Dragging"] .aq-eq-band > span,
-  .aq-eq-band:is(:active, [data-dragging]):not([data-disabled]) > span { background: var(--md-sys-color-tertiary); }
+  [data-eq-frame="Hover"] .aq-plot-handle > span,
+  .aq-plot-handle:not([data-disabled]):hover > span { background: var(--md-sys-color-secondary); }
+  [data-eq-frame="Pressed"] .aq-plot-handle > span,
+  [data-eq-frame="Dragging"] .aq-plot-handle > span,
+  .aq-plot-handle:is(:active, [data-dragging]):not([data-disabled]) > span { background: var(--md-sys-color-tertiary); }
 }
 
 @layer components {
-  .aq-eq-band[data-parametric]:not([data-disabled]) { cursor: move; }
+  .aq-plot-handle[data-parametric]:not([data-disabled]) { cursor: move; }
   /* A neighboring target's transparent padding must never intercept visible ink. */
-  .aq-eq-band > span { position: relative; z-index: 1; }
-  .aq-eq-band[data-selected] > span { z-index: 2; }
-  .aq-eq-band:is(:focus, [data-dragging]) > span { z-index: 3; }
-  .aq-eq-band[aria-orientation="horizontal"]:not([data-disabled]) { cursor: ew-resize; }
+  .aq-plot-handle > span { position: relative; z-index: 1; }
+  .aq-plot-handle[data-selected] > span { z-index: 2; }
+  .aq-plot-handle:is(:focus, [data-dragging]) > span { z-index: 3; }
+  .aq-plot-handle[aria-orientation="horizontal"]:not([data-disabled]) { cursor: ew-resize; }
   .aq-eq-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .aq-eq-fields > :first-child { grid-column: 1 / -1; }
   @container (min-width: 22rem) {

@@ -8,6 +8,7 @@ export function BasicDynamicsEditor() {
     <DynamicsEditor
       label="Vocal dynamics"
       step={0.1}
+      kneeDb={12}
       threshold={threshold}
       ratio={ratio}
       onThresholdLive={setThreshold}
