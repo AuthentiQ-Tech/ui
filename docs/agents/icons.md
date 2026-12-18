@@ -2,6 +2,8 @@
 
 Read this when you draw, review, or change an icon. Read this before opening a vector tool. The pipeline rejects files that break these rules.
 
+Use the [shared creation guide](../../packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
+
 ## Rules
 
 The grid is 24×24. Padding is 2. The live area is 20×20. There is one optical size. At 16 and 20 the same file scales. If a counter closes up, simplify the 24 grid. Do not add a second master.

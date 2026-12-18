@@ -2,6 +2,8 @@
 
 Read this when designing or reviewing a new or existing component. Keep Material 3 Expressive, borderless translucent paper, faint blurred silhouettes, soft shadows and deliberate transitions. Ripple defaults to quarter speed.
 
+For work requested from a product, start with the [shared creation guide](../../packages/web/docs/creation.md). Apply the same critique to one-off additions. Leave the sweep handover alone outside a sweep session.
+
 ## One pair per session
 
 1. Read [AGENTS.md](../../AGENTS.md) and the [rolling handover](soft-paper-handover.md). Check `git status --short` and recent commits. The handover owns review progress. The inventory tracks shipping separately.
@@ -23,7 +25,7 @@ Send this only when satisfied with the previous review. Otherwise send feedback 
 2. Decide what sits behind the component. Reserve blur for meaningful overlap. Test on light, dark and busy content. Check actual composited text, outline and focus contrast. Keep the opaque version if legibility suffers. Never reduce opacity on the whole panel.
 3. Document each applicable state and transition in the component doc. Cover resting, hover, focus-visible, pressed, selected, dragging, disabled and error. Name the trigger, property, spring and reduced-motion result. Check interruptions and changing variants without remounting, shifting neighboring controls or losing focus.
 4. Update the live docs route, Markdown, examples and tests in the same pair. Show sizes, variants, icons, long labels, disabled and controlled states. Include a keyboard path and a replayable interaction. Check compact density, both themes, narrow viewports, dark, high contrast and reduced motion. Keep the route usable on direct load.
-5. For each audio pair, inspect actual consumers in the read-only sibling checkout described in [the mapping](herald-mix-lab-mapping.md). Trace store to props and callbacks back to store. Record source paths and revision, units, range, precision, reset, modifiers, live/commit/cancel order, keyboard, signal cadence, hold, clipping and permissions where applicable. Write regression tests for the mapping. Report gaps explicitly. Never import product code or smooth meter data for visual effect.
+5. For every product-specific example, verify the real task and its fallback in the live study and a browser test. For each audio pair, inspect actual consumers in the read-only sibling checkout described in [the mapping](herald-mix-lab-mapping.md). Trace store to props and callbacks back to store. Record source paths and revision, units, range, precision, reset, modifiers, live/commit/cancel order, keyboard, signal cadence, hold, clipping and permissions where applicable. Write regression tests for the mapping. Report gaps explicitly. Never import product code or smooth meter data for visual effect.
 6. Present the live routes, screenshots, test results and known gaps. Wait for explicit approval before the next pair. A review build stays local until publication is authorized. Never interpret an existing stable status as design approval.
 
 ### Proposed sequence

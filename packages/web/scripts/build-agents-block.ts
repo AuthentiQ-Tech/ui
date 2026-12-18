@@ -50,7 +50,7 @@ const skills = readdirSync(join(root, "skills")).sort();
 
 const lines = [
   `## UI: ${pkg.name} (v${pkg.version}) — Material 3 Expressive`,
-  "Read these docs before changing UI.",
+  "Read creation.md under the docs root before adding components, icons or illustrations. Build missing UI in AuthentiQ-Tech/ui.",
   "Rules:",
   "- Build UI only from @authentiq-tech/web. Never add or import shadcn (components/ui), @radix-ui/*, MUI, HeroUI, or other UI kits here.",
   "- Style with tokens only: color roles, type roles, shapes, elevation, motion, state-layer, and focus-ring.",
@@ -63,8 +63,8 @@ const lines = [
   "",
   "[Docs]|root: ./node_modules/@authentiq-tech/web/docs",
   `|foundations:{${foundations.join(",")}}`,
-  "|components (name|import|when|doc):",
-  ...components.map((c) => `|${c.name}|${c.importLine}|${c.when}|components/${c.file}`),
+  "|components (name|import|when|doc relative to components/):",
+  ...components.map((c) => `|${c.name}|${c.importLine}|${c.when}|${c.file}`),
   `|skills:{${skills.join(",")}} in ./node_modules/@authentiq-tech/web/skills (also linked in .cursor/skills and .claude/skills)`,
 ];
 

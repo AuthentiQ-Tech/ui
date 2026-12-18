@@ -141,9 +141,25 @@ function walk(dir: string) {
 walk(join(root, "docs"));
 walk(join(root, "packages/web/docs"));
 
+// Follow the same paths available to a product after authentiq-ui init.
+const web = join(root, "packages/web");
+const manifest = JSON.parse(readFileSync(join(web, "package.json"), "utf8")) as {files: string[]};
+for (const folder of ["docs", "skills", "dist"]) {
+  if (!manifest.files.includes(folder)) fail(`web package must ship ${folder}`);
+}
+const guide = join(web, "docs/creation.md");
+if (!existsSync(guide)) fail("Missing product creation guide");
+for (const skill of ["m3-create-component", "m3-create-icon", "m3-screen-review"]) {
+  const file = join(web, "skills", skill, "SKILL.md");
+  if (!existsSync(file) || !readFileSync(file, "utf8").includes("](../../docs/creation.md)")) {
+    fail(`${skill} must link to the shared creation guide`);
+  }
+}
+
 const agentsBlockPath = join(root, "packages/web/dist/agents-block.md");
 if (!existsSync(agentsBlockPath)) fail("packages/web/dist/agents-block.md is missing. Build @authentiq-tech/web.");
 else if (Buffer.byteLength(readFileSync(agentsBlockPath)) > 8192) fail("agents block is over 8 KB");
+else if (!readFileSync(agentsBlockPath, "utf8").includes("creation.md")) fail("agents block must point to creation.md");
 
 for (const file of ["components.json", "llms.txt", "llms-full.txt"]) {
   if (!existsSync(join(root, "packages/web/dist", file))) fail(`packages/web/dist/${file} is missing. Build @authentiq-tech/web.`);

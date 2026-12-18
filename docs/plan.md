@@ -307,7 +307,7 @@ Icon manifest: 181 icon rows (180 components plus the teaching don't file), 18 f
 
 48-strip median frame time, from `e2e/benchmark.spec.ts`: Chromium 0.3 ms, WebKit 1 ms. Both are under the 33 ms budget. The strip bank reports a frame even when a paint throws, and it keeps scheduling the next frame until unmount.
 
-Agents block: 63 components, 8090 bytes. The limit is 8192. Do not add a component row without shortening a `when` line first.
+The agents block has an 8192-byte limit. Check the generated size during build. Component filenames resolve under the docs root’s `components/` directory.
 
 Evals: all 12 tasks in [agents/evals.md](agents/evals.md) resolved in one lookup. `on-air` matches `RadioIcon` through its tag. `tone1` matches the theming doc, which shows `<MicIcon tone1="primary" />`. `draft slider` matches Slider. `recordings` returns `NoRecordingsIllustration` and EmptyState.
 

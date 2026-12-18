@@ -2,11 +2,13 @@
 
 Read this when you draw or change an illustration. Read [icons.md](icons.md) first. Illustrations use the same tone language at a larger canvas.
 
+Use the [shared creation guide](../../packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
+
 ## Rules
 
 - viewBox is `0 0 320 240`.
 - Stroke is 10. Caps and joins are round. Tone-2 is a fill, never a second stroke.
-- The drawing must stay readable at 160 px width.
+- The drawing must stay readable at 160 px width and in the smallest real slot. Check the 96 px compact EmptyState beside its default counterpart.
 - Carry the icon family’s rounded outlines into the scene. Set one foreground role. Shade one structural face at 40% of that role. Keep negative space around sockets, handles and other defining features when high contrast merges both tones.
 - Show a specific action on a specific object. For setup-device the incoming arrow crosses the top edge of a two-input interface. The face carries sockets and a level meter. Keep the 48 kHz constraint in the description and product text.
 - Record the use in `packages/icons/meanings.json`. Verify it against the actual screen. Attach hover to the standalone scene, its parent or its grandparent as described in [icons.md](icons.md).

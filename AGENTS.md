@@ -2,6 +2,8 @@
 
 This repo is the design system. Product repos consume it. They never fork components. Anything a product uses is added here, including audio, icons, and illustrations.
 
+Use the [shared creation guide](packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
+
 ## Layout
 
 - `packages/tokens` — source of truth. `src/*.ts` defines values. `scripts/build-css.ts` emits CSS variables and the Tailwind v4 theme.

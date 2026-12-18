@@ -2,6 +2,8 @@
 
 Read this when designing or critiquing a pair. Open `/ui/foundations/paper/#visual-reference` in the built preview. The [live reference](../../apps/docs/src/PaperPage.tsx) renders approved controls with the current tokens. Use the [paper recipe](../../packages/web/docs/foundations/paper.md) for contrast and motion. Keep new studies out of this reference until approved.
 
+Use the [shared creation guide](../../packages/web/docs/creation.md) for product evidence, comparison and verification of components, icons and illustrations.
+
 ## Match an approved interaction
 
 Before editing, inspect at least two close relatives in the browser. Pick one for geometry and one for behavior. Try hover, keyboard and a reversal mid-transition. Identify which details to carry forward and which must differ for the new control.
@@ -24,3 +26,9 @@ Before editing, inspect at least two close relatives in the browser. Pick one fo
 ## Minimum review page
 
 Use [StudyLayout](../../apps/docs/src/StudyLayout.tsx) and [StudySamples](../../apps/docs/src/StudySamples.tsx). Give the live example priority, label related controls, and include a useful initial value. Show every supported variant, size and density. Put representative resting, hover, keyboard focus, press, drag, selection, disabled and error states side by side where applicable. Label simulated frames and reuse production styling. Supply replay and reduced motion, keyboard instructions, realistic product usage, code and the API link. Check each route directly. Never invent variants for a fuller gallery.
+
+## Verify the product example
+
+Trace the consumer before choosing a demo. Record the source path and revision, input, callback payload, state owner, commit point and fallback. If the page names a product workflow, exercise those details on the page. Label any local simulation. Keep introductory examples separate. For example, showing a WAV filename demonstrates intake. Calibration also needs a manual path, an explicit Measure action and a busy state.
+
+Register studies in [studyCatalog](../../apps/docs/src/studyCatalog.ts) so the [browser suite](../../apps/docs/e2e/smoke.spec.ts) visits every route. Add a focused test for the most plausible wrong implementation. Examples include drag feedback disappearing over a child, a browser name replacing a path, a decorative mark stealing focus or a disabled control still committing. Verify that a same-file retry works after rejection. Capture comparable frames at the same content and density. Inspect them yourself, including the smallest icon or scene inside the component.

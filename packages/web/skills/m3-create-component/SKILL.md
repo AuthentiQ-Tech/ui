@@ -1,9 +1,11 @@
 ---
 name: m3-create-component
-description: Use when a screen needs a UI component that @authentiq-tech/web does not export yet (check the component index in AGENTS.md). Builds it in the AuthentiQ-Tech/ui library to the M3 Expressive spec, releases it, then uses it in the product. Never hand-roll the component inside the product repo.
+description: Use when a screen needs a UI component that @authentiq-tech/web does not export yet (check the component index in AGENTS.md). Builds it in the AuthentiQ-Tech/ui library to the M3 Expressive spec, then verifies it in context. Never hand-roll the component inside the product repo.
 ---
 
 # Create a missing M3 component
+
+Read [creation.md](../../docs/creation.md) first. Use the installed docs root in AGENTS.md if opening this skill through a symlink.
 
 The product repo only consumes `@authentiq-tech/web`. New components are built in the library so every product gets the same one.
 
@@ -31,13 +33,13 @@ Components Radix lacks (FAB, navigation rail, top app bar, segmented button → 
 - Disabled: `data-disabled:` with on-surface 12% / 38%.
 If a value is missing from the tokens, add it to `packages/tokens` first.
 
-## 5. Ship it
+## 5. Verify it
 1. `packages/web/src/components/<name>.tsx` + `<name>.test.tsx` (render, roles, keyboard, disabled, states).
-2. `packages/web/docs/components/<name>.md` with frontmatter `name`, `import`, `summary`, `m3`, plus usage and "Spec values used".
-3. Export from `packages/web/src/index.ts`.
-4. Update the live docs route and examples. Run `pnpm changeset` (minor), `pnpm check` and `pnpm test:e2e`. During redesign, show the pair for approval before proceeding. Open a PR only when authorized.
+2. `packages/web/docs/components/<name>.md` using the full template in `docs/agents/conventions.md`, including `when`, `category`, `status`, `replaces` and `related`.
+3. For audio use `packages/web/src/audio/` and its index. Otherwise export from `packages/web/src/index.ts`.
+4. Use the study and comparison checklist in `docs/agents/visual-reference.md`. Update the live docs route, examples and browser tests. Run `pnpm changeset` (minor), `pnpm check` and `pnpm test:e2e`. During redesign, show the pair for approval before proceeding. Open a PR only when authorized.
 
 ## 6. Use it in the product
-`pnpm up @authentiq-tech/web`, then `pnpm exec authentiq-ui init` to refresh the AGENTS.md index. While waiting for a release, link the local library (`pnpm link ../authentiq-ui/packages/web`) and unlink before committing.
+After an authorized upgrade to the compatible version, run `pnpm exec authentiq-ui init` to refresh the AGENTS.md index. While waiting for a release, link the local library (`pnpm link ../authentiq-ui/packages/web`) and unlink before committing.
 
 Never commit a temporary copy of the component into the product.
