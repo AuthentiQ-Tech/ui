@@ -959,3 +959,8 @@
 [data-artwork="scene-store"] > [data-part="layers"] { --aq-pose: scaleY(.73); --aq-step: 0.15; --aq-origin: bottom; }
 [data-artwork="scene-store"] > [data-part="flow"] { --aq-pose: translateY(1.45px); }
 [data-artwork="scene-store"] > [data-part="arrow"] { --aq-pose: translateY(1.45px); }
+
+/* Extract the saved scene from its layers. */
+[data-artwork="scene-recall"] > [data-part="layers"] { --aq-pose: translateY(-1.35px); }
+[data-artwork="scene-recall"] > [data-part="flow"] { --aq-pose: scaleY(.75); --aq-step: 0.08; --aq-origin: bottom; }
+[data-artwork="scene-recall"] > [data-part="arrow"] { --aq-pose: translateY(1.81px); --aq-step: 0.08; }
