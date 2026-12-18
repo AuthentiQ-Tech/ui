@@ -1204,3 +1204,6 @@
 /* Advance the refresh head and orbit around the same center. */
 [data-artwork="refresh"] > [data-part="orbit"] { --aq-pose: rotate(78deg); --aq-box: view-box; --aq-origin: 12px 12px; }
 [data-artwork="refresh"] > [data-part="head"] { --aq-pose: rotate(78deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+
+/* Narrow the intake of the filter funnel. */
+[data-artwork="filter"] > [data-part="funnel"] { --aq-pose: scaleX(.62); --aq-origin: top; }
