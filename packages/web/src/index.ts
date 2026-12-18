@@ -25,7 +25,7 @@ export { Slider, type SliderProps } from "./components/slider";
 export { Divider, type DividerProps } from "./components/divider";
 export { NumberField, type NumberFieldProps } from "./components/number-field";
 export { TextField, type TextFieldProps } from "./components/text-field";
-export { Tooltip, type TooltipProps } from "./components/tooltip";
+export { Tooltip, tooltipVariants, type TooltipProps } from "./components/tooltip";
 export { Button, buttonVariants, type ButtonProps } from "./components/button";
 export { Checkbox, type CheckboxProps } from "./components/checkbox";
 export { Kbd, type KbdProps } from "./components/kbd";
