@@ -686,3 +686,7 @@
 [data-artwork="fader"] > [data-part="bottom"] { --aq-pose: scaleY(.73); --aq-origin: bottom; }
 [data-artwork="fader"] > [data-part="marks"] { --aq-step: 0.12; --aq-ink: .8; }
 [data-artwork="fader"] > [data-part="handle"] { --aq-pose: translateY(1.9px); --aq-rebound: translateY(-.5px); }
+
+/* Pan the balance puck between the two stereo stops. */
+[data-artwork="pan"] > [data-part="stereo"] { --aq-pose: scaleX(.91); --aq-step: 0.09; }
+[data-artwork="pan"] > [data-part="balance"] { --aq-pose: translateX(-2.8px); --aq-rebound: translateX(2.4px); }
