@@ -605,3 +605,6 @@
 /* Follow the upper loop and return below. */
 [data-artwork="loop"] > [data-part="forward"] { --aq-pose: translateX(1.2px); --aq-trace: .28; stroke-dasharray: 1; }
 [data-artwork="loop"] > [data-part="return"] { --aq-pose: translateX(-1.2px); --aq-step: 0.18; --aq-trace: .28; stroke-dasharray: 1; }
+
+/* Turn both solid loop arrows around their shared center. */
+[data-artwork="loop.filled"] > [data-part="body"] { --aq-pose: rotate(-22deg); --aq-rebound: rotate(3deg); }
