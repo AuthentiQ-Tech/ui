@@ -5,7 +5,7 @@ export interface IllustrationProps extends Omit<SVGProps<SVGSVGElement>, "name">
   tone1?: string | undefined;
   /** An M3 color role for the secondary fill. Ignored in high contrast. */
   tone2?: string | undefined;
-  /** Plays the enter sequence. false shows the final frame. */
+  /** Use action for the part gesture, enter to assemble, exit to hide, or false for a still start. */
   animate?: "action" | "enter" | "exit" | false | undefined;
   /** Opt-in idle motion for illustrations that declare an idle part. */
   idle?: boolean | undefined;

@@ -15,6 +15,10 @@ Search: `authentiq-ui search style-do`.
 
 ## Motion
 
+Every catalog export supports `animate="action"` for its own gesture. Use `animate={false}` with `hover="parent"` to start still and play on button hover or keyboard focus. Change the SVG key to replay while keeping the control and focus mounted. A test take samples the waveform, a preset confirms settings, and a recording tag swings on its eye. Entry assembles the parts and exit releases them. Reduced motion shows the destination immediately.
+
+The artwork rules and examples live in the [creation skill](../web/skills/m3-create-icon/SKILL.md#author-one-action-per-drawing).
+
 Keep a pair mounted. Changing `active` moves the same paths in either direction. Set the accessible label on the control to the action it will perform.
 
 ```tsx

@@ -74,3 +74,7 @@ Review a paired command at the [width where its label wraps](visual-reference.md
 - [../decisions/0009-high-contrast-tones.md](../decisions/0009-high-contrast-tones.md)
 - [../decisions/0010-single-icon-grid.md](../decisions/0010-single-icon-grid.md)
 - [../plan.md](../plan.md) for the name list.
+
+## Part motion
+
+Follow [the motion authoring procedure](../../packages/web/skills/m3-create-icon/SKILL.md#author-one-action-per-drawing). Define the initiating detail, physical anchor, response and settling order for every part. Verify the closest competing action without labels. A whole-drawing lift alone is insufficient. Test in the real host, then commit each drawing separately.
