@@ -107,6 +107,16 @@ Find the width at which one more word sends an action to a new row. Try the shor
 | Icon | Switch between two commands with unequal label widths, such as Play and Pause. Reuse a registered morph when available. | The action keeps its row and focus. Compare the ink inside the same SVG slot before, during and after the change. Only the current action supplies the accessible name. |
 | Illustration | Pair the scene with real failure and recovery copy. Wrap the text, then retry halfway through entry. | The distinguishing detail remains legible. The recovery action stays reachable, the final scene matches the reply and no old detail remains after interruption. |
 
+## Check combined states at 1×
+
+Pick two states that can coexist in the product. Capture each alone, both together and the result of clearing just one. Use the smallest supported slot at normal scale. Repeat with the shortest value, longest label and unavailable state. Compare each landmark relative to its host, including the outer edges of a group. A stable group width can conceal drifting children.
+
+- **Component** — Keep the track anchored as a number changes to “No signal”. Check zero and missing data separately in both pixels and accessible text. When peak, clip and reduction coincide, all three must read. A repaint after reset must leave the cap clear until the next clipping event.
+- **Icon** — Place a badge or selection mark over the real small glyph. Check that the stroke distinguishing the action survives at rest and mid-transition. Clear the badge alone. The glyph, optical center and focus target should hold their position. Check the action name once with a screen reader.
+- **Illustration** — Show the smallest scene with its longest caption and recovery control. Hide the caption briefly to check which detail conveys the state, then restore it and verify that detail remains visible. Retry during entry. Remove obsolete details and keep the action reachable.
+
+If two marks collide, reserve space or simplify secondary detail. Recheck the same combination in the shared export and product host. Record the failing size, the event sequence and what stayed fixed so another agent can repeat the test.
+
 ## Check the actual result
 
 - Start with the real task. Match the data contract in a runnable example and test the failure path. For example, a browser filename cannot fill a desktop calibration path. Preserve manual input, prove which file wins and wait for Measure. Label simulated work and keep the demo local.

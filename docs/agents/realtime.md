@@ -25,3 +25,9 @@ The contract is exported from `@authentiq-tech/web/audio`. Consumer instructions
 - [../decisions/0003-realtime-signal.md](../decisions/0003-realtime-signal.md)
 - [../decisions/0005-meter-color-roles.md](../decisions/0005-meter-color-roles.md)
 - [herald-mix-lab-mapping.md](herald-mix-lab-mapping.md)
+
+## Prove the reading and its lifetime
+
+- Trace a real producer and consumer. Write down units, sign, valid range, the meaning of zero, the unavailable sentinel and what happens between updates. Test these separately. A bounded numeric ARIA fallback needs explicit text when data is unavailable.
+- Separate sampling from drawing. Capture peaks before coalescing paints. Send a peak and silence before one paint, then stop publishing. Verify the hold expires on time and the clip remains. Reset at a stationary peak, resize, change mode and update a sibling signal. Only a fresh peak event can latch again.
+- At the tightest supported size compare the actual painted boundaries to known fractions in both orientations. Include simultaneous overlays, scale labels and independent stereo inputs. Sample the canvas backing store at its actual pixel ratio. See [meter tests](../../apps/docs/e2e/meters.spec.ts).
