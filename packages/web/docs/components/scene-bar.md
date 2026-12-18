@@ -32,7 +32,7 @@ related: Tabs, Stepper
 
 ## Variants and states
 
-Pass unique IDs and the last confirmed ID. Each item has id, label and optional disabled. A check and tonal fill mark selection. Compact density changes horizontal button padding from 16 to 12 px and the check-to-label gap from 8 to 4 px. Targets remain 40 px tall. A long label truncates inside the scrollable row, leaving a glimpse of the neighboring scene. The accessible name remains complete.
+Pass unique IDs and the last confirmed ID. Each item has id, label and optional disabled. A check and tonal fill mark selection. Equal 28 px insets keep the label centered whether or not the check is visible. Compact density uses 24 px insets. The 16 px check sits in the leading inset. Targets remain 40 px tall. A long label truncates inside the scrollable row, leaving a glimpse of the neighboring scene. The accessible name remains complete.
 
 Hover, keyboard focus and press use the shared state layer. Press adds quarter-speed Ripple. A confirmed change scales the check in its reserved slot with default-spatial and fades it with fast-effects. The fill uses default-effects. Reverse from the current frame. Reduced motion shows the final state immediately. Disabled buttons skip activation. The host reports errors and keeps the previous selection. Scrolling never recalls a scene.
 

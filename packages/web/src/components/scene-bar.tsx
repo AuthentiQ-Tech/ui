@@ -41,10 +41,10 @@ export function SceneBar({ label, scenes, selected, onSelect, className, ref, ..
               }
             }}
             onClick={() => onSelect?.(scene.id)}
-            className="aq-scene state-layer focus-ring inline-flex h-10 shrink-0 scroll-mx-1 cursor-pointer items-center gap-2 compact:gap-1 rounded-full px-4 compact:px-3 text-label-large text-on-surface-variant aria-pressed:bg-secondary-container aria-pressed:text-on-secondary-container disabled:cursor-default disabled:text-on-surface/38!"
+            className="aq-scene state-layer focus-ring inline-flex h-10 shrink-0 scroll-mx-1 cursor-pointer items-center justify-center rounded-full px-7 compact:px-6 text-label-large text-on-surface-variant aria-pressed:bg-secondary-container aria-pressed:text-on-secondary-container disabled:cursor-default disabled:text-on-surface/38!"
           >
             <Ripple disabled={!!scene.disabled}/>
-            <CheckIcon aria-hidden="true" animate={false} className="size-4 shrink-0"/>
+            <CheckIcon aria-hidden="true" animate={false} className="absolute start-1.5 compact:start-1 size-4"/>
             <span dir="auto" title={scene.label} className="truncate">{scene.label}</span>
           </button>
         );

@@ -173,10 +173,14 @@ for (const rtl of [false, true]) {
       const bounds = el.parentElement!.getBoundingClientRect();
       return Math.min(box.left - bounds.left, bounds.right - box.right);
     });
-    await expect(music).toHaveCSS("padding-inline-start","16px");
+    await expect(music).toHaveCSS("padding-inline-start","28px");
     await page.getByRole("switch", {name:"Compact"}).check();
-    await expect(music).toHaveCSS("padding-inline-start","12px");
-    await expect(music).toHaveCSS("gap","4px");
+    await expect(music).toHaveCSS("padding-inline-start","24px");
+    expect(await music.evaluate(el => {
+      const button = el.getBoundingClientRect();
+      const label = el.querySelector("span[dir]")!.getBoundingClientRect();
+      return Math.abs(button.left + button.right - label.left - label.right);
+    })).toBeLessThan(1);
     expect(await music.evaluate(el => el.parentElement!.clientWidth - el.clientWidth)).toBeGreaterThan(32);
     await base.press("Space");
     const tab = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
