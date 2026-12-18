@@ -886,3 +886,7 @@
 /* Drop a cue and seat its center dot. */
 [data-artwork="marker"] > [data-part="cue"] { --aq-pose: translateY(1.15px); --aq-rebound: translateY(-.38px); }
 [data-artwork="marker"] > [data-part="point"] { --aq-pose: scale(.58); --aq-step: 0.12; --aq-rebound: scale(1.16); }
+
+/* Raise the lead arrow above its anchored cue. */
+[data-artwork="marker-lead"] > [data-part="cue"] { --aq-pose: scaleY(.93); --aq-origin: bottom; }
+[data-artwork="marker-lead"] > [data-part="symbol"] { --aq-pose: translateY(-1.2px); --aq-step: 0.06; --aq-rebound: translateY(.42px); }
