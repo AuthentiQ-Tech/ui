@@ -1,0 +1,46 @@
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { expect, it } from "vitest";
+import { init, loadInstalledCatalog, searchCatalog } from "../src/index";
+
+it("a product with only web installed can find its creation guide, components and nested artwork", () => {
+  const root = mkdtempSync(join(tmpdir(), "authentiq-product-"));
+  try {
+    const app = join(root, "app");
+    mkdirSync(app);
+    const packages = join(dirname(fileURLToPath(import.meta.url)), "../..");
+    const web = join(root, "node_modules/@authentiq-tech/web");
+    function install(name: string, target: string, files: string[]) {
+      for (const file of ["package.json", ...files]) {
+        cpSync(join(packages, name, file), join(target, file), { recursive: true });
+      }
+    }
+    install("web", web, ["docs", "skills", "dist/agents-block.md", "dist/components.json"]);
+    install("tokens", join(web, "node_modules/@authentiq-tech/tokens"), ["dist/tokens.json"]);
+    install("icons", join(web, "node_modules/@authentiq-tech/icons"), ["dist/manifest.json"]);
+    const result = init(app);
+    const block = readFileSync(join(app, "AGENTS.md"), "utf8");
+    const docs = join(app, block.match(/\[Docs\]\|root: (.+)/)?.[1] ?? "");
+    expect(realpathSync(docs)).toBe(realpathSync(join(web, "docs")));
+    expect(block).toContain("creation.md");
+    for (const skill of result.skills) {
+      const path = realpathSync(join(app, skill.path, "SKILL.md"));
+      const guide = readFileSync(path, "utf8").match(/\[creation.md\]\((.+?)\)/)?.[1];
+      expect(realpathSync(join(dirname(path), guide ?? ""))).toBe(realpathSync(join(docs, "creation.md")));
+    }
+    expect(result.skills.length).toBeGreaterThanOrEqual(6);
+    const catalog = loadInstalledCatalog(app);
+    for (const component of catalog.components) {
+      expect(block).toContain(`|${component.slug}.md`);
+      expect(readFileSync(join(docs, "components", component.slug + ".md"), "utf8")).toContain(component.name);
+    }
+    for (const name of ["Banner", "WarningIcon", "NoRecordingsIllustration"]) {
+      expect(JSON.stringify(searchCatalog(catalog, name))).toContain(name);
+    }
+    expect(init(app).agentsMd).toBe("unchanged");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

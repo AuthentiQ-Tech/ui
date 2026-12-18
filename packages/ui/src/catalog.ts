@@ -94,12 +94,12 @@ export function loadInstalledCatalog(cwd: string): Catalog {
   if (!existsSync(componentsPath)) throw new UiCliError(`${componentsPath} is missing. Upgrade @authentiq-tech/web.`);
   const parsed = JSON.parse(readFileSync(componentsPath, "utf8")) as { components: ComponentRecord[]; foundations: FoundationRecord[] };
 
-  const tokensRoot = findPackage(cwd, "@authentiq-tech/tokens");
+  const tokensRoot = findPackage(cwd, "@authentiq-tech/tokens") ?? findPackage(web, "@authentiq-tech/tokens");
   const tokensPath = tokensRoot ? join(tokensRoot, "dist/tokens.json") : "";
   if (!tokensRoot || !existsSync(tokensPath)) throw new UiCliError("dist/tokens.json is missing from @authentiq-tech/tokens.");
   const tokens = JSON.parse(readFileSync(tokensPath, "utf8")) as { tokens: TokenRecord[] };
 
-  const iconsRoot = findPackage(cwd, "@authentiq-tech/icons");
+  const iconsRoot = findPackage(cwd, "@authentiq-tech/icons") ?? findPackage(web, "@authentiq-tech/icons");
   const manifestPath = iconsRoot ? join(iconsRoot, "dist/manifest.json") : "";
   const icons = iconsRoot && existsSync(manifestPath) ? ((JSON.parse(readFileSync(manifestPath, "utf8")) as { icons?: IconRecord[] }).icons ?? []) : [];
 
