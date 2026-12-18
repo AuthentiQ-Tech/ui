@@ -137,8 +137,8 @@
 }
 
 @keyframes aq-illu-idle {
-  from { transform: translateY(0); }
-  to { transform: translateY(-8px); }
+  from { transform: none; }
+  to { transform: var(--aq-idle-pose, translateY(-8px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -164,11 +164,11 @@
     transition: d var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
   }
 
-  .aq-icon[data-animate="enter"] {
+  .aq-icon[data-animate="enter"]:not([data-artwork]) {
     animation: aq-icon-morph var(--md-sys-motion-fast-spatial-duration, 200ms) var(--md-sys-motion-fast-spatial-easing, ease) both;
   }
 
-  :is(.aq-icon, .aq-illustration)[data-animate="exit"] {
+  :is(.aq-icon, .aq-illustration)[data-animate="exit"]:not([data-artwork]) {
     animation: aq-exit var(--md-sys-motion-fast-effects-duration, 160ms) var(--md-sys-motion-fast-effects-easing, ease) both;
   }
 
@@ -178,42 +178,19 @@
     --aq-lift: -6%;
     --aq-meter: 1.22;
     --aq-turn: 45deg;
-    --aq-sweep: -15%;
-    --aq-band: 0.68;
   }
 
-  :is(.aq-icon, .aq-illustration)[data-hover] {
+  /* Only custom, unscored SVGs retain the legacy whole-artwork lift. */
+  :is(.aq-icon, .aq-illustration)[data-hover]:not([data-artwork]) {
     translate: 0 var(--aq-lift, 0%);
     transition: translate var(--md-sys-motion-fast-spatial-duration, 200ms) var(--md-sys-motion-fast-spatial-easing, ease);
   }
 
   .aq-icon[data-hover] [data-part="dial-index"] {
-    transform-box: view-box;
-    transform-origin: 50% 52.083%;
     rotate: var(--aq-turn, 0deg);
     transition: rotate var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
   }
 
-  .aq-icon[data-hover] [data-part="scan-line"] {
-    transform-box: view-box;
-    translate: 0 var(--aq-sweep, 0%);
-    transition: translate var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
-  }
-
-  .aq-icon[data-hover] [data-part="high-bands"] {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    scale: 1 var(--aq-band, 1);
-    transition: scale var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
-  }
-
-  .aq-icon[data-hover] [data-part="low-bands"],
-  .aq-illustration[data-hover] [data-part="meter"] {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    scale: 1 var(--aq-meter, 1);
-    transition: scale var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
-  }
 }
 
 @keyframes aq-exit {
@@ -230,17 +207,17 @@
   .aq-icon[data-animate="loop"] > :is([data-part="level-left"], [data-part="level-right"]) {
     transform-box: fill-box;
     transform-origin: bottom;
-    animation: aq-meter-level var(--md-sys-motion-slow-spatial-duration, 600ms) ease-in-out infinite alternate;
+    animation: aq-gesture var(--md-sys-motion-slow-spatial-duration, 600ms) ease-in-out infinite;
+    animation-delay: calc(var(--aq-beat) * var(--aq-step, 0));
   }
 
-  .aq-icon[data-animate="loop"] > [data-part="level-right"] {
-    animation-direction: alternate-reverse;
+  .aq-icon[data-artwork="meter"][data-animate="loop"] > [data-part="peak"] {
+    animation: aq-gesture calc(2 * var(--aq-beat)) ease-in-out infinite;
   }
 
   .aq-icon[data-animate="loop"] > [data-part="samples"] {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: aq-meter-level var(--md-sys-motion-slow-spatial-duration, 600ms) ease-in-out infinite alternate;
+    animation: aq-gesture calc(2 * var(--aq-beat)) ease-in-out infinite;
+    animation-delay: calc(2 * var(--aq-beat) * var(--aq-step));
   }
 
   .aq-icon[data-animate="loop"] > [data-part="sync"] {
@@ -249,15 +226,1307 @@
     animation: aq-icon-loop calc(3 * var(--md-sys-motion-slow-spatial-duration, 600ms)) linear infinite;
   }
 
-  .aq-icon[data-animate="loop"] > [data-part="broadcast"] {
-    animation: aq-radio-signal var(--md-sys-motion-slow-effects-duration, 600ms) ease-in-out infinite alternate;
+  [data-artwork="radio"][data-animate="loop"] > :not([data-part="mast"]) {
+    animation: aq-gesture calc(3 * var(--aq-beat)) ease-in-out infinite;
+    animation-delay: calc(2 * var(--aq-beat) * var(--aq-step, 0));
   }
 }
 
-@keyframes aq-meter-level {
-  to { transform: scaleY(0.57); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-artwork="live"][data-animate="loop"] > [data-part] {
+    animation: aq-gesture calc(2 * var(--aq-beat)) ease-in-out infinite;
+    animation-delay: calc(2 * var(--aq-beat) * var(--aq-step, 0));
+  }
 }
 
-@keyframes aq-radio-signal {
-  to { opacity: 0.25; }
+/* A motion track belongs to the part. The SVG hit area never moves.
+   Separate entry and feedback slots keep pointer leave from restarting entry. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-artwork] {
+    --aq-feedback: none;
+    --aq-arrival: none;
+    --aq-beat: var(--md-sys-motion-default-spatial-duration, 350ms);
+  }
+
+  .aq-illustration[data-artwork] {
+    --aq-beat: var(--md-sys-motion-slow-spatial-duration, 500ms);
+  }
+
+  [data-artwork][data-animate="action"],
+  [data-artwork][data-hover="self"]:is(:hover, :focus-visible),
+  :is(:hover, :focus-visible) > [data-artwork][data-hover="parent"],
+  :is(:hover, :focus-visible) > * > [data-artwork][data-hover="grandparent"] {
+    --aq-feedback: aq-gesture;
+  }
+  [data-artwork][data-animate="enter"] { --aq-arrival: aq-arrive; }
+
+  /* Keep the legacy pop prop while letting the status symbol tell the story. */
+  .aq-icon[data-artwork][data-animate="pop"] {
+    animation: none;
+    --aq-arrival: aq-arrive;
+  }
+
+  [data-artwork][data-animate="exit"] {
+    --aq-beat: var(--md-sys-motion-fast-spatial-duration, 200ms);
+    animation: aq-depart var(--aq-beat) both;
+  }
+
+  [data-artwork] > [data-part] {
+    transform-box: var(--aq-box, fill-box);
+    transform-origin: var(--aq-origin, center);
+  }
+
+  /* Loops, stroke drawing and idle tracks own their own clocks. */
+  [data-artwork]:not([data-animate="loop"], [data-animate="draw"]) > [data-part]:not([data-idle] > [data-part="idle"]) {
+    animation-name: var(--aq-arrival), var(--aq-feedback);
+    animation-duration: var(--aq-beat);
+    animation-delay: calc(var(--aq-beat) * var(--aq-step, 0));
+    animation-timing-function: var(--md-sys-motion-default-spatial-easing, ease);
+    animation-fill-mode: both, none;
+  }
+
+  [data-artwork][data-animate="draw"] > .tone-1 {
+    animation-name: aq-icon-draw, var(--aq-feedback);
+    animation-fill-mode: forwards, none;
+  }
+
+  [data-artwork][data-animate="exit"] > [data-part]:not([data-idle] > [data-part="idle"]) {
+    animation-name: aq-release;
+    animation-delay: 0s;
+  }
 }
+
+@keyframes aq-gesture {
+  0%, 100% { transform: none; opacity: 1; }
+  42% { transform: var(--aq-pose, none); opacity: var(--aq-ink, 1); stroke-dashoffset: var(--aq-trace, 0); }
+  74% { transform: var(--aq-rebound, none); opacity: 1; }
+}
+
+@keyframes aq-arrive {
+  from { transform: var(--aq-pose, none); opacity: 0; stroke-dashoffset: var(--aq-trace, 0); }
+  64% { transform: var(--aq-rebound, none); opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes aq-release {
+  to { transform: var(--aq-pose, none); opacity: 0; stroke-dashoffset: var(--aq-trace, 0); }
+}
+
+@keyframes aq-depart {
+  from { visibility: visible; opacity: 1; }
+  to { visibility: hidden; opacity: 0; }
+}
+
+/* Arm the record light and sample five waveform levels across the take. */
+[data-artwork="setup-record"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleY(.82); --aq-origin: bottom; }
+[data-artwork="setup-record"] > [data-part="body"]:nth-child(2) { --aq-pose: scaleY(.82); --aq-origin: bottom; }
+[data-artwork="setup-record"] > [data-part="body"]:nth-child(3) { --aq-pose: translateY(3px); --aq-step: 0.04; }
+[data-artwork="setup-record"] > [data-part="meter"] { --aq-pose: scaleY(.45); --aq-step: 0.1; --aq-rebound: scaleY(1.23); }
+[data-artwork="setup-record"] > [data-part="sample-two"] { --aq-pose: scaleY(1.32); --aq-step: 0.16; --aq-rebound: scaleY(.6); }
+[data-artwork="setup-record"] > [data-part="sample-three"] { --aq-pose: scaleY(.49); --aq-step: 0.22; --aq-rebound: scaleY(1.09); }
+[data-artwork="setup-record"] > [data-part="sample-four"] { --aq-pose: scaleY(1.42); --aq-step: 0.28; --aq-rebound: scaleY(.7); }
+[data-artwork="setup-record"] > [data-part="sample-five"] { --aq-pose: scaleY(.6); --aq-step: 0.34; --aq-rebound: scaleY(1.38); }
+[data-artwork="setup-record"] > [data-part="mark"] { --aq-pose: scale(.94); --aq-step: 0.05; --aq-rebound: scale(1.03); }
+[data-artwork="setup-record"] > [data-part="idle"] { --aq-pose: scale(.63); --aq-step: 0.09; --aq-rebound: scale(1.13); --aq-idle-pose: scale(.75); }
+
+/* Seat both preset settings in sequence and sign off with the check. */
+[data-artwork="setup-done"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleY(.6); --aq-step: 0.02; --aq-origin: bottom; }
+[data-artwork="setup-done"] > [data-part="body"]:nth-child(2) { --aq-ink: .88; }
+[data-artwork="setup-done"] > [data-part="upper-track"] { --aq-pose: translateX(6px); --aq-step: 0.07; }
+[data-artwork="setup-done"] > [data-part="lower-track"] { --aq-pose: translateX(-7px); --aq-step: 0.18; }
+[data-artwork="setup-done"] > [data-part="upper-thumb"] { --aq-pose: translateX(6px); --aq-step: 0.07; }
+[data-artwork="setup-done"] > [data-part="lower-thumb"] { --aq-pose: translateX(-7px); --aq-step: 0.18; }
+[data-artwork="setup-done"] > [data-part="seal"] { --aq-pose: scale(.9); --aq-step: 0.26; --aq-rebound: scale(1.02); }
+[data-artwork="setup-done"] > [data-part="check"] { --aq-pose: translateY(-2px); --aq-step: 0.34; --aq-trace: .72; stroke-dasharray: 1; }
+
+/* Swing the recording tag around its punched eye. */
+[data-artwork="recording-label"] > [data-part="tag"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 8px 8px; --aq-rebound: rotate(4deg); }
+[data-artwork="recording-label"] > [data-part="eye"] { --aq-pose: scale(.75); --aq-step: 0.04; --aq-rebound: scale(1.08); }
+
+/* Plug the input into the interface before the meters respond. */
+[data-artwork="setup-device"] > [data-part="body"]:nth-child(1) { --aq-step: 0.04; --aq-ink: .7; }
+[data-artwork="setup-device"] > [data-part="body"]:nth-child(2) { --aq-step: 0.05; --aq-ink: .9; }
+[data-artwork="setup-device"] > [data-part="body"]:nth-child(3) { --aq-ink: .94; }
+[data-artwork="setup-device"] > [data-part="ground"] { --aq-ink: .85; }
+[data-artwork="setup-device"] > [data-part="mark"]:nth-child(5) { --aq-pose: scale(.84); --aq-step: 0.14; --aq-rebound: scale(1.05); }
+[data-artwork="setup-device"] > [data-part="mark"]:nth-child(6) { --aq-pose: scale(.55); --aq-step: 0.18; }
+[data-artwork="setup-device"] > [data-part="meter"] { --aq-pose: scaleY(.6); --aq-step: 0.25; --aq-origin: bottom; --aq-rebound: scaleY(1.2); }
+[data-artwork="setup-device"] > [data-part="level-two"] { --aq-pose: scaleY(1.32); --aq-step: 0.3; --aq-origin: bottom; --aq-rebound: scaleY(.7); }
+[data-artwork="setup-device"] > [data-part="level-three"] { --aq-pose: scaleY(.4); --aq-step: 0.35; --aq-origin: bottom; --aq-rebound: scaleY(1.4); }
+[data-artwork="setup-device"] > [data-part="level-four"] { --aq-pose: scaleY(1.12); --aq-step: 0.4; --aq-origin: bottom; --aq-rebound: scaleY(.6); }
+[data-artwork="setup-device"] > [data-part="signal"] { --aq-pose: translateY(10px); --aq-rebound: translateY(-1px); }
+
+/* Write a channel name across the strip with the pencil tip. */
+[data-artwork="setup-name"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleX(.65); --aq-step: 0.16; --aq-origin: left; }
+[data-artwork="setup-name"] > [data-part="body"]:nth-child(2) { --aq-ink: .96; }
+[data-artwork="setup-name"] > [data-part="body"]:nth-child(3) { --aq-step: 0.06; --aq-ink: .84; }
+[data-artwork="setup-name"] > [data-part="mark"]:nth-child(4) { --aq-pose: scale(.9); --aq-step: 0.07; --aq-rebound: scale(1.04); }
+[data-artwork="setup-name"] > [data-part="mark"]:nth-child(5) { --aq-pose: translateX(11px) translateY(-7px); --aq-rebound: translateX(6px) translateY(2px); }
+
+/* Confirm microphone and keyboard assignments one row at a time. */
+[data-artwork="setup-roles"] > [data-part="voice-tag"] { --aq-pose: scaleX(.3); --aq-step: 0.1; --aq-origin: left; }
+[data-artwork="setup-roles"] > [data-part="keys-tag"] { --aq-pose: scaleX(.3); --aq-step: 0.29; --aq-origin: left; }
+[data-artwork="setup-roles"] > [data-part="body"] { --aq-ink: .95; }
+[data-artwork="setup-roles"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateY(-4px); --aq-step: 0.04; }
+[data-artwork="setup-roles"] > [data-part="mark"]:nth-child(5) { --aq-pose: scaleY(.8); --aq-step: 0.2; --aq-origin: bottom; }
+[data-artwork="setup-roles"] > [data-part="voice-check"] { --aq-pose: none; --aq-step: 0.17; --aq-trace: .81; stroke-dasharray: 1; }
+[data-artwork="setup-roles"] > [data-part="keys-check"] { --aq-pose: none; --aq-step: 0.36; --aq-trace: .82; stroke-dasharray: 1; }
+
+/* Catch both halves of the stereo link and lift the paired faders. */
+[data-artwork="setup-link"] > [data-part="left-level"] { --aq-pose: scaleY(.72); --aq-step: 0.16; --aq-origin: bottom; }
+[data-artwork="setup-link"] > [data-part="right-level"] { --aq-pose: scaleY(.72); --aq-step: 0.22; --aq-origin: bottom; }
+[data-artwork="setup-link"] > [data-part="body"]:nth-child(3) { --aq-ink: .93; }
+[data-artwork="setup-link"] > [data-part="body"]:nth-child(4) { --aq-ink: .87; }
+[data-artwork="setup-link"] > [data-part="left-cap"] { --aq-pose: translateY(-4px); --aq-step: 0.13; }
+[data-artwork="setup-link"] > [data-part="right-cap"] { --aq-pose: translateY(-4px); --aq-step: 0.13; }
+[data-artwork="setup-link"] > [data-part="left-link"] { --aq-pose: translateX(7px); }
+[data-artwork="setup-link"] > [data-part="right-link"] { --aq-pose: translateX(-7px); }
+[data-artwork="setup-link"] > [data-part="bridge"] { --aq-pose: scaleX(.2); --aq-step: 0.22; }
+
+/* Sample the microphone and hold the peak above the four readings. */
+[data-artwork="setup-soundcheck"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleY(.56); --aq-origin: bottom; }
+[data-artwork="setup-soundcheck"] > [data-part="body"]:nth-child(2) { --aq-ink: .93; }
+[data-artwork="setup-soundcheck"] > [data-part="mark"]:nth-child(3) { --aq-step: 0.06; --aq-ink: .76; }
+[data-artwork="setup-soundcheck"] > [data-part="meter"] { --aq-pose: scaleY(1.48); --aq-step: 0.09; --aq-origin: bottom; --aq-rebound: scaleY(.68); }
+[data-artwork="setup-soundcheck"] > [data-part="level-two"] { --aq-pose: scaleY(.42); --aq-step: 0.15; --aq-origin: bottom; --aq-rebound: scaleY(1.1); }
+[data-artwork="setup-soundcheck"] > [data-part="level-three"] { --aq-pose: scaleY(1.42); --aq-step: 0.2; --aq-origin: bottom; --aq-rebound: scaleY(.5); }
+[data-artwork="setup-soundcheck"] > [data-part="level-four"] { --aq-pose: scaleY(1.9); --aq-step: 0.24; --aq-origin: bottom; --aq-rebound: scaleY(.71); }
+[data-artwork="setup-soundcheck"] > [data-part="mark"]:nth-child(8) { --aq-pose: translateY(-7px); --aq-step: 0.32; --aq-rebound: translateY(2px); }
+
+/* Set independent program and broadcast target heights. */
+[data-artwork="setup-target"] > [data-part="program"] { --aq-pose: scaleY(.76); --aq-origin: bottom; }
+[data-artwork="setup-target"] > [data-part="radio"] { --aq-pose: scaleY(1.35); --aq-step: 0.14; --aq-origin: bottom; }
+[data-artwork="setup-target"] > [data-part="body"] { --aq-ink: .94; }
+[data-artwork="setup-target"] > [data-part="program-limit"] { --aq-pose: translateY(17px); }
+[data-artwork="setup-target"] > [data-part="radio-limit"] { --aq-pose: translateY(-15px); --aq-step: 0.14; }
+[data-artwork="setup-target"] > [data-part="ticks"] { --aq-step: 0.09; --aq-ink: .52; }
+[data-artwork="setup-target"] > [data-part="mark"]:nth-child(7) { --aq-pose: translateY(-6px); --aq-step: 0.16; }
+[data-artwork="setup-target"] > [data-part="mark"]:nth-child(8) { --aq-pose: scaleX(1.12); --aq-step: 0.26; }
+
+/* Probe the empty fader slots from left to right. */
+[data-artwork="no-channels"] > [data-part="body"]:nth-child(1) { --aq-ink: .56; }
+[data-artwork="no-channels"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="no-channels"] > [data-part="rail-one"] { --aq-pose: scaleY(.72); --aq-step: 0.09; }
+[data-artwork="no-channels"] > [data-part="rail-two"] { --aq-pose: scaleY(.76); --aq-step: 0.15; }
+[data-artwork="no-channels"] > [data-part="rail-three"] { --aq-pose: scaleY(.65); --aq-step: 0.21; }
+[data-artwork="no-channels"] > [data-part="slot-one"] { --aq-pose: scaleX(.8); --aq-step: 0.13; }
+[data-artwork="no-channels"] > [data-part="slot-two"] { --aq-pose: scaleX(.8); --aq-step: 0.19; }
+[data-artwork="no-channels"] > [data-part="slot-three"] { --aq-pose: scaleX(.8); --aq-step: 0.25; }
+
+/* Open the folder lip and let the absent take fade across the samples. */
+[data-artwork="no-recordings"] > [data-part="body"]:nth-child(1) { --aq-pose: translateY(-5px); }
+[data-artwork="no-recordings"] > [data-part="body"]:nth-child(2) { --aq-pose: translateY(-5px); }
+[data-artwork="no-recordings"] > [data-part="body"]:nth-child(3) { --aq-pose: scaleY(.87); --aq-step: 0.05; --aq-origin: bottom; }
+[data-artwork="no-recordings"] > [data-part="mark"] { --aq-pose: scaleX(.58); --aq-step: 0.1; --aq-rebound: scaleX(1.05); }
+[data-artwork="no-recordings"] > [data-part="first"] { --aq-pose: scaleY(.37); --aq-step: 0.05; --aq-origin: bottom; }
+[data-artwork="no-recordings"] > [data-part="second"] { --aq-pose: scaleY(.21); --aq-step: 0.11; --aq-origin: bottom; }
+[data-artwork="no-recordings"] > [data-part="third"] { --aq-pose: scaleY(.35); --aq-step: 0.17; --aq-origin: bottom; }
+[data-artwork="no-recordings"] > [data-part="fourth"] { --aq-pose: scaleY(.28); --aq-step: 0.23; --aq-origin: bottom; }
+[data-artwork="no-recordings"] > [data-part="fifth"] { --aq-pose: scaleY(.48); --aq-step: 0.29; --aq-origin: bottom; }
+
+/* Lift the empty settings card out of its tray. */
+[data-artwork="no-presets"] > [data-part="body"]:nth-child(1) { --aq-step: 0.21; --aq-ink: .75; }
+[data-artwork="no-presets"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="no-presets"] > [data-part="mark"]:nth-child(3) { --aq-pose: translateY(-11px); --aq-rebound: translateY(2px); }
+[data-artwork="no-presets"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateY(-11px); --aq-rebound: translateY(2px); }
+
+/* Separate the two vacant scene layers above the base. */
+[data-artwork="no-scenes"] > [data-part="body"]:nth-child(1) { --aq-ink: .64; }
+[data-artwork="no-scenes"] > [data-part="body"]:nth-child(2) { --aq-ink: .9; }
+[data-artwork="no-scenes"] > [data-part="mark"]:nth-child(3) { --aq-pose: translateY(-9px); --aq-step: 0.08; }
+[data-artwork="no-scenes"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateY(-15px); --aq-step: 0.16; }
+
+/* Bring the vacant marker point toward the timeline ruler. */
+[data-artwork="no-markers"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleX(.74); --aq-origin: left; }
+[data-artwork="no-markers"] > [data-part="body"]:nth-child(2) { --aq-ink: .94; }
+[data-artwork="no-markers"] > [data-part="mark"] { --aq-pose: translateY(16px); --aq-step: 0.14; --aq-rebound: translateY(-3px); }
+
+/* Sweep the magnifier across a stationary empty result. */
+[data-artwork="no-search-results"] > [data-part="body"]:nth-child(1) { --aq-pose: translateX(-13px); --aq-rebound: translateX(8px); }
+[data-artwork="no-search-results"] > [data-part="body"]:nth-child(2) { --aq-pose: translateX(-13px); --aq-rebound: translateX(8px); }
+[data-artwork="no-search-results"] > [data-part="mark"] { --aq-pose: scaleX(.55); --aq-step: 0.23; --aq-rebound: scaleX(1.06); }
+
+/* Listen for the two missing comparison lanes in turn. */
+[data-artwork="nothing-to-evaluate"] > [data-part="body"]:nth-child(1) { --aq-step: 0.05; --aq-ink: .55; }
+[data-artwork="nothing-to-evaluate"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="nothing-to-evaluate"] > [data-part="a-left"] { --aq-pose: translateX(8px); --aq-step: 0.06; }
+[data-artwork="nothing-to-evaluate"] > [data-part="a-right"] { --aq-pose: translateX(-8px); --aq-step: 0.06; }
+[data-artwork="nothing-to-evaluate"] > [data-part="b-left"] { --aq-pose: translateX(8px); --aq-step: 0.24; }
+[data-artwork="nothing-to-evaluate"] > [data-part="b-right"] { --aq-pose: translateX(-8px); --aq-step: 0.24; }
+
+/* Rewind the clock and follow the unconnected revision branch. */
+[data-artwork="no-versions"] > [data-part="body"] { --aq-ink: .72; }
+[data-artwork="no-versions"] > [data-part="clock"] { --aq-ink: .94; }
+[data-artwork="no-versions"] > [data-part="hands"] { --aq-pose: rotate(-64deg); --aq-step: 0.11; --aq-box: view-box; --aq-origin: 208px 139px; --aq-rebound: rotate(6deg); }
+[data-artwork="no-versions"] > [data-part="trunk"] { --aq-ink: .85; }
+[data-artwork="no-versions"] > [data-part="branch"] { --aq-pose: scaleX(.62); --aq-step: 0.04; --aq-origin: left; }
+[data-artwork="no-versions"] > [data-part="top"] { --aq-pose: scale(.8); --aq-step: 0.09; }
+[data-artwork="no-versions"] > [data-part="bottom"] { --aq-pose: scale(.76); --aq-step: 0.16; }
+[data-artwork="no-versions"] > [data-part="end"] { --aq-pose: translateX(-10px); --aq-step: 0.2; --aq-ink: .5; }
+
+/* Separate both connector halves with their pins and break the signal. */
+[data-artwork="engine-disconnected"] > [data-part="left-band"] { --aq-pose: translateX(-6px); }
+[data-artwork="engine-disconnected"] > [data-part="right-band"] { --aq-pose: translateX(6px); }
+[data-artwork="engine-disconnected"] > [data-part="plug"] { --aq-pose: translateX(-6px); }
+[data-artwork="engine-disconnected"] > [data-part="socket"] { --aq-pose: translateX(6px); }
+[data-artwork="engine-disconnected"] > [data-part="pins"] { --aq-pose: translateX(-6px); }
+[data-artwork="engine-disconnected"] > [data-part="contact"] { --aq-pose: translateX(6px); }
+[data-artwork="engine-disconnected"] > [data-part="idle"] { --aq-pose: scaleX(.65); --aq-step: 0.13; --aq-ink: .48; --aq-rebound: scale(1.1); --aq-idle-pose: scaleX(1.16); }
+
+/* Inspect the empty device port with the search lens. */
+[data-artwork="device-not-found"] > [data-part="body"]:nth-child(1) { --aq-ink: .63; }
+[data-artwork="device-not-found"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="device-not-found"] > [data-part="mark"]:nth-child(3) { --aq-step: 0.11; --aq-ink: .55; }
+[data-artwork="device-not-found"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateX(-13px) translateY(-4px); --aq-rebound: translateX(6px); }
+
+/* Advance the expiry clock while audio continues. */
+[data-artwork="license-expired"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleX(.72); --aq-step: 0.19; --aq-origin: left; }
+[data-artwork="license-expired"] > [data-part="body"]:nth-child(2) { --aq-ink: .96; }
+[data-artwork="license-expired"] > [data-part="mark"] { --aq-pose: scaleY(.6); --aq-step: 0.14; --aq-rebound: scaleY(1.1); }
+[data-artwork="license-expired"] > [data-part="clock"] { --aq-ink: .94; }
+[data-artwork="license-expired"] > [data-part="hands"] { --aq-pose: rotate(38deg); --aq-box: view-box; --aq-origin: 228px 159px; }
+
+/* Approach the license card with the activation key. */
+[data-artwork="license-inactive"] > [data-part="body"]:nth-child(1) { --aq-ink: .75; }
+[data-artwork="license-inactive"] > [data-part="body"]:nth-child(2) { --aq-ink: .93; }
+[data-artwork="license-inactive"] > [data-part="mark"]:nth-child(3) { --aq-pose: scaleX(.6); --aq-step: 0.07; --aq-origin: left; }
+[data-artwork="license-inactive"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateX(-11px) translateY(7px); --aq-step: 0.14; --aq-rebound: rotate(-5deg); }
+
+/* Fracture the application window and its signal along the same seam. */
+[data-artwork="crash"] > [data-part="left-tint"] { --aq-pose: translateX(-9px) translateY(4px); }
+[data-artwork="crash"] > [data-part="right-tint"] { --aq-pose: translateX(9px) translateY(-4px); }
+[data-artwork="crash"] > [data-part="left-frame"] { --aq-pose: translateX(-9px) translateY(4px); }
+[data-artwork="crash"] > [data-part="right-frame"] { --aq-pose: translateX(9px) translateY(-4px); }
+[data-artwork="crash"] > [data-part="left-bar"] { --aq-pose: translateX(-9px) translateY(4px); }
+[data-artwork="crash"] > [data-part="right-bar"] { --aq-pose: translateX(9px) translateY(-4px); }
+[data-artwork="crash"] > [data-part="before"] { --aq-pose: translateX(-9px) translateY(4px); }
+[data-artwork="crash"] > [data-part="after"] { --aq-pose: translateX(9px) translateY(-4px); }
+
+/* Land the update arrow in its receiving tray. */
+[data-artwork="update-available"] > [data-part="body"]:nth-child(1) { --aq-step: 0.2; --aq-ink: .68; }
+[data-artwork="update-available"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="update-available"] > [data-part="shaft"] { --aq-pose: translateY(12px); --aq-rebound: translateY(-5px); }
+[data-artwork="update-available"] > [data-part="head"] { --aq-pose: translateY(12px); --aq-rebound: translateY(-5px); }
+[data-artwork="update-available"] > [data-part="tray"] { --aq-pose: translateY(5px); --aq-step: 0.14; }
+
+/* Open the permission shackle before confirming the decision. */
+[data-artwork="permission-needed"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleX(.68); --aq-step: 0.05; }
+[data-artwork="permission-needed"] > [data-part="body"]:nth-child(2) { --aq-ink: .96; }
+[data-artwork="permission-needed"] > [data-part="lock"] { --aq-ink: .86; }
+[data-artwork="permission-needed"] > [data-part="shackle"] { --aq-pose: rotate(-19deg); --aq-box: view-box; --aq-origin: 138px 78px; }
+[data-artwork="permission-needed"] > [data-part="keyhole"] { --aq-step: 0.09; --aq-ink: .6; }
+[data-artwork="permission-needed"] > [data-part="mark"] { --aq-pose: none; --aq-step: 0.23; --aq-trace: .78; stroke-dasharray: 1; }
+
+/* Wave from the wrist and let the greeting rays follow. */
+[data-artwork="welcome"] > [data-part="body"]:nth-child(1) { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 167px 184px; --aq-rebound: rotate(5deg); }
+[data-artwork="welcome"] > [data-part="body"]:nth-child(2) { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 167px 184px; --aq-rebound: rotate(5deg); }
+[data-artwork="welcome"] > [data-part="mark"] { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 167px 184px; --aq-rebound: rotate(5deg); }
+[data-artwork="welcome"] > [data-part="idle"] { --aq-pose: translateX(6px) translateY(-4px); --aq-step: 0.13; --aq-ink: .5; --aq-idle-pose: rotate(5deg); }
+
+/* Draw the success check inside a settling seal. */
+[data-artwork="success-state"] > [data-part="body"]:nth-child(1) { --aq-pose: scaleY(.71); --aq-step: 0.07; --aq-origin: bottom; }
+[data-artwork="success-state"] > [data-part="body"]:nth-child(2) { --aq-pose: scale(.92); --aq-rebound: scale(1.03); }
+[data-artwork="success-state"] > [data-part="mark"] { --aq-pose: none; --aq-step: 0.13; --aq-trace: .92; stroke-dasharray: 1; }
+
+/* Turn the wrench about its jaws above the hardware. */
+[data-artwork="maintenance"] > [data-part="body"]:nth-child(1) { --aq-step: 0.15; --aq-ink: .66; }
+[data-artwork="maintenance"] > [data-part="body"]:nth-child(2) { --aq-ink: .91; }
+[data-artwork="maintenance"] > [data-part="mark"]:nth-child(3) { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 181px 60px; --aq-rebound: rotate(5deg); }
+[data-artwork="maintenance"] > [data-part="mark"]:nth-child(4) { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 181px 60px; --aq-rebound: rotate(5deg); }
+
+/* Curl the missing page corner and punctuate the question. */
+[data-artwork="not-found"] > [data-part="body"]:nth-child(1) { --aq-pose: scale(.71); --aq-origin: top right; }
+[data-artwork="not-found"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="not-found"] > [data-part="mark"]:nth-child(3) { --aq-pose: rotate(-11deg); --aq-step: 0.1; --aq-box: view-box; --aq-origin: 160px 143px; --aq-rebound: rotate(6deg); }
+[data-artwork="not-found"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateY(7px); --aq-step: 0.21; --aq-rebound: translateY(-3px); }
+
+/* Test the locked shield with a short resisted shake. */
+[data-artwork="no-access"] > [data-part="body"]:nth-child(1) { --aq-step: 0.15; --aq-ink: .64; }
+[data-artwork="no-access"] > [data-part="body"]:nth-child(2) { --aq-pose: scale(.96); }
+[data-artwork="no-access"] > [data-part="mark"] { --aq-pose: translateX(-6px); --aq-step: 0.08; --aq-rebound: translateX(5px); }
+
+/* Point to the active tile and preview four audio levels. */
+[data-artwork="hero"] > [data-part="body"]:nth-child(1) { --aq-ink: .58; }
+[data-artwork="hero"] > [data-part="body"]:nth-child(2) { --aq-ink: .93; }
+[data-artwork="hero"] > [data-part="mark"] { --aq-pose: rotate(-16deg); --aq-step: 0.12; --aq-rebound: rotate(4deg); }
+[data-artwork="hero"] > [data-part="body"]:nth-child(4) { --aq-step: 0.08; --aq-ink: .92; }
+[data-artwork="hero"] > [data-part="meter"] { --aq-pose: scaleY(.63); --aq-step: 0.06; --aq-origin: bottom; }
+[data-artwork="hero"] > [data-part="b"] { --aq-pose: scaleY(1.17); --aq-step: 0.13; --aq-origin: bottom; }
+[data-artwork="hero"] > [data-part="c"] { --aq-pose: scaleY(.52); --aq-step: 0.2; --aq-origin: bottom; }
+[data-artwork="hero"] > [data-part="d"] { --aq-pose: scaleY(1.24); --aq-step: 0.26; --aq-origin: bottom; }
+[data-artwork="hero"] > [data-part="idle"] { --aq-pose: translateX(-7px) translateY(-6px); --aq-rebound: translateX(3px) translateY(3px); --aq-idle-pose: translateX(-6px) translateY(-5px); }
+
+/* Fan the design swatches around their shared rivet. */
+[data-artwork="foundations"] > [data-part="ground"] { --aq-ink: .92; }
+[data-artwork="foundations"] > [data-part="body"]:nth-child(2) { --aq-pose: rotate(-9deg); --aq-step: 0.07; --aq-box: view-box; --aq-origin: 96px 173px; --aq-rebound: rotate(2deg); }
+[data-artwork="foundations"] > [data-part="body"]:nth-child(3) { --aq-step: 0.16; --aq-ink: .67; }
+[data-artwork="foundations"] > [data-part="body"]:nth-child(4) { --aq-ink: .95; }
+[data-artwork="foundations"] > [data-part="mark"] { --aq-pose: scale(.7); --aq-step: 0.05; --aq-rebound: scale(1.1); }
+
+/* Visit Home Search Play and Favorite in reading order. */
+[data-artwork="icons-header"] > [data-part="body"]:nth-child(1) { --aq-ink: .93; }
+[data-artwork="icons-header"] > [data-part="mark"]:nth-child(2) { --aq-pose: translateY(-5px); }
+[data-artwork="icons-header"] > [data-part="mark"]:nth-child(3) { --aq-pose: translateX(5px) translateY(-3px); --aq-step: 0.08; }
+[data-artwork="icons-header"] > [data-part="mark"]:nth-child(4) { --aq-pose: translateX(6px); --aq-step: 0.15; }
+[data-artwork="icons-header"] > [data-part="body"]:nth-child(5) { --aq-pose: scale(1.12); --aq-step: 0.23; --aq-rebound: scale(.96); }
+[data-artwork="icons-header"] > [data-part="mark"]:nth-child(6) { --aq-pose: scale(1.12); --aq-step: 0.23; --aq-rebound: scale(.96); }
+
+/* Reveal the second drawing and raise the sun above the ridge. */
+[data-artwork="illustrations-header"] > [data-part="ground"] { --aq-pose: translateX(6px) translateY(6px); }
+[data-artwork="illustrations-header"] > [data-part="body"]:nth-child(2) { --aq-step: 0.15; --aq-ink: .78; }
+[data-artwork="illustrations-header"] > [data-part="body"]:nth-child(3) { --aq-ink: .94; }
+[data-artwork="illustrations-header"] > [data-part="mark"]:nth-child(4) { --aq-step: 0.16; --aq-ink: .82; }
+[data-artwork="illustrations-header"] > [data-part="mark"]:nth-child(5) { --aq-pose: translateY(-10px); --aq-step: 0.05; --aq-rebound: translateY(2px); }
+
+/* Cue playback with a connected forward nudge. */
+[data-artwork="play"] > [data-part="tail"] { --aq-pose: translateX(1.5px); --aq-rebound: translateX(-.4px); }
+[data-artwork="play"] > [data-part="tip"] { --aq-pose: translateX(1.5px); --aq-rebound: translateX(-.4px); }
+
+/* Press the filled play wedge forward. */
+[data-artwork="play.filled"] > [data-part="body"] { --aq-pose: translateX(1.4px) scaleX(.93); --aq-rebound: translateX(-.25px); }
+
+/* Brake by bringing both pause bars inward. */
+[data-artwork="pause"] > [data-part="tail"] { --aq-pose: translateX(.9px); --aq-rebound: translateX(-.35px); }
+[data-artwork="pause"] > [data-part="tip"] { --aq-pose: translateX(-.9px); --aq-rebound: translateX(.35px); }
+
+/* Light the center before the recording ring expands. */
+[data-artwork="record"] > [data-part="frame"] { --aq-pose: scale(1.06); --aq-step: 0.08; }
+[data-artwork="record"] > [data-part="center"] { --aq-pose: scale(.58); --aq-rebound: scale(1.09); }
+
+/* Pulse the active record light. */
+[data-artwork="record.filled"] > [data-part="body"] { --aq-pose: scale(.84); --aq-ink: .74; --aq-rebound: scale(1.07); }
+
+/* Seat the square stop face with a firm short press. */
+[data-artwork="stop"] > [data-part="frame"] { --aq-pose: scale(.86); --aq-rebound: scale(1.02); }
+[data-artwork="stop"] > [data-part="center"] { --aq-pose: none; }
+
+/* Chase the earlier chevron from right to left. */
+[data-artwork="seek-back"] > [data-part="near"] { --aq-pose: translateX(-1.7px); --aq-step: 0.13; }
+[data-artwork="seek-back"] > [data-part="far"] { --aq-pose: translateX(-1.7px); }
+
+/* Chase the later chevron from left to right. */
+[data-artwork="seek-forward"] > [data-part="near"] { --aq-pose: translateX(1.7px); }
+[data-artwork="seek-forward"] > [data-part="far"] { --aq-pose: translateX(1.7px); --aq-step: 0.13; }
+
+/* Rebound the transport wedge at the start line. */
+[data-artwork="skip-start"] > [data-part="start"] { --aq-pose: scaleX(1.4); --aq-step: 0.13; }
+[data-artwork="skip-start"] > [data-part="play"] { --aq-pose: translateX(-1.65px); --aq-rebound: translateX(.65px); }
+
+/* Follow the upper loop and return below. */
+[data-artwork="loop"] > [data-part="forward"] { --aq-pose: translateX(1.2px); --aq-trace: .28; stroke-dasharray: 1; }
+[data-artwork="loop"] > [data-part="return"] { --aq-pose: translateX(-1.2px); --aq-step: 0.18; --aq-trace: .28; stroke-dasharray: 1; }
+
+/* Turn both solid loop arrows around their shared center. */
+[data-artwork="loop.filled"] > [data-part="body"] { --aq-pose: rotate(-22deg); --aq-rebound: rotate(3deg); }
+
+/* Propagate sound through the two speaker arcs. */
+[data-artwork="speaker"] > [data-part="cone"] { --aq-pose: scaleX(.92); --aq-origin: right; }
+[data-artwork="speaker"] > [data-part="near"] { --aq-pose: translateX(.7px) scaleY(1.11); --aq-step: 0.06; }
+[data-artwork="speaker"] > [data-part="far"] { --aq-pose: translateX(.8px) scaleY(1.08); --aq-step: 0.16; --aq-ink: .56; }
+
+/* Drive the selected cone and release its waves. */
+[data-artwork="speaker.filled"] > [data-part="cone"] { --aq-pose: scaleX(1.06); --aq-origin: right; }
+[data-artwork="speaker.filled"] > [data-part="near"] { --aq-pose: translateX(.65px) scaleY(1.15); --aq-step: 0.05; }
+[data-artwork="speaker.filled"] > [data-part="far"] { --aq-pose: translateX(.72px) scaleY(1.09); --aq-step: 0.15; --aq-ink: .59; }
+
+/* Withdraw the speaker cone and brace the mute cross. */
+[data-artwork="mute"] > [data-part="cone"] { --aq-pose: scaleX(.88); --aq-origin: right; }
+[data-artwork="mute"] > [data-part="near"] { --aq-pose: rotate(13deg); --aq-box: view-box; --aq-origin: 19px 12px; }
+[data-artwork="mute"] > [data-part="far"] { --aq-pose: rotate(13deg); --aq-box: view-box; --aq-origin: 19px 12px; }
+
+/* Damp the solid cone against the muted mark. */
+[data-artwork="mute.filled"] > [data-part="cone"] { --aq-pose: scaleX(.8); --aq-origin: right; }
+[data-artwork="mute.filled"] > [data-part="near"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 19px 12px; }
+[data-artwork="mute.filled"] > [data-part="far"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 19px 12px; }
+
+/* Isolate the center strip by quieting its neighbors. */
+[data-artwork="solo"] > [data-part="channel"] { --aq-pose: scaleX(1.28); }
+[data-artwork="solo"] > [data-part="neighbors"] { --aq-pose: scaleX(.84); --aq-step: 0.07; --aq-ink: .34; }
+
+/* Bring the active solo strip forward alone. */
+[data-artwork="solo.filled"] > [data-part="channel"] { --aq-pose: scaleY(1.09); --aq-rebound: scaleX(1.12); }
+[data-artwork="solo.filled"] > [data-part="neighbors"] { --aq-pose: scaleX(.78); --aq-ink: .28; }
+
+/* Trace the detour above the inactive processing stage. */
+[data-artwork="bypass"] > [data-part="stage"] { --aq-pose: scale(.8); --aq-step: 0.1; --aq-ink: .58; }
+[data-artwork="bypass"] > [data-part="detour"] { --aq-pose: none; --aq-trace: .57; stroke-dasharray: 1; }
+
+/* Route around the solid bypass block. */
+[data-artwork="bypass.filled"] > [data-part="stage"] { --aq-pose: scaleY(.56); --aq-step: 0.06; --aq-origin: bottom; }
+[data-artwork="bypass.filled"] > [data-part="detour"] { --aq-pose: none; --aq-trace: .7; stroke-dasharray: 1; }
+
+/* Draw both chain ends onto the center bridge. */
+[data-artwork="link"] > [data-part="left"] { --aq-pose: translateX(1.4px); }
+[data-artwork="link"] > [data-part="right"] { --aq-pose: translateX(-1.4px); }
+[data-artwork="link"] > [data-part="bridge"] { --aq-pose: scaleX(.52); --aq-step: 0.12; --aq-rebound: scaleX(1.1); }
+
+/* Tension the solid stereo coupling. */
+[data-artwork="link.filled"] > [data-part="body"] { --aq-pose: scaleX(.88); --aq-rebound: scaleX(1.04); }
+
+/* Break the coupling outward at its middle. */
+[data-artwork="unlink"] > [data-part="left"] { --aq-pose: translateX(-.82px); }
+[data-artwork="unlink"] > [data-part="right"] { --aq-pose: translateX(.82px); }
+[data-artwork="unlink"] > [data-part="bridge"] { --aq-pose: scaleX(1.14); --aq-ink: .51; }
+
+/* Hold the peaks while left and right levels alternate. */
+[data-artwork="meter"] > [data-part="peak"] { --aq-pose: translateY(-1.1px); --aq-step: 0.18; }
+[data-artwork="meter"] > [data-part="level-left"] { --aq-pose: scaleY(.57); --aq-origin: bottom; --aq-rebound: scaleY(1.08); }
+[data-artwork="meter"] > [data-part="level-right"] { --aq-pose: scaleY(1.23); --aq-step: 0.12; --aq-origin: bottom; --aq-rebound: scaleY(.62); }
+
+/* Pass a transient through the seven sample bars. */
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(1) { --aq-pose: scaleY(1.7); --aq-step: 0.02; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(2) { --aq-pose: scaleY(.45); --aq-step: 0.08; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(3) { --aq-pose: scaleY(.64); --aq-step: 0.14; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(4) { --aq-pose: scaleY(1.7); --aq-step: 0.2; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(5) { --aq-pose: scaleY(.44); --aq-step: 0.26; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(6) { --aq-pose: scaleY(1.36); --aq-step: 0.32; }
+[data-artwork="waveform"] > [data-part="samples"]:nth-child(7) { --aq-pose: scaleY(1.9); --aq-step: 0.38; }
+
+/* Sweep a peak across seven frequency bins. */
+[data-artwork="spectrum"] > [data-part="low-one"] { --aq-pose: scaleY(.72); --aq-origin: bottom; --aq-rebound: scaleY(1.12); }
+[data-artwork="spectrum"] > [data-part="mid-one"] { --aq-pose: scaleY(.44); --aq-step: 0.11; --aq-origin: bottom; --aq-rebound: scaleY(1.16); }
+[data-artwork="spectrum"] > [data-part="mid-three"] { --aq-pose: scaleY(1.51); --aq-step: 0.22; --aq-origin: bottom; --aq-rebound: scaleY(.7); }
+[data-artwork="spectrum"] > [data-part="high-two"] { --aq-pose: scaleY(.61); --aq-step: 0.33; --aq-origin: bottom; --aq-rebound: scaleY(1.2); }
+[data-artwork="spectrum"] > [data-part="low-two"] { --aq-pose: scaleY(.61); --aq-step: 0.06; --aq-origin: bottom; --aq-rebound: scaleY(1.05); }
+[data-artwork="spectrum"] > [data-part="mid-two"] { --aq-pose: scaleY(1.32); --aq-step: 0.17; --aq-origin: bottom; --aq-rebound: scaleY(.59); }
+[data-artwork="spectrum"] > [data-part="high-one"] { --aq-pose: scaleY(.65); --aq-step: 0.28; --aq-origin: bottom; --aq-rebound: scaleY(1.16); }
+
+/* Ride the fader while the rail follows the cap edges. */
+[data-artwork="fader"] > [data-part="top"] { --aq-pose: scaleY(1.45); --aq-origin: top; }
+[data-artwork="fader"] > [data-part="bottom"] { --aq-pose: scaleY(.73); --aq-origin: bottom; }
+[data-artwork="fader"] > [data-part="marks"] { --aq-step: 0.12; --aq-ink: .8; }
+[data-artwork="fader"] > [data-part="handle"] { --aq-pose: translateY(1.9px); --aq-rebound: translateY(-.5px); }
+
+/* Pan the balance puck between the two stereo stops. */
+[data-artwork="pan"] > [data-part="stereo"] { --aq-pose: scaleX(.91); --aq-step: 0.09; }
+[data-artwork="pan"] > [data-part="balance"] { --aq-pose: translateX(-2.8px); --aq-rebound: translateX(2.4px); }
+
+/* Sweep the rotary pointer around the dial spindle. */
+[data-artwork="knob"] > [data-part="range"] { --aq-pose: none; --aq-trace: .32; stroke-dasharray: 1; }
+[data-artwork="knob"] > [data-part="dial"] { --aq-pose: scale(.96); --aq-step: 0.08; }
+[data-artwork="knob"] > [data-part="dial-index"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 12px 12.5px; --aq-rebound: rotate(4deg); }
+
+/* Lower the EQ peak with its frequency handle. */
+[data-artwork="eq"] > [data-part="response"] { --aq-pose: scaleY(.78); --aq-box: view-box; --aq-origin: 10px 13px; }
+[data-artwork="eq"] > [data-part="frequency"] { --aq-pose: translateY(1.54px); }
+
+/* Compress the upper transfer slope toward the knee. */
+[data-artwork="compressor"] > [data-part="axes"] { --aq-ink: .89; }
+[data-artwork="compressor"] > [data-part="transfer"] { --aq-pose: scaleY(.65); --aq-origin: bottom; }
+
+/* Steepen the quiet end of the expansion curve. */
+[data-artwork="expander"] > [data-part="axes"] { --aq-ink: .94; }
+[data-artwork="expander"] > [data-part="transfer"] { --aq-pose: scaleX(.56); --aq-origin: right; }
+
+/* Drive the gain curve toward the fixed limit. */
+[data-artwork="limiter"] > [data-part="ceiling"] { --aq-pose: translateY(1.2px); --aq-step: 0.1; --aq-rebound: translateY(-.25px); }
+[data-artwork="limiter"] > [data-part="transfer"] { --aq-pose: scaleY(1.15); --aq-origin: bottom; }
+
+/* Open the gate at the threshold elbow. */
+[data-artwork="gate"] > [data-part="axes"] { --aq-ink: .9; }
+[data-artwork="gate"] > [data-part="threshold"] { --aq-pose: none; --aq-step: 0.06; --aq-trace: .54; stroke-dasharray: 1; }
+
+/* Bring uneven input levels toward the target pair. */
+[data-artwork="leveler"] > [data-part="first"] { --aq-pose: scaleY(.57); }
+[data-artwork="leveler"] > [data-part="second"] { --aq-pose: scaleY(1.27); --aq-step: 0.06; }
+[data-artwork="leveler"] > [data-part="third"] { --aq-pose: scaleY(.47); --aq-step: 0.12; }
+[data-artwork="leveler"] > [data-part="target"] { --aq-pose: scaleY(1.15); --aq-step: 0.19; --aq-rebound: scaleY(.94); }
+
+/* Trigger the duck before the envelope recovers. */
+[data-artwork="ducking"] > [data-part="envelope"] { --aq-pose: scaleY(.58); --aq-step: 0.13; --aq-origin: top; }
+[data-artwork="ducking"] > [data-part="trigger"] { --aq-pose: translateY(2px); --aq-rebound: translateY(-.5px); }
+
+/* Trim two inputs in opposite directions after automatic detection. */
+[data-artwork="automix"] > [data-part="inputs"] { --aq-ink: .85; }
+[data-artwork="automix"] > [data-part="lead"] { --aq-pose: translateY(-.85px); --aq-step: 0.1; }
+[data-artwork="automix"] > [data-part="bed"] { --aq-pose: translateY(.7px); --aq-step: 0.17; }
+[data-artwork="automix"] > [data-part="auto"] { --aq-pose: rotate(35deg) scale(.73); }
+
+/* Close the ear pads around the listening position. */
+[data-artwork="headphones"] > [data-part="band"] { --aq-pose: scaleX(.94); --aq-origin: bottom; }
+[data-artwork="headphones"] > [data-part="left-pad"] { --aq-pose: translateX(.8px); --aq-step: 0.04; }
+[data-artwork="headphones"] > [data-part="right-pad"] { --aq-pose: translateX(-.8px); --aq-step: 0.04; }
+
+/* Swing the loudness needle around the pinned hub. */
+[data-artwork="loudness"] > [data-part="scale"] { --aq-step: 0.12; --aq-ink: .9; }
+[data-artwork="loudness"] > [data-part="needle"] { --aq-pose: rotate(-43deg); --aq-box: view-box; --aq-origin: 12px 17.5px; --aq-rebound: rotate(11deg); }
+[data-artwork="loudness"] > [data-part="pivot"] { --aq-pose: scale(1.12); }
+
+/* Send the feed up into the stream display. */
+[data-artwork="stream"] > [data-part="screen"] { --aq-step: 0.17; --aq-ink: .8; }
+[data-artwork="stream"] > [data-part="feed"] { --aq-pose: translateY(-2.4px); --aq-rebound: translateY(.45px); }
+
+/* Transmit the program from the broadcast mast. */
+[data-artwork="broadcast"] > [data-part="mast"] { --aq-pose: scale(.92); --aq-origin: bottom; }
+[data-artwork="broadcast"] > [data-part="waves"] { --aq-pose: scaleX(.9); --aq-step: 0.12; --aq-ink: .58; --aq-rebound: scaleY(1.09); }
+
+/* Radiate the on-air signal in two rings. */
+[data-artwork="radio"] > [data-part="mast"] { --aq-ink: .96; }
+[data-artwork="radio"] > [data-part="source"] { --aq-pose: scale(1.25); }
+[data-artwork="radio"] > [data-part="signal"] { --aq-pose: scale(1.1); --aq-step: 0.09; --aq-ink: .72; }
+[data-artwork="radio"] > [data-part="broadcast"] { --aq-pose: scale(1.07); --aq-step: 0.21; --aq-ink: .4; }
+
+/* Sum three incoming paths into a single bus. */
+[data-artwork="bus"] > [data-part="upper"] { --aq-pose: scaleX(.63); --aq-step: 0.04; --aq-origin: right; }
+[data-artwork="bus"] > [data-part="lower"] { --aq-pose: scaleX(.59); --aq-step: 0.1; --aq-origin: right; }
+[data-artwork="bus"] > [data-part="middle"] { --aq-pose: scaleX(.45); --aq-step: 0.16; --aq-origin: right; }
+[data-artwork="bus"] > [data-part="sum"] { --aq-pose: translateX(1.1px); --aq-step: 0.22; }
+
+/* Fan out one source to the two destinations. */
+[data-artwork="routing"] > [data-part="source"] { --aq-pose: scale(.72); }
+[data-artwork="routing"] > [data-part="paths"] { --aq-pose: none; --aq-step: 0.07; --aq-trace: .53; stroke-dasharray: 1; }
+[data-artwork="routing"] > [data-part="top"] { --aq-pose: scale(.7); --aq-step: 0.17; --aq-rebound: scale(1.09); }
+[data-artwork="routing"] > [data-part="bottom"] { --aq-pose: scale(.7); --aq-step: 0.27; --aq-rebound: scale(1.09); }
+
+/* Flash the calibration cue and follow it with the beep. */
+[data-artwork="calibrate"] > [data-part="flash"] { --aq-pose: scale(.51); --aq-rebound: rotate(12deg); }
+[data-artwork="calibrate"] > [data-part="beep"] { --aq-pose: scaleY(.48); --aq-step: 0.13; --aq-origin: bottom; --aq-rebound: scaleY(1.04); }
+
+/* Feed the input arrow into the waveform. */
+[data-artwork="input"] > [data-part="wave"] { --aq-pose: scaleY(.5); --aq-step: 0.13; --aq-rebound: scaleY(1.12); }
+[data-artwork="input"] > [data-part="flow"] { --aq-pose: translateY(1.3px); }
+[data-artwork="input"] > [data-part="arrow"] { --aq-pose: translateY(1.3px); }
+
+/* Launch the output arrow away from the source. */
+[data-artwork="output"] > [data-part="wave"] { --aq-pose: scaleY(.65); }
+[data-artwork="output"] > [data-part="flow"] { --aq-pose: scaleY(1.2); --aq-step: 0.07; --aq-origin: bottom; }
+[data-artwork="output"] > [data-part="arrow"] { --aq-pose: translateY(-1.45px); --aq-step: 0.07; }
+
+/* Settle the live capsule into the cradle. */
+[data-artwork="mic"] > [data-part="capsule"] { --aq-pose: scaleY(.81); --aq-origin: bottom; }
+[data-artwork="mic"] > [data-part="cradle"] { --aq-pose: scaleX(1.08); --aq-step: 0.07; }
+[data-artwork="mic"] > [data-part="stem"] { --aq-pose: scaleY(.72); --aq-step: 0.12; --aq-origin: bottom; }
+[data-artwork="mic"] > [data-part="slash"] { --aq-pose: none; }
+
+/* Draw the microphone cutoff before damping the capsule. */
+[data-artwork="mic-off"] > [data-part="capsule"] { --aq-pose: scaleY(.9); --aq-step: 0.08; --aq-origin: bottom; }
+[data-artwork="mic-off"] > [data-part="cradle"] { --aq-pose: scaleX(.9); --aq-step: 0.12; }
+[data-artwork="mic-off"] > [data-part="stem"] { --aq-pose: scaleY(.87); --aq-step: 0.18; --aq-origin: bottom; }
+[data-artwork="mic-off"] > [data-part="slash"] { --aq-pose: none; --aq-trace: .56; stroke-dasharray: 1; }
+
+/* Pulse the active microphone down into its stand. */
+[data-artwork="mic.filled"] > [data-part="capsule"] { --aq-pose: scaleY(.76); --aq-origin: bottom; }
+[data-artwork="mic.filled"] > [data-part="cradle"] { --aq-pose: scaleX(1.12); --aq-step: 0.09; }
+[data-artwork="mic.filled"] > [data-part="stem"] { --aq-pose: scaleY(.79); --aq-step: 0.16; --aq-origin: bottom; }
+
+/* Shape a spoken syllable inside the speech bubble. */
+[data-artwork="speech"] > [data-part="bubble"] { --aq-pose: scaleX(.93); --aq-origin: left; }
+[data-artwork="speech"] > [data-part="voice"] { --aq-pose: scaleY(.48); --aq-step: 0.1; --aq-rebound: scaleY(1.12); }
+
+/* Raise the lead voice indicator inside the bubble. */
+[data-artwork="speech-lead"] > [data-part="bubble"] { --aq-pose: scale(.96); --aq-origin: bottom; }
+[data-artwork="speech-lead"] > [data-part="voice"] { --aq-pose: translateY(-1.45px); --aq-step: 0.06; --aq-rebound: translateY(.4px); }
+
+/* Lift a note with the singer’s breath. */
+[data-artwork="vocal"] > [data-part="head"] { --aq-pose: translateY(-.78px); --aq-step: 0.03; }
+[data-artwork="vocal"] > [data-part="singer"] { --aq-pose: scaleY(1.1); --aq-origin: bottom; }
+[data-artwork="vocal"] > [data-part="note"] { --aq-pose: translateX(.15px) translateY(-2px); --aq-step: 0.14; --aq-rebound: rotate(7deg); }
+
+/* Breathe in together above the choir robes. */
+[data-artwork="choir"] > [data-part="singers"] { --aq-pose: translateY(-.75px); --aq-step: 0.05; }
+[data-artwork="choir"] > [data-part="robes"] { --aq-pose: scaleY(1.1); --aq-origin: bottom; }
+
+/* Pluck across the pickup on the bass body. */
+[data-artwork="bass"] > [data-part="body"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+[data-artwork="bass"] > [data-part="neck"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+[data-artwork="bass"] > [data-part="pickup"] { --aq-pose: translateX(-.6px) translateY(.5px); --aq-step: 0.07; --aq-rebound: translateX(.45px) translateY(-.45px); }
+
+/* Strum across the guitar sound hole. */
+[data-artwork="guitar"] > [data-part="body"] { --aq-pose: rotate(5deg); --aq-box: view-box; --aq-origin: 11px 13px; }
+[data-artwork="guitar"] > [data-part="neck"] { --aq-pose: rotate(5deg); --aq-box: view-box; --aq-origin: 11px 13px; }
+[data-artwork="guitar"] > [data-part="hole"] { --aq-pose: scale(1.16); --aq-step: 0.09; }
+
+/* Play two raised keys in succession. */
+[data-artwork="keys"] > [data-part="keyboard"] { --aq-ink: .94; }
+[data-artwork="keys"] > [data-part="first"] { --aq-pose: scaleY(1.2); --aq-origin: top; }
+[data-artwork="keys"] > [data-part="second"] { --aq-pose: scaleY(1.18); --aq-step: 0.17; --aq-origin: top; }
+[data-artwork="keys"] > [data-part="dividers"] { --aq-ink: .88; }
+
+/* Strike the kick head with the pedal. */
+[data-artwork="kick"] > [data-part="head"] { --aq-pose: scale(1.06); --aq-step: 0.09; --aq-rebound: scale(.97); }
+[data-artwork="kick"] > [data-part="feet"] { --aq-step: 0.12; --aq-ink: .9; }
+[data-artwork="kick"] > [data-part="pedal"] { --aq-pose: scaleY(.63); --aq-origin: bottom; --aq-rebound: scaleY(1.09); }
+
+/* Alternate stick strikes over the drum skin. */
+[data-artwork="drums"] > [data-part="shell"] { --aq-pose: scaleY(.86); --aq-step: 0.09; --aq-origin: bottom; --aq-rebound: scaleY(1.03); }
+[data-artwork="drums"] > [data-part="left-stick"] { --aq-pose: rotate(22deg); --aq-step: 0.12; --aq-box: view-box; --aq-origin: 4px 3px; }
+[data-artwork="drums"] > [data-part="right-stick"] { --aq-pose: rotate(-22deg); --aq-box: view-box; --aq-origin: 20px 3px; }
+
+/* Let the suspended pair pick up the rocking cymbal. */
+[data-artwork="overheads"] > [data-part="pair"] { --aq-pose: translateY(.67px); --aq-step: 0.14; }
+[data-artwork="overheads"] > [data-part="plate"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 12px 17px; --aq-rebound: rotate(5deg); }
+[data-artwork="overheads"] > [data-part="stand"] { --aq-ink: .92; }
+
+/* Spread the room sound toward its boundaries. */
+[data-artwork="ambience"] > [data-part="room"] { --aq-pose: scaleX(.92); --aq-step: 0.13; }
+[data-artwork="ambience"] > [data-part="sound"] { --aq-pose: scale(1.21); --aq-ink: .6; }
+
+/* Read two track samples into the playback wedge. */
+[data-artwork="playback"] > [data-part="track"] { --aq-ink: .9; }
+[data-artwork="playback"] > [data-part="sample"] { --aq-pose: scaleY(.58); }
+[data-artwork="playback"] > [data-part="peak"] { --aq-pose: scaleY(1.21); --aq-step: 0.09; }
+[data-artwork="playback"] > [data-part="play"] { --aq-pose: translateX(.82px); --aq-step: 0.18; }
+
+/* Accent the two joined notes in succession. */
+[data-artwork="music"] > [data-part="beam"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+[data-artwork="music"] > [data-part="low"] { --aq-pose: scale(1.17); --aq-origin: right; }
+[data-artwork="music"] > [data-part="high"] { --aq-pose: scale(1.16); --aq-step: 0.2; --aq-origin: right; }
+
+/* Quiet the excluded channel under its exclusion mark. */
+[data-artwork="ignore"] > [data-part="channel"] { --aq-pose: scaleX(.82); --aq-step: 0.08; --aq-ink: .54; }
+[data-artwork="ignore"] > [data-part="exclude"] { --aq-pose: rotate(-13deg); }
+
+/* Hand the mix comparison from A to B. */
+[data-artwork="ab"] > [data-part="a"] { --aq-pose: translateY(-1.3px); --aq-ink: .59; --aq-rebound: translateY(.45px); }
+[data-artwork="ab"] > [data-part="b"] { --aq-pose: translateY(1.3px); --aq-step: 0.09; --aq-rebound: translateY(-.45px); }
+
+/* Bring each change toward the comparison divider. */
+[data-artwork="compare"] > [data-part="versions"] { --aq-pose: scaleX(1.06); }
+[data-artwork="compare"] > [data-part="left-change"] { --aq-pose: translateX(1.38px); }
+[data-artwork="compare"] > [data-part="right-change"] { --aq-pose: translateX(-1.38px); --aq-step: 0.12; }
+
+/* Listen through the headphones before making the choice. */
+[data-artwork="evaluate"] > [data-part="listening"] { --aq-pose: scaleX(.9); --aq-origin: bottom; }
+[data-artwork="evaluate"] > [data-part="choice"] { --aq-pose: none; --aq-step: 0.22; --aq-trace: .77; stroke-dasharray: 1; }
+
+/* Scrub the playhead across stationary tracks. */
+[data-artwork="timeline"] > [data-part="tracks"] { --aq-ink: .76; }
+[data-artwork="timeline"] > [data-part="playhead"] { --aq-pose: translateX(2.6px); --aq-rebound: translateX(-1.4px); }
+
+/* Drop a cue and seat its center dot. */
+[data-artwork="marker"] > [data-part="cue"] { --aq-pose: translateY(1.15px); --aq-rebound: translateY(-.38px); }
+[data-artwork="marker"] > [data-part="point"] { --aq-pose: scale(.58); --aq-step: 0.12; --aq-rebound: scale(1.16); }
+
+/* Raise the lead arrow above its anchored cue. */
+[data-artwork="marker-lead"] > [data-part="cue"] { --aq-pose: scaleY(.93); --aq-origin: bottom; }
+[data-artwork="marker-lead"] > [data-part="symbol"] { --aq-pose: translateY(-1.2px); --aq-step: 0.06; --aq-rebound: translateY(.42px); }
+
+/* Trace a positive take check inside the marker. */
+[data-artwork="marker-good"] > [data-part="cue"] { --aq-pose: scale(.97); --aq-origin: bottom; }
+[data-artwork="marker-good"] > [data-part="symbol"] { --aq-pose: none; --aq-step: 0.09; --aq-trace: .83; stroke-dasharray: 1; }
+
+/* Reject a take with a restrained cross shake. */
+[data-artwork="marker-bad"] > [data-part="cue"] { --aq-pose: translateX(-.72px); --aq-rebound: translateX(.64px); }
+[data-artwork="marker-bad"] > [data-part="symbol"] { --aq-pose: rotate(-26deg); --aq-step: 0.04; --aq-rebound: scale(1.12); }
+
+/* Write both lines of the note in order. */
+[data-artwork="marker-note"] > [data-part="cue"] { --aq-ink: .91; }
+[data-artwork="marker-note"] > [data-part="first-line"] { --aq-pose: none; --aq-step: 0.05; --aq-trace: .82; stroke-dasharray: 1; }
+[data-artwork="marker-note"] > [data-part="second-line"] { --aq-pose: none; --aq-step: 0.22; --aq-trace: .71; stroke-dasharray: 1; }
+
+/* Pass the other cue across the ellipsis. */
+[data-artwork="marker-other"] > [data-part="cue"] { --aq-ink: .94; }
+[data-artwork="marker-other"] > [data-part="first"] { --aq-pose: translateY(-1.25px); }
+[data-artwork="marker-other"] > [data-part="second"] { --aq-pose: translateY(-1.25px); --aq-step: 0.12; }
+[data-artwork="marker-other"] > [data-part="third"] { --aq-pose: translateY(-1.25px); --aq-step: 0.24; }
+
+/* Project the announcement and locate its cue point. */
+[data-artwork="marker-announcements"] > [data-part="horn"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 7px 11px; }
+[data-artwork="marker-announcements"] > [data-part="sound"] { --aq-pose: scale(1.17); --aq-step: 0.12; --aq-ink: .55; }
+[data-artwork="marker-announcements"] > [data-part="point"] { --aq-pose: translateY(.66px); --aq-step: 0.17; }
+
+/* Bring the praying hands inward over their cue. */
+[data-artwork="marker-prayer"] > [data-part="palms"] { --aq-pose: scaleX(.84); --aq-origin: top; }
+[data-artwork="marker-prayer"] > [data-part="point"] { --aq-pose: translateY(.48px); --aq-step: 0.18; }
+
+/* Lean the sermon microphone above the pulpit. */
+[data-artwork="marker-sermon"] > [data-part="pulpit"] { --aq-pose: scaleY(.95); --aq-origin: bottom; }
+[data-artwork="marker-sermon"] > [data-part="gooseneck"] { --aq-pose: rotate(14deg); --aq-box: view-box; --aq-origin: 8px 9px; }
+
+/* Accent the worship note and echo its rays. */
+[data-artwork="marker-worship"] > [data-part="note"] { --aq-pose: rotate(-9deg); --aq-rebound: rotate(3deg); }
+[data-artwork="marker-worship"] > [data-part="rays"] { --aq-pose: scale(1.14); --aq-step: 0.11; --aq-ink: .44; }
+[data-artwork="marker-worship"] > [data-part="point"] { --aq-pose: translateY(.62px); --aq-step: 0.2; }
+
+/* Arm the channel and engage its record center. */
+[data-artwork="arm-channel"] > [data-part="channel"] { --aq-pose: scaleX(.78); --aq-origin: left; }
+[data-artwork="arm-channel"] > [data-part="ring"] { --aq-pose: scale(1.08); --aq-step: 0.06; }
+[data-artwork="arm-channel"] > [data-part="light"] { --aq-pose: scale(.48); --aq-step: 0.15; --aq-rebound: scale(1.17); }
+
+/* Cue the take wedge from its folder. */
+[data-artwork="open-take"] > [data-part="folder"] { --aq-pose: scaleY(.91); --aq-origin: bottom; }
+[data-artwork="open-take"] > [data-part="play"] { --aq-pose: translateX(1.45px); --aq-step: 0.12; --aq-rebound: translateX(-.4px); }
+
+/* Interrupt the sample train either side of the dropout. */
+[data-artwork="dropout"] > [data-part="before"] { --aq-pose: scaleY(.4); }
+[data-artwork="dropout"] > [data-part="after"] { --aq-pose: scaleY(.49); --aq-step: 0.18; }
+[data-artwork="dropout"] > [data-part="gap"] { --aq-pose: rotate(-9deg); --aq-step: 0.08; --aq-rebound: rotate(4deg); }
+
+/* Separate the program and radio stems vertically. */
+[data-artwork="stems"] > [data-part="stream"] { --aq-pose: translateY(-1px); --aq-rebound: scaleY(.86); }
+[data-artwork="stems"] > [data-part="radio"] { --aq-pose: translateY(1px); --aq-step: 0.12; --aq-rebound: scaleY(.86); }
+
+/* Lift a single scene clear of the stack. */
+[data-artwork="scene"] > [data-part="layer"] { --aq-pose: translateY(-1.43px); }
+[data-artwork="scene"] > [data-part="middle"] { --aq-pose: translateY(-.73px); --aq-step: 0.08; }
+[data-artwork="scene"] > [data-part="bottom"] { --aq-step: 0.16; --aq-ink: .83; }
+
+/* Seat the base scene against the ground line. */
+[data-artwork="scene-base"] > [data-part="base"] { --aq-pose: translateY(2px); --aq-rebound: translateY(-.7px); }
+[data-artwork="scene-base"] > [data-part="ground"] { --aq-pose: scaleX(1.09); --aq-step: 0.12; }
+
+/* Land a stored scene on the stack. */
+[data-artwork="scene-store"] > [data-part="layers"] { --aq-pose: scaleY(.73); --aq-step: 0.15; --aq-origin: bottom; }
+[data-artwork="scene-store"] > [data-part="flow"] { --aq-pose: translateY(1.45px); }
+[data-artwork="scene-store"] > [data-part="arrow"] { --aq-pose: translateY(1.45px); }
+
+/* Extract the saved scene from its layers. */
+[data-artwork="scene-recall"] > [data-part="layers"] { --aq-pose: translateY(-1.35px); }
+[data-artwork="scene-recall"] > [data-part="flow"] { --aq-pose: scaleY(.75); --aq-step: 0.08; --aq-origin: bottom; }
+[data-artwork="scene-recall"] > [data-part="arrow"] { --aq-pose: translateY(1.81px); --aq-step: 0.08; }
+
+/* Trade the two mix curves at their crossover. */
+[data-artwork="crossfade"] > [data-part="out"] { --aq-pose: scaleX(.74); --aq-origin: left; }
+[data-artwork="crossfade"] > [data-part="in"] { --aq-pose: scaleX(.74); --aq-step: 0.09; --aq-origin: right; }
+
+/* Adjust the two saved settings in counterpoint. */
+[data-artwork="preset"] > [data-part="panel"] { --aq-ink: .95; }
+[data-artwork="preset"] > [data-part="top-track"] { --aq-pose: translateX(1.5px); }
+[data-artwork="preset"] > [data-part="bottom-track"] { --aq-pose: translateX(-1.5px); --aq-step: 0.12; }
+[data-artwork="preset"] > [data-part="top-cap"] { --aq-pose: translateX(1.5px); }
+[data-artwork="preset"] > [data-part="bottom-cap"] { --aq-pose: translateX(-1.5px); --aq-step: 0.12; }
+
+/* Pull the configuration into its preset panel. */
+[data-artwork="preset-import"] > [data-part="panel"] { --aq-ink: .94; }
+[data-artwork="preset-import"] > [data-part="setting"] { --aq-pose: translateX(.85px); --aq-step: 0.17; }
+[data-artwork="preset-import"] > [data-part="flow"] { --aq-pose: translateX(-1.8px); }
+[data-artwork="preset-import"] > [data-part="arrow"] { --aq-pose: translateX(-1.8px); }
+
+/* Extend the preset out of the panel. */
+[data-artwork="preset-export"] > [data-part="panel"] { --aq-ink: .9; }
+[data-artwork="preset-export"] > [data-part="setting"] { --aq-pose: translateX(-.86px); }
+[data-artwork="preset-export"] > [data-part="flow"] { --aq-pose: scaleX(.81); --aq-step: 0.09; --aq-origin: left; }
+[data-artwork="preset-export"] > [data-part="arrow"] { --aq-pose: translateX(-2.45px); --aq-step: 0.09; }
+
+/* Set the preset value and confirm the load. */
+[data-artwork="preset-load"] > [data-part="panel"] { --aq-ink: .93; }
+[data-artwork="preset-load"] > [data-part="setting"] { --aq-pose: translateX(1.14px); --aq-step: 0.02; }
+[data-artwork="preset-load"] > [data-part="apply"] { --aq-pose: none; --aq-step: 0.21; --aq-trace: .74; stroke-dasharray: 1; }
+
+/* Pull a previous revision back into view. */
+[data-artwork="restore"] > [data-part="page"] { --aq-pose: scaleY(.94); --aq-step: 0.13; --aq-origin: bottom; }
+[data-artwork="restore"] > [data-part="return"] { --aq-pose: translateX(-.98px); }
+
+/* Wind both history hands backward within the return arc. */
+[data-artwork="history"] > [data-part="rewind"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(4deg); }
+[data-artwork="history"] > [data-part="clock"] { --aq-pose: rotate(-64deg); --aq-step: 0.06; --aq-box: view-box; --aq-origin: 12px 12px; }
+
+/* Detect an input at the socket and wake two levels. */
+[data-artwork="device"] > [data-part="case"] { --aq-ink: .94; }
+[data-artwork="device"] > [data-part="socket"] { --aq-pose: scale(.64); }
+[data-artwork="device"] > [data-part="short"] { --aq-pose: scaleY(1.42); --aq-step: 0.13; --aq-origin: bottom; }
+[data-artwork="device"] > [data-part="long"] { --aq-pose: scaleY(.43); --aq-step: 0.22; --aq-origin: bottom; }
+
+/* Read the recorded samples across the folder. */
+[data-artwork="recording-folder"] > [data-part="folder"] { --aq-ink: .93; }
+[data-artwork="recording-folder"] > [data-part="one"] { --aq-pose: scaleY(1.42); }
+[data-artwork="recording-folder"] > [data-part="two"] { --aq-pose: scaleY(.47); --aq-step: 0.1; }
+[data-artwork="recording-folder"] > [data-part="three"] { --aq-pose: scaleY(1.7); --aq-step: 0.2; }
+[data-artwork="recording-folder"] > [data-part="four"] { --aq-pose: scaleY(.57); --aq-step: 0.3; }
+
+/* Write a disk block before the activity lamp blinks. */
+[data-artwork="disk"] > [data-part="drive"] { --aq-pose: scaleY(.95); --aq-origin: bottom; }
+[data-artwork="disk"] > [data-part="slot"] { --aq-pose: scaleX(.52); --aq-step: 0.04; --aq-origin: left; }
+[data-artwork="disk"] > [data-part="light"] { --aq-pose: scale(1.45); --aq-step: 0.17; --aq-ink: .45; }
+
+/* Slide the label into the disk recess. */
+[data-artwork="save"] > [data-part="disk"] { --aq-pose: scaleY(.96); --aq-origin: bottom; }
+[data-artwork="save"] > [data-part="label"] { --aq-pose: scaleY(.59); --aq-step: 0.09; --aq-origin: bottom; }
+
+/* Advance the autosave clock by one interval. */
+[data-artwork="autosave"] > [data-part="disk"] { --aq-ink: .87; }
+[data-artwork="autosave"] > [data-part="clock"] { --aq-ink: .94; }
+[data-artwork="autosave"] > [data-part="hands"] { --aq-pose: rotate(67deg); --aq-step: 0.08; --aq-box: view-box; --aq-origin: 16.5px 16.5px; }
+
+/* Pull the inspector pane inward from the right edge. */
+[data-artwork="inspector"] > [data-part="window"] { --aq-ink: .93; }
+[data-artwork="inspector"] > [data-part="panel"] { --aq-pose: translateX(-2px); --aq-rebound: translateX(.45px); }
+
+/* Build the measured columns before the report footer. */
+[data-artwork="report"] > [data-part="page"] { --aq-ink: .94; }
+[data-artwork="report"] > [data-part="level-one"] { --aq-pose: scaleY(.58); --aq-origin: bottom; }
+[data-artwork="report"] > [data-part="level-two"] { --aq-pose: scaleY(.41); --aq-step: 0.07; --aq-origin: bottom; }
+[data-artwork="report"] > [data-part="level-three"] { --aq-pose: scaleY(1.24); --aq-step: 0.13; --aq-origin: bottom; }
+[data-artwork="report"] > [data-part="summary"] { --aq-pose: scaleX(.71); --aq-step: 0.22; --aq-origin: left; }
+
+/* Raise the roof while the walls extend from the doorstep. */
+[data-artwork="home"] > [data-part="edge"] { --aq-pose: translateY(-1.25px); --aq-rebound: translateY(.26px); }
+[data-artwork="home"] > [data-part="frame"] { --aq-pose: scaleY(1.095); --aq-origin: bottom; }
+
+/* Settle the selected house on its foundation. */
+[data-artwork="home.filled"] > [data-part="body"] { --aq-pose: scaleY(1.07); --aq-origin: bottom; --aq-rebound: scaleY(.96); }
+
+/* Pull the arrowhead left while the tail holds. */
+[data-artwork="back"] > [data-part="edge"] { --aq-pose: translateX(-1.4px); --aq-rebound: translateX(.3px); }
+[data-artwork="back"] > [data-part="frame"] { --aq-pose: scaleX(1.08); --aq-origin: right; }
+
+/* Trade the menu line lengths along a common margin. */
+[data-artwork="menu"] > [data-part="top"] { --aq-pose: scaleX(.86); --aq-origin: left; }
+[data-artwork="menu"] > [data-part="center"] { --aq-pose: scaleX(1.24); --aq-step: 0.05; --aq-origin: left; }
+[data-artwork="menu"] > [data-part="bottom"] { --aq-pose: scaleX(.74); --aq-step: 0.1; --aq-origin: left; }
+
+/* Pinch both diagonals toward the close center. */
+[data-artwork="close"] > [data-part="top"] { --aq-pose: rotate(-15deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+[data-artwork="close"] > [data-part="center"] { --aq-pose: none; }
+[data-artwork="close"] > [data-part="bottom"] { --aq-pose: rotate(15deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+
+/* Step left and return to the navigation slot. */
+[data-artwork="chevron-left"] > [data-part="bend"] { --aq-pose: translateX(-2.4px); --aq-rebound: translateX(.58px); }
+
+/* Step right and settle back into the navigation slot. */
+[data-artwork="chevron-right"] > [data-part="bend"] { --aq-pose: translateX(2.4px); --aq-rebound: translateX(-.58px); }
+
+/* Lift the disclosure bend toward the previous row. */
+[data-artwork="chevron-up"] > [data-part="bend"] { --aq-pose: translateY(-2.1px); --aq-rebound: translateY(.54px); }
+
+/* Drop the disclosure bend toward the next row. */
+[data-artwork="chevron-down"] > [data-part="bend"] { --aq-pose: translateY(2.1px); --aq-rebound: translateY(-.54px); }
+
+/* Open the gap between disclosure bends. */
+[data-artwork="expand"] > [data-part="north"] { --aq-pose: translateY(-1.18px); }
+[data-artwork="expand"] > [data-part="south"] { --aq-pose: translateY(1.18px); }
+
+/* Gather both bends toward the folded section. */
+[data-artwork="collapse"] > [data-part="north"] { --aq-pose: translateY(.86px); }
+[data-artwork="collapse"] > [data-part="south"] { --aq-pose: translateY(-.86px); }
+
+/* Pull all four viewport corners outward. */
+[data-artwork="fullscreen"] > [data-part="nw"] { --aq-pose: translateX(-.9px) translateY(-.9px); }
+[data-artwork="fullscreen"] > [data-part="ne"] { --aq-pose: translateX(.9px) translateY(-.9px); }
+[data-artwork="fullscreen"] > [data-part="sw"] { --aq-pose: translateX(-.9px) translateY(.9px); }
+[data-artwork="fullscreen"] > [data-part="se"] { --aq-pose: translateX(.9px) translateY(.9px); }
+
+/* Gather the four crop handles toward the center. */
+[data-artwork="fullscreen-exit"] > [data-part="nw"] { --aq-pose: translateX(1.32px) translateY(1.32px); }
+[data-artwork="fullscreen-exit"] > [data-part="ne"] { --aq-pose: translateX(-1.32px) translateY(1.32px); }
+[data-artwork="fullscreen-exit"] > [data-part="sw"] { --aq-pose: translateX(1.32px) translateY(-1.32px); }
+[data-artwork="fullscreen-exit"] > [data-part="se"] { --aq-pose: translateX(-1.32px) translateY(-1.32px); }
+
+/* Scan along the magnifier handle axis. */
+[data-artwork="search"] > [data-part="lens"] { --aq-pose: translateX(-.9px) translateY(-.9px); --aq-rebound: translateX(.43px) translateY(.43px); }
+[data-artwork="search"] > [data-part="handle"] { --aq-pose: translateX(-.9px) translateY(-.9px); --aq-rebound: translateX(.43px) translateY(.43px); }
+
+/* Turn the six-lobed gear by one tooth around the hub. */
+[data-artwork="settings"] > [data-part="gear"] { --aq-pose: rotate(60deg); }
+[data-artwork="settings"] > [data-part="hub"] { --aq-ink: .79; }
+
+/* Seat the selected gear with a backward detent. */
+[data-artwork="settings.filled"] > [data-part="body"] { --aq-pose: rotate(-60deg); --aq-rebound: rotate(4deg); }
+
+/* Counter-slide the two controls while adjusting their rail ends. */
+[data-artwork="tune"] > [data-part="upper-start"] { --aq-pose: scaleX(1.4); --aq-origin: left; }
+[data-artwork="tune"] > [data-part="upper-end"] { --aq-pose: scaleX(.88); --aq-step: 0.01; --aq-origin: right; }
+[data-artwork="tune"] > [data-part="lower-start"] { --aq-pose: scaleX(.88); --aq-step: 0.14; --aq-origin: left; }
+[data-artwork="tune"] > [data-part="lower-end"] { --aq-pose: scaleX(1.4); --aq-step: 0.14; --aq-origin: right; }
+[data-artwork="tune"] > [data-part="upper"] { --aq-pose: translateX(1.2px); }
+[data-artwork="tune"] > [data-part="lower"] { --aq-pose: translateX(-1.2px); --aq-step: 0.14; }
+
+/* Redistribute the dashboard panels clockwise. */
+[data-artwork="dashboard"] > [data-part="left-main"] { --aq-pose: scaleY(.77); --aq-step: 0.02; --aq-origin: top; }
+[data-artwork="dashboard"] > [data-part="top"] { --aq-pose: scaleX(.65); --aq-step: 0.09; --aq-origin: left; }
+[data-artwork="dashboard"] > [data-part="left-foot"] { --aq-pose: translateY(-1.4px); --aq-step: 0.22; }
+[data-artwork="dashboard"] > [data-part="right-main"] { --aq-pose: scaleY(1.17); --aq-step: 0.15; --aq-origin: bottom; }
+
+/* Lock the selected dashboard tiles into their grid. */
+[data-artwork="dashboard.filled"] > [data-part="left-main"] { --aq-pose: scaleX(.71); --aq-origin: left; }
+[data-artwork="dashboard.filled"] > [data-part="top"] { --aq-pose: scaleY(1.23); --aq-step: 0.08; --aq-origin: top; }
+[data-artwork="dashboard.filled"] > [data-part="left-foot"] { --aq-pose: scaleX(.86); --aq-step: 0.24; --aq-origin: right; }
+[data-artwork="dashboard.filled"] > [data-part="right-main"] { --aq-pose: scaleY(.75); --aq-step: 0.16; --aq-origin: bottom; }
+
+/* Send the link through the open corner. */
+[data-artwork="external-link"] > [data-part="frame"] { --aq-step: 0.09; --aq-ink: .85; }
+[data-artwork="external-link"] > [data-part="out"] { --aq-pose: translateX(1px) translateY(-1px); --aq-rebound: translateX(-.32px) translateY(.32px); }
+
+/* Type a short chord and press the space bar. */
+[data-artwork="keyboard"] > [data-part="case"] { --aq-ink: .94; }
+[data-artwork="keyboard"] > [data-part="column-one"] { --aq-pose: translateY(.83px); --aq-step: 0.03; }
+[data-artwork="keyboard"] > [data-part="column-two"] { --aq-pose: translateY(.8px); --aq-step: 0.12; }
+[data-artwork="keyboard"] > [data-part="column-three"] { --aq-pose: translateY(.8px); --aq-step: 0.08; }
+[data-artwork="keyboard"] > [data-part="column-four"] { --aq-pose: translateY(.9px); --aq-step: 0.18; }
+[data-artwork="keyboard"] > [data-part="space"] { --aq-pose: scaleX(.72); --aq-step: 0.28; }
+
+/* Open the guide at its spine and reveal the page mark. */
+[data-artwork="guide"] > [data-part="pages"] { --aq-pose: scaleX(.91); --aq-origin: center; }
+[data-artwork="guide"] > [data-part="fold"] { --aq-ink: .8; }
+[data-artwork="guide"] > [data-part="line"] { --aq-pose: scaleX(.43); --aq-step: 0.14; --aq-origin: left; }
+
+/* Build the plus by extending the vertical arm. */
+[data-artwork="add"] > [data-part="horizontal"] { --aq-pose: scaleX(.8); }
+[data-artwork="add"] > [data-part="vertical"] { --aq-pose: scaleY(.6); --aq-step: 0.08; --aq-rebound: scaleY(1.09); }
+
+/* Retract the minus from both ends. */
+[data-artwork="remove"] > [data-part="minus"] { --aq-pose: scaleX(.57); --aq-rebound: scaleX(1.07); }
+
+/* Hold a partial selection against its left margin. */
+[data-artwork="indeterminate"] > [data-part="dash"] { --aq-pose: scaleX(.5); --aq-origin: left; }
+
+/* Write the short downstroke before finishing the long check. */
+[data-artwork="check"] > [data-part="mark"] { --aq-pose: none; --aq-trace: .84; stroke-dasharray: 1; }
+
+/* Set the selected tick around its elbow. */
+[data-artwork="check.filled"] > [data-part="body"] { --aq-pose: rotate(-7deg) scale(.82); --aq-box: view-box; --aq-origin: 8px 16px; --aq-rebound: rotate(2deg) scale(1.04); }
+
+/* Erase from the center of the field. */
+[data-artwork="clear"] > [data-part="field"] { --aq-pose: scale(.95); --aq-step: 0.1; }
+[data-artwork="clear"] > [data-part="cross"] { --aq-pose: rotate(35deg) scale(.62); }
+
+/* Write a short diagonal with the whole pencil. */
+[data-artwork="edit"] > [data-part="pencil"] { --aq-pose: translateX(1px) translateY(-1px); --aq-rebound: translateX(-.8px) translateY(.8px); }
+[data-artwork="edit"] > [data-part="band"] { --aq-pose: translateX(1px) translateY(-1px); --aq-rebound: translateX(-.8px) translateY(.8px); }
+
+/* Peel the duplicate away from the original page. */
+[data-artwork="copy"] > [data-part="original"] { --aq-ink: .74; }
+[data-artwork="copy"] > [data-part="duplicate"] { --aq-pose: translateX(-2.1px) translateY(-2.1px); --aq-step: 0.08; --aq-rebound: translateX(.38px) translateY(.38px); }
+
+/* Hinge the lid open over the bin. */
+[data-artwork="delete"] > [data-part="lid"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 20px 6px; }
+[data-artwork="delete"] > [data-part="bin"] { --aq-pose: scaleY(.94); --aq-step: 0.13; --aq-origin: bottom; }
+
+/* Roll opposing grip columns past one another. */
+[data-artwork="drag-handle"] > [data-part="a"] { --aq-pose: translateY(-1.1px); }
+[data-artwork="drag-handle"] > [data-part="b"] { --aq-pose: translateY(-1.1px); --aq-step: 0.06; }
+[data-artwork="drag-handle"] > [data-part="c"] { --aq-pose: translateY(-1.1px); --aq-step: 0.12; }
+[data-artwork="drag-handle"] > [data-part="d"] { --aq-pose: translateY(1.1px); }
+[data-artwork="drag-handle"] > [data-part="e"] { --aq-pose: translateY(1.1px); --aq-step: 0.06; }
+[data-artwork="drag-handle"] > [data-part="f"] { --aq-pose: translateY(1.1px); --aq-step: 0.12; }
+
+/* Ripple across the three overflow dots. */
+[data-artwork="more"] > [data-part="first"] { --aq-pose: translateY(-1.8px); --aq-rebound: translateY(.52px); }
+[data-artwork="more"] > [data-part="second"] { --aq-pose: translateY(-1.8px); --aq-step: 0.14; --aq-rebound: translateY(.52px); }
+[data-artwork="more"] > [data-part="third"] { --aq-pose: translateY(-1.8px); --aq-step: 0.28; --aq-rebound: translateY(.52px); }
+
+/* Return along the undo arc from the current edit. */
+[data-artwork="undo"] > [data-part="arc"] { --aq-pose: rotate(-10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
+[data-artwork="undo"] > [data-part="head"] { --aq-pose: rotate(-10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
+
+/* Carry the redo arrow forward along its arc. */
+[data-artwork="redo"] > [data-part="arc"] { --aq-pose: rotate(10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
+[data-artwork="redo"] > [data-part="head"] { --aq-pose: rotate(10deg); --aq-box: view-box; --aq-origin: 12px 14px; }
+
+/* Release the upload arrow from its tray. */
+[data-artwork="upload"] > [data-part="tray"] { --aq-pose: translateY(.86px); --aq-step: 0.14; }
+[data-artwork="upload"] > [data-part="arrow"] { --aq-pose: translateY(-1.45px); --aq-rebound: translateY(.35px); }
+
+/* Catch the download in the receiving tray. */
+[data-artwork="download"] > [data-part="tray"] { --aq-pose: translateY(1.03px); --aq-step: 0.12; }
+[data-artwork="download"] > [data-part="arrow"] { --aq-pose: translateY(1.81px); --aq-rebound: translateY(-.5px); }
+
+/* Advance the refresh head and orbit around the same center. */
+[data-artwork="refresh"] > [data-part="orbit"] { --aq-pose: rotate(78deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+[data-artwork="refresh"] > [data-part="head"] { --aq-pose: rotate(78deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+
+/* Narrow the intake of the filter funnel. */
+[data-artwork="filter"] > [data-part="funnel"] { --aq-pose: scaleX(.62); --aq-origin: top; }
+
+/* Shorten the selected funnel toward its inlet. */
+[data-artwork="filter.filled"] > [data-part="body"] { --aq-pose: scaleY(.77); --aq-origin: top; --aq-rebound: scaleY(1.05); }
+
+/* Sort the rows upward from the longest entry. */
+[data-artwork="sort-up"] > [data-part="short"] { --aq-pose: scaleX(1.4); --aq-step: 0.18; --aq-origin: left; }
+[data-artwork="sort-up"] > [data-part="medium"] { --aq-pose: scaleX(.78); --aq-step: 0.09; --aq-origin: left; }
+[data-artwork="sort-up"] > [data-part="long"] { --aq-pose: scaleX(.54); --aq-origin: left; }
+[data-artwork="sort-up"] > [data-part="arrow"] { --aq-pose: translateY(-1.6px); }
+
+/* Sort the rows down from the shortest entry. */
+[data-artwork="sort-down"] > [data-part="short"] { --aq-pose: scaleX(1.37); --aq-origin: left; }
+[data-artwork="sort-down"] > [data-part="medium"] { --aq-pose: scaleX(.81); --aq-step: 0.09; --aq-origin: left; }
+[data-artwork="sort-down"] > [data-part="long"] { --aq-pose: scaleX(.6); --aq-step: 0.18; --aq-origin: left; }
+[data-artwork="sort-down"] > [data-part="arrow"] { --aq-pose: translateY(1.6px); }
+
+/* Fold the folder lip away from its tab. */
+[data-artwork="folder"] > [data-part="cover"] { --aq-pose: scaleY(.91); --aq-origin: bottom; }
+[data-artwork="folder"] > [data-part="lip"] { --aq-pose: translateY(1.8px); --aq-box: view-box; --aq-origin: 3px 10.5px; --aq-rebound: rotate(-3deg); }
+
+/* Unseat the archive cover before opening storage. */
+[data-artwork="archive"] > [data-part="lid"] { --aq-pose: translateY(-1.7px); --aq-rebound: translateY(.35px); }
+[data-artwork="archive"] > [data-part="bin"] { --aq-pose: scaleY(.93); --aq-step: 0.09; --aq-origin: bottom; }
+
+/* Unfold the page corner before reading the lines. */
+[data-artwork="document"] > [data-part="page"] { --aq-ink: .92; }
+[data-artwork="document"] > [data-part="corner"] { --aq-pose: scale(.64); --aq-origin: top right; }
+[data-artwork="document"] > [data-part="first"] { --aq-pose: none; --aq-step: 0.09; --aq-trace: .67; stroke-dasharray: 1; }
+[data-artwork="document"] > [data-part="second"] { --aq-pose: none; --aq-step: 0.18; --aq-trace: .54; stroke-dasharray: 1; }
+
+/* Blink the open eye around its pupil. */
+[data-artwork="visibility"] > [data-part="lid"] { --aq-pose: scaleY(.43); --aq-rebound: scaleY(1.04); }
+[data-artwork="visibility"] > [data-part="iris"] { --aq-pose: scaleY(.57); --aq-rebound: scaleY(1.04); }
+
+/* Lower the closed lid together with its lashes. */
+[data-artwork="visibility-off"] > [data-part="lid"] { --aq-pose: translateY(1.08px); --aq-rebound: translateY(-.26px); }
+[data-artwork="visibility-off"] > [data-part="iris"] { --aq-pose: translateY(1.08px); --aq-rebound: translateY(-.26px); }
+
+/* Blink the solid eye without filling its pupil. */
+[data-artwork="visibility.filled"] > [data-part="body"] { --aq-pose: scaleY(.32); --aq-rebound: scaleY(1.07); }
+
+/* Beat the outlined heart in two phases. */
+[data-artwork="favorite"] > [data-part="heart"] { --aq-pose: scale(1.1); --aq-origin: center; --aq-rebound: scale(.91); }
+
+/* Fill out the selected heart from its point. */
+[data-artwork="favorite.filled"] > [data-part="body"] { --aq-pose: scale(.81); --aq-origin: bottom; --aq-rebound: scale(1.1); }
+
+/* Turn the access key around the bow. */
+[data-artwork="access-token"] > [data-part="key"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 7.5px 15.5px; --aq-rebound: rotate(3deg); }
+[data-artwork="access-token"] > [data-part="hole"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 7.5px 15.5px; --aq-rebound: rotate(3deg); }
+
+/* Present the account portrait within its ring. */
+[data-artwork="account"] > [data-part="profile"] { --aq-pose: scale(.95); --aq-step: 0.11; }
+[data-artwork="account"] > [data-part="head"] { --aq-pose: translateY(-.85px); }
+[data-artwork="account"] > [data-part="shoulders"] { --aq-pose: scaleY(.73); --aq-step: 0.07; --aq-origin: bottom; }
+
+/* Aim the horn and send an announcement outward. */
+[data-artwork="announcement"] > [data-part="horn"] { --aq-pose: rotate(-6deg); --aq-box: view-box; --aq-origin: 7px 11px; }
+[data-artwork="announcement"] > [data-part="sound"] { --aq-pose: translateX(.74px) scaleY(1.25); --aq-step: 0.11; --aq-ink: .6; }
+
+/* Register the attendee before marking them present. */
+[data-artwork="attendance"] > [data-part="person"] { --aq-pose: scaleY(.92); --aq-step: 0.04; --aq-origin: bottom; }
+[data-artwork="attendance"] > [data-part="present"] { --aq-pose: none; --aq-step: 0.17; --aq-trace: .71; stroke-dasharray: 1; }
+
+/* Read the barcode sequentially before resolving its digits. */
+[data-artwork="barcode"] > [data-part="bar-one"] { --aq-ink: .57; }
+[data-artwork="barcode"] > [data-part="bar-two"] { --aq-step: 0.06; --aq-ink: .51; }
+[data-artwork="barcode"] > [data-part="bar-three"] { --aq-step: 0.12; --aq-ink: .46; }
+[data-artwork="barcode"] > [data-part="bar-four"] { --aq-step: 0.18; --aq-ink: .52; }
+[data-artwork="barcode"] > [data-part="bar-five"] { --aq-step: 0.24; --aq-ink: .56; }
+[data-artwork="barcode"] > [data-part="bar-six"] { --aq-step: 0.3; --aq-ink: .57; }
+[data-artwork="barcode"] > [data-part="digits"] { --aq-pose: scaleX(.58); --aq-step: 0.34; }
+
+/* Open the scripture binding and reveal the cross. */
+[data-artwork="bible"] > [data-part="binding"] { --aq-pose: scaleX(.92); --aq-origin: right; }
+[data-artwork="bible"] > [data-part="cross"] { --aq-pose: scaleY(.72); --aq-step: 0.12; --aq-origin: top; }
+
+/* Scuttle with alternating pairs of legs. */
+[data-artwork="bug"] > [data-part="body"] { --aq-pose: translateY(-.73px); }
+[data-artwork="bug"] > [data-part="left-legs"] { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 6px 14px; --aq-rebound: rotate(4deg); }
+[data-artwork="bug"] > [data-part="right-legs"] { --aq-pose: rotate(7deg); --aq-step: 0.11; --aq-box: view-box; --aq-origin: 18px 14px; --aq-rebound: rotate(-4deg); }
+
+/* Read the calendar dates across a week boundary. */
+[data-artwork="calendar"] > [data-part="page"] { --aq-pose: scaleY(.95); --aq-origin: top; }
+[data-artwork="calendar"] > [data-part="binding"] { --aq-ink: .87; }
+[data-artwork="calendar"] > [data-part="first"] { --aq-pose: scale(1.43); --aq-step: 0.03; }
+[data-artwork="calendar"] > [data-part="second"] { --aq-pose: scale(1.43); --aq-step: 0.1; }
+[data-artwork="calendar"] > [data-part="third"] { --aq-pose: scale(1.43); --aq-step: 0.17; }
+[data-artwork="calendar"] > [data-part="fourth"] { --aq-pose: scale(1.43); --aq-step: 0.24; }
+
+/* Close the aperture and feel the shutter release. */
+[data-artwork="camera"] > [data-part="case"] { --aq-pose: translateY(.51px); --aq-step: 0.06; --aq-rebound: translateY(-.22px); }
+[data-artwork="camera"] > [data-part="lens"] { --aq-pose: scale(.48); --aq-rebound: scale(1.08); }
+
+/* Plot the series from its origin to the last reading. */
+[data-artwork="chart"] > [data-part="axes"] { --aq-ink: .88; }
+[data-artwork="chart"] > [data-part="series"] { --aq-pose: none; --aq-step: 0.04; --aq-trace: .73; stroke-dasharray: 1; }
+
+/* Raise the steeple over the church nave. */
+[data-artwork="church"] > [data-part="steeple"] { --aq-pose: scaleY(1.042); --aq-origin: bottom; }
+[data-artwork="church"] > [data-part="nave"] { --aq-pose: scaleX(1.07); --aq-step: 0.08; --aq-origin: bottom; }
+
+/* Advance the clock hands one division. */
+[data-artwork="clock"] > [data-part="dial"] { --aq-ink: .92; }
+[data-artwork="clock"] > [data-part="hands"] { --aq-pose: rotate(30deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+
+/* Rotate the sync arrows beneath a lifting cloud. */
+[data-artwork="cloud-sync"] > [data-part="cloud"] { --aq-pose: translateY(-.66px); }
+[data-artwork="cloud-sync"] > [data-part="sync"] { --aq-pose: rotate(134deg); --aq-box: view-box; --aq-origin: 12px 15.5px; }
+
+/* Acquire the wireless bands before confirming connection. */
+[data-artwork="connected"] > [data-part="far"] { --aq-pose: scale(.85); --aq-step: 0.12; --aq-origin: bottom; --aq-ink: .66; }
+[data-artwork="connected"] > [data-part="near"] { --aq-pose: scale(.82); --aq-origin: bottom; }
+[data-artwork="connected"] > [data-part="check"] { --aq-pose: none; --aq-step: 0.23; --aq-trace: .6; stroke-dasharray: 1; }
+
+/* Lift the envelope flap from its fold. */
+[data-artwork="email"] > [data-part="envelope"] { --aq-pose: scaleY(.94); --aq-step: 0.09; --aq-origin: bottom; }
+[data-artwork="email"] > [data-part="flap"] { --aq-pose: scaleY(.47); --aq-origin: top; }
+
+/* Refuse the action with a compact horizontal shake. */
+[data-artwork="error"] > [data-part="ring"] { --aq-pose: translateX(-.82px); --aq-rebound: translateX(.82px); }
+[data-artwork="error"] > [data-part="mark"] { --aq-pose: translateX(-.82px); --aq-rebound: translateX(.82px); }
+
+/* Stamp the event date on the calendar. */
+[data-artwork="event"] > [data-part="page"] { --aq-pose: scaleY(.96); --aq-origin: top; }
+[data-artwork="event"] > [data-part="date"] { --aq-pose: translateY(1px) scale(1.24); --aq-step: 0.12; --aq-rebound: translateY(-.31px); }
+
+/* Transfer the host indicator to the standby unit. */
+[data-artwork="failover"] > [data-part="primary"] { --aq-ink: .53; }
+[data-artwork="failover"] > [data-part="standby"] { --aq-step: 0.14; --aq-ink: .89; }
+[data-artwork="failover"] > [data-part="primary-light"] { --aq-ink: .62; }
+[data-artwork="failover"] > [data-part="standby-light"] { --aq-pose: scale(1.36); --aq-step: 0.19; }
+[data-artwork="failover"] > [data-part="switch"] { --aq-pose: none; --aq-step: 0.07; --aq-trace: .53; stroke-dasharray: 1; }
+
+/* Gather the adults around the rising child. */
+[data-artwork="family"] > [data-part="adults"] { --aq-pose: scaleX(.94); --aq-origin: bottom; }
+[data-artwork="family"] > [data-part="child"] { --aq-pose: translateY(-.82px); --aq-step: 0.13; --aq-rebound: scale(1.04); }
+
+/* Open the wallet clasp toward its contents. */
+[data-artwork="finance"] > [data-part="ledger"] { --aq-pose: scaleY(.94); --aq-origin: bottom; }
+[data-artwork="finance"] > [data-part="pocket"] { --aq-pose: translateX(-1.5px); --aq-step: 0.07; --aq-rebound: translateX(.27px); }
+
+/* Turn the meridian across the equator. */
+[data-artwork="globe"] > [data-part="world"] { --aq-ink: .92; }
+[data-artwork="globe"] > [data-part="equator"] { --aq-ink: .79; }
+[data-artwork="globe"] > [data-part="meridian"] { --aq-pose: scaleX(.28); --aq-rebound: scaleX(1.09); }
+
+/* Bring a second member alongside the group lead. */
+[data-artwork="group"] > [data-part="lead"] { --aq-pose: translateX(.82px); }
+[data-artwork="group"] > [data-part="member"] { --aq-pose: translateX(-1.14px); --aq-step: 0.1; }
+
+/* Tilt the question and bounce its dot. */
+[data-artwork="help"] > [data-part="ring"] { --aq-pose: scale(.97); }
+[data-artwork="help"] > [data-part="hook"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 12px 10px; --aq-rebound: rotate(5deg); }
+[data-artwork="help"] > [data-part="dot"] { --aq-pose: translateY(.96px); --aq-step: 0.12; }
+
+/* Raise the information stem and settle the dot. */
+[data-artwork="info"] > [data-part="ring"] { --aq-ink: .86; }
+[data-artwork="info"] > [data-part="dot"] { --aq-pose: scale(1.56); --aq-step: 0.11; }
+[data-artwork="info"] > [data-part="stem"] { --aq-pose: scaleY(.72); --aq-origin: bottom; }
+
+/* Turn on power before launching the application. */
+[data-artwork="launch-at-login"] > [data-part="boot"] { --aq-pose: rotate(-13deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(3deg); }
+[data-artwork="launch-at-login"] > [data-part="start"] { --aq-pose: translateX(1.2px); --aq-step: 0.13; --aq-rebound: scale(.91); }
+
+/* Engage the license key inside the card. */
+[data-artwork="license"] > [data-part="card"] { --aq-pose: scaleX(.95); --aq-origin: right; }
+[data-artwork="license"] > [data-part="key"] { --aq-pose: translateX(1.2px); --aq-step: 0.08; --aq-rebound: translateX(-.43px); }
+
+/* Send a live pulse from the source through both bands. */
+[data-artwork="live"] > [data-part="source"] { --aq-pose: scale(.67); --aq-rebound: scale(1.14); }
+[data-artwork="live"] > [data-part="inner"] { --aq-pose: scaleX(.84); --aq-step: 0.08; --aq-ink: .68; }
+[data-artwork="live"] > [data-part="broadcast"] { --aq-pose: scaleX(.93); --aq-step: 0.17; --aq-ink: .45; }
+
+/* Land the location pin on its center point. */
+[data-artwork="location"] > [data-part="pin"] { --aq-pose: translateY(-1.5px); --aq-rebound: translateY(.48px); }
+[data-artwork="location"] > [data-part="position"] { --aq-pose: scale(.6); --aq-step: 0.1; --aq-rebound: scale(1.12); }
+
+/* Engage the shackle in the lock housing. */
+[data-artwork="lock"] > [data-part="shackle"] { --aq-pose: translateY(-1.71px); }
+[data-artwork="lock"] > [data-part="body"] { --aq-pose: scaleY(.94); --aq-step: 0.13; --aq-origin: bottom; }
+
+/* Latch the selected lock with a short pressure release. */
+[data-artwork="lock.filled"] > [data-part="shackle"] { --aq-pose: translateY(-.96px); --aq-rebound: translateY(.43px); }
+[data-artwork="lock.filled"] > [data-part="body"] { --aq-pose: scale(.94); --aq-step: 0.09; --aq-rebound: scale(1.03); }
+
+/* Compose a message across the two lines. */
+[data-artwork="message"] > [data-part="bubble"] { --aq-pose: scaleX(.94); --aq-origin: bottom left; }
+[data-artwork="message"] > [data-part="first"] { --aq-pose: none; --aq-step: 0.07; --aq-trace: .75; stroke-dasharray: 1; }
+[data-artwork="message"] > [data-part="second"] { --aq-pose: none; --aq-step: 0.22; --aq-trace: .64; stroke-dasharray: 1; }
+
+/* Discover the two audio endpoints from the root node. */
+[data-artwork="network"] > [data-part="host"] { --aq-pose: scale(.73); }
+[data-artwork="network"] > [data-part="left"] { --aq-pose: scale(.67); --aq-step: 0.18; }
+[data-artwork="network"] > [data-part="right"] { --aq-pose: scale(.67); --aq-step: 0.25; }
+[data-artwork="network"] > [data-part="routes"] { --aq-step: 0.06; --aq-ink: .6; }
+
+/* Swing the bell and let its clapper trail the rim. */
+[data-artwork="notification"] > [data-part="bell"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 12px 4px; --aq-rebound: rotate(7deg); }
+[data-artwork="notification"] > [data-part="cap"] { --aq-ink: .89; }
+[data-artwork="notification"] > [data-part="clapper"] { --aq-pose: translateX(1.25px); --aq-step: 0.07; --aq-rebound: translateX(-.62px); }
+
+/* Ring the solid notification bell in the opposite direction. */
+[data-artwork="notification.filled"] > [data-part="bell"] { --aq-pose: rotate(13deg); --aq-box: view-box; --aq-origin: 12px 4px; --aq-rebound: rotate(-8deg); }
+[data-artwork="notification.filled"] > [data-part="cap"] { --aq-ink: .85; }
+[data-artwork="notification.filled"] > [data-part="clapper"] { --aq-pose: translateX(-1.38px); --aq-step: 0.06; --aq-rebound: translateX(.82px); }
+
+/* Receive the offering in the open hand. */
+[data-artwork="offering"] > [data-part="gift"] { --aq-pose: translateY(2.38px); --aq-rebound: translateY(-.54px); }
+[data-artwork="offering"] > [data-part="palm"] { --aq-pose: scaleY(.8); --aq-step: 0.15; --aq-origin: bottom; }
+
+/* Cut across a fading wireless signal. */
+[data-artwork="offline"] > [data-part="signal"] { --aq-step: 0.09; --aq-ink: .38; }
+[data-artwork="offline"] > [data-part="slash"] { --aq-pose: none; --aq-trace: .47; stroke-dasharray: 1; }
+
+/* Gather the directory portraits around the center. */
+[data-artwork="people"] > [data-part="center"] { --aq-pose: translateY(-.71px); --aq-step: 0.1; }
+[data-artwork="people"] > [data-part="left"] { --aq-pose: translateX(.92px); }
+[data-artwork="people"] > [data-part="right"] { --aq-pose: translateX(-.92px); --aq-step: 0.21; }
+
+/* Rock the handset around its midpoint for an incoming call. */
+[data-artwork="phone"] > [data-part="handset"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(7deg); }
+
+/* Adjust the lectern microphone on its gooseneck. */
+[data-artwork="pulpit"] > [data-part="lectern"] { --aq-ink: .93; }
+[data-artwork="pulpit"] > [data-part="gooseneck"] { --aq-pose: rotate(-15deg); --aq-box: view-box; --aq-origin: 8px 9px; --aq-rebound: rotate(4deg); }
+
+/* Locate three QR finder corners before resolving the modules. */
+[data-artwork="qr"] > [data-part="first"] { --aq-pose: scale(.71); }
+[data-artwork="qr"] > [data-part="second"] { --aq-pose: scale(.71); --aq-step: 0.09; }
+[data-artwork="qr"] > [data-part="third"] { --aq-pose: scale(.71); --aq-step: 0.18; }
+[data-artwork="qr"] > [data-part="modules"] { --aq-step: 0.27; --aq-ink: .42; }
+
+/* Print receipt rows and underline the total. */
+[data-artwork="receipt"] > [data-part="slip"] { --aq-pose: scaleY(.94); --aq-origin: top; }
+[data-artwork="receipt"] > [data-part="first"] { --aq-pose: none; --aq-step: 0.03; --aq-trace: .68; stroke-dasharray: 1; }
+[data-artwork="receipt"] > [data-part="amount"] { --aq-step: 0.12; --aq-ink: .5; }
+[data-artwork="receipt"] > [data-part="total"] { --aq-pose: none; --aq-step: 0.21; --aq-trace: .75; stroke-dasharray: 1; }
+
+/* Seat the portrait within the access badge. */
+[data-artwork="role"] > [data-part="badge"] { --aq-pose: translateY(.81px); }
+[data-artwork="role"] > [data-part="profile"] { --aq-pose: scale(.77); --aq-step: 0.12; }
+
+/* Sweep the reader line between the framing corners. */
+[data-artwork="scan"] > [data-part="corners"] { --aq-pose: scaleX(.93); }
+[data-artwork="scan"] > [data-part="scan-line"] { --aq-pose: translateY(-5px); --aq-rebound: translateY(4px); }
+
+/* Adjust the appointment time on the agenda. */
+[data-artwork="schedule"] > [data-part="agenda"] { --aq-ink: .94; }
+[data-artwork="schedule"] > [data-part="dial"] { --aq-pose: scale(.94); }
+[data-artwork="schedule"] > [data-part="hands"] { --aq-pose: rotate(-50deg); --aq-step: 0.08; --aq-box: view-box; --aq-origin: 16.5px 16px; --aq-rebound: rotate(6deg); }
+
+/* Dim the console while holding outputs disconnected. */
+[data-artwork="shadow-mode"] > [data-part="console"] { --aq-ink: .68; }
+[data-artwork="shadow-mode"] > [data-part="isolated"] { --aq-pose: rotate(26deg); --aq-step: 0.09; --aq-rebound: scale(1.08); }
+
+/* Close the protective shell before tracing verification. */
+[data-artwork="shield"] > [data-part="shell"] { --aq-pose: scaleX(.91); --aq-origin: top; }
+[data-artwork="shield"] > [data-part="check"] { --aq-pose: none; --aq-step: 0.13; --aq-trace: .85; stroke-dasharray: 1; }
+
+/* Enter through the account doorway. */
+[data-artwork="sign-in"] > [data-part="door"] { --aq-pose: translateX(.6px); --aq-step: 0.15; }
+[data-artwork="sign-in"] > [data-part="arrow"] { --aq-pose: translateX(2.71px); --aq-rebound: translateX(-.4px); }
+
+/* Leave the account doorway behind. */
+[data-artwork="sign-out"] > [data-part="door"] { --aq-pose: translateX(.92px); }
+[data-artwork="sign-out"] > [data-part="arrow"] { --aq-pose: translateX(-1.27px); --aq-step: 0.08; --aq-rebound: translateX(.52px); }
+
+/* Advance the loading arc around its open center. */
+[data-artwork="spinner"] > [data-part="arc"] { --aq-pose: rotate(135deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(247deg); }
+
+/* Finish the check before sealing the success ring. */
+[data-artwork="success"] > [data-part="ring"] { --aq-pose: scale(.89); --aq-step: 0.13; --aq-rebound: scale(1.05); }
+[data-artwork="success"] > [data-part="mark"] { --aq-pose: none; --aq-trace: .86; stroke-dasharray: 1; }
+
+/* Tilt the tablet and home indicator as one surface. */
+[data-artwork="tablet"] > [data-part="device"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(2deg); }
+[data-artwork="tablet"] > [data-part="home"] { --aq-pose: rotate(-5deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(2deg); }
+
+/* Flex the admission pass along its perforation. */
+[data-artwork="ticket"] > [data-part="admission"] { --aq-pose: rotate(-4deg); --aq-box: view-box; --aq-origin: 6px 12px; }
+[data-artwork="ticket"] > [data-part="top"] { --aq-pose: rotate(-4deg); --aq-box: view-box; --aq-origin: 6px 12px; }
+[data-artwork="ticket"] > [data-part="middle"] { --aq-pose: rotate(-4deg); --aq-box: view-box; --aq-origin: 6px 12px; --aq-ink: .53; }
+[data-artwork="ticket"] > [data-part="bottom"] { --aq-pose: rotate(-4deg); --aq-box: view-box; --aq-origin: 6px 12px; --aq-ink: .48; }
+
+/* Hand the phrase from one script to the next. */
+[data-artwork="translate"] > [data-part="language"] { --aq-pose: translateX(-.55px); --aq-ink: .6; }
+[data-artwork="translate"] > [data-part="letter"] { --aq-pose: translateX(.63px); --aq-step: 0.13; }
+
+/* Settle three running applications into the system tray. */
+[data-artwork="tray"] > [data-part="tray"] { --aq-pose: translateY(.85px); --aq-step: 0.16; }
+[data-artwork="tray"] > [data-part="left"] { --aq-pose: translateY(2.18px); }
+[data-artwork="tray"] > [data-part="middle"] { --aq-pose: translateY(2.18px); --aq-step: 0.09; }
+[data-artwork="tray"] > [data-part="right"] { --aq-pose: translateY(2.18px); --aq-step: 0.18; }
+
+/* Nod above a steady shoulder line. */
+[data-artwork="user"] > [data-part="head"] { --aq-pose: translateY(.94px); --aq-rebound: translateY(-.44px); }
+[data-artwork="user"] > [data-part="shoulders"] { --aq-pose: scaleX(1.06); --aq-step: 0.09; --aq-origin: bottom; }
+
+/* Extend the video lens from the camera body. */
+[data-artwork="video"] > [data-part="body"] { --aq-pose: scaleX(.92); --aq-origin: left; }
+[data-artwork="video"] > [data-part="lens"] { --aq-pose: scaleX(.72); --aq-step: 0.08; --aq-origin: right; }
+
+/* Raise the alert stroke before punctuating the warning. */
+[data-artwork="warning"] > [data-part="triangle"] { --aq-pose: scale(.96); --aq-origin: bottom; }
+[data-artwork="warning"] > [data-part="stroke"] { --aq-pose: translateY(-1.05px); --aq-rebound: translateY(.43px); }
+[data-artwork="warning"] > [data-part="dot"] { --aq-pose: scale(1.45); --aq-step: 0.12; }
+
+/* Demonstrate capsule travel above the teaching microphone base. */
+[data-artwork="style-do"] > [data-part="capsule"] { --aq-pose: scaleY(.84); --aq-origin: bottom; }
+[data-artwork="style-do"] > [data-part="cradle"] { --aq-pose: scaleX(1.07); --aq-step: 0.08; }
+[data-artwork="style-do"] > [data-part="stem"] { --aq-pose: scaleY(.84); --aq-step: 0.13; --aq-origin: bottom; }
+[data-artwork="style-do"] > [data-part="slash"] { --aq-pose: none; }

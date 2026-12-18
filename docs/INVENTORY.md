@@ -75,249 +75,249 @@ Generated from `packages/web/dist/components.json` and `packages/icons/dist/mani
 
 | Name | Filled | Animations |
 | --- | --- | --- |
-| style-do | no | draw |
+| style-do | no | draw, action, enter, exit |
 | style-dont | no | none |
-| ab | no | none |
-| access-token | no | none |
-| account | no | none |
-| add | no | none |
-| ambience | no | none |
-| announcement | no | none |
-| archive | no | none |
-| arm-channel | no | none |
-| attendance | no | none |
-| automix | no | none |
-| autosave | no | none |
-| back | no | morph |
-| barcode | no | none |
-| bass | no | none |
-| bible | no | none |
-| broadcast | no | none |
-| bug | no | none |
-| bus | no | none |
-| bypass-filled | yes | none |
-| bypass | no | none |
-| calendar | no | none |
-| calibrate | no | none |
-| camera | no | none |
-| chart | no | none |
-| check-filled | yes | none |
-| check | no | draw |
-| chevron-down | no | morph |
-| chevron-left | no | morph |
-| chevron-right | no | morph |
-| chevron-up | no | morph |
-| choir | no | none |
-| church | no | none |
-| clear | no | none |
-| clock | no | none |
-| close | no | morph |
-| cloud-sync | no | loop |
-| collapse | no | morph |
-| compare | no | none |
-| compressor | no | morph |
-| connected | no | none |
-| copy | no | none |
-| crossfade | no | none |
-| dashboard-filled | yes | none |
-| dashboard | no | none |
-| delete | no | none |
-| device | no | none |
-| disk | no | none |
-| document | no | none |
-| download | no | none |
-| drag-handle | no | none |
-| dropout | no | none |
-| drums | no | none |
-| ducking | no | none |
-| edit | no | none |
-| email | no | none |
-| eq | no | none |
-| error | no | pop |
-| evaluate | no | none |
-| event | no | none |
-| expand | no | morph |
-| expander | no | morph |
-| external-link | no | none |
-| fader | no | none |
-| failover | no | none |
-| family | no | none |
-| favorite-filled | yes | none |
-| favorite | no | none |
-| filter-filled | yes | none |
-| filter | no | none |
-| finance | no | none |
-| folder | no | none |
-| fullscreen-exit | no | morph |
-| fullscreen | no | morph |
-| gate | no | none |
-| globe | no | none |
-| group | no | none |
-| guide | no | none |
-| guitar | no | none |
-| headphones | no | none |
-| help | no | none |
-| history | no | none |
-| home-filled | yes | none |
-| home | no | morph |
-| ignore | no | none |
-| indeterminate | no | none |
-| info | no | pop |
-| input | no | morph |
-| inspector | no | none |
-| keyboard | no | none |
-| keys | no | none |
-| kick | no | none |
-| knob | no | none |
-| launch-at-login | no | none |
-| leveler | no | none |
-| license | no | none |
-| limiter | no | none |
-| link-filled | yes | none |
-| link | no | morph |
-| live | no | loop |
-| location | no | none |
-| lock-filled | yes | none |
-| lock | no | none |
-| loop-filled | yes | none |
-| loop | no | none |
-| loudness | no | none |
-| marker-announcements | no | none |
-| marker-bad | no | none |
-| marker-good | no | none |
-| marker-lead | no | none |
-| marker-note | no | none |
-| marker-other | no | none |
-| marker-prayer | no | none |
-| marker-sermon | no | none |
-| marker-worship | no | none |
-| marker | no | none |
-| menu | no | morph |
-| message | no | none |
-| meter | no | loop |
-| mic-off | no | morph |
-| mic-filled | yes | none |
-| mic | no | morph |
-| more | no | none |
-| music | no | none |
-| mute-filled | yes | none |
-| mute | no | morph |
-| network | no | none |
-| notification-filled | yes | none |
-| notification | no | none |
-| offering | no | none |
-| offline | no | none |
-| open-take | no | none |
-| output | no | morph |
-| overheads | no | none |
-| pan | no | none |
-| pause | no | morph |
-| people | no | none |
-| phone | no | none |
-| play-filled | yes | none |
-| play | no | morph |
-| playback | no | none |
-| preset-export | no | morph |
-| preset-import | no | morph |
-| preset-load | no | none |
-| preset | no | none |
-| pulpit | no | none |
-| qr | no | none |
-| radio | no | loop |
-| receipt | no | none |
-| record-filled | yes | none |
-| record | no | morph |
-| recording-folder | no | none |
-| recording-label | no | none |
-| redo | no | none |
-| refresh | no | none |
-| remove | no | none |
-| report | no | none |
-| restore | no | none |
-| role | no | none |
-| routing | no | none |
-| save | no | none |
-| scan | no | none |
-| scene-base | no | none |
-| scene-recall | no | morph |
-| scene-store | no | morph |
-| scene | no | none |
-| schedule | no | none |
-| search | no | none |
-| seek-back | no | none |
-| seek-forward | no | none |
-| settings-filled | yes | none |
-| settings | no | none |
-| shadow-mode | no | none |
-| shield | no | none |
-| sign-in | no | none |
-| sign-out | no | none |
-| skip-start | no | none |
-| solo-filled | yes | none |
-| solo | no | none |
-| sort-down | no | none |
-| sort-up | no | none |
-| speaker-filled | yes | none |
-| speaker | no | morph |
-| spectrum | no | none |
-| speech-lead | no | none |
-| speech | no | none |
-| spinner | no | loop |
-| stems | no | none |
-| stop | no | morph |
-| stream | no | none |
-| success | no | pop |
-| tablet | no | none |
-| ticket | no | none |
-| timeline | no | none |
-| translate | no | none |
-| tray | no | none |
-| tune | no | none |
-| undo | no | none |
-| unlink | no | morph |
-| upload | no | none |
-| user | no | none |
-| video | no | none |
-| visibility-off | no | morph |
-| visibility-filled | yes | none |
-| visibility | no | morph |
-| vocal | no | none |
-| warning | no | pop |
-| waveform | no | loop |
+| ab | no | action, enter, exit |
+| access-token | no | action, enter, exit |
+| account | no | action, enter, exit |
+| add | no | action, enter, exit |
+| ambience | no | action, enter, exit |
+| announcement | no | action, enter, exit |
+| archive | no | action, enter, exit |
+| arm-channel | no | action, enter, exit |
+| attendance | no | action, enter, exit |
+| automix | no | action, enter, exit |
+| autosave | no | action, enter, exit |
+| back | no | action, enter, exit, morph |
+| barcode | no | action, enter, exit |
+| bass | no | action, enter, exit |
+| bible | no | action, enter, exit |
+| broadcast | no | action, enter, exit |
+| bug | no | action, enter, exit |
+| bus | no | action, enter, exit |
+| bypass-filled | yes | action, enter, exit |
+| bypass | no | action, enter, exit |
+| calendar | no | action, enter, exit |
+| calibrate | no | action, enter, exit |
+| camera | no | action, enter, exit |
+| chart | no | action, enter, exit |
+| check-filled | yes | action, enter, exit |
+| check | no | draw, action, enter, exit |
+| chevron-down | no | action, enter, exit, morph |
+| chevron-left | no | action, enter, exit, morph |
+| chevron-right | no | action, enter, exit, morph |
+| chevron-up | no | action, enter, exit, morph |
+| choir | no | action, enter, exit |
+| church | no | action, enter, exit |
+| clear | no | action, enter, exit |
+| clock | no | action, enter, exit |
+| close | no | action, enter, exit, morph |
+| cloud-sync | no | loop, action, enter, exit |
+| collapse | no | action, enter, exit, morph |
+| compare | no | action, enter, exit |
+| compressor | no | action, enter, exit, morph |
+| connected | no | action, enter, exit |
+| copy | no | action, enter, exit |
+| crossfade | no | action, enter, exit |
+| dashboard-filled | yes | action, enter, exit |
+| dashboard | no | action, enter, exit |
+| delete | no | action, enter, exit |
+| device | no | action, enter, exit |
+| disk | no | action, enter, exit |
+| document | no | action, enter, exit |
+| download | no | action, enter, exit |
+| drag-handle | no | action, enter, exit |
+| dropout | no | action, enter, exit |
+| drums | no | action, enter, exit |
+| ducking | no | action, enter, exit |
+| edit | no | action, enter, exit |
+| email | no | action, enter, exit |
+| eq | no | action, enter, exit |
+| error | no | pop, action, enter, exit |
+| evaluate | no | action, enter, exit |
+| event | no | action, enter, exit |
+| expand | no | action, enter, exit, morph |
+| expander | no | action, enter, exit, morph |
+| external-link | no | action, enter, exit |
+| fader | no | action, enter, exit |
+| failover | no | action, enter, exit |
+| family | no | action, enter, exit |
+| favorite-filled | yes | action, enter, exit |
+| favorite | no | action, enter, exit |
+| filter-filled | yes | action, enter, exit |
+| filter | no | action, enter, exit |
+| finance | no | action, enter, exit |
+| folder | no | action, enter, exit |
+| fullscreen-exit | no | action, enter, exit, morph |
+| fullscreen | no | action, enter, exit, morph |
+| gate | no | action, enter, exit |
+| globe | no | action, enter, exit |
+| group | no | action, enter, exit |
+| guide | no | action, enter, exit |
+| guitar | no | action, enter, exit |
+| headphones | no | action, enter, exit |
+| help | no | action, enter, exit |
+| history | no | action, enter, exit |
+| home-filled | yes | action, enter, exit |
+| home | no | action, enter, exit, morph |
+| ignore | no | action, enter, exit |
+| indeterminate | no | action, enter, exit |
+| info | no | pop, action, enter, exit |
+| input | no | action, enter, exit, morph |
+| inspector | no | action, enter, exit |
+| keyboard | no | action, enter, exit |
+| keys | no | action, enter, exit |
+| kick | no | action, enter, exit |
+| knob | no | action, enter, exit |
+| launch-at-login | no | action, enter, exit |
+| leveler | no | action, enter, exit |
+| license | no | action, enter, exit |
+| limiter | no | action, enter, exit |
+| link-filled | yes | action, enter, exit |
+| link | no | action, enter, exit, morph |
+| live | no | loop, action, enter, exit |
+| location | no | action, enter, exit |
+| lock-filled | yes | action, enter, exit |
+| lock | no | action, enter, exit |
+| loop-filled | yes | action, enter, exit |
+| loop | no | action, enter, exit |
+| loudness | no | action, enter, exit |
+| marker-announcements | no | action, enter, exit |
+| marker-bad | no | action, enter, exit |
+| marker-good | no | action, enter, exit |
+| marker-lead | no | action, enter, exit |
+| marker-note | no | action, enter, exit |
+| marker-other | no | action, enter, exit |
+| marker-prayer | no | action, enter, exit |
+| marker-sermon | no | action, enter, exit |
+| marker-worship | no | action, enter, exit |
+| marker | no | action, enter, exit |
+| menu | no | action, enter, exit, morph |
+| message | no | action, enter, exit |
+| meter | no | loop, action, enter, exit |
+| mic-off | no | action, enter, exit, morph |
+| mic-filled | yes | action, enter, exit |
+| mic | no | action, enter, exit, morph |
+| more | no | action, enter, exit |
+| music | no | action, enter, exit |
+| mute-filled | yes | action, enter, exit |
+| mute | no | action, enter, exit, morph |
+| network | no | action, enter, exit |
+| notification-filled | yes | action, enter, exit |
+| notification | no | action, enter, exit |
+| offering | no | action, enter, exit |
+| offline | no | action, enter, exit |
+| open-take | no | action, enter, exit |
+| output | no | action, enter, exit, morph |
+| overheads | no | action, enter, exit |
+| pan | no | action, enter, exit |
+| pause | no | action, enter, exit, morph |
+| people | no | action, enter, exit |
+| phone | no | action, enter, exit |
+| play-filled | yes | action, enter, exit |
+| play | no | action, enter, exit, morph |
+| playback | no | action, enter, exit |
+| preset-export | no | action, enter, exit, morph |
+| preset-import | no | action, enter, exit, morph |
+| preset-load | no | action, enter, exit |
+| preset | no | action, enter, exit |
+| pulpit | no | action, enter, exit |
+| qr | no | action, enter, exit |
+| radio | no | loop, action, enter, exit |
+| receipt | no | action, enter, exit |
+| record-filled | yes | action, enter, exit |
+| record | no | action, enter, exit, morph |
+| recording-folder | no | action, enter, exit |
+| recording-label | no | action, enter, exit |
+| redo | no | action, enter, exit |
+| refresh | no | action, enter, exit |
+| remove | no | action, enter, exit |
+| report | no | action, enter, exit |
+| restore | no | action, enter, exit |
+| role | no | action, enter, exit |
+| routing | no | action, enter, exit |
+| save | no | action, enter, exit |
+| scan | no | action, enter, exit |
+| scene-base | no | action, enter, exit |
+| scene-recall | no | action, enter, exit, morph |
+| scene-store | no | action, enter, exit, morph |
+| scene | no | action, enter, exit |
+| schedule | no | action, enter, exit |
+| search | no | action, enter, exit |
+| seek-back | no | action, enter, exit |
+| seek-forward | no | action, enter, exit |
+| settings-filled | yes | action, enter, exit |
+| settings | no | action, enter, exit |
+| shadow-mode | no | action, enter, exit |
+| shield | no | action, enter, exit |
+| sign-in | no | action, enter, exit |
+| sign-out | no | action, enter, exit |
+| skip-start | no | action, enter, exit |
+| solo-filled | yes | action, enter, exit |
+| solo | no | action, enter, exit |
+| sort-down | no | action, enter, exit |
+| sort-up | no | action, enter, exit |
+| speaker-filled | yes | action, enter, exit |
+| speaker | no | action, enter, exit, morph |
+| spectrum | no | action, enter, exit |
+| speech-lead | no | action, enter, exit |
+| speech | no | action, enter, exit |
+| spinner | no | loop, action, enter, exit |
+| stems | no | action, enter, exit |
+| stop | no | action, enter, exit, morph |
+| stream | no | action, enter, exit |
+| success | no | pop, action, enter, exit |
+| tablet | no | action, enter, exit |
+| ticket | no | action, enter, exit |
+| timeline | no | action, enter, exit |
+| translate | no | action, enter, exit |
+| tray | no | action, enter, exit |
+| tune | no | action, enter, exit |
+| undo | no | action, enter, exit |
+| unlink | no | action, enter, exit, morph |
+| upload | no | action, enter, exit |
+| user | no | action, enter, exit |
+| video | no | action, enter, exit |
+| visibility-off | no | action, enter, exit, morph |
+| visibility-filled | yes | action, enter, exit |
+| visibility | no | action, enter, exit, morph |
+| vocal | no | action, enter, exit |
+| warning | no | pop, action, enter, exit |
+| waveform | no | loop, action, enter, exit |
 
 ## Illustrations
 
 | Name | Animations |
 | --- | --- |
-| crash | enter |
-| device-not-found | enter |
-| engine-disconnected | enter, idle |
-| foundations | enter |
-| hero | enter, idle |
-| icons-header | enter |
-| illustrations-header | enter |
-| license-expired | enter |
-| license-inactive | enter |
-| maintenance | enter |
-| no-access | enter |
-| no-channels | enter |
-| no-markers | enter |
-| no-presets | enter |
-| no-recordings | enter |
-| no-scenes | enter |
-| no-search-results | enter |
-| no-versions | enter |
-| not-found | enter |
-| nothing-to-evaluate | enter |
-| permission-needed | enter |
-| setup-device | enter |
-| setup-done | enter |
-| setup-link | enter |
-| setup-name | enter |
-| setup-record | enter, idle |
-| setup-roles | enter |
-| setup-soundcheck | enter |
-| setup-target | enter |
-| success-state | enter |
-| update-available | enter |
-| welcome | enter, idle |
+| crash | enter, action, exit |
+| device-not-found | enter, action, exit |
+| engine-disconnected | enter, idle, action, exit |
+| foundations | enter, action, exit |
+| hero | enter, idle, action, exit |
+| icons-header | enter, action, exit |
+| illustrations-header | enter, action, exit |
+| license-expired | enter, action, exit |
+| license-inactive | enter, action, exit |
+| maintenance | enter, action, exit |
+| no-access | enter, action, exit |
+| no-channels | enter, action, exit |
+| no-markers | enter, action, exit |
+| no-presets | enter, action, exit |
+| no-recordings | enter, action, exit |
+| no-scenes | enter, action, exit |
+| no-search-results | enter, action, exit |
+| no-versions | enter, action, exit |
+| not-found | enter, action, exit |
+| nothing-to-evaluate | enter, action, exit |
+| permission-needed | enter, action, exit |
+| setup-device | enter, action, exit |
+| setup-done | enter, action, exit |
+| setup-link | enter, action, exit |
+| setup-name | enter, action, exit |
+| setup-record | enter, idle, action, exit |
+| setup-roles | enter, action, exit |
+| setup-soundcheck | enter, action, exit |
+| setup-target | enter, action, exit |
+| success-state | enter, action, exit |
+| update-available | enter, action, exit |
+| welcome | enter, idle, action, exit |

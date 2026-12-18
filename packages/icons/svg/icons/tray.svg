@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
   <path class="tone-1" data-part="tray" d="M3 14 V17 Q3 20 6 20 H18 Q21 20 21 17 V14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="apps" d="M6 7.5 a1.5 1.5 0 1 1 0 3.0 a1.5 1.5 0 1 1 0 -3.0 Z M12 7.5 a1.5 1.5 0 1 1 0 3.0 a1.5 1.5 0 1 1 0 -3.0 Z M18 7.5 a1.5 1.5 0 1 1 0 3.0 a1.5 1.5 0 1 1 0 -3.0 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="left" d="M6 7.5 a1.5 1.5 0 1 1 0 3.0 a1.5 1.5 0 1 1 0 -3.0 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="middle" d="M12 7.5 a1.5 1.5 0 1 1 0 3.0 a1.5 1.5 0 1 1 0 -3.0 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="right" d="M18 7.5 a1.5 1.5 0 1 1 0 3.0 a1.5 1.5 0 1 1 0 -3.0 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
   <path class="tone-1" data-part="ring" d="M12 2.5 a9.5 9.5 0 1 1 0 19.0 a9.5 9.5 0 1 1 0 -19.0 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M9 9 C9 5 16 5.5 15 10 C14.6 11.7 12 11.5 12 13.7 M12 17 h.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="hook" d="M9 9 C9 5 16 5.5 15 10 C14.6 11.7 12 11.5 12 13.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="dot" d="M12 17 h.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

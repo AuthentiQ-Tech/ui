@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
   <path class="tone-2" data-part="body" d="M66 122 h7 q19 0 19 19 v40 q0 19 -19 19 h-7 q-19 0 -19 -19 v-40 q0 -19 19 -19 ZM247 122 h7 q19 0 19 19 v40 q0 19 -19 19 h-7 q-19 0 -19 -19 v-40 q0 -19 19 -19 Z" fill="currentColor" stroke="none" />
   <path class="tone-1" data-part="body" d="M47 152 V135 C47 4 273 4 273 135 V152 M66 122 h7 q19 0 19 19 v40 q0 19 -19 19 h-7 q-19 0 -19 -19 v-40 q0 -19 19 -19 ZM247 122 h7 q19 0 19 19 v40 q0 19 -19 19 h-7 q-19 0 -19 -19 v-40 q0 -19 19 -19 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M119 125 H145 M175 125 H201 M119 163 H145 M175 163 H201" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="a-left" d="M119 125 H145" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="a-right" d="M175 125 H201" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="b-left" d="M119 163 H145" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="b-right" d="M175 163 H201" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

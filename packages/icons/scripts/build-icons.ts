@@ -151,7 +151,7 @@ function morphComponents(family: keyof typeof pairs) {
     const name = prefix + componentName(target).replace(/Icon$/, "Morph");
     return `export function ${name}({ active, ...props }: ${wrapper}Props & { active: boolean }) {
   return (
-    <${wrapper} {...props} data-morph="${from}-${to}">
+    <${wrapper} {...props} data-morph="${from}-${to}" data-artwork={active ? "${to}" : "${from}"}>
 ${jsx(start, end)}
     </${wrapper}>
   );
@@ -178,10 +178,10 @@ function prepare() {
       const name = componentName(icon.fileName);
       const animation = svgElements(icon.svg)[0]?.attributes["data-animate"];
       const signature = animation ? `{ animate = "${animation}", ...props }` : "props";
-      const opening = animation ? `<Icon animate={animate} {...props}>` : `<Icon {...props}>`;
+      const animationProp = animation ? " animate={animate}" : "";
       return `export function ${name}(${signature}: IconProps) {
   return (
-    ${opening}
+    <Icon${animationProp} {...props} data-artwork="${icon.fileName.slice(0, -4)}">
 ${jsx(icon.svg)}
     </Icon>
   );
@@ -205,7 +205,7 @@ ${jsx(icon.svg)}
       const name = illustrationComponentName(scene.fileName);
       return `export function ${name}({ animate = "enter", idle = false, ...props }: IllustrationProps) {
   return (
-    <Illustration animate={animate} idle={idle} {...props}>
+    <Illustration animate={animate} idle={idle} {...props} data-artwork="${scene.fileName.slice(0, -4)}">
 ${jsx(scene.svg)}
     </Illustration>
   );
@@ -312,7 +312,9 @@ function finish() {
     if (!meaning?.trim()) throw new Error(`Missing meaning for ${entry.name}`);
     const family = entry.tags.includes("illustration") ? "illustrations" : "icons";
     const pair = pairs[family].find(([from, to]) => entry.name === from || entry.name === to);
-    return pair ? { ...entry, meaning, animations: [...entry.animations, "morph"], morph: pair } : { ...entry, meaning };
+    if (entry.file) return { ...entry, meaning };
+    const animations = [...new Set([...entry.animations, "action", "enter", "exit"])];
+    return pair ? { ...entry, meaning, animations: [...animations, "morph"], morph: pair } : { ...entry, meaning, animations };
   });
   writeFileSync(join(root, "dist/manifest.json"), `${JSON.stringify({ icons: entries }, null, 2)}\n`);
   console.log(`icons: wrote dist/manifest.json (${manifest.length} entries)`);

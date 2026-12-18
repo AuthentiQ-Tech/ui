@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <path class="tone-1" data-part="hosts" d="M4.5 3 h8 q2 0 2 2 v2 q0 2 -2 2 h-8 q-2 0 -2 -2 v-2 q0 -2 2 -2 Z M11.5 15 h8 q2 0 2 2 v2 q0 2 -2 2 h-8 q-2 0 -2 -2 v-2 q0 -2 2 -2 Z M6 6 h.1 M18 18 h.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="primary" d="M4.5 3 h8 q2 0 2 2 v2 q0 2 -2 2 h-8 q-2 0 -2 -2 v-2 q0 -2 2 -2 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="standby" d="M11.5 15 h8 q2 0 2 2 v2 q0 2 -2 2 h-8 q-2 0 -2 -2 v-2 q0 -2 2 -2 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="primary-light" d="M6 6 h.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="standby-light" d="M18 18 h.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="switch" d="M4 12 V17 Q4 18 5 18 H6 M18 5 Q21 5 21 8 V12 M18.5 10 L21 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
-  <path class="tone-2" data-part="body" d="M77 135 h38 q18 0 18 18 v38 q0 18 -18 18 h-38 q-18 0 -18 -18 v-38 q0 -18 18 -18 ZM203 164 h42 q16 0 16 16 v13 q0 16 -16 16 h-42 q-16 0 -16 -16 v-13 q0 -16 16 -16 Z" fill="currentColor" stroke="none" />
+  <path class="tone-2" data-part="program" d="M77 135 h38 q18 0 18 18 v38 q0 18 -18 18 h-38 q-18 0 -18 -18 v-38 q0 -18 18 -18 Z" fill="currentColor" stroke="none" />
+  <path class="tone-2" data-part="radio" d="M203 164 h42 q16 0 16 16 v13 q0 16 -16 16 h-42 q-16 0 -16 -16 v-13 q0 -16 16 -16 Z" fill="currentColor" stroke="none" />
   <path class="tone-1" data-part="body" d="M60 98 V184 Q60 208 84 208 H108 Q132 208 132 184 V98 M188 98 V184 Q188 208 212 208 H236 Q260 208 260 184 V98" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M45 135 H147 M173 164 H275 M96 112 V117 M224 112 V119 M224 137 V144" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="program-limit" d="M45 135 H147" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="radio-limit" d="M173 164 H275" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="ticks" d="M96 112 V117 M224 112 V119 M224 137 V144" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="mark" d="M78 71 H68 Q58 71 58 59 V41 Q58 29 70 29 H122 Q134 29 134 41 V59 Q134 71 122 71 H114 M96 81 V46 M82 59 L96 45 L110 59" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="mark" d="M224 37 a10 10 0 1 1 0 20 a10 10 0 1 1 0 -20 Z M215 78 L224 57 L233 78 M201 27 Q183 47 201 67 M247 27 Q265 47 247 67" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

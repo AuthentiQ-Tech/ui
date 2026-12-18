@@ -46,3 +46,7 @@ Include a [wrap threshold](visual-reference.md#test-the-width-where-a-row-wraps)
 
 - [icons.md](icons.md)
 - [../plan.md](../plan.md) for the illustration name list.
+
+## Part motion
+
+Follow [the motion authoring procedure](../../packages/web/skills/m3-create-icon/SKILL.md#author-one-action-per-drawing). Define the initiating detail, physical anchor, response and settling order for every part. Verify the closest competing action without labels. A whole-drawing lift alone is insufficient. Test in the real host, then commit each drawing separately.

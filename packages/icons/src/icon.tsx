@@ -1,13 +1,13 @@
 import type { CSSProperties, ReactNode, SVGProps } from "react";
 
-export type IconAnimation = "draw" | "pop" | "loop" | "morph" | "enter" | "exit";
+export type IconAnimation = "action" | "draw" | "pop" | "loop" | "morph" | "enter" | "exit";
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   /** An M3 color role. Maps to var(--md-sys-color-*). Raw colors are ignored. */
   tone1?: string | undefined;
   /** An M3 color role. Ignored when data-contrast is high, because tone-2 collapses to tone-1. */
   tone2?: string | undefined;
-  /** Draw, pop, loop, or morph. false leaves the icon still. */
+  /** Use action for the authored gesture. false skips automatic playback. Hover is independent. */
   animate?: IconAnimation | false | undefined;
   hover?: "self" | "parent" | "grandparent" | false | undefined;
   children?: ReactNode;

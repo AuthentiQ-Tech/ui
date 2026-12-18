@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
-  <path class="tone-2" data-part="body" d="M55 138 H81 V177 Q81 188 92 188 Q103 188 103 177 V138 H129 V174 Q129 204 99 204 H85 Q55 204 55 174 Z M191 138 H217 V177 Q217 188 228 188 Q239 188 239 177 V138 H265 V174 Q265 204 235 204 H221 Q191 204 191 174 Z" fill="currentColor" stroke="none" />
+  <path class="tone-2" data-part="left-level" d="M55 138 H81 V177 Q81 188 92 188 Q103 188 103 177 V138 H129 V174 Q129 204 99 204 H85 Q55 204 55 174 Z" fill="currentColor" stroke="none" />
+  <path class="tone-2" data-part="right-level" d="M191 138 H217 V177 Q217 188 228 188 Q239 188 239 177 V138 H265 V174 Q265 204 235 204 H221 Q191 204 191 174 Z" fill="currentColor" stroke="none" />
   <path class="tone-1" data-part="body" d="M129 71 V65 Q129 35 99 35 H85 Q55 35 55 65 V174 Q55 204 85 204 H99 Q129 204 129 174 V151 M191 71 V65 Q191 35 221 35 H235 Q265 35 265 65 V174 Q265 204 235 204 H221 Q191 204 191 174 V151" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="body" d="M92 61 V94 M92 129 V177 M228 61 V94 M228 129 V177" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M79 111 Q79 96 92 96 Q105 96 105 111 Q105 126 92 126 Q79 126 79 111 Z M215 111 Q215 96 228 96 Q241 96 241 111 Q241 126 228 126 Q215 126 215 111 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="bridge" d="M151 91 H143 C116 91 116 131 143 131 H151 M169 91 H177 C204 91 204 131 177 131 H169 M146 111 H174" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="left-cap" d="M79 111 Q79 96 92 96 Q105 96 105 111 Q105 126 92 126 Q79 126 79 111 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="right-cap" d="M215 111 Q215 96 228 96 Q241 96 241 111 Q241 126 228 126 Q215 126 215 111 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="left-link" d="M151 91 H143 C116 91 116 131 143 131 H151" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="right-link" d="M169 91 H177 C204 91 204 131 177 131 H169" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="bridge" d="M146 111 H174" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

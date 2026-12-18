@@ -1,3 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <path class="tone-1" data-part="body" d="M5 3 h3 q2 0 2 2 v6 q0 2 -2 2 h-3 q-2 0 -2 -2 v-6 q0 -2 2 -2 Z M16 3 h3 q2 0 2 2 v2 q0 2 -2 2 h-3 q-2 0 -2 -2 v-2 q0 -2 2 -2 Z M5 17 h3 q2 0 2 2 v0 q0 2 -2 2 h-3 q-2 0 -2 -2 v0 q0 -2 2 -2 Z M16 13 h3 q2 0 2 2 v4 q0 2 -2 2 h-3 q-2 0 -2 -2 v-4 q0 -2 2 -2 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="left-main" d="M5 3 h3 q2 0 2 2 v6 q0 2 -2 2 h-3 q-2 0 -2 -2 v-6 q0 -2 2 -2 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="top" d="M16 3 h3 q2 0 2 2 v2 q0 2 -2 2 h-3 q-2 0 -2 -2 v-2 q0 -2 2 -2 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="left-foot" d="M5 17 h3 q2 0 2 2 v0 q0 2 -2 2 h-3 q-2 0 -2 -2 v0 q0 -2 2 -2 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="right-main" d="M16 13 h3 q2 0 2 2 v4 q0 2 -2 2 h-3 q-2 0 -2 -2 v-4 q0 -2 2 -2 Z" fill="currentColor" stroke="none" />
 </svg>

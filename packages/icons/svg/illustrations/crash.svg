@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
-  <path class="tone-2" data-part="body" d="M43 83 V67 Q43 42 68 42 H150 L127 83 Z M182 42 H252 Q277 42 277 67 V83 H159 Z" fill="currentColor" stroke="none" />
-  <path class="tone-1" data-part="body" d="M120 198 H70 Q43 198 43 171 V69 Q43 42 70 42 H150 L123 96 L160 115 L120 198 Z M195 42 H250 Q277 42 277 69 V171 Q277 198 250 198 H163 L201 100 L166 84 Z M44 83 H128 M171 83 H277" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M64 138 H80 L90 115 L104 161 L115 138 H124 M206 138 H219 L229 116 L241 138 H255" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-2" data-part="left-tint" d="M43 83 V67 Q43 42 68 42 H150 L127 83 Z" fill="currentColor" stroke="none" />
+  <path class="tone-2" data-part="right-tint" d="M182 42 H252 Q277 42 277 67 V83 H159 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="left-frame" d="M120 198 H70 Q43 198 43 171 V69 Q43 42 70 42 H150 L123 96 L160 115 L120 198 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="right-frame" d="M195 42 H250 Q277 42 277 69 V171 Q277 198 250 198 H163 L201 100 L166 84 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="left-bar" d="M44 83 H128" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="right-bar" d="M171 83 H277" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="before" d="M64 138 H80 L90 115 L104 161 L115 138 H124" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="after" d="M206 138 H219 L229 116 L241 138 H255" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

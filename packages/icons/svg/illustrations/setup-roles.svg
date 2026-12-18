@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
-  <path class="tone-2" data-part="body" d="M146 59 h25 q12 0 12 12 v6 q0 12 -12 12 h-25 q-12 0 -12 -12 v-6 q0 -12 12 -12 ZM146 151 h25 q12 0 12 12 v6 q0 12 -12 12 h-25 q-12 0 -12 -12 v-6 q0 -12 12 -12 Z" fill="currentColor" stroke="none" />
+  <path class="tone-2" data-part="voice-tag" d="M146 59 h25 q12 0 12 12 v6 q0 12 -12 12 h-25 q-12 0 -12 -12 v-6 q0 -12 12 -12 Z" fill="currentColor" stroke="none" />
+  <path class="tone-2" data-part="keys-tag" d="M146 151 h25 q12 0 12 12 v6 q0 12 -12 12 h-25 q-12 0 -12 -12 v-6 q0 -12 12 -12 Z" fill="currentColor" stroke="none" />
   <path class="tone-1" data-part="body" d="M72 28 h176 q32 0 32 32 v120 q0 32 -32 32 h-176 q-32 0 -32 -32 v-120 q0 -32 32 -32 Z M41 120 H279" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="mark" d="M88 45 h0 q12 0 12 12 v12 q0 12 -12 12 h0 q-12 0 -12 -12 v-12 q0 -12 12 -12 Z M64 69 C64 101 112 101 112 69 M88 93 V103" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
   <path class="tone-1" data-part="mark" d="M66 143 h47 q10 0 10 10 v26 q0 10 -10 10 h-47 q-10 0 -10 -10 v-26 q0 -10 10 -10 Z M78 144 V167 M101 144 V167 M90 167 V188" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M210 65 L226 81 L258 47 M210 157 L226 173 L258 139" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="voice-check" d="M210 65 L226 81 L258 47" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="keys-check" d="M210 157 L226 173 L258 139" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
