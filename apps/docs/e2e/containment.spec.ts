@@ -1,0 +1,58 @@
+import { expect, test } from "@playwright/test";
+
+test("paper card has one keyboard action and static groups stay still", async ({page})=>{
+  await page.goto("./components/card/");
+  const stage = page.getByRole("region",{name:"Playground"});
+  const panel = stage.locator(".aq-card");
+  const target = panel.getByRole("button");
+  await expect(panel).toHaveCSS("border-top-width","0px");
+  await expect(panel).toHaveCSS("padding-top","16px");
+  await expect(target).toHaveCSS("position","absolute");
+  await target.press("Space");
+  await expect(target).toHaveAttribute("aria-pressed","true");
+  await stage.getByRole("button",{name:"sm",exact:true}).click();
+  await expect(panel).toHaveCSS("padding-top","12px");
+  await stage.getByRole("switch",{name:"Disabled"}).press("Space");
+  await expect(panel).toHaveAttribute("inert","");
+  await expect(panel.locator("button")).toBeDisabled();
+  await stage.getByRole("switch",{name:"Disabled"}).press("Space");
+  await stage.getByRole("button",{name:"Static"}).click();
+  await expect(target).toHaveCount(0);
+  await panel.hover();
+  await expect(panel).toHaveCSS("translate","none");
+  await page.setViewportSize({width:375,height:745});
+  await stage.getByRole("switch",{name:"Long title"}).press("Space");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(375);
+});
+
+test("divider insets follow reading direction and decorative rules stay silent",async ({page})=>{
+  await page.goto("./components/divider/");
+  const stage = page.getByRole("region",{name:"Playground"});
+  const rule = stage.getByRole("separator");
+  await expect(rule).toHaveCSS("height","1px");
+  const line = rule.locator("span");
+  await expect(line).toHaveCSS("right","16px");
+  await stage.getByRole("button",{name:/^inset$/i}).click();
+  await expect(line).toHaveCSS("right","0px");
+  await stage.getByRole("switch",{name:"Right to left"}).press("Space");
+  await expect(line).toHaveCSS("right","16px");
+  await expect(line).toHaveCSS("left","0px");
+  await stage.getByRole("button",{name:"Vertical"}).click();
+  await expect(rule).toHaveCSS("width","1px");
+  await expect(line).toHaveCSS("top","16px");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(line).toHaveCSS("transition-duration","0s");
+  await stage.getByRole("switch",{name:"Decorative"}).press("Space");
+  await expect(rule).toHaveCount(0);
+  const transport = page.getByRole("region",{name:"Transport"});
+  const split = transport.locator(".aq-divider");
+  await expect(split).toHaveCSS("height","24px");
+  await transport.getByRole("switch",{name:"Loop"}).press("Space");
+  await expect(transport.getByRole("status")).toHaveText("onLoop(true, 0, 1152000)");
+  await page.setViewportSize({width:375,height:745});
+  await expect(split).toBeHidden();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(375);
+  await transport.getByRole("switch",{name:"Live input"}).press("Space");
+  await expect(transport.getByRole("switch",{name:"Loop"})).toHaveCount(0);
+  await expect(split).toHaveCount(0);
+});

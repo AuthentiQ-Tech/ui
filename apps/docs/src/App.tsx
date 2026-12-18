@@ -1,44 +1,37 @@
+import { PickerStudy } from "./PickerStudy";
+import { FieldStudy } from "./FieldStudy";
+import { HintStudy } from "./HintStudy";
+import { IndicatorStudy } from "./IndicatorStudy";
+import { ToggleStudy } from "./ToggleStudy";
+import { ChoiceStudy } from "./ChoiceStudy";
+import { ContainmentStudy } from "./ContainmentStudy";
+import { MenuStudy } from "./MenuStudy";
+import { GroupStudy } from "./GroupStudy";
+import { FeedbackStudy } from "./FeedbackStudy";
+import { ActionStudy } from "./ActionStudy";
+import { PaperPage } from "./PaperPage";
 import manifest from "@authentiq-tech/icons/manifest.json";
 import {
-  Badge,
   Button,
-  ButtonGroup,
-  Card,
-  Checkbox,
   Banner,
   BottomSheet,
   CommandPalette,
-  Chip,
   DataTable,
   Dialog,
   EmptyState,
   FileDrop,
   List,
   ListItem,
-  Menu,
   LoadingIndicator,
   NavigationRail,
   Progress,
   SideSheet,
   Snackbar,
-  SplitButton,
   Stepper,
   Tabs,
   TopAppBar,
-  Combobox,
-  Divider,
-  Fab,
   IconButton,
-  Kbd,
-  NumberField,
-  RadioGroup,
-  SegmentedButton,
-  Select,
   Slider,
-  StatusIndicator,
-  Switch,
-  TextField,
-  Tooltip,
   themeAttributes,
   toast,
   type ThemeAttributeOptions,
@@ -68,6 +61,7 @@ const pages = [
   ["/illustrations", "Illustrations"],
   ["/showcase", "Showcase"],
   ["/inventory", "Inventory"],
+  ["/foundations/paper", "Soft paper"],
   ["/foundations/color", "Color"],
   ["/foundations/type", "Type"],
   ["/foundations/shape", "Shape"],
@@ -80,12 +74,13 @@ const pages = [
   ["/components/icon-button", "Icon button"],
   ["/components/button-group", "Button group"],
   ["/components/segmented-button", "Segmented button"],
+  ["/components/ripple", "Ripple"],
   ["/components/fab", "FAB"],
   ["/components/checkbox", "Checkbox"],
-  ["/components/radio-group", "Radio"],
+  ["/components/radio-group", "RadioGroup"],
   ["/components/switch", "Switch"],
   ["/components/badge", "Badge"],
-  ["/components/status-indicator", "Status"],
+  ["/components/status-indicator", "StatusIndicator"],
   ["/components/kbd", "Kbd"],
   ["/components/text-field", "Text field"],
   ["/components/number-field", "Number field"],
@@ -193,6 +188,35 @@ export function App() {
   useEffect(() => {
     listRef.current?.querySelector<HTMLElement>("[aria-current='true']")?.scrollIntoView({ block: "nearest" });
   }, [path]);
+  if (path === "/foundations/paper") return <PaperPage theme={theme} setTheme={setTheme} back={() => go("/")} />;
+  const feedback = path === "/components/ripple" || path === "/components/fab";
+  const grouped = path === "/components/button-group" || path === "/components/segmented-button";
+  const menus = path === "/components/menu" || path === "/components/split-button";
+  const containment = path === "/components/card" || path === "/components/divider";
+  const choices = path === "/components/checkbox" || path === "/components/radio-group";
+  const toggles = path === "/components/switch" || path === "/components/chip";
+  const indicators = path === "/components/badge" || path === "/components/status-indicator";
+  const hints = path === "/components/tooltip" || path === "/components/kbd";
+  const fields = path === "/components/text-field" || path === "/components/number-field";
+  const pickers = path === "/components/select" || path === "/components/combobox";
+  if (pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+    const study = { theme, setTheme, go, search: () => setPalette(true) };
+    return <>
+      {pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
+      hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
+      indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
+      toggles ? <ToggleStudy key={path} chip={path === "/components/chip"} {...study} /> :
+      choices ? <ChoiceStudy key={path} radio={path === "/components/radio-group"} {...study} /> :
+      containment ? <ContainmentStudy key={path} divider={path === "/components/divider"} {...study} /> :
+      menus ? <MenuStudy key={path} split={path === "/components/split-button"} {...study} /> :
+      grouped ? <GroupStudy key={path} segmented={path === "/components/segmented-button"} {...study} /> :
+        feedback ? <FeedbackStudy key={path} fab={path === "/components/fab"} {...study} /> :
+        <ActionStudy key={path} icon={path === "/components/icon-button"} {...study} />}
+      <CommandPalette open={palette} onOpenChange={setPalette} label="Pages"
+        items={pages.map(([href, label]) => ({value: href, label}))} onSelect={go} />
+    </>;
+  }
   const visible = pages.filter(([href]) => sectionFor(href) === section);
   return (
     <div {...themeAttributes(theme)} className="flex h-screen flex-col bg-background text-on-background">
@@ -254,7 +278,7 @@ export function App() {
           onValueChange={(next) => {
             if (next === section) return;
             if (next === "home") go("/");
-            else if (next === "foundations") go("/foundations/color");
+            else if (next === "foundations") go("/foundations/paper");
             else go("/components/button");
           }}
           items={[
@@ -328,26 +352,7 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/button") return <ButtonPage />;
-  if (path === "/components/icon-button") return <IconButtonPage />;
-  if (path === "/components/button-group") return <ButtonGroupPage />;
-  if (path === "/components/segmented-button") return <SegmentedButtonPage />;
-  if (path === "/components/fab") return <FabPage />;
-  if (path === "/components/checkbox") return <CheckboxPage />;
-  if (path === "/components/radio-group") return <RadioGroupPage />;
-  if (path === "/components/switch") return <SwitchPage />;
-  if (path === "/components/badge") return <BadgePage />;
-  if (path === "/components/status-indicator") return <StatusIndicatorPage />;
-  if (path === "/components/kbd") return <KbdPage />;
-  if (path === "/components/text-field") return <TextFieldPage />;
-  if (path === "/components/number-field") return <NumberFieldPage />;
-  if (path === "/components/tooltip") return <TooltipPage />;
-  if (path === "/components/card") return <CardPage />;
-  if (path === "/components/divider") return <DividerPage />;
   if (path === "/components/slider") return <SliderPage />;
-  if (path === "/components/select") return <SelectPage />;
-  if (path === "/components/combobox") return <ComboboxPage />;
-  if (path === "/components/chip") return <ChipPage />;
   if (path === "/components/list") return <ListPage />;
   if (path === "/components/data-table") return <DataTablePage />;
   if (path === "/components/empty-state") return <EmptyStatePage />;
@@ -357,11 +362,9 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/progress") return <ProgressPage />;
   if (path === "/components/loading-indicator") return <LoadingIndicatorPage />;
   if (path === "/components/dialog") return <DialogPage />;
-  if (path === "/components/menu") return <MenuPage />;
   if (path === "/components/side-sheet") return <SideSheetPage />;
   if (path === "/components/bottom-sheet") return <BottomSheetPage />;
   if (path === "/components/command-palette") return <CommandPalettePage />;
-  if (path === "/components/split-button") return <SplitButtonPage />;
   if (path === "/components/tabs") return <TabsPage />;
   if (path === "/components/top-app-bar") return <TopAppBarPage />;
   if (path === "/components/navigation-rail") return <NavigationRailPage />;
@@ -394,6 +397,31 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
+      <div className="flex flex-wrap gap-4 text-primary underline">
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "foundations/paper/"}>Soft paper</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/button/"}>Button</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/icon-button/"}>IconButton</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/ripple/"}>Ripple</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/fab/"}>FAB</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/button-group/"}>ButtonGroup</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/segmented-button/"}>SegmentedButton</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/split-button/"}>SplitButton</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/menu/"}>Menu</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/card/"}>Card</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/divider/"}>Divider</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/checkbox/"}>Checkbox</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/radio-group/"}>RadioGroup</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/switch/"}>Switch</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/chip/"}>Chip</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/badge/"}>Badge</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/status-indicator/"}>StatusIndicator</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/tooltip/"}>Tooltip</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/kbd/"}>Kbd</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/text-field/"}>TextField</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/number-field/"}>NumberField</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/select/"}>Select</a>
+        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/combobox/"}>Combobox</a>
+      </div>
       <p className="text-body-large max-w-3xl">
         Every page mounts real components. Foundations show the current theme. Component pages grow as each batch lands.
       </p>
@@ -577,252 +605,6 @@ function ThemingPage() {
   );
 }
 
-function ButtonPage() {
-  const [on, setOn] = useState(false);
-  return (
-    <Section title="Button">
-      <div className="flex flex-wrap gap-3">
-        <Button>Filled</Button>
-        <Button variant="tonal">Tonal</Button>
-        <Button variant="elevated">Elevated</Button>
-        <Button variant="outlined">Outlined</Button>
-        <Button variant="text">Text</Button>
-        <Button disabled>Disabled</Button>
-        <Button selected={on} onClick={() => setOn((value) => !value)}>
-          {on ? "Live" : "Standby"}
-        </Button>
-      </div>
-    </Section>
-  );
-}
-
-function ButtonGroupPage() {
-  const [selected, setSelected] = useState("play");
-  return (
-    <Section title="Button group">
-      <ButtonGroup aria-label="Transport">
-        {["back", "play", "forward"].map((name) => (
-          <Button key={name} variant="outlined" selected={selected === name} onClick={() => setSelected(name)}>
-            {name}
-          </Button>
-        ))}
-      </ButtonGroup>
-      <ButtonGroup aria-label="Edit" variant="standard">
-        <Button variant="text">Undo</Button>
-        <Button variant="text">Redo</Button>
-      </ButtonGroup>
-    </Section>
-  );
-}
-
-function SegmentedButtonPage() {
-  const [scope, setScope] = useState("input");
-  const [meters, setMeters] = useState<string[]>(["peak"]);
-  return (
-    <Section title="Segmented button">
-      <SegmentedButton
-        aria-label="Scope"
-        selection="single"
-        value={scope}
-        onValueChange={setScope}
-        items={[
-          { value: "input", label: "Input" },
-          { value: "bus", label: "Bus" },
-          { value: "output", label: "Output" },
-        ]}
-      />
-      <SegmentedButton
-        aria-label="Meters"
-        selection="multiple"
-        value={meters}
-        onValueChange={setMeters}
-        items={[
-          { value: "peak", label: "Peak" },
-          { value: "rms", label: "RMS" },
-        ]}
-      />
-    </Section>
-  );
-}
-
-function FabPage() {
-  return (
-    <Section title="FAB">
-      <div className="flex flex-wrap items-center gap-4">
-        <Fab aria-label="Add small" size="sm" icon={<Mark />} />
-        <Fab aria-label="Add" icon={<Mark />} />
-        <Fab aria-label="Add large" size="lg" variant="primary-container" icon={<Mark />} />
-        <Fab aria-label="Add extra large" size="xl" variant="secondary-container" icon={<Mark />} />
-        <Fab aria-label="Add disabled" disabled icon={<Mark />} />
-      </div>
-    </Section>
-  );
-}
-
-function CheckboxPage() {
-  const [archive, setArchive] = useState(false);
-  return (
-    <Section title="Checkbox">
-      <Checkbox checked={archive} onChange={(event) => setArchive(event.target.checked)}>
-        Archive the take
-      </Checkbox>
-      <Checkbox indeterminate>All tracks</Checkbox>
-      <Checkbox error>Confirm delete</Checkbox>
-      <Checkbox disabled>Locked</Checkbox>
-    </Section>
-  );
-}
-
-function RadioGroupPage() {
-  const [value, setValue] = useState("analog");
-  return (
-    <Section title="Radio">
-      <RadioGroup
-        aria-label="Input"
-        value={value}
-        onValueChange={setValue}
-        items={[
-          { value: "analog", label: "Analog" },
-          { value: "digital", label: "Digital", disabled: true },
-          { value: "dante", label: "Dante" },
-        ]}
-      />
-    </Section>
-  );
-}
-
-function SwitchPage() {
-  const [meters, setMeters] = useState(false);
-  return (
-    <Section title="Switch">
-      <Switch checked={meters} onChange={(event) => setMeters(event.target.checked)}>
-        Show meters
-      </Switch>
-      <Switch disabled>Locked</Switch>
-    </Section>
-  );
-}
-
-function BadgePage() {
-  return (
-    <Section title="Badge">
-      <span className="inline-flex items-center gap-2 text-body-medium">
-        Unread
-        <Badge />
-      </span>
-      <span className="inline-flex items-center gap-2 text-body-medium">
-        Alerts
-        <Badge count={3} />
-      </span>
-      <span className="inline-flex items-center gap-2 text-body-medium">
-        Overflow
-        <Badge count={1200} />
-      </span>
-    </Section>
-  );
-}
-
-function StatusIndicatorPage() {
-  return (
-    <Section title="Status">
-      <StatusIndicator>Idle</StatusIndicator>
-      <StatusIndicator status="info">Syncing</StatusIndicator>
-      <StatusIndicator status="success">Connected</StatusIndicator>
-      <StatusIndicator status="warning">Hot</StatusIndicator>
-      <StatusIndicator status="error">Clipped</StatusIndicator>
-    </Section>
-  );
-}
-
-function KbdPage() {
-  return (
-    <Section title="Kbd">
-      <span className="inline-flex items-center gap-1 text-body-medium">
-        Mute
-        <Kbd>Shift</Kbd>
-        <Kbd>M</Kbd>
-      </span>
-    </Section>
-  );
-}
-
-function TextFieldPage() {
-  const [session, setSession] = useState("");
-  return (
-    <Section title="Text field">
-      <div className="flex max-w-sm flex-col gap-6">
-      <TextField label="Session" supportingText="Shown on the slate" value={session} onChange={(event) => setSession(event.target.value)} clearable />
-      <TextField label="Notes" variant="filled" />
-      <TextField label="Take" error errorText="Name the session" />
-      <TextField label="Secret" type="password" />
-      <TextField label="Locked" disabled supportingText="Read only" />
-      </div>
-    </Section>
-  );
-}
-
-function NumberFieldPage() {
-  const [gain, setGain] = useState<number | null>(0);
-  return (
-    <Section title="Number field">
-      <div className="max-w-sm">
-        <NumberField label="Gain" unit="dB" value={gain} onValueChange={setGain} />
-      </div>
-    </Section>
-  );
-}
-
-function TooltipPage() {
-  return (
-    <Section title="Tooltip">
-      <Tooltip content="Mute the channel">
-        <Button>Channel</Button>
-      </Tooltip>
-      <Tooltip variant="rich" title="On air" content="The bus is live." action={<Button variant="text">Dismiss</Button>}>
-        <Button variant="outlined">Live</Button>
-      </Tooltip>
-    </Section>
-  );
-}
-
-function CardPage() {
-  return (
-    <Section title="Card">
-      <div className="grid max-w-3xl grid-cols-3 gap-4">
-        <Card>
-          <p className="text-title-medium">Filled</p>
-          <p className="text-body-medium text-on-surface-variant">Sunday mix</p>
-        </Card>
-        <Card variant="elevated">
-          <p className="text-title-medium">Elevated</p>
-          <p className="text-body-medium text-on-surface-variant">Sunday mix</p>
-        </Card>
-        <Card variant="outlined">
-          <p className="text-title-medium">Outlined</p>
-          <p className="text-body-medium text-on-surface-variant">Sunday mix</p>
-        </Card>
-      </div>
-    </Section>
-  );
-}
-
-function DividerPage() {
-  return (
-    <Section title="Divider">
-      <div className="flex w-80 flex-col gap-3">
-        <p className="text-body-medium">Inputs</p>
-        <Divider />
-        <p className="text-body-medium">Buses</p>
-      </div>
-      <div className="flex h-10 items-center gap-3">
-        <span className="text-body-medium">Left</span>
-        <Divider orientation="vertical" />
-        <span className="text-body-medium">Right</span>
-      </div>
-    </Section>
-  );
-}
-
 function SliderPage() {
   const [trim, setTrim] = useState(40);
   const [span, setSpan] = useState<[number, number]>([20, 70]);
@@ -833,64 +615,6 @@ function SliderPage() {
       </div>
       <div className="max-w-sm">
         <Slider label="Band" min={0} max={100} step={10} marks range value={span} onValueChange={setSpan} />
-      </div>
-    </Section>
-  );
-}
-
-function SelectPage() {
-  const [source, setSource] = useState("mic");
-  return (
-    <Section title="Select">
-      <div className="max-w-sm">
-        <Select
-          label="Source"
-          value={source}
-          onValueChange={setSource}
-          items={[
-            { value: "mic", label: "Mic" },
-            { value: "line", label: "Line", disabled: true },
-            { value: "dante", label: "Dante" },
-          ]}
-        />
-      </div>
-    </Section>
-  );
-}
-
-function ComboboxPage() {
-  const [preset, setPreset] = useState("hall");
-  return (
-    <Section title="Combobox">
-      <div className="max-w-sm">
-        <Combobox
-          label="Preset"
-          value={preset}
-          onValueChange={setPreset}
-          items={[
-            { value: "hall", label: "Hall" },
-            { value: "room", label: "Room" },
-            { value: "plate", label: "Plate" },
-          ]}
-        />
-      </div>
-    </Section>
-  );
-}
-
-function ChipPage() {
-  const [vocal, setVocal] = useState(true);
-  return (
-    <Section title="Chip">
-      <div className="flex flex-wrap gap-2">
-        <Chip>Share</Chip>
-        <Chip variant="filter" selected={vocal} onClick={() => setVocal((value) => !value)}>
-          Vocal
-        </Chip>
-        <Chip variant="suggestion">Hall</Chip>
-        <Chip variant="input" onRemove={() => undefined}>
-          Plate
-        </Chip>
       </div>
     </Section>
   );
@@ -1008,23 +732,6 @@ function DialogPage() {
       <Dialog open={open} onOpenChange={setOpen} title="Delete the take" actions={<Button onClick={() => setOpen(false)}>Keep</Button>}>
         This removes the take.
       </Dialog>
-    </Section>
-  );
-}
-
-function MenuPage() {
-  const [choice, setChoice] = useState("None");
-  return (
-    <Section title="Menu">
-      <Menu
-        label="Marker menu"
-        onSelect={setChoice}
-        items={[
-          { value: "sermon", label: "Sermon" },
-          { value: "locked", label: "Locked", disabled: true },
-        ]}
-      />
-      <p className="text-body-medium text-on-surface-variant">{choice}</p>
     </Section>
   );
 }
@@ -1294,7 +1001,7 @@ function StripBankPage() {
 
 function BenchmarkPage() {
   const signals = useMemo(() => Array.from({ length: 48 }, () => createSignal(-18)), []);
-  const [median, setMedian] = useState(0);
+  const [median, setMedian] = useState<number | null>(null);
   const samples = useRef<number[]>([]);
   const channels = useMemo<StripChannel[]>(
     () =>
@@ -1318,7 +1025,7 @@ function BenchmarkPage() {
   }, [signals]);
   return (
     <Section title="Benchmark">
-      <p className="text-body-medium text-on-surface-variant">Median paint {median.toFixed(2)} ms across 48 strips.</p>
+      <p className="text-body-medium text-on-surface-variant">{median === null ? "Sampling 48 strips…" : `Median paint ${median.toFixed(2)} ms across 48 strips.`}</p>
       <StripBank
         label="Benchmark"
         groups={[{ id: "all", label: "All", channels }]}
@@ -1690,31 +1397,4 @@ function ParameterPage() {
       </ParameterRow>
     </Section>
   );
-}
-
-function SplitButtonPage() {
-  const [choice, setChoice] = useState("Ready");
-  return (
-    <Section title="Split button">
-      <SplitButton label="Publish" onClick={() => setChoice("Published")} onSelect={setChoice} items={[{ value: "Duplicate", label: "Duplicate" }]} />
-      <p className="text-body-medium text-on-surface-variant">{choice}</p>
-    </Section>
-  );
-}
-
-function IconButtonPage() {
-  return (
-    <Section title="Icon button">
-      <div className="flex flex-wrap gap-3">
-        <IconButton aria-label="Standard" icon={<Mark />} />
-        <IconButton aria-label="Filled" variant="filled" icon={<Mark />} />
-        <IconButton aria-label="Selected" selected selectedIcon={<Mark />} icon={<Mark />} />
-        <IconButton aria-label="Disabled" disabled icon={<Mark />} />
-      </div>
-    </Section>
-  );
-}
-
-function Mark() {
-  return <span aria-hidden="true" className="size-5 rounded-full bg-current" />;
 }

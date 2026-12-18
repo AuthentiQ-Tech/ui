@@ -6,7 +6,7 @@ Generated from `packages/web/dist/components.json` and `packages/icons/dist/mani
 
 | Name | Category | When |
 | --- | --- | --- |
-| Badge | selection | A count or a dot on an item |
+| Badge | selection | Unread activity or a short diagnostic value |
 | Banner | communication | A page condition |
 | BottomSheet | overlays | A bottom panel |
 | BusSection | audio | Show bus meters |
@@ -47,6 +47,7 @@ Generated from `packages/web/dist/components.json` and `packages/icons/dist/mani
 | Progress | communication | Show task progress |
 | RadioGroup | inputs | Exactly one option in a set |
 | RecordControls | audio | Start a recording |
+| Ripple | actions | A custom pressable surface |
 | RoutingMatrix | audio | Route outputs |
 | SceneBar | audio | Switch a scene |
 | SegmentedButton | actions | Choose in a row |

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#aaa9d8"/><stop offset=".36" stop-color="#edcddd"/><stop offset=".62" stop-color="#ffdfbf"/><stop offset="1" stop-color="#dbc1dc"/>
+    </linearGradient>
+    <radialGradient id="light"><stop stop-color="#fff6ce"/><stop offset="1" stop-color="#ffeac8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#f2d8de" stop-opacity="0"/><stop offset="1" stop-color="#f8d8de" stop-opacity=".9"/>
+    </linearGradient>
+    <filter id="grain"><feTurbulence baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+    <filter id="stone" x="-10%" width="120%">
+      <feTurbulence baseFrequency=".025 .06" numOctaves="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14"/>
+    </filter>
+    <path id="bird" d="M-9 -3Q-3 -3 0 1Q2 -3 10 -5Q2 -1 0 3Q-4 -1 -9 -3" fill="#655674"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v460H0z"/>
+  <ellipse fill="url(#light)" cx="858" cy="180" rx="364" ry="246"/>
+  <circle fill="#fff9e4" cx="858" cy="165" r="57"/>
+  <use href="#bird" transform="translate(709 117) rotate(10)"/>
+  <use href="#bird" transform="translate(738 99) scale(.65)"/>
+  <use href="#bird" transform="translate(676 114) rotate(-12) scale(.55)"/>
+  <g filter="url(#stone)">
+    <path fill="#d1aec6" d="M-10 142L220 184 361 158 450 190 518 166 689 220 758 199 850 236 980 190 1100 208 1210 140V480H-10Z"/>
+    <path fill="url(#mist)" d="M-10 198H1210V270H-10Z"/>
+    <path fill="#ac95be" d="M-10 126Q100 150 190 201L285 185 322 203 410 213 499 243 550 239 698 275 810 262 926 214 971 219 1050 175 1210 133V480H-10Z"/>
+    <path fill="url(#mist)" d="M-10 203H1210V314H-10Z"/>
+    <path fill="#867cac" d="M-10 176L108 205 231 274 320 245 501 291 730 333 810 312 924 292 1031 244 1083 235 1210 166V480H-10Z"/>
+    <path fill="url(#mist)" d="M-10 230H1210V375H-10Z"/>
+    <path fill="#6b6797" d="M-10 224Q130 263 260 328T490 338Q611 318 800 390L1210 325V480H-10Z"/>
+    <path fill="url(#mist)" d="M-10 298H1210V469H-10Z"/>
+    <path fill="#514e80" d="M-10 383Q123 342 241 398T534 438Q641 400 720 390L879 352 968 344 1100 294 1210 233V480H-10Z"/>
+    <path fill="#393860" d="M-10 312Q90 336 186 389T452 475H-10ZM790 480Q948 388 1030 388T1210 315V480Z"/>
+  </g>
+  <path filter="url(#grain)" opacity=".21" d="M0 0h1200v460H0z"/>
+</svg>
