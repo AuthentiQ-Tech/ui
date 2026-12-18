@@ -1,4 +1,4 @@
-import { Button, Switch } from "@authentiq-tech/web";
+import { Button, RollingNumber, Switch } from "@authentiq-tech/web";
 import { EqEditor, SpectrumAnalyzer, createSignal } from "@authentiq-tech/web/audio";
 import { useEffect, useRef, useState } from "react";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
@@ -22,7 +22,8 @@ export function FrequencyStudy({ eq, ...props }: StudyProps & { eq: boolean }) {
   const preview = useRef<HTMLDivElement>(null);
   const [bands, update] = useState(initial);
   const [active, select] = useState("Low");
-  const [saved, save] = useState(3);
+  const [saved, save] = useState(initial);
+  const [cancelled, cancel] = useState(0);
   const [close, group] = useState(false);
   const [locked, lock] = useState(false);
   const [compact, condense] = useState(false);
@@ -41,6 +42,7 @@ export function FrequencyStudy({ eq, ...props }: StudyProps & { eq: boolean }) {
   }, [bins, running, loss]);
   const shown = bands.map(b => close && b.id === "Body" ? { ...b, frequency: 62 } : b);
   const current = shown.find(b => b.id === active)!;
+  const committed = saved.find(b => b.id === active)!;
   const title = eq ? "EqEditor" : "SpectrumAnalyzer";
   return <StudyLayout {...props} slug={eq ? "eq-editor" : "spectrum-analyzer"}>
     <header className="grid gap-2">
@@ -50,21 +52,24 @@ export function FrequencyStudy({ eq, ...props }: StudyProps & { eq: boolean }) {
     <div data-density={compact ? "compact" : "default"} data-slow={slow || undefined} data-still={still || undefined} className="grid min-w-0 gap-8">
       <div role="region" aria-label="Playground" className="grid min-w-0 items-center gap-7 lg:grid-cols-2">
         <Scene>
-          <div ref={preview} className={compact ? "grid w-full min-w-0 gap-3 py-6" : "grid w-full min-w-0 gap-4 py-6"}>
+          <div data-value-host="" ref={preview} className={compact ? "grid w-full min-w-0 gap-3 py-6" : "grid w-full min-w-0 gap-4 py-6"}>
             <div className="flex justify-between gap-2 text-label-large">
               <span>{eq ? current.id : "Lead vocal"}</span>
               <span className="text-primary tabular-nums">{eq ? current.frequency + " Hz" : loss ? "No signal" : "Post EQ"}</span>
             </div>
-            {eq ? <EqEditor label="Vocal EQ" bands={shown} disabled={locked}
+            {eq ? <EqEditor label="Vocal EQ" bands={shown} activeId={active} disabled={locked}
               onFocus={e => select(e.target.getAttribute("aria-label")!)}
               onBandLive={(id, gain) => { select(id); update(list => list.map(b => b.id === id ? { ...b, gain } : b)); }}
-              onBandCommit={(_, gain) => save(gain)}/> :
+              onBandCancel={() => cancel(n => n + 1)}
+              onBandCommit={(id, gain) => save(list => list.map(b => b.id === id ? { ...b, gain } : b))}/> :
               <SpectrumAnalyzer label={loss ? "Vocal spectrum unavailable" : "Vocal spectrum"} bins={bins}/>}
             <div className="flex justify-between text-label-medium tabular-nums text-on-surface-variant">
-              {eq ? <><span>Gain</span><span>{current.gain.toFixed(1)} dB</span></> : <><span>Range</span><span>−60 to 0 dBFS</span></>}
+              {eq ? <><span>Gain</span><span className="aq-reading-slot" data-measure="-12.0 dB"><RollingNumber key={active + ":" + cancelled}>{current.gain.toFixed(1) + " dB"}</RollingNumber></span></> : <><span>Range</span><span>−60 to 0 dBFS</span></>}
             </div>
             {eq ? <Button variant="tonal" disabled={locked} onClick={() => {
-              update(bands.map(b => ({ ...b, gain: -b.gain }))); save(-current.gain);
+              const next = bands.map(b => ({ ...b, gain: -b.gain }));
+              update(next);
+              save(next);
             }}>Invert gains</Button> :
             <Button variant="tonal" onClick={() => lose(!loss)}>{loss ? "Restore signal" : "Drop signal"}</Button>}
           </div>
@@ -80,9 +85,9 @@ export function FrequencyStudy({ eq, ...props }: StudyProps & { eq: boolean }) {
             </> : <Switch checked={running} onCheckedChange={value => { play(value); preview.current?.scrollIntoView({ block: "nearest" }); }}>Live bins</Switch>}
             <Switch checked={compact} onCheckedChange={condense}>Compact</Switch>
           </div>
-          <p className={note}>{eq ? "Tab to a band. Use arrows for 1 dB or Shift and arrows for 0.1 dB. Drag vertically and press Escape to cancel. Double-click to reset." :
+          <p className={note}>{eq ? "Tab between bands. The center dot marks the current band. Arrows change gain by 1 dB, or 0.1 dB with Shift. Drag vertically, press Escape to cancel or double-click to reset. Nearby bands spread apart for touch." :
             "Start live bins, drop the signal and restore it. The loudest bin in each column sets its height."}</p>
-          {eq && <p className={note}>Last commit · {saved.toFixed(1)} dB</p>}
+          {eq && <p className="text-body-medium text-on-surface-variant tabular-nums">Last commit · <span className="aq-reading-slot" data-measure="-12.0 dB"><RollingNumber key={active}>{committed.gain.toFixed(1) + " dB"}</RollingNumber></span></p>}
         </section>
       </div>
       <section className="grid min-w-0 gap-4">
@@ -99,7 +104,7 @@ export function FrequencyStudy({ eq, ...props }: StudyProps & { eq: boolean }) {
               {frame}
               {eq ? <EqEditor label={frame} disabled={frame === "Locked"}
                 bands={[{ id: "Air", frequency: 700, gain: frame === "Dragging" ? 12 : 0 }]}/> :
-                <SpectrumAnalyzer label={frame} bins={frame === "Missing" ? [] : [-51, -47, frame === "Peak" ? 0 : -52]}/>}
+                <SpectrumAnalyzer label={frame} bins={frame === "Missing" ? [] : spectrum(0).map((bin, i) => frame === "Quiet" ? bin / 4 - 43 : i === 2048 ? 0 : bin)}/>}
             </div>)}
         </div>
       </section>
@@ -109,16 +114,19 @@ export function FrequencyStudy({ eq, ...props }: StudyProps & { eq: boolean }) {
 }
 
 function Inspector({ eq }: { eq: boolean }) {
+  const plot = useRef<HTMLDivElement>(null);
   const [other, change] = useState(false);
   const [gain, set] = useState<number | null>(null);
   const [saved, save] = useState<number | null>(null);
   return <>
-    {eq ? <EqEditor label="Channel override" bands={[{ id: "Low frequency shelf", frequency: 20, gain: gain ?? 2 }]}
-      onBandLive={(_, value) => set(value)} onBandCommit={(_, value) => save(value)}/> :
-      <SpectrumAnalyzer label={other ? "Choir unavailable" : "Pulpit post EQ"} bins={other ? [] : [-60, -28, -14, -35, -45, 0]}/>}
+    <div ref={plot} className="min-w-0">
+    {eq ? <EqEditor label="Channel override" bands={[{ id: "Low frequency shelf", frequency: 20, gain: gain ?? saved ?? 2 }]}
+      onBandLive={(_, value) => set(value)} onBandCancel={() => set(null)} onBandCommit={(_, value) => { set(null); save(value); }}/> :
+      <SpectrumAnalyzer label={other ? "Choir unavailable" : "Pulpit post EQ"} bins={other ? [] : [...spectrum(1), 0]}/>}
+    </div>
     <p role="status" className={note}>{eq ? saved === null ? "Role · 2.0 dB" : "Channel · " + saved.toFixed(1) + " dB" :
       other ? "Choir · No signal" : "Pulpit · 0 dBFS"}</p>
-    <div className={row}>{eq ? <Button variant="tonal" onClick={() => { set(null); save(null); }}>Clear override</Button> :
-      <Button variant="tonal" onClick={() => change(!other)}>{other ? "Select Pulpit" : "Select Choir"}</Button>}</div>
+    <div className={row}>{eq ? <Button variant="tonal" onClick={() => { set(null); save(null); plot.current?.scrollIntoView({ block: "nearest" }); }}>Clear override</Button> :
+      <Button variant="tonal" className="min-w-36" onClick={() => { change(!other); plot.current?.scrollIntoView({ block: "nearest" }); }}>{other ? "Select Pulpit" : "Select Choir"}</Button>}</div>
   </>;
 }
