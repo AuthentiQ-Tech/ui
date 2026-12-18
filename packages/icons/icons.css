@@ -1200,3 +1200,7 @@
 /* Catch the download in the receiving tray. */
 [data-artwork="download"] > [data-part="tray"] { --aq-pose: translateY(1.03px); --aq-step: 0.12; }
 [data-artwork="download"] > [data-part="arrow"] { --aq-pose: translateY(1.81px); --aq-rebound: translateY(-.5px); }
+
+/* Advance the refresh head and orbit around the same center. */
+[data-artwork="refresh"] > [data-part="orbit"] { --aq-pose: rotate(78deg); --aq-box: view-box; --aq-origin: 12px 12px; }
+[data-artwork="refresh"] > [data-part="head"] { --aq-pose: rotate(78deg); --aq-box: view-box; --aq-origin: 12px 12px; }
