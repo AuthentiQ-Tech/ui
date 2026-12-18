@@ -1321,3 +1321,7 @@
 [data-artwork="connected"] > [data-part="far"] { --aq-pose: scale(.85); --aq-step: 0.12; --aq-origin: bottom; --aq-ink: .66; }
 [data-artwork="connected"] > [data-part="near"] { --aq-pose: scale(.82); --aq-origin: bottom; }
 [data-artwork="connected"] > [data-part="check"] { --aq-pose: none; --aq-step: 0.23; --aq-trace: .6; stroke-dasharray: 1; }
+
+/* Lift the envelope flap from its fold. */
+[data-artwork="email"] > [data-part="envelope"] { --aq-pose: scaleY(.94); --aq-step: 0.09; --aq-origin: bottom; }
+[data-artwork="email"] > [data-part="flap"] { --aq-pose: scaleY(.47); --aq-origin: top; }
