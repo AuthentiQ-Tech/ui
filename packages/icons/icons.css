@@ -936,3 +936,8 @@
 /* Cue the take wedge from its folder. */
 [data-artwork="open-take"] > [data-part="folder"] { --aq-pose: scaleY(.91); --aq-origin: bottom; }
 [data-artwork="open-take"] > [data-part="play"] { --aq-pose: translateX(1.45px); --aq-step: 0.12; --aq-rebound: translateX(-.4px); }
+
+/* Interrupt the sample train either side of the dropout. */
+[data-artwork="dropout"] > [data-part="before"] { --aq-pose: scaleY(.4); }
+[data-artwork="dropout"] > [data-part="after"] { --aq-pose: scaleY(.49); --aq-step: 0.18; }
+[data-artwork="dropout"] > [data-part="gap"] { --aq-pose: rotate(-9deg); --aq-step: 0.08; --aq-rebound: rotate(4deg); }
