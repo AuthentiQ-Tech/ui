@@ -6,7 +6,7 @@ export interface IllustrationProps extends Omit<SVGProps<SVGSVGElement>, "name">
   /** An M3 color role for the secondary fill. Ignored in high contrast. */
   tone2?: string | undefined;
   /** Plays the enter sequence. false shows the final frame. */
-  animate?: "enter" | "exit" | false | undefined;
+  animate?: "action" | "enter" | "exit" | false | undefined;
   /** Opt-in idle motion for illustrations that declare an idle part. */
   idle?: boolean | undefined;
   hover?: "self" | "parent" | "grandparent" | false | undefined;

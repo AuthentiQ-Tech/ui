@@ -137,8 +137,8 @@
 }
 
 @keyframes aq-illu-idle {
-  from { transform: translateY(0); }
-  to { transform: translateY(-8px); }
+  from { transform: none; }
+  to { transform: var(--aq-idle-pose, translateY(-8px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -164,11 +164,11 @@
     transition: d var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
   }
 
-  .aq-icon[data-animate="enter"] {
+  .aq-icon[data-animate="enter"]:not([data-artwork]) {
     animation: aq-icon-morph var(--md-sys-motion-fast-spatial-duration, 200ms) var(--md-sys-motion-fast-spatial-easing, ease) both;
   }
 
-  :is(.aq-icon, .aq-illustration)[data-animate="exit"] {
+  :is(.aq-icon, .aq-illustration)[data-animate="exit"]:not([data-artwork]) {
     animation: aq-exit var(--md-sys-motion-fast-effects-duration, 160ms) var(--md-sys-motion-fast-effects-easing, ease) both;
   }
 
@@ -178,42 +178,20 @@
     --aq-lift: -6%;
     --aq-meter: 1.22;
     --aq-turn: 45deg;
-    --aq-sweep: -15%;
-    --aq-band: 0.68;
+
   }
 
-  :is(.aq-icon, .aq-illustration)[data-hover] {
+  /* Only custom, unscored SVGs retain the legacy whole-artwork lift. */
+  :is(.aq-icon, .aq-illustration)[data-hover]:not([data-artwork]) {
     translate: 0 var(--aq-lift, 0%);
     transition: translate var(--md-sys-motion-fast-spatial-duration, 200ms) var(--md-sys-motion-fast-spatial-easing, ease);
   }
 
   .aq-icon[data-hover] [data-part="dial-index"] {
-    transform-box: view-box;
-    transform-origin: 50% 52.083%;
     rotate: var(--aq-turn, 0deg);
     transition: rotate var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
   }
 
-  .aq-icon[data-hover] [data-part="scan-line"] {
-    transform-box: view-box;
-    translate: 0 var(--aq-sweep, 0%);
-    transition: translate var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
-  }
-
-  .aq-icon[data-hover] [data-part="high-bands"] {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    scale: 1 var(--aq-band, 1);
-    transition: scale var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
-  }
-
-  .aq-icon[data-hover] [data-part="low-bands"],
-  .aq-illustration[data-hover] [data-part="meter"] {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    scale: 1 var(--aq-meter, 1);
-    transition: scale var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
-  }
 }
 
 @keyframes aq-exit {
@@ -260,4 +238,71 @@
 
 @keyframes aq-radio-signal {
   to { opacity: 0.25; }
+}
+
+/* A motion track belongs to the part. The SVG hit area never moves.
+   Separate entry and feedback slots keep pointer leave from restarting entry. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-artwork] {
+    --aq-feedback: none;
+    --aq-arrival: none;
+    --aq-beat: var(--md-sys-motion-default-spatial-duration, 350ms);
+  }
+
+  .aq-illustration[data-artwork] {
+    --aq-beat: var(--md-sys-motion-slow-spatial-duration, 500ms);
+  }
+
+  [data-artwork][data-animate="action"],
+  [data-artwork][data-hover="self"]:is(:hover, :focus-visible),
+  :is(:hover, :focus-visible) > [data-artwork][data-hover="parent"],
+  :is(:hover, :focus-visible) > * > [data-artwork][data-hover="grandparent"] {
+    --aq-feedback: aq-gesture;
+  }
+  [data-artwork][data-animate="enter"] { --aq-arrival: aq-arrive; }
+
+  [data-artwork][data-animate="exit"] {
+    --aq-beat: var(--md-sys-motion-fast-spatial-duration, 200ms);
+    animation: aq-depart var(--aq-beat) both;
+  }
+
+  [data-artwork] > [data-part] {
+    transform-box: var(--aq-box, fill-box);
+    transform-origin: var(--aq-origin, center);
+  }
+
+  /* Preserve explicit legacy draw, loop, pop and idle playback. */
+  [data-artwork]:is(:not([data-animate]), [data-animate="enter"], [data-animate="action"], [data-animate="exit"]) > [data-part]:not([data-idle] > [data-part="idle"]) {
+    animation-name: var(--aq-arrival), var(--aq-feedback);
+    animation-duration: var(--aq-beat);
+    animation-delay: calc(var(--aq-beat) * var(--aq-step, 0));
+    animation-timing-function: var(--md-sys-motion-default-spatial-easing, ease);
+    animation-fill-mode: backwards, none;
+  }
+
+  [data-artwork][data-animate="exit"] > [data-part]:not([data-idle] > [data-part="idle"]) {
+    animation-name: aq-release;
+    animation-delay: 0s;
+  }
+}
+
+@keyframes aq-gesture {
+  0%, 100% { transform: none; opacity: 1; }
+  42% { transform: var(--aq-pose, none); opacity: var(--aq-ink, 1); }
+  74% { transform: var(--aq-rebound, none); opacity: 1; }
+}
+
+@keyframes aq-arrive {
+  from { transform: var(--aq-pose, none); opacity: 0; }
+  64% { transform: var(--aq-rebound, none); opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes aq-release {
+  to { transform: var(--aq-pose, none); opacity: 0; }
+}
+
+@keyframes aq-depart {
+  from { visibility: visible; opacity: 1; }
+  to { visibility: hidden; opacity: 0; }
 }

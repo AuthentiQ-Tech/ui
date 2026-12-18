@@ -151,7 +151,7 @@ function morphComponents(family: keyof typeof pairs) {
     const name = prefix + componentName(target).replace(/Icon$/, "Morph");
     return `export function ${name}({ active, ...props }: ${wrapper}Props & { active: boolean }) {
   return (
-    <${wrapper} {...props} data-morph="${from}-${to}">
+    <${wrapper} {...props} data-morph="${from}-${to}" data-artwork={active ? "${to}" : "${from}"}>
 ${jsx(start, end)}
     </${wrapper}>
   );
@@ -181,7 +181,7 @@ function prepare() {
       const opening = animation ? `<Icon animate={animate} {...props}>` : `<Icon {...props}>`;
       return `export function ${name}(${signature}: IconProps) {
   return (
-    ${opening}
+    ${opening.slice(0, -1)} data-artwork="${icon.fileName.slice(0, -4)}">
 ${jsx(icon.svg)}
     </Icon>
   );
@@ -205,7 +205,7 @@ ${jsx(icon.svg)}
       const name = illustrationComponentName(scene.fileName);
       return `export function ${name}({ animate = "enter", idle = false, ...props }: IllustrationProps) {
   return (
-    <Illustration animate={animate} idle={idle} {...props}>
+    <Illustration animate={animate} idle={idle} {...props} data-artwork="${scene.fileName.slice(0, -4)}">
 ${jsx(scene.svg)}
     </Illustration>
   );
