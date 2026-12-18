@@ -392,3 +392,13 @@
 [data-artwork="setup-target"] > [data-part="ticks"] { --aq-step: 0.09; --aq-ink: .52; }
 [data-artwork="setup-target"] > [data-part="mark"]:nth-child(7) { --aq-pose: translateY(-6px); --aq-step: 0.16; }
 [data-artwork="setup-target"] > [data-part="mark"]:nth-child(8) { --aq-pose: scaleX(1.12); --aq-step: 0.26; }
+
+/* Probe the empty fader slots from left to right. */
+[data-artwork="no-channels"] > [data-part="body"]:nth-child(1) { --aq-ink: .56; }
+[data-artwork="no-channels"] > [data-part="body"]:nth-child(2) { --aq-ink: .95; }
+[data-artwork="no-channels"] > [data-part="rail-one"] { --aq-pose: scaleY(.72); --aq-step: 0.09; }
+[data-artwork="no-channels"] > [data-part="rail-two"] { --aq-pose: scaleY(.76); --aq-step: 0.15; }
+[data-artwork="no-channels"] > [data-part="rail-three"] { --aq-pose: scaleY(.65); --aq-step: 0.21; }
+[data-artwork="no-channels"] > [data-part="slot-one"] { --aq-pose: scaleX(.8); --aq-step: 0.13; }
+[data-artwork="no-channels"] > [data-part="slot-two"] { --aq-pose: scaleX(.8); --aq-step: 0.19; }
+[data-artwork="no-channels"] > [data-part="slot-three"] { --aq-pose: scaleX(.8); --aq-step: 0.25; }

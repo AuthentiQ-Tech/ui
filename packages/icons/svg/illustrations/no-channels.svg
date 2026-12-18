@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
   <path class="tone-2" data-part="body" d="M34 165 H286 V179 Q286 201 264 201 H56 Q34 201 34 179 Z M76 177 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10 ZM160 177 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10 ZM244 177 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10 Z" fill-rule="evenodd" fill="currentColor" stroke="none" />
   <path class="tone-1" data-part="body" d="M60 39 h200 q26 0 26 26 v110 q0 26 -26 26 h-200 q-26 0 -26 -26 v-110 q0 -26 26 -26 Z M34 165 H286 M118 39 V165 M202 39 V165" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M76 67 V82 M76 113 V137 M160 67 V91 M160 124 V137 M244 67 V77 M244 107 V137" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M57 92 H62 M90 92 H95 M141 107 H146 M174 107 H179 M225 92 H230 M258 92 H263" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="rail-one" d="M76 67 V82 M76 113 V137" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="rail-two" d="M160 67 V91 M160 124 V137" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="rail-three" d="M244 67 V77 M244 107 V137" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="slot-one" d="M57 92 H62 M90 92 H95" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="slot-two" d="M141 107 H146 M174 107 H179" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="slot-three" d="M225 92 H230 M258 92 H263" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
