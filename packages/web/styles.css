@@ -1243,8 +1243,20 @@
     max-inline-size: min(36rem, 100% - 2rem);
     max-block-size: calc(100dvh - 2rem);
     overscroll-behavior: contain;
-    translate: 0 var(--aq-dialog-travel);
-    scale: var(--aq-dialog-scale);
+    translate: var(--aq-modal-offset, 0 var(--aq-dialog-travel));
+    scale: var(--aq-edge-scale, var(--aq-dialog-scale));
+  }
+  .aq-dialog[data-edge] {
+    --aq-edge-scale: 1;
+    max-inline-size: 100%;
+    max-block-size: 100dvh;
+  }
+  .aq-dialog[data-edge="end"] {
+    max-inline-size: min(var(--aq-side-sheet-width), 100%);
+    --aq-modal-offset: var(--aq-dialog-travel) 0;
+  }
+  .aq-dialog[data-edge="end"]:dir(rtl) {
+    --aq-modal-offset: calc(-1 * var(--aq-dialog-travel)) 0;
   }
   .aq-dialog::backdrop {
     background-color: color-mix(in srgb, var(--md-sys-color-scrim) var(--aq-scrim-opacity), transparent);
@@ -1287,8 +1299,8 @@
   @starting-style {
     .aq-dialog[open]:not([data-closing]), .aq-dialog[open]:not([data-closing])::backdrop { opacity: 0; }
     .aq-dialog[open]:not([data-closing]) {
-      translate: 0 var(--aq-dialog-travel);
-      scale: var(--aq-dialog-scale);
+      translate: var(--aq-modal-offset, 0 var(--aq-dialog-travel));
+      scale: var(--aq-edge-scale, var(--aq-dialog-scale));
     }
   }
 }

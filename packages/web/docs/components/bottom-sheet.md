@@ -32,11 +32,17 @@ related: SideSheet, Dialog
 
 ## Variants and states
 
-Open and closed. Escape, the backdrop, and Close dismiss it.
+Full width, sized to the content up to the viewport height. Enter from below in either reading direction.
+
+Keep the controlled sheet mounted. Close, Escape and a press and release on the backdrop request false. A drag from the content onto the backdrop leaves it open. There is no swipe gesture. Selection, disabled actions and errors belong to the content. Close uses IconButton’s hover layer, focus ring, fast-spatial press and quarter-speed Ripple.
+
+The panel travels 8 px with default-spatial without scaling. Its shadow, surface and stationary scrim fade together with slow-effects. Closing makes the content inert and reverses the transition. Reopening interrupts dismissal. Reduced motion skips travel and fade.
+
+Paper is the default. Use solid above moving content. Increased contrast and reduced transparency remove both filters. Compact density reduces padding from 24 to 16 px and gaps from 16 to 12 px.
 
 ## Accessibility
 
-The element is a native dialog. The title names it. Close is a button.
+The title names the native modal dialog. Focus starts on Close and stays inside. Keep the opener mounted for focus return on native close. Engines without discrete overlay transitions delay close until the fade ends.
 
 ## Do / Don't
 
@@ -45,12 +51,12 @@ The element is a native dialog. The title names it. Close is a button.
 
 ## Spec values used
 
-The 41.1.19 token set has no bottom-sheet file. The container is surface-container-high, the top corners are large, and the elevation is level 3, matching the dialog.
+The 41.1.19 token set has no bottom sheet file. Use large top corners. DialogTokens.kt supplies the surface-container-high and level 3 baseline.
 
 ## Design decisions
 
-The sheet is a native dialog pinned to the bottom edge.
+AuthentiQ uses one raised paper layer, a 32% scrim with 4 px blur and a 40 px Close target. Engines without overlay support get opaque sheets because sharp text can show through the native layer. See packages/tokens/src/paper.ts.
 
 ## Replaces in herald-mix-lab
 
-Nothing yet. The component is ready for a bottom panel.
+No current consumer. The study proposes a mobile layout for the side guide with short English excerpts. Lab 5209d94, ui/src/components/guide/guide-panel.tsx and ui/src/stores/session-store.ts. The Guide command sets guideOpen to true. The panel starts at install. Choosing one of five slugs updates local state immediately and reads guidePage(locale, slug). Close or backdrop sets guideOpen to false without clearing the topic. Escape also dismisses the library sheet.

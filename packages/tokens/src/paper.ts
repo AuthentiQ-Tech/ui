@@ -3,6 +3,7 @@ export const paper = {
   tint: 78,
   blur: 18,
   lift: 2,
+  sideSheetWidth: 360,
   dialogTravel: 8,
   dialogFallbackTint: 94,
   dialogScale: 0.98,
@@ -20,6 +21,7 @@ export const paperCss = `
   --aq-paper-contact: ${paper.contact};
 }
 .aq-dialog, .aq-dialog::backdrop {
+  --aq-side-sheet-width: ${paper.sideSheetWidth}px;
   --aq-dialog-travel: ${paper.dialogTravel}px;
   --aq-dialog-scale: ${paper.dialogScale};
   --aq-scrim-blur: ${paper.scrimBlur}px;
@@ -42,6 +44,7 @@ export const paperCss = `
 }
 /* Some engines accept the filter but paint the native top layer unblurred. */
 @supports not (overlay: auto) {
+  .aq-paper.aq-dialog[data-edge] { --aq-paper-tint: 100%; }
   .aq-paper.aq-dialog { --aq-paper-tint: ${paper.dialogFallbackTint}%; }
 }
 .aq-paper[data-raised] { box-shadow: var(--aq-paper-shadow); }
