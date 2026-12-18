@@ -10,6 +10,8 @@ const section = "grid min-w-0 gap-4";
 const samples = {
   Mix: [-18, -8, 6],
   Loud: [-9, -2, 12],
+  Clip: [-6, 0, 24],
+  Full: [-6, 0, 24],
   Silence: [-160, -160, 0],
   Missing: [NaN, NaN, NaN],
 } as const;
@@ -25,7 +27,7 @@ function Bank() {
         Local Lab simulation. Replay sends a clip and silence before the next paint on 03. The red cap stays until
         reset. The held line lasts 1.5 seconds. Step the compressor independently.
       </p>
-      <div className="flex flex-wrap items-end gap-3 rounded-large bg-surface-container-low p-4 compact:gap-1">
+      <div className="flex items-end justify-center gap-3 rounded-large bg-surface-container-low p-4 compact:gap-1">
         {[-32, -18, peak, -11, -24, -6].map((value, i) => (
           <div key={i} className="grid justify-items-center gap-2 text-label-medium">
             <LevelMeter
@@ -70,6 +72,15 @@ function Bank() {
 export function MeterStudy({ gr, ...props }: StudyProps & { gr: boolean }) {
   const [sample, setSample] = useState<keyof typeof samples>("Mix");
   const [orientation, rotate] = useState<"horizontal" | "vertical">("horizontal");
+  const [reading, setReading] = useState<"both" | "RMS" | "peak">("both");
+  const mode = reading === "RMS" ? "rms" : reading;
+  const [stereo, setStereo] = useState(false);
+  const [scale, setScale] = useState(true);
+  const [hold, setHold] = useState(true);
+  const [overlay, setOverlay] = useState(false);
+  const [touch, setTouch] = useState(true);
+  const [slim, setSlim] = useState(true);
+  const [reset, setReset] = useState(0);
   const [compact, pack] = useState(false);
   const [still, reduce] = useState(false);
   const [rms, peak, reduction] = samples[sample];
@@ -97,11 +108,18 @@ export function MeterStudy({ gr, ...props }: StudyProps & { gr: boolean }) {
           <Scene>
             <div
               className={
-                vertical ? "flex flex-wrap justify-center gap-2 sm:gap-4" : "grid w-full gap-5 compact:gap-3"
+                vertical
+                  ? gr
+                    ? "grid w-full max-w-xs grid-cols-3 gap-1"
+                    : "grid w-full max-w-60 grid-cols-2 gap-2"
+                  : "grid w-full gap-5 compact:gap-3"
               }
             >
               {lanes.map((label, i) => {
-                const db = gr ? reduction * (i === 1 ? 0.5 : i === 2 ? 1.5 : 1) : rms - 6 * i;
+                const level = rms - 6 * i;
+                const high = peak - 6 * i;
+                const gain = Math.min(24, reduction * (i === 1 ? 0.5 : i === 2 ? 1.5 : 1));
+                const db = gr ? gain : mode === "peak" ? high : level;
                 return (
                   <div
                     key={label}
@@ -111,12 +129,12 @@ export function MeterStudy({ gr, ...props }: StudyProps & { gr: boolean }) {
                       className={vertical ? "grid justify-items-center" : "flex flex-wrap justify-between gap-1"}
                     >
                       <span className="text-label-large">{vertical && i === 0 ? "Lead" : label}</span>
-                      <span dir="ltr" className="text-label-large tabular-nums">
+                      <span dir="ltr" className="whitespace-nowrap text-label-medium tabular-nums text-on-surface-variant">
                         {sample === "Missing"
                           ? "No signal"
                           : gr
                             ? (db ? "−" : "") + db.toFixed(1) + " dB"
-                            : (db < -60 ? "−∞" : "−" + Math.abs(db)) + " dBFS"}
+                            : (db < -60 ? "−∞" : String(db).replace("-", "−")) + " dBFS"}
                       </span>
                     </div>
                     {gr ? (
@@ -124,16 +142,21 @@ export function MeterStudy({ gr, ...props }: StudyProps & { gr: boolean }) {
                         label={label}
                         reduction={db}
                         orientation={orientation}
-                        className={vertical ? "w-5" : "h-3"}
+                        {...(slim ? { className: vertical ? "w-5" : "h-3" } : {})}
                       />
                     ) : (
                       <LevelMeter
                         label={label}
-                        level={db}
-                        peak={peak - 6 * i}
+                        level={level}
+                        peak={high}
+                        {...(stereo ? { levelRight: level - 4, peakRight: high - 3 } : {})}
+                        mode={mode}
+                        hold={hold}
+                        reduction={overlay ? gain : 0}
+                        resetKey={reset}
                         orientation={orientation}
-                        scale
-                        size={vertical ? "touch" : "default"}
+                        scale={scale}
+                        size={vertical && touch ? "touch" : "default"}
                       />
                     )}
                   </div>
@@ -144,7 +167,7 @@ export function MeterStudy({ gr, ...props }: StudyProps & { gr: boolean }) {
           <div className="grid content-center gap-4">
             <Choose
               label="Sample"
-              values={["Mix", "Loud", "Silence", "Missing"] as const}
+              values={["Mix", "Loud", gr ? "Full" : "Clip", "Silence", "Missing"] as const}
               value={sample}
               change={setSample}
             />
@@ -154,6 +177,26 @@ export function MeterStudy({ gr, ...props }: StudyProps & { gr: boolean }) {
               value={orientation}
               change={rotate}
             />
+            {gr ? (
+              <Switch checked={slim} onChange={(e) => setSlim(e.target.checked)}>Slim track</Switch>
+            ) : (
+              <>
+                <Choose label="Reading" values={["both", "RMS", "peak"] as const} value={reading} change={setReading} />
+                <div className={row}>
+                  <Switch checked={stereo} onChange={(e) => setStereo(e.target.checked)}>Stereo</Switch>
+                  <Switch checked={scale} onChange={(e) => setScale(e.target.checked)}>Scale</Switch>
+                  <Switch checked={overlay} onChange={(e) => setOverlay(e.target.checked)}>Reduction</Switch>
+                  <Switch checked={hold} onChange={(e) => setHold(e.target.checked)}>Hold</Switch>
+                  {vertical && (
+                    <Switch checked={touch} onChange={(e) => setTouch(e.target.checked)}>Touch size</Switch>
+                  )}
+                  <Button variant="text" onClick={() => setReset((key) => key + 1)}>Reset clips</Button>
+                </div>
+              </>
+            )}
+            {vertical && stereo && scale && !touch && !gr && (
+              <p className={note}>Vertical stereo needs 36 px for labels. Use Touch size to see the scale.</p>
+            )}
             <div className={row}>
               <Switch checked={compact} onChange={(e) => pack(e.target.checked)}>
                 Compact
@@ -163,26 +206,39 @@ export function MeterStudy({ gr, ...props }: StudyProps & { gr: boolean }) {
               </Switch>
             </div>
             <p className={note}>
-              Tab to a sample and press Space. Missing input clears the fill. Readings update immediately in both
-              motion settings.
+              {gr
+                ? "Full drives the lead compressor to 24 dB of reduction. Silence releases it. The signed labels show gain applied."
+                : "Try Clip, then Mix. The peak line holds for 1.5 seconds. Reset clips clears the caps independently. RMS hides the lines."}
+              {" "}Missing clears the live reading. Both motion settings follow samples immediately.
             </p>
           </div>
         </section>
+        <section className={section}>
+          <h2 className="text-headline-small">Default size</h2>
+          <div className="flex items-center gap-6">
+            {gr ? (
+              <GainReductionMeter label="Bus compressor" reduction={6} />
+            ) : (
+              <LevelMeter label="Main bus" level={-18} peak={-8} />
+            )}
+            <div className="grid min-w-0 flex-1 gap-2">
+              <span className="text-label-large">
+                {gr ? "Bus compressor · −6.0 dB" : "Main bus · stereo RMS with 6 dB reduction"}
+              </span>
+              {gr ? (
+                <GainReductionMeter label="Horizontal compressor" orientation="horizontal" reduction={6} />
+              ) : (
+                <LevelMeter label="Stereo main bus" orientation="horizontal" mode="rms" hold={false}
+                  level={-24} levelRight={-12} reduction={6} />
+              )}
+              <p className={note}>
+                Vertical tracks are 32 × 192 px. Horizontal tracks are 32 px high.
+                {gr ? " Slim tracks are 20 px wide or 12 px high." : " Touch size is 44 × 256 px."}
+              </p>
+            </div>
+          </div>
+        </section>
         <Bank />
-        {!gr && (
-          <section className={section}>
-            <h2 className="text-headline-small">Stereo RMS with 6 dB reduction</h2>
-            <LevelMeter
-              label="Main auditorium ambient microphone return"
-              orientation="horizontal"
-              mode="rms"
-              hold={false}
-              level={-24}
-              levelRight={-12}
-              reduction={6}
-            />
-          </section>
-        )}
         <Usage
           lines={[
             gr

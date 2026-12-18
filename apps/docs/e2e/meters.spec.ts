@@ -74,7 +74,81 @@ for (const gr of [false, true])
       .toBe(true);
     await expect.poll(() => ink(meter, 0.25, gr ? 0.51 : 0.14)).toEqual(track);
     expect(await ink(meter, 0.25, gr ? 0.49 : 0.16)).not.toEqual(track);
+    const positions = () => page.locator(".paper-scene canvas").evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        const scene = node.closest(".paper-scene")!.getBoundingClientRect();
+        return [rect.x - scene.x, rect.y - scene.y, rect.width, rect.height];
+      }),
+    );
+    const anchored = await positions();
     await choose("Missing");
+    await expect(meter).toHaveAttribute("aria-valuetext", "No signal");
+    expect(await positions()).toEqual(anchored);
     await expect(meter).toHaveAttribute("aria-valuenow", gr ? "0" : "-60");
     await expect.poll(() => ink(meter, 0.25, 0.6)).toEqual(track);
+    await choose("Silence");
+    await expect(meter).toHaveAttribute("aria-valuetext", gr ? "0 dB reduction" : "-60 dBFS");
+    expect(await positions()).toEqual(anchored);
   });
+
+test("reset survives a stationary peak, a new orientation and reduction updates", async ({ page }) => {
+  await page.goto("./components/level-meter/");
+  const lane = page.getByRole("meter", { name: "Lead vocal" });
+  const choose = (name: string) => page.getByRole("button", { name: new RegExp("^" + name + "$", "i") }).click();
+  await choose("Clip");
+  await expect(lane).toHaveAttribute("aria-valuetext", "-6 dBFS, clip latched");
+  await choose("Reset clips");
+  await expect(lane).toHaveAttribute("aria-valuetext", "-6 dBFS");
+  await choose("Vertical");
+  await page.getByText("Reduction", { exact: true }).click();
+  await page.getByText("Stereo", { exact: true }).click();
+  await choose("Peak");
+  await expect(lane).toHaveAttribute("aria-valuetext", "0 dBFS");
+  await choose("Mix");
+  await choose("Clip");
+  await expect(lane).toHaveAttribute("aria-valuetext", "0 dBFS, clip latched");
+  await choose("Missing");
+  await expect(lane).toHaveAttribute("aria-valuetext", "No signal, clip latched");
+  await choose("Reset clips");
+  await expect(lane).toHaveAttribute("aria-valuetext", "No signal");
+});
+
+test("touch stereo preserves the cap, held peak and reduction edge together", async ({ page }) => {
+  await page.goto("./components/level-meter/");
+  const lane = page.getByRole("meter", { name: "Lead vocal" });
+  await page.getByRole("button", { name: /^vertical$/i }).click();
+  await page.getByText("Stereo", { exact: true }).click();
+  await page.getByText("Reduction", { exact: true }).click();
+  await page.getByRole("button", { name: "Clip", exact: true }).click();
+  await expect(lane).toHaveAttribute("aria-valuetext", "-6 dBFS, clip latched");
+  await page.getByRole("button", { name: "Mix", exact: true }).click();
+  await expect(lane).toHaveAttribute("aria-valuetext", "-18 dBFS, clip latched");
+  // The left lane is 9 CSS pixels wide. Read all three marks in the same frame.
+  const marks = await lane.locator("canvas").evaluate((canvas: HTMLCanvasElement) => {
+    const context = canvas.getContext("2d")!;
+    const pixel = (x: number, y: number) =>
+      context.getImageData(Math.floor(x * canvas.width / 44), Math.floor(y * canvas.height / 256), 1, 1).data.join();
+    return {
+      cap: pixel(2, 1),
+      held: pixel(4, 1),
+      edge: pixel(6, 1),
+      reduction: pixel(6, 18),
+      track: pixel(4, 18),
+      peak: pixel(4, 34),
+    };
+  });
+  expect(marks.held).toEqual(marks.peak);
+  expect(marks.edge).toEqual(marks.reduction);
+  expect(new Set([marks.cap, marks.held, marks.edge, marks.track]).size).toBe(4);
+});
+
+test("search finds the complete export name from its peer", async ({ page }) => {
+  await page.goto("./components/level-meter/");
+  await page.getByRole("button", { name: "Search pages" }).click();
+  const search = page.getByRole("combobox");
+  await search.fill("GainReductionMeter");
+  await expect(page.getByRole("option", { name: "Gain reduction meter" })).toBeVisible();
+  await search.press("Enter");
+  await expect(page.getByRole("heading", { name: "GainReductionMeter" })).toBeVisible();
+});

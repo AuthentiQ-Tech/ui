@@ -109,7 +109,7 @@ const pages = [
   ["/components/navigation-rail", "Navigation rail"],
   ["/components/stepper", "Stepper"],
   ["/components/level-meter", "Level meter"],
-  ["/components/gain-reduction-meter", "Gain reduction"],
+  ["/components/gain-reduction-meter", "Gain reduction meter"],
   ["/components/leveler-readout", "Leveler"],
   ["/components/loudness-meter", "Loudness"],
   ["/components/fader", "Fader"],
