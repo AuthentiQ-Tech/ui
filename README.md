@@ -59,3 +59,9 @@ pnpm changeset  # describe a release; merging to main publishes
 Agents working in this repo: read [AGENTS.md](./AGENTS.md).
 
 Inventory site: https://authentiq-tech.github.io/ui/ (GitHub Pages, Actions source).
+
+### Reviewing the design system
+
+Run `pnpm build` and `pnpm --filter @authentiq-tech/docs preview`. Visit [Soft paper](http://127.0.0.1:4173/ui/foundations/paper/) to compare surface finishes, elevation and contrast. See the [review sequence](docs/agents/soft-paper.md).
+
+For [GitHub Pages](https://github.com/AuthentiQ-Tech/ui/settings/pages), select **GitHub Actions** under **Build and deployment → Source**. Branch publishing only offers the repository root or `/docs`. The [Docs workflow](.github/workflows/docs.yml) publishes `apps/docs/dist` on main pushes or manual runs. Keep the source under `apps/docs` and the Vite base at `/ui/`.

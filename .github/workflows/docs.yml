@@ -1,6 +1,7 @@
 name: Docs
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -27,6 +28,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter "@authentiq-tech/docs^..." build
       - run: pnpm exec playwright install --with-deps chromium webkit
         working-directory: apps/docs
       - run: pnpm --filter @authentiq-tech/docs test:e2e
