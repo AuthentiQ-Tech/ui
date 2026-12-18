@@ -1,7 +1,7 @@
 ---
 name: RecordControls
 import: import { RecordControls } from "@authentiq-tech/web/audio"
-summary: Arm and stop a recording. The record mark loops while it is rolling.
+summary: Arm and stop a recording. The circle becomes a stop square while recording.
 when: Start a recording
 category: audio
 status: stable
@@ -32,7 +32,7 @@ related: Transport, Markers
 
 ## Variants and states
 
-Ready while stopped. Recording, with the button pressed, while rolling. The icon loops only while recording.
+Ready while stopped. Recording, with the button pressed, while rolling. The button shows the action available next.
 
 ## Accessibility
 
@@ -45,7 +45,7 @@ The group is named by `label`. The button is Record while stopped and Stop recor
 
 ## Spec values used
 
-Custom. The button is 40, fully round, error. Pressed is error-container. The icon is 24 and loops with the record animation.
+Custom. The button is 40, fully round, error. Pressed is error-container. The 24 px RecordStopMorph follows the recording state.
 
 ## Design decisions
 

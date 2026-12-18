@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" data-animate="morph">
-  <path class="tone-1" data-part="nw" d="M4.5 9.2V4.5h4.7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="ne" d="M14.8 4.5H19.5v4.7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="se" d="M19.5 14.8v4.7h-4.7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="sw" d="M9.2 19.5H4.5v-4.7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <path class="tone-1" data-part="nw" d="M9.5 3.5 L6.5 3.5 Q3.5 3.5 3.5 6.5 L3.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="ne" d="M14.5 3.5 L17.5 3.5 Q20.5 3.5 20.5 6.5 L20.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="sw" d="M9.5 20.5 L6.5 20.5 Q3.5 20.5 3.5 17.5 L3.5 14.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="se" d="M14.5 20.5 L17.5 20.5 Q20.5 20.5 20.5 17.5 L20.5 14.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

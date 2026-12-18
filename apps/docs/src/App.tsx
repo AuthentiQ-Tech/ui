@@ -1,3 +1,4 @@
+import manifest from "@authentiq-tech/icons/manifest.json";
 import {
   Badge,
   Button,
@@ -315,8 +316,8 @@ function Choice({
 }
 
 function Page({ path, themeKey }: { path: string; themeKey: string }) {
-  if (path === "/icons") return <IconsPage />;
-  if (path === "/illustrations") return <IllustrationsPage />;
+  if (path === "/icons") return <Gallery key="icons" scenes={false} />;
+  if (path === "/illustrations") return <Gallery key="illustrations" scenes />;
   if (path === "/showcase") return <ShowcasePage />;
   if (path === "/inventory") return <InventoryPage />;
   if (path === "/foundations/color") return <ColorPage themeKey={themeKey} />;
@@ -400,10 +401,13 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, children, artwork }: { title: string; children: ReactNode; artwork?: ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="text-headline-small">{title}</h1>
+      <div className="flex max-w-3xl items-center justify-between gap-4">
+        <h1 className="text-headline-small">{title}</h1>
+        {artwork}
+      </div>
       {children}
     </section>
   );
@@ -420,7 +424,7 @@ function ColorPage({ themeKey }: { themeKey: string }) {
     setHex(next);
   }, [themeKey]);
   return (
-    <Section title="Color roles">
+    <Section title="Color roles" artwork={<illustrationModule.FoundationsIllustration className="w-32 max-w-1/3 text-primary" animate={false} hover="self" />}>
       <ul className="grid grid-cols-2 gap-3">
         {allColorRoles.map((role) => (
           <li key={role} className="flex items-center gap-3 rounded-medium bg-surface-container p-3">
@@ -1452,7 +1456,83 @@ function ScenesPage() {
   );
 }
 
-type Glyph = (props: { className?: string; animate?: false }) => ReactNode;
+const meanings = new Map(manifest.icons.map((item) => [
+  item.import.split(" ")[2],
+  [
+    item.meaning,
+    "channelRole" in item && item.channelRole,
+    "sourceKind" in item && item.sourceKind && `Source · ${item.sourceKind}`,
+    "markerShortcut" in item && item.markerShortcut && `Mix Lab shortcut · ${item.markerShortcut}`,
+  ].filter(Boolean).join(" · "),
+]));
+
+function MotionPair({ start, end, Shape }: {
+  start: string;
+  end: string;
+  Shape: typeof iconModule.PlayPauseMorph;
+}) {
+  const [active, setActive] = useState(false);
+  return (
+    <button className="focus-ring rounded-large bg-primary-container p-4 text-on-primary-container" onClick={() => setActive(!active)}>
+      <Shape active={active} hover="parent" className="size-16" />
+      <span className="block text-label-large">{active ? end : start} → {active ? start : end}</span>
+    </button>
+  );
+}
+
+function MotionPreview() {
+  const [motion, setMotion] = useState<false | "enter" | "exit">(false);
+  const shown = motion !== "exit";
+  return (
+    <div className="flex max-w-3xl flex-col gap-4">
+      <h2 className="text-title-large">Line icons and tinted illustrations</h2>
+      <p>Hover the controls or focus them with the keyboard. Select a shape to see it change.</p>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <MotionPair start="Menu" end="Close" Shape={iconModule.MenuCloseMorph} />
+        <MotionPair start="Expand" end="Collapse" Shape={iconModule.ExpandCollapseMorph} />
+        <MotionPair start="Fullscreen" end="Exit fullscreen" Shape={iconModule.FullscreenExitMorph} />
+        <MotionPair start="Show" end="Hide" Shape={iconModule.VisibilityOffMorph} />
+        <MotionPair start="Left" end="Right" Shape={iconModule.ChevronLeftChevronRightMorph} />
+        <MotionPair start="Home" end="Back" Shape={iconModule.HomeBackMorph} />
+        <MotionPair start="Play" end="Pause" Shape={iconModule.PlayPauseMorph} />
+        <button className="focus-ring rounded-large bg-primary-container p-4 text-on-primary-container" onClick={() => setMotion(shown ? "exit" : "enter")}>
+          <span className="block"><SetupDeviceIllustration className="mx-auto w-40 max-w-full" hover="grandparent" animate={motion} /></span>
+          <span className="block text-label-large">{shown ? "Hide input device" : "Show input device"}</span>
+        </button>
+        <MotionPair start="Down" end="Up" Shape={iconModule.ChevronDownChevronUpMorph} />
+        <MotionPair start="Record" end="Stop" Shape={iconModule.RecordStopMorph} />
+        <MotionPair start="Link" end="Unlink" Shape={iconModule.LinkUnlinkMorph} />
+        <MotionPair start="Speaker" end="Mute" Shape={iconModule.SpeakerMuteMorph} />
+        <MotionPair start="Mic" end="Mic off" Shape={iconModule.MicOffMorph} />
+        <MotionPair start="Input" end="Output" Shape={iconModule.InputOutputMorph} />
+        <MotionPair start="Store" end="Recall" Shape={iconModule.SceneStoreRecallMorph} />
+        <MotionPair start="Import" end="Export" Shape={iconModule.PresetImportExportMorph} />
+        <MotionPair start="Compressor" end="Expander" Shape={iconModule.CompressorExpanderMorph} />
+      </div>
+      <p className="text-body-small">Set hover to self, parent, or grandparent. Keep HomeBackMorph or PlayPauseMorph mounted and toggle active. Use animate="enter" or "exit" for visibility. Reduced motion shows the destination immediately.</p>
+    </div>
+  );
+}
+
+const illustrationInfo = new Map(manifest.icons.flatMap((item) =>
+  "illustrationGroup" in item ? [[item.import.split(" ")[2], item] as const] : [],
+));
+
+function ScenePreview({ Picture, name }: { Picture: Glyph; name: string }) {
+  const [play, setPlay] = useState(0);
+  return (
+    <button
+      type="button"
+      aria-label={`Replay ${name}`}
+      className="focus-ring w-fit max-w-full rounded-small"
+      onClick={() => setPlay(play + 1)}
+    >
+      <Picture key={play} className="w-40 max-w-full text-primary" animate={play ? "enter" : false} hover="self" />
+    </button>
+  );
+}
+
+type Glyph = (props: { className?: string; animate?: false | "enter"; hover?: "self" | "parent" }) => ReactNode;
 
 function glyphs(module: Record<string, unknown>, suffix: string): [string, Glyph][] {
   return Object.entries(module)
@@ -1460,30 +1540,52 @@ function glyphs(module: Record<string, unknown>, suffix: string): [string, Glyph
     .sort(([left], [right]) => left.localeCompare(right)) as [string, Glyph][];
 }
 
-function IconsPage() {
-  const icons = glyphs(iconModule as unknown as Record<string, unknown>, "Icon");
-  return (
-    <Section title="Icons">
-      <div className="flex max-w-3xl flex-wrap gap-2">
-        {icons.map(([name, Icon]) => (
-          <span key={name} title={name} className="inline-flex size-10 items-center justify-center rounded-small bg-surface-container text-on-surface">
-            <Icon className="size-6" animate={false} />
-          </span>
-        ))}
-      </div>
-    </Section>
+function Gallery({ scenes }: { scenes: boolean }) {
+  const [query, setQuery] = useState("");
+  const [group, setGroup] = useState("All");
+  const items = scenes ? glyphs(illustrationModule, "Illustration") : glyphs(iconModule, "Icon");
+  const matches = items.filter(([name]) =>
+    (group === "All" || illustrationInfo.get(name)?.illustrationGroup === group) &&
+    `${name} ${meanings.get(name)}`.toLowerCase().includes(query.trim().toLowerCase())
   );
-}
-
-function IllustrationsPage() {
-  const pictures = glyphs(illustrationModule as unknown as Record<string, unknown>, "Illustration");
+  if (scenes) {
+    const step = (name: string) => illustrationInfo.get(name)?.setupStep ?? Infinity;
+    matches.sort(([a], [b]) => step(a) - step(b));
+  }
   return (
-    <Section title="Illustrations">
-      <div className="flex max-w-3xl flex-wrap gap-3">
-        {pictures.map(([name, Picture]) => (
-          <figure key={name} className="flex w-40 flex-col gap-1">
-            <Picture className="w-40" animate={false} />
-            <figcaption className="text-label-small text-on-surface-variant">{name.replace(/Illustration$/, "")}</figcaption>
+    <Section
+      title={scenes ? "Illustrations" : "Icons"}
+      artwork={scenes
+        ? <illustrationModule.IllustrationsHeaderIllustration className="w-32 max-w-1/3 text-primary" animate={false} hover="self" />
+        : <illustrationModule.IconsHeaderIllustration className="w-32 max-w-1/3 text-primary" animate={false} hover="self" />}
+    >
+      {scenes ? (
+        <>
+          <p>Hover an illustration to preview its motion. Select it to replay the entrance.</p>
+          <div role="group" aria-label="Illustration groups" className="flex flex-wrap gap-2">
+            {["All", "Setup", "Empty states", "System status", "Shared", "Inventory"].map((label) => (
+              <Button key={label} aria-pressed={group === label} variant={group === label ? "filled" : "tonal"} onClick={() => setGroup(label)}>
+                {label}
+              </Button>
+            ))}
+          </div>
+        </>
+      ) : <MotionPreview />}
+      <label className="flex max-w-3xl flex-col gap-2 text-label-large">
+        Find by name or meaning
+        <input type="search" className="focus-ring rounded-small bg-surface-container p-3" value={query} onChange={(event) => setQuery(event.target.value)} />
+      </label>
+      {!matches.length && <p>No matching artwork.</p>}
+      <div className="grid max-w-3xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {matches.map(([name, Picture]) => (
+          <figure key={name} className="flex flex-col gap-2 rounded-medium bg-surface-container p-4">
+            {scenes ? <ScenePreview name={name} Picture={Picture} /> : <Picture className="size-8 text-primary" animate={false} hover="parent" />}
+            <figcaption className="text-body-small text-on-surface-variant">
+              <span className="block break-words text-label-large text-on-surface">
+                {illustrationInfo.get(name)?.setupStep && `${illustrationInfo.get(name)?.setupStep}. `}{name}
+              </span>
+              {meanings.get(name)}
+            </figcaption>
           </figure>
         ))}
       </div>
@@ -1538,7 +1640,7 @@ function ShowcasePage() {
 
 function InventoryPage() {
   return (
-    <Section title="Inventory">
+    <Section title="Inventory" artwork={<illustrationModule.HeroIllustration className="w-40 max-w-1/3 text-primary" animate={false} hover="self" idle />}>
       <pre className="max-w-3xl whitespace-pre-wrap text-body-small text-on-surface">{inventory}</pre>
     </Section>
   );

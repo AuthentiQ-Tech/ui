@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
-  <path class="tone-1" data-part="ground" d="M48 200H272" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <rect class="tone-1" data-part="body" x="72" y="72" width="176" height="96" rx="20" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M104 120h112" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-2" data-part="body" d="M46 139 H171 L145 164 L139 200 H70 Q46 200 46 176 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="body" d="M123 200 H72 Q46 200 46 174 V67 Q46 41 72 41 H184 Q210 41 210 67 V78 M46 139 H151" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="body" d="M88 66 V81 M88 102 V116 M131 66 V94 M131 115 V118 M174 66 V75 M174 96 V107" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="mark" d="M82 81 h12 q10 0 10 10 v0 q0 10 -10 10 h-12 q-10 0 -10 -10 v0 q0 -10 10 -10 ZM125 94 h12 q10 0 10 10 v0 q0 10 -10 10 h-12 q-10 0 -10 -10 v0 q0 -10 10 -10 ZM168 75 h12 q10 0 10 10 v0 q0 10 -10 10 h-12 q-10 0 -10 -10 v0 q0 -10 10 -10 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="mark" d="M157 203 L164 169 L248 85 Q259 74 271 86 Q284 99 273 110 L189 194 Z M232 101 L257 126 M164 169 L189 194" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

@@ -32,7 +32,7 @@ related: DecisionReadout, ValueScrubField
 
 ## Variants and states
 
-The level scrubs from −60 to 0 dB. Mute is pressed while muted and swaps speaker and mute. Calibrate renders when its callback is set.
+The level scrubs from −60 to 0 dB. Mute is pressed while muted and morphs the speaker waves into a cross. Calibrate renders when its callback is set.
 
 ## Accessibility
 

@@ -36,7 +36,7 @@ Each button is enabled, hover, focus-visible, pressed, and disabled. Mute uses t
 
 ## Accessibility
 
-The group is named by `label`. Each button is a toggle with `aria-pressed`. The icons are hidden. Mute swaps Speaker and Mute, and both play the morph. Link swaps Unlink and Link the same way.
+The group is named by `label`. Each button is a toggle with `aria-pressed`. The icons are hidden. Mute turns the speaker waves into a cross. Link shows a joined chain when pressed and two separated ends when released.
 
 ## Do / Don't
 
@@ -49,7 +49,7 @@ Custom. Each hit target is 40, fully round. Selected fills use the error, warnin
 
 ## Design decisions
 
-Mute and link swap two icons that both set `animate="morph"`. Solo and bypass swap the outline glyph for the filled glyph. The morph is the icon animation, not a crossfade between two files.
+Mute toggles `active` on `SpeakerMuteMorph`. Link keeps `LinkUnlinkMorph` mounted and moves the chain ends apart when the channels separate. Solo and bypass swap the outline glyph for the filled glyph.
 
 ## Replaces in herald-mix-lab
 

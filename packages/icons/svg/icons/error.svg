@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" data-animate="pop">
-  <circle class="tone-2" cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
-  <circle class="tone-1" data-part="badge" cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M8.2 8.2 15.8 15.8M15.8 8.2 8.2 15.8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="ring" d="M12 2.5 a9.5 9.5 0 1 1 0 19.0 a9.5 9.5 0 1 1 0 -19.0 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="mark" d="M12 7.5 V13 M12 16.5 h.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

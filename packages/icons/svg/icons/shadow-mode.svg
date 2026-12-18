@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <path class="tone-1" data-part="console" d="M5.5 4 h6 q3 0 3 3 v10 q0 3 -3 3 h-6 q-3 0 -3 -3 v-10 q0 -3 3 -3 Z M6.5 8 V12 M10.5 10 V16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="isolated" d="M17.5 10 L21.5 14 M21.5 10 L17.5 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

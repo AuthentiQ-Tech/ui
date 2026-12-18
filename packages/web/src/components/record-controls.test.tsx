@@ -12,4 +12,13 @@ describe("RecordControls", () => {
     expect(onRecordChange).toHaveBeenCalledWith(true);
     expect(screen.getByText("Ready")).toBeTruthy();
   });
+
+  it("morphs the mounted control into Stop recording", () => {
+    const { rerender } = render(<RecordControls label="Take" />);
+    const frame = screen.getByRole("button", { name: "Record" }).querySelector('[data-part="frame"]');
+    const ring = frame?.getAttribute("d");
+    rerender(<RecordControls label="Take" recording />);
+    expect(screen.getByRole("button", { name: "Stop recording" }).querySelector('[data-part="frame"]')).toBe(frame);
+    expect(frame?.getAttribute("d")).not.toBe(ring);
+  });
 });

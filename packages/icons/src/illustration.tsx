@@ -6,9 +6,10 @@ export interface IllustrationProps extends Omit<SVGProps<SVGSVGElement>, "name">
   /** An M3 color role for the secondary fill. Ignored in high contrast. */
   tone2?: string | undefined;
   /** Plays the enter sequence. false shows the final frame. */
-  animate?: "enter" | false | undefined;
+  animate?: "enter" | "exit" | false | undefined;
   /** Opt-in idle motion for illustrations that declare an idle part. */
   idle?: boolean | undefined;
+  hover?: "self" | "parent" | "grandparent" | false | undefined;
   children?: ReactNode;
 }
 
@@ -19,7 +20,7 @@ function roleVar(role: string | undefined): string | undefined {
   return `var(--md-sys-color-${role})`;
 }
 
-export function Illustration({ tone1, tone2, animate = "enter", idle = false, className, children, style, ...rest }: IllustrationProps) {
+export function Illustration({ tone1, tone2, hover, animate = "enter", idle = false, className, children, style, ...rest }: IllustrationProps) {
   const tone1Var = roleVar(tone1);
   const tone2Var = roleVar(tone2);
   const toneStyle = {
@@ -34,6 +35,7 @@ export function Illustration({ tone1, tone2, animate = "enter", idle = false, cl
       fill="none"
       {...rest}
       className={["aq-illustration", className].filter((value) => value).join(" ")}
+      data-hover={hover || undefined}
       data-animate={animate ? animate : undefined}
       data-idle={idle ? "" : undefined}
       style={toneStyle}

@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <circle class="tone-1" cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="through" d="M4.4 12h15.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="stage" d="M10 12 H14 Q16 12 16 14 V17 Q16 19 14 19 H10 Q8 19 8 17 V14 Q8 12 10 12 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="detour" d="M2.5 15.5 H3.5 C6 15.5 4 6.5 9 6.5 H15 C20 6.5 18 15.5 21.5 15.5 M12.5 3.6 L15 6 Q15.5 6.5 15 7 L12.5 9.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

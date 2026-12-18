@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode, SVGProps } from "react";
 
-export type IconAnimation = "draw" | "pop" | "loop" | "morph";
+export type IconAnimation = "draw" | "pop" | "loop" | "morph" | "enter" | "exit";
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   /** An M3 color role. Maps to var(--md-sys-color-*). Raw colors are ignored. */
@@ -9,6 +9,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   tone2?: string | undefined;
   /** Draw, pop, loop, or morph. false leaves the icon still. */
   animate?: IconAnimation | false | undefined;
+  hover?: "self" | "parent" | "grandparent" | false | undefined;
   children?: ReactNode;
 }
 
@@ -19,7 +20,7 @@ function roleVar(role: string | undefined): string | undefined {
   return `var(--md-sys-color-${role})`;
 }
 
-export function Icon({ tone1, tone2, animate, className, children, style, ...rest }: IconProps) {
+export function Icon({ tone1, tone2, hover, animate, className, children, style, ...rest }: IconProps) {
   const tone1Var = roleVar(tone1);
   const tone2Var = roleVar(tone2);
   const toneStyle = {
@@ -34,6 +35,7 @@ export function Icon({ tone1, tone2, animate, className, children, style, ...res
       fill="none"
       {...rest}
       className={["aq-icon", className].filter((value) => value).join(" ")}
+      data-hover={hover || undefined}
       data-animate={animate ? animate : undefined}
       style={toneStyle}
       aria-hidden={labelled ? undefined : true}

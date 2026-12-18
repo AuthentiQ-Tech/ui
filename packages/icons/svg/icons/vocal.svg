@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <rect class="tone-2" x="8.2" y="4" width="5.2" height="8.4" rx="2.6" fill="currentColor" stroke="none" />
-  <rect class="tone-1" x="8.2" y="4" width="5.2" height="8.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" d="M6.4 11.2a4.2 4.2 0 0 0 8.4 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" d="M10.8 15.2v3.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="wave" d="M16.6 7.6a3.2 3.2 0 0 1 0 4.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="head" d="M8 3.8000000000000003 a3.6 3.6 0 1 1 0 7.2 a3.6 3.6 0 1 1 0 -7.2 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="singer" d="M2.5 20 Q2.5 14.5 8 14.5 Q10.4 14.5 11.5 15.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="note" d="M18.4 15.3 V6 Q18.4 5 19.3 5.6 L21.5 7.2 M18.4 15.3 C18.4 18.5 13.8 18.6 13.8 16 Q13.8 13.5 18.4 13.5 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

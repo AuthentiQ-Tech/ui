@@ -1,4 +1,4 @@
-import { ClearIcon, ErrorIcon, VisibilityIcon, VisibilityOffIcon } from "@authentiq-tech/icons";
+import { ClearIcon, ErrorIcon, VisibilityOffMorph } from "@authentiq-tech/icons";
 import { useId, useState, type ComponentPropsWithRef, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 
@@ -135,7 +135,7 @@ export function TextField({
             className="focus-ring rounded-full text-on-surface-variant"
             onClick={() => setRevealed((shown) => !shown)}
           >
-            {revealed ? <VisibilityOffIcon animate={false} className="size-6" /> : <VisibilityIcon animate={false} className="size-6" />}
+            <VisibilityOffMorph active={revealed} hover="parent" className="size-6" />
           </button>
         ) : null}
         {error && trailing === undefined ? <ErrorIcon className="size-6 text-error" /> : null}

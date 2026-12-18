@@ -44,7 +44,8 @@ export function callTool(name: string | undefined, args: Record<string, unknown>
   if (name === "get_tokens") return JSON.stringify(catalog.tokens);
   if (name === "get_icon") {
     const query = argument(args, "name").toLowerCase();
-    const icon = catalog.icons.find((entry) => entry.name.toLowerCase() === query || entry.tags.some((tag) => tag.toLowerCase() === query));
+    const icon = catalog.icons.find((entry) => entry.name.toLowerCase() === query)
+      ?? catalog.icons.find((entry) => entry.tags.some((tag) => tag.toLowerCase() === query));
     if (!icon) return JSON.stringify({ found: false, message: "No matching icon is installed. The icon pack ships from @authentiq-tech/icons." });
     return JSON.stringify({ found: true, ...icon });
   }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AuthentiQ icons and illustrations"
+  short_description: "Match a product action to artwork or draw a missing asset"
+  default_prompt: "Use $m3-create-icon to match this prompt to the AuthentiQ artwork inventory or design the missing asset."

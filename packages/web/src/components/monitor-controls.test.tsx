@@ -14,4 +14,15 @@ describe("MonitorControls", () => {
     await user.click(screen.getByRole("button", { name: "Calibrate" }));
     expect(onCalibrate).toHaveBeenCalledOnce();
   });
+
+  it("changes the speaker waves while preserving the monitor button", () => {
+    const props = { label: "Headphones", level: -12, onMutedChange: vi.fn() };
+    const { rerender } = render(<MonitorControls {...props} />);
+    const button = screen.getByRole("button", { name: "Mute monitor" });
+    const wave = button.querySelector('[data-part="near"]');
+    const before = wave?.getAttribute("d");
+    rerender(<MonitorControls {...props} muted />);
+    expect(screen.getByRole("button", { name: "Unmute monitor" })).toBe(button);
+    expect(wave?.getAttribute("d")).not.toBe(before);
+  });
 });

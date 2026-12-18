@@ -17,16 +17,16 @@ export type MarkerKind = "marker" | "lead" | "bad" | "good" | "worship" | "sermo
 
 function markerIcon(kind: MarkerKind): ReactNode {
   const className = "size-6";
-  if (kind === "lead") return <MarkerLeadIcon className={className} />;
-  if (kind === "bad") return <MarkerBadIcon className={className} />;
-  if (kind === "good") return <MarkerGoodIcon className={className} />;
-  if (kind === "worship") return <MarkerWorshipIcon className={className} />;
-  if (kind === "sermon") return <MarkerSermonIcon className={className} />;
-  if (kind === "prayer") return <MarkerPrayerIcon className={className} />;
-  if (kind === "announcements") return <MarkerAnnouncementsIcon className={className} />;
-  if (kind === "other") return <MarkerOtherIcon className={className} />;
-  if (kind === "note") return <MarkerNoteIcon className={className} />;
-  return <MarkerIcon className={className} />;
+  if (kind === "lead") return <MarkerLeadIcon className={className} hover="parent" />;
+  if (kind === "bad") return <MarkerBadIcon className={className} hover="parent" />;
+  if (kind === "good") return <MarkerGoodIcon className={className} hover="parent" />;
+  if (kind === "worship") return <MarkerWorshipIcon className={className} hover="parent" />;
+  if (kind === "sermon") return <MarkerSermonIcon className={className} hover="parent" />;
+  if (kind === "prayer") return <MarkerPrayerIcon className={className} hover="parent" />;
+  if (kind === "announcements") return <MarkerAnnouncementsIcon className={className} hover="parent" />;
+  if (kind === "other") return <MarkerOtherIcon className={className} hover="parent" />;
+  if (kind === "note") return <MarkerNoteIcon className={className} hover="parent" />;
+  return <MarkerIcon className={className} hover="parent" />;
 }
 
 export interface MarkerItem {

@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { loadInstalledCatalog, searchCatalog, showComponent, type Catalog } from "../src/catalog";
 import { UiCliError } from "../src/errors";
-import { handleMcpMessage } from "../src/mcp";
+import { callTool, handleMcpMessage } from "../src/mcp";
 
 const catalog: Catalog = {
   components: [
@@ -73,4 +73,14 @@ describe("mcp", () => {
   it("ignores notifications that have no id", () => {
     expect(handleMcpMessage({ method: "notifications/initialized" }, catalog)).toBeUndefined();
   });
+});
+
+it("searches intended use and resolves exact names before variant tags", () => {
+  const icons = [
+    { name: "home-filled", tags: ["home"], import: "HomeFilledIcon" },
+    { name: "home", tags: ["home"], import: "HomeIcon", meaning: "Root destination" },
+  ];
+  const library = { ...catalog, icons };
+  expect(searchCatalog(library, "root destination")[0]?.title).toBe("home");
+  expect(JSON.parse(callTool("get_icon", { name: "home" }, library)).import).toBe("HomeIcon");
 });

@@ -31,22 +31,57 @@ function iconName(fileName: string): string {
   return fileName.replace(/\.filled\.svg$/, "").replace(/\.svg$/, "");
 }
 
-function jsx(svg: string): string {
+function jsx(svg: string, target?: string): string {
+  const destinations = target ? svgElements(target).slice(1) : undefined;
   const inner = svg.replace(/<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
   return [...inner.matchAll(/<([a-zA-Z]+)([^>]*)\/>/g)]
-    .map((match) => {
+    .map((match, index) => {
       const name = match[1] ?? "";
       const attrs = svgElements(`<${name}${match[2] ?? ""}>`)[0]?.attributes ?? {};
+      const destination = destinations?.[index]?.attributes;
       if (attrs.class === "tone-1" && attrs.stroke !== "none") attrs.pathLength = "1";
       const rendered = Object.entries(attrs)
-        .map(([key, value]) => `${attributeNames[key] ?? key}="${value}"`)
+        .map(([key, value]) => {
+          if (key === "d" && destination) return `d={active ? "${destination.d}" : "${value}"}`;
+          return `${attributeNames[key] ?? key}="${value}"`;
+        })
         .join(" ");
-      return `      <${name} ${rendered} />`;
+      return `      <${destination ? "MorphPath" : name} ${rendered} />`;
     })
     .join("\n");
 }
 
+// Match the session role IDs and source kinds used by Herald Mix Lab.
+const roleIds: Record<string, string> = {
+  "speech-lead": "speech_lead", speech: "speech", vocal: "vocal", choir: "choir",
+  keys: "keys", guitar: "guitar", bass: "bass", kick: "drums_kick",
+  drums: "drums_other", overheads: "drums_overhead", playback: "playback",
+  ambience: "ambience", ignore: "ignore",
+};
+const sourceKinds: Record<string, string> = { device: "device", "recording-folder": "file" };
+
+const markerShortcuts: Record<string, string> = {
+  lead: "L", bad: "B", good: "G", note: "N",
+  worship: "1", sermon: "2", prayer: "3", announcements: "4", other: "5",
+};
+
+const setupSteps = ["device", "name", "roles", "link", "soundcheck", "target", "record", "done"];
+
+function illustrationGroup(name: string) {
+  if (name.startsWith("setup-")) return "Setup";
+  if (["hero", "foundations", "icons-header", "illustrations-header"].includes(name)) return "Inventory";
+  if (["welcome", "success-state", "maintenance", "not-found", "no-access"].includes(name)) return "Shared";
+  if (name.startsWith("no-") || name === "nothing-to-evaluate") return "Empty states";
+  return "System status";
+}
+
 interface IconMeta {
+  illustrationGroup?: string;
+  setupStep?: number;
+  markerKind?: string;
+  markerShortcut?: string;
+  channelRole?: string;
+  sourceKind?: string;
   name: string;
   tags: string[];
   import: string;
@@ -88,6 +123,42 @@ function sceneIllustrations() {
   return readIcons(join(root, "svg/illustrations"), illustrationIssues);
 }
 
+type Pair = readonly [from: string, to: string];
+const pairs: Record<"icons" | "illustrations", Pair[]> = {
+  icons: [["home", "back"], ["play", "pause"], ["chevron-down", "chevron-up"], ["record", "stop"], ["link", "unlink"], ["speaker", "mute"], ["compressor", "expander"], ["mic", "mic-off"], ["input", "output"], ["scene-store", "scene-recall"], ["preset-import", "preset-export"], ["menu", "close"], ["expand", "collapse"], ["fullscreen", "fullscreen-exit"], ["visibility", "visibility-off"], ["chevron-left", "chevron-right"]],
+  illustrations: [],
+};
+
+// Keep the same path nodes mounted across both states. Only d changes.
+function morphComponents(family: keyof typeof pairs) {
+  const wrapper = family === "icons" ? "Icon" : "Illustration";
+  const read = (name: string) => readFileSync(join(root, "svg", family, name + ".svg"), "utf8");
+  const signature = (svg: string) => svgElements(svg).slice(1).map(({ name, attributes }) => {
+    const { d, ...paint } = attributes;
+    if (name !== "path" || !d || !paint["data-part"]) throw new Error("Morphs require named paths");
+    return [Object.entries(paint).sort(), d.replace(/[-+]?(?:\d*\.)?\d+/g, "#")];
+  });
+
+  return pairs[family].map(([from, to]) => {
+    const start = read(from);
+    const end = read(to);
+    if (JSON.stringify(signature(start)) !== JSON.stringify(signature(end))) {
+      throw new Error(`Incompatible paths for ${from} → ${to}`);
+    }
+    const prefix = to.startsWith(from + "-") ? "" : componentName(from).replace(/Icon$/, "");
+    const sharedGroup = ["scene-", "preset-"].find((group) => from.startsWith(group) && to.startsWith(group));
+    const target = sharedGroup ? to.slice(sharedGroup.length) : to;
+    const name = prefix + componentName(target).replace(/Icon$/, "Morph");
+    return `export function ${name}({ active, ...props }: ${wrapper}Props & { active: boolean }) {
+  return (
+    <${wrapper} {...props} data-morph="${from}-${to}">
+${jsx(start, end)}
+    </${wrapper}>
+  );
+}`;
+  }).join("\n\n");
+}
+
 function prepare() {
   const icons = teachingIcons();
   const styleDo = icons.find((icon) => icon.fileName === "style-do.svg");
@@ -120,7 +191,7 @@ ${jsx(icon.svg)}
 
   writeFileSync(
     join(root, "src/generated.tsx"),
-    `/** Generated from svg/. Do not edit. */\nimport { Icon, type IconProps } from "./icon";\n\n${components}\n`,
+    `/** Generated from svg/. Do not edit. */\nimport { Icon, type IconProps } from "./icon";\nimport { MorphPath } from "./morph-path";\n\n${components}\n\n${morphComponents("icons")}\n`,
   );
   console.log(`icons: generated ${shipped.length} component(s)`);
 
@@ -143,7 +214,7 @@ ${jsx(scene.svg)}
     .join("\n\n");
   writeFileSync(
     join(root, "src/generated-illustrations.tsx"),
-    `/** Generated from svg/illustrations. Do not edit. */\nimport { Illustration, type IllustrationProps } from "./illustration";\n\n${sceneComponents}\n`,
+    `/** Generated from svg/illustrations. Do not edit. */\nimport { Illustration, type IllustrationProps } from "./illustration";\nimport { MorphPath } from "./morph-path";\n\n${sceneComponents}\n\n${morphComponents("illustrations")}\n`,
   );
   console.log(`icons: generated ${scenes.length} illustration(s)`);
 }
@@ -191,12 +262,28 @@ function finish() {
   });
   for (const icon of productIcons()) {
     const filled = icon.fileName.includes(".filled.");
-    const name = filled ? `${iconName(icon.fileName)}-filled` : iconName(icon.fileName);
+    const base = iconName(icon.fileName);
+    const name = filled ? `${base}-filled` : base;
+    const channelRole = roleIds[name];
+    const sourceKind = sourceKinds[name];
+    const markerKind = name.startsWith("marker-") ? name.slice(7) : undefined;
+    const markerShortcut = markerKind && markerShortcuts[markerKind];
+    const tags = new Set([base]);
+    if (markerKind) tags.add(markerKind);
+    if (filled) tags.add("filled");
+    if (channelRole) tags.add(channelRole);
+    if (sourceKind) tags.add(sourceKind);
+    if (base === "network") tags.add("dante");
+    if (base === "radio") tags.add("on-air");
     const rootAttrs = svgElements(icon.svg)[0]?.attributes;
     const parts = [...new Set(svgElements(icon.svg).map((element) => element.attributes["data-part"]).filter((part): part is string => part !== undefined))];
     manifest.push({
       name,
-      tags: [iconName(icon.fileName), ...(filled ? ["filled"] : []), ...(iconName(icon.fileName) === "network" ? ["dante"] : []), ...(iconName(icon.fileName) === "radio" ? ["on-air"] : [])],
+      ...(markerKind && { markerKind }),
+      ...(markerShortcut && { markerShortcut }),
+      ...(channelRole && { channelRole }),
+      ...(sourceKind && { sourceKind }),
+      tags: [...tags],
       import: `import { ${componentName(icon.fileName)} } from "@authentiq-tech/icons"`,
       filled,
       animations: rootAttrs?.["data-animate"] ? [rootAttrs["data-animate"]] : [],
@@ -206,16 +293,28 @@ function finish() {
   for (const scene of sceneIllustrations()) {
     const name = scene.fileName.replace(/\.svg$/, "");
     const parts = [...new Set(svgElements(scene.svg).map((element) => element.attributes["data-part"]).filter((part): part is string => part !== undefined))];
+    const group = illustrationGroup(name);
+    const setupStep = setupSteps.findIndex((step) => name === `setup-${step}`) + 1;
     manifest.push({
       name,
-      tags: ["illustration", name],
+      illustrationGroup: group,
+      ...(setupStep && { setupStep }),
+      tags: ["illustration", name, group.toLowerCase()],
       import: `import { ${illustrationComponentName(scene.fileName)} } from "@authentiq-tech/icons/illustrations"`,
       filled: false,
       animations: ["enter", ...(parts.includes("idle") ? ["idle"] : [])],
       parts,
     });
   }
-  writeFileSync(join(root, "dist/manifest.json"), `${JSON.stringify({ icons: manifest }, null, 2)}\n`);
+  const meanings: Record<string, string> = JSON.parse(readFileSync(join(root, "meanings.json"), "utf8"));
+  const entries = manifest.map((entry) => {
+    const meaning = meanings[entry.name.replace(/-filled$/, "")];
+    if (!meaning?.trim()) throw new Error(`Missing meaning for ${entry.name}`);
+    const family = entry.tags.includes("illustration") ? "illustrations" : "icons";
+    const pair = pairs[family].find(([from, to]) => entry.name === from || entry.name === to);
+    return pair ? { ...entry, meaning, animations: [...entry.animations, "morph"], morph: pair } : { ...entry, meaning };
+  });
+  writeFileSync(join(root, "dist/manifest.json"), `${JSON.stringify({ icons: entries }, null, 2)}\n`);
   console.log(`icons: wrote dist/manifest.json (${manifest.length} entries)`);
 }
 

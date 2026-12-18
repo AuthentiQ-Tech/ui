@@ -1,7 +1,7 @@
 {
   "name": "@authentiq-tech/icons",
   "version": "0.1.2",
-  "description": "Hand-drawn dual-tone icons and illustrations for AuthentiQ Tech-House products. Internal tooling; no issues or feature requests.",
+  "description": "Hand-drawn line icons and tinted illustrations for AuthentiQ Tech-House products. Internal tooling; no issues or feature requests.",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -19,6 +19,7 @@
       "types": "./dist/illustrations.d.ts",
       "import": "./dist/illustrations.js"
     },
+    "./manifest.json": "./dist/manifest.json",
     "./icons.css": "./icons.css",
     "./package.json": "./package.json"
   },

@@ -6,7 +6,7 @@ Read this when you draw, review, or change an icon. Read this before opening a v
 
 The grid is 24×24. Padding is 2. The live area is 20×20. There is one optical size. At 16 and 20 the same file scales. If a counter closes up, simplify the 24 grid. Do not add a second master.
 
-Stroke is 1.75. Caps and joins are round. Rectangular corners are 2. Strokes sit on the coordinate grid as authored. The build does not rewrite 1.75 into 2.
+Stroke is 1.5. Use round caps and joins. Ease corners into the contour with tangent curves. Keep narrow forms open at 16 px.
 
 Keylines, measured on the 24 grid:
 
@@ -18,19 +18,19 @@ Keylines, measured on the 24 grid:
 Eight rules:
 
 1. One weight only. No hairlines and no mixed weights.
-2. Soft geometry. Corners are 2 or full circles. No sharp miters, serifs, stickers, or gradients.
-3. Two tones. Primary shapes use `class="tone-1"`. Secondary shapes use `class="tone-2"` and are fills. Tone-2 is never a second outline.
+2. Soft geometry. Use a 2 unit radius as a starting point, then ease into longer curves where the silhouette permits. No sharp miters, serifs, stickers, or gradients.
+3. Use one unfilled tone-1 stroke for the default icon. Reserve tone-2 for the shaded face of an illustration. Name each moving part with data-part.
 4. Align to the keyline optically. Circles sit on the 20 circle. Triangles may pass the square keyline slightly.
 5. Names are objects. Files are kebab-case. Components are PascalCase plus `Icon`.
 6. A filled form is the same silhouette with the interior swapped to a tone-1 fill. `IconButton` `selectedIcon` uses the `.filled.svg` file.
-7. No text, letters, or trademarks inside a glyph. A/B is two panes. The network icon is our own mark, tagged `dante`, and it is not the Dante logo.
+7. Avoid lettering and trademarks. The approved A/B control and language symbol use drawn letterforms because their actions depend on those conventions. Keep new glyphs free of lettering. The network icon is our own mark, tagged `dante`, and it is not the Dante logo.
 8. Nothing touches the viewBox edge. The build rejects leftover transforms, stray groups, stray ids, `script`, `foreignObject`, and external references.
 
-`tone1` and `tone2` props accept an M3 role name. They map to `var(--md-sys-color-<role>)`. They do not accept raw colors. Defaults: tone-1 is `currentColor`, tone-2 is `color-mix(in srgb, currentColor 40%, transparent)`.
+`tone1` and `tone2` props accept an M3 role name. They map to `var(--md-sys-color-<role>)`. They do not accept raw colors. Set only `tone1` for new work. It defaults to `currentColor`. The second plane uses 40% of the resolved first tone. The separate `tone2` override remains for existing callers.
 
 Under `[data-contrast="high"]`, tone-2 resolves to tone-1. The `tone2` prop is ignored in that mode.
 
-Do: a mic capsule as a round-rect, tone-1 stroke, tone-2 fill inside the capsule.
+Draw a microphone capsule as a rounded rectangle with an open interior and a separate curved cradle.
 Don't: a second outline in a thinner stroke, a drop shadow, or the letters "MIC".
 
 Filled forms are required for `check`, `home`, `dashboard`, `settings`, `filter`, `favorite`, `visibility`, `lock`, `notification`, `mic`, `speaker`, `mute`, `solo`, `bypass`, `record`, `loop`, `link`, and `play`.
@@ -38,6 +38,14 @@ Filled forms are required for `check`, `home`, `dashboard`, `settings`, `filter`
 Animation parts use `data-part`. Metadata lists the kind and the parts. Kinds are `draw`, `pop`, `loop`, and `morph`. Motion uses `--md-sys-motion-*`. `prefers-reduced-motion: reduce` disables every animation.
 
 Source SVG must stay valid for a later `react-native-svg` generator. No web-only elements.
+
+### Line icons and tinted illustrations
+
+Choose a recognizable contour. Let negative space define the doorway in Home and the gap in Pause. The two open paths meet along the perimeter of Play and close into separate bars in Pause. Keep all four shapes clear at 16 px. A cue must explain direction, depth or action. Skip ornamental marks.
+
+Record one precise use in `packages/icons/meanings.json` before drawing. Verify the product label, handler and nearest competing action. The manifest, docs galleries and CLI consume this text. See the [drawing skill](../../packages/web/skills/m3-create-icon/SKILL.md).
+
+For paired motion use matching path commands, paint, order and part names. Register endpoints in `pairs` in the generator. The build emits a component such as `HomeBackMorph`. Switch `active` on the same mounted component. CSS transitions interpolate the paths in supporting browsers. WebKit uses native SVG animation where CSS path transitions are unavailable. Reduced motion shows the endpoint immediately. For independent assets use `animate="enter"` or `animate="exit"`. Choose a hover owner with `hover="self"`, `"parent"` or `"grandparent"` according to DOM depth.
 
 ## Commands
 

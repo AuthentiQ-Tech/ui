@@ -1,10 +1,10 @@
-import { BypassFilledIcon, BypassIcon, LinkIcon, MuteIcon, SoloFilledIcon, SoloIcon, SpeakerIcon, UnlinkIcon } from "@authentiq-tech/icons";
+import { BypassFilledIcon, BypassIcon, LinkUnlinkMorph, SoloFilledIcon, SoloIcon, SpeakerMuteMorph } from "@authentiq-tech/icons";
 import type { ReactNode } from "react";
 import { cn } from "../lib/cn";
 
 /**
- * Mute, solo, bypass, and link. Mute swaps speaker and mute. Link swaps link and unlink.
- * Each icon plays its morph when it appears.
+ * Mute, solo, bypass, and link. Mute turns the sound waves into a cross. Link moves the ends of a single chain.
+ * The chain opens when the pair separates.
  */
 
 export interface TransportTogglesProps {
@@ -44,7 +44,7 @@ export function TransportToggles({
           disabled={disabled}
           pressedClass="bg-error-container text-on-error-container"
           onClick={() => onMuteChange(!mute)}
-          icon={mute ? <MuteIcon animate="morph" className="size-6" /> : <SpeakerIcon animate="morph" className="size-6" />}
+          icon={<SpeakerMuteMorph active={mute} hover="parent" className="size-6" />}
         />
       ) : null}
       {onSoloChange ? (
@@ -74,7 +74,7 @@ export function TransportToggles({
           disabled={disabled}
           pressedClass="bg-primary-container text-on-primary-container"
           onClick={() => onLinkedChange(!linked)}
-          icon={linked ? <LinkIcon animate="morph" className="size-6" /> : <UnlinkIcon animate="morph" className="size-6" />}
+          icon={<LinkUnlinkMorph active={!linked} hover="parent" className="size-6" />}
         />
       ) : null}
     </div>

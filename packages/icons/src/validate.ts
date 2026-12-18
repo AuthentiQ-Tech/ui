@@ -1,4 +1,4 @@
-/** Rejects SVG that breaks the 24 grid, the two-tone rule, or React Native safety. */
+/** Rejects SVG that breaks the 24 grid, the tone rules, or React Native safety. */
 
 export interface SvgElement {
   name: string;
@@ -48,6 +48,8 @@ export function iconIssues(svg: string): string[] {
   if (/#[0-9a-fA-F]{3,8}\b/.test(svg)) issues.push("SVG contains a raw color");
 
   const elements = svgElements(svg);
+  const weights = new Set(elements.map(({ attributes }) => attributes["stroke-width"]).filter(Boolean));
+  if (weights.size > 1) issues.push("use one stroke weight per drawing");
   const root = elements[0];
   if (!root || root.name !== "svg") issues.push("root element must be svg");
   for (const element of elements.slice(1)) {
@@ -55,20 +57,14 @@ export function iconIssues(svg: string): string[] {
       issues.push(`${element.name} is not a supported shape`);
       continue;
     }
-    const tone = element.attributes.class;
-    if (!tone || !toneClass.has(tone)) issues.push(`${element.name} must use class tone-1 or tone-2`);
-    if (tone === "tone-2" && element.attributes.stroke !== "none") issues.push("tone-2 must be a fill, not a stroke");
-    if (tone === "tone-2" && (element.attributes.fill === "none" || element.attributes.fill === undefined)) issues.push("tone-2 must have a fill");
-    if (element.attributes.stroke && element.attributes.stroke !== "none" && element.attributes["stroke-width"] !== "1.75") {
-      issues.push("stroke must be 1.75");
-    }
-    if (tone === "tone-1") {
-      const filled = element.attributes.fill === "currentColor" && element.attributes.stroke === "none";
-      const stroked = element.attributes.fill === "none";
-      if (!filled && !stroked) issues.push("tone-1 must be a 1.75 stroke or a solid fill");
-      if (stroked && (element.attributes["stroke-linecap"] !== "round" || element.attributes["stroke-linejoin"] !== "round")) {
-        issues.push("caps and joins must be round");
-      }
+    if (element.attributes.class !== "tone-1") issues.push("icons must use tone-1");
+    if (!element.attributes["data-part"]) issues.push("name each icon part with data-part");
+    const filled = element.attributes.fill === "currentColor" && element.attributes.stroke === "none";
+    const stroked = element.attributes.fill === "none" && element.attributes.stroke === "currentColor";
+    if (!filled && !stroked) issues.push("use a currentColor stroke or solid fill");
+    if (!filled && element.attributes["stroke-width"] !== "1.5") issues.push("stroke must be 1.5");
+    if (stroked && (element.attributes["stroke-linecap"] !== "round" || element.attributes["stroke-linejoin"] !== "round")) {
+      issues.push("caps and joins must be round");
     }
     insideLiveArea(element, issues);
   }
@@ -90,7 +86,7 @@ function insideFrame(element: SvgElement, issues: string[], rightEdge: number, b
   if (left < 16 || top < 16 || right > rightEdge || bottom > bottomEdge) issues.push(`${name} leaves the illustration frame`);
 }
 
-/** Larger canvas. Same two tones, stroke 12, no text. */
+/** Larger canvas. Same two tones, stroke 10, no text. */
 export function illustrationIssues(svg: string): string[] {
   const issues: string[] = [];
   if (!svg.includes('viewBox="0 0 320 240"')) issues.push("viewBox must be 0 0 320 240");
@@ -98,6 +94,8 @@ export function illustrationIssues(svg: string): string[] {
   if (/\b(?:filter|transform|id|href|xlink:href)\s*=/.test(svg)) issues.push("SVG contains filter, transform, id, or an external reference");
   if (/#[0-9a-fA-F]{3,8}\b/.test(svg)) issues.push("SVG contains a raw color");
   const elements = svgElements(svg);
+  const weights = new Set(elements.map(({ attributes }) => attributes["stroke-width"]).filter(Boolean));
+  if (weights.size > 1) issues.push("use one stroke weight per drawing");
   if (elements[0]?.name !== "svg") issues.push("root element must be svg");
   if (elements[0]?.attributes["data-animate"] !== "enter") issues.push("illustration must declare an enter sequence");
   for (const element of elements.slice(1)) {
@@ -109,8 +107,9 @@ export function illustrationIssues(svg: string): string[] {
     if (!tone || !toneClass.has(tone)) issues.push(`${element.name} must use class tone-1 or tone-2`);
     if (tone === "tone-2" && element.attributes.stroke !== "none") issues.push("tone-2 must be a fill, not a stroke");
     if (tone === "tone-2" && (element.attributes.fill === "none" || element.attributes.fill === undefined)) issues.push("tone-2 must have a fill");
-    if (element.attributes.stroke && element.attributes.stroke !== "none" && element.attributes["stroke-width"] !== "12") {
-      issues.push("stroke must be 12");
+    if (!element.attributes["data-part"]) issues.push("name each illustration part with data-part");
+    if (element.attributes.stroke !== "none" && element.attributes["stroke-width"] !== "10") {
+      issues.push("illustration stroke must be 10");
     }
     if (tone === "tone-1") {
       const filled = element.attributes.fill === "currentColor" && element.attributes.stroke === "none";

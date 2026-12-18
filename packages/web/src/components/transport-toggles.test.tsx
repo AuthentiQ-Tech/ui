@@ -31,4 +31,14 @@ describe("TransportToggles", () => {
     expect(mute.getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("button", { name: "Link" }).getAttribute("aria-pressed")).toBe("true");
   });
+
+  it("opens the chain when stereo linking is released", async () => {
+    render(<Harness />);
+    const button = screen.getByRole("button", { name: "Link" });
+    const bridge = button.querySelector('[data-part="bridge"]');
+    const joined = bridge?.getAttribute("d");
+    await userEvent.click(button);
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+    expect(bridge?.getAttribute("d")).not.toBe(joined);
+  });
 });

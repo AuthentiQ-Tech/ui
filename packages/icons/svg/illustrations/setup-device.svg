@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
-  <path class="tone-1" data-part="ground" d="M48 200H272" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <rect class="tone-2" data-part="body" x="88" y="64" width="144" height="104" rx="20" fill="currentColor" stroke="none" />
-  <rect class="tone-1" data-part="body" x="88" y="64" width="144" height="104" rx="20" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <circle class="tone-1" data-part="mark" cx="132" cy="116" r="12" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <circle class="tone-2" data-part="mark" cx="188" cy="116" r="12" fill="currentColor" stroke="none" />
+  <path class="tone-2" data-part="body" d="M36 103 L61 65 Q67 55 80 55 L108 83 L136 55 H240 Q253 55 259 65 L284 103 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="body" d="M35 106 L61 65 Q67 55 80 55 M136 55 H240 Q253 55 259 65 L285 106" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="body" d="M62 96 H258 Q288 96 288 126 V153 Q288 183 258 183 H62 Q32 183 32 153 V126 Q32 96 62 96 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="ground" d="M54 185 H87 V196 H54 Z M233 185 H266 V196 H233 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="mark" d="M98 140 A20 20 0 1 1 58 140 A20 20 0 1 1 98 140 Z M158 140 A20 20 0 1 1 118 140 A20 20 0 1 1 158 140 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="mark" d="M85 140 A7 7 0 1 1 71 140 A7 7 0 1 1 85 140 Z M145 140 A7 7 0 1 1 131 140 A7 7 0 1 1 145 140 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="meter" d="M185 154 V143 M206 154 V125 M227 154 V135 M248 154 V116" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="signal" d="M108 18 V67 M90 49 L103 62 Q108 67 113 62 L126 49" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

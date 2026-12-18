@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <path class="tone-1" data-part="pole" d="M5.4 4.2v15.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-  <rect class="tone-2" data-part="flag" x="5.4" y="4.2" width="12.4" height="8" rx="2" fill="currentColor" stroke="none" />
-  <rect class="tone-1" data-part="flag" x="5.4" y="4.2" width="12.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="tone-1" data-part="mark" d="M9.2 10.2a2.8 2.8 0 0 1 5.6 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="note" d="M12 12 V4 Q12 2.5 13.4 3.4 L17.5 6.1 M12 11 C12 16.5 5 16.5 5 13 Q5 10 12 10 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="rays" d="M5.8 6 L4.3 4.5 M16.5 11.5 L19.5 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="point" d="M8 18 L11 20.3 Q12 21 13 20.3 L16 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

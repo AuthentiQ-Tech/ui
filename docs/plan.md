@@ -82,17 +82,33 @@ Lab screens that are product composition, using the components above: `channel-p
 
 ### Icons
 
+Review 8 is approved and covers the last 26 catalog icons. Mix Lab draws the selected channel’s frequency spectrum in the EQ inspector and sends the service report to the address in alert settings. Gate and Knob remain shared audio controls. Event and Announcement are independent of the pointed timeline markers. All 189 base icons now use 1.5-unit strokes. The 18 selected variants keep their fills.
+
+Review 7 is approved and covers Mix Lab commands, settings, connection states, navigation, account access, editing and feedback. Check the command palette in `mix-console.tsx`, the settings panel and top bar for matching actions. The QR icon opens pairing instructions. Display the generated code separately for scanning.
+
+Review 5 is approved and covers the nine Mix Lab marker kinds and the generic marker, timeline and waveform, six recording controls, scene storage and recall, crossfade, preset transfers and version management. Marker IDs and shortcuts follow `record/marker-bar.tsx` and `lib/use-marker-keys.ts`.
+
+Review 4 is approved and covers every ID in the channel role selector, the Music group, both audio source kinds, Mic, Mic Off, Input and Output. The manifest records `channelRole` and `sourceKind` from `channels/roles.ts` and `source/source-select.tsx`. Playback is a role within the mix. A recording folder is a source for the entire session.
+
+Review 3 is approved and covers 21 line icons for Herald Mix Lab. The strip controls in `strips/strip-column.tsx` inform Fader, Pan, Speaker, Mute, Solo, Bypass and Meter. The inspector fields and dynamics plots inform EQ, Compressor, Expander, Limiter, Leveler, Ducking and Automix. The monitor and bus panels inform Headphones, Loudness, Stream, Radio, Bus, Routing and Calibrate. These are symbols for existing controls and readouts. They leave the product’s plots and text labels in place.
+
+The refresh uses single-color line icons and same-hue tinted illustrations. Review 1 covers Home, Back, Play, Pause and Setup Device. Filled variants follow their base drawing. Review 1 is approved. Review 2 is approved and covers Check, Chevron Down, Chevron Up, Loop, Record, Stop, Link, Unlink, Setup Link and Setup Record. Mix Lab uses text controls for Loop and Record/Stop. Its setup wizard confirms stereo pairs and records a test take. Review each group before drawing the next.
+
+Herald Mix Lab currently uses Lucide Play and Pause in `shell/top-bar.tsx` and `transport/transport-card.tsx`. Back corresponds to the wizard’s previous step. Setup Device corresponds to the 48 kHz input choice in `setup/device-step.tsx`. These two are proposed artwork for existing actions. Home demonstrates root navigation across products. The remaining Lucide imports in `ui/select.tsx` are Check for the selected option, ChevronDown for opening or scrolling down and ChevronUp for scrolling up.
+
+
 Package `@authentiq-tech/icons`. Component name is PascalCase plus `Icon`. Filled means a `.filled.svg` ships. Animations name the kind.
 
 UI chrome, batch 3:
 
 | Name | Filled | Animations | Used by | Status |
 | --- | --- | --- | --- | --- |
-| chevron-down, chevron-up, chevron-left, chevron-right | no | none | Select, menus | shipped |
+| chevron-down, chevron-up | no | morph | Select, menus | shipped |
+| chevron-left, chevron-right | no | morph | Select, menus | shipped |
 | check | yes | draw | Checkbox, menus | shipped |
 | indeterminate | no | none | Checkbox | shipped |
-| close, clear | no | none | Dialog, TextField | shipped |
-| menu, more, search | no | none | TopAppBar, CommandPalette | shipped |
+| close, clear | no | close morphs with menu | Dialog, TextField | shipped |
+| menu, more, search | no | menu morphs with close | TopAppBar, CommandPalette | shipped |
 | add, remove, edit, delete | no | none | lists, FAB examples | shipped |
 | drag-handle, sort-up, sort-down | no | none | DataTable | shipped |
 | info, warning, error, success | no | pop | Banner, StatusIndicator | shipped |
@@ -115,8 +131,9 @@ Herald Mix, batch 8. Shared names are not repeated in the product list.
 | --- | --- | --- | --- | --- |
 | play | yes | morph `play-pause` | Transport | shipped |
 | pause | no | morph `play-pause` | Transport | shipped |
-| stop, seek-back, seek-forward, skip-start | no | none | Transport | shipped |
-| record | yes | loop | RecordControls | shipped |
+| stop | no | morph with record | Transport, RecordControls | shipped |
+| seek-back, seek-forward, skip-start | no | none | Transport | shipped |
+| record | yes | morph with stop | RecordControls | shipped |
 | loop | yes | none | Transport | shipped |
 | speaker | yes | morph with mute | TransportToggles | shipped |
 | mute, solo, bypass | yes | mute morphs with speaker | TransportToggles | shipped |
@@ -124,14 +141,26 @@ Herald Mix, batch 8. Shared names are not repeated in the product list.
 | unlink | no | morph with link | TransportToggles | shipped |
 | mic | yes | morph with mic-off | channel role | shipped |
 | mic-off | no | morph with mic | channel role | shipped |
+| speech-lead, kick, overheads, ignore | no | none | channel role selector | beta |
+| music, recording-folder | no | none | monitor group, file source | beta |
+| input, output | no | morph | audio signal direction | beta |
 | speech, vocal, choir, drums, bass, guitar, keys, ambience, playback | no | none | ChannelStrip | shipped |
-| fader, knob, eq, compressor, expander, limiter, leveler, gate, ducking, automix | no | none | inspector | shipped |
+| pan | no | none | stereo position | beta |
+| compressor, expander | no | paired transfer curves | dynamics inspector | beta |
+| fader, knob, eq, limiter, leveler, gate, ducking, automix | no | none | inspector | shipped |
 | meter | no | loop | meters | shipped |
-| loudness, spectrum, headphones, stream, broadcast, input, output, routing, bus, scene | no | none | monitor and buses | shipped |
+| loudness, spectrum, headphones, stream, broadcast, routing, bus, scene | no | none | monitor and buses | shipped |
 | waveform | no | loop | timeline | shipped |
+| recording-label, arm-channel, open-take, dropout, stems | no | none | RecordBar | beta |
+| scene-base, crossfade | no | none | SceneBar | beta |
+| scene-store, scene-recall | no | paired | SceneBar | beta |
+| preset-import, preset-export | no | paired | PresetLibrary | beta |
+| preset-load, restore | no | none | PresetLibrary, VersionPanel | beta |
 | radio | no | loop | on-air | shipped |
 | marker, marker-lead, marker-bad, marker-good, marker-worship, marker-sermon, marker-prayer, marker-announcements, marker-other, marker-note | no | none | Markers | shipped |
 | preset, calibrate, evaluate, compare, ab, tune, timeline, history, license | no | none | shell panels | shipped |
+| inspector, save, connected, shadow-mode | no | none | shell | beta |
+| failover, launch-at-login, access-token | no | none | settings | beta |
 | cloud-sync | no | loop | settings | shipped |
 | offline, device, network, disk, tablet, tray, autosave, bug, guide | no | none | shell | shipped |
 
@@ -147,10 +176,16 @@ Upcoming products, batch 9. `prayer`, `sermon`, and `worship` are the marker ico
 | schedule, report, chart, finance, receipt, document, folder, archive | no | none | records | shipped |
 | barcode, scan, translate | no | none | capture | shipped |
 | user, account, sign-in, sign-out, shield, role | no | none | account | shipped |
-| home, dashboard | yes | none | nav | shipped |
+| home | yes | morph with back | nav | shipped |
+| back | no | morph with home | previous view | beta |
+| dashboard | yes | none | nav | shipped |
 | globe | no | none | locale | shipped |
 
 ### Illustrations
+
+Review 9 is approved and covers Hero, Foundations, Icons Header and Illustrations Header. The visual review is complete. All 239 assets are approved, including 189 line icons, 18 selected variants and 32 illustrations. More and Drag Handle use larger dots at small sizes. No Channels and Update Available use cutouts so the indicators survive high contrast.
+
+Review 6 is approved with the corrected 45° No Search Results handle and covers the remaining five setup steps, eight empty states, seven system states and five shared scenes. The setup sequence follows the Mix Lab wizard, ending in service preset selection. Device, Link and Record keep their approved drawings. Each entry has a searchable meaning and an illustration group. The inventory illustrations are separate.
 
 Package `@authentiq-tech/icons/illustrations`. Every row has `enter`. Idle is marked. Batch 10. All `shipped`.
 

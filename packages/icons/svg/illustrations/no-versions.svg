@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
-  <path class="tone-1" data-part="ground" d="M48 200H272" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <rect class="tone-2" data-part="body" x="88" y="72" width="100" height="112" rx="16" fill="currentColor" stroke="none" />
-  <rect class="tone-1" data-part="mark" x="120" y="56" width="100" height="112" rx="16" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-2" data-part="body" d="M139 139 A69 69 0 0 0 277 139 Q208 229 139 139 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="body" d="M208 70 a69 69 0 1 1 0 138 a69 69 0 1 1 0 -138 Z M208 101 V139 L236 155" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="mark" d="M71 74 V164 M71 120 Q113 120 113 81 V68 Q113 47 134 47 H154 M71 32 a21 21 0 1 1 0 42 a21 21 0 1 1 0 -42 ZM71 164 a21 21 0 1 1 0 42 a21 21 0 1 1 0 -42 Z M180 47 H202" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

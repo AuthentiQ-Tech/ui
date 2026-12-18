@@ -44,6 +44,7 @@ export interface TokenRecord {
 export interface IconRecord {
   name: string;
   tags: string[];
+  meaning?: string;
   import: string;
 }
 
@@ -148,10 +149,10 @@ export function searchCatalog(catalog: Catalog, query: string): SearchHit[] {
   }
 
   for (const icon of catalog.icons) {
-    const haystack = [icon.name, icon.tags.join(" "), icon.import].join("\n");
+    const haystack = [icon.name, icon.tags.join(" "), icon.meaning, icon.import].join("\n");
     if (!matches(haystack, terms)) continue;
     const score = icon.name.toLowerCase() === terms.join(" ") ? 100 : 60;
-    hits.push({ title: icon.name, detail: icon.import, path: "@authentiq-tech/icons/dist/manifest.json", score });
+    hits.push({ title: icon.name, detail: [icon.meaning, icon.import].filter(Boolean).join(" — "), path: "@authentiq-tech/icons/dist/manifest.json", score });
   }
 
   return hits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title)).slice(0, 8);

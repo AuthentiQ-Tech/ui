@@ -2,7 +2,7 @@
 
 .aq-icon {
   --aq-icon-tone-1: var(--aq-icon-tone-1-prop, currentColor);
-  --aq-icon-tone-2: var(--aq-icon-tone-2-prop, color-mix(in srgb, currentColor 40%, transparent));
+  --aq-icon-tone-2: var(--aq-icon-tone-2-prop, color-mix(in srgb, var(--aq-icon-tone-1) 40%, transparent));
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -85,7 +85,7 @@
 
 .aq-illustration {
   --aq-icon-tone-1: var(--aq-icon-tone-1-prop, currentColor);
-  --aq-icon-tone-2: var(--aq-icon-tone-2-prop, color-mix(in srgb, currentColor 40%, transparent));
+  --aq-icon-tone-2: var(--aq-icon-tone-2-prop, color-mix(in srgb, var(--aq-icon-tone-1) 40%, transparent));
   display: block;
   width: 20rem;
   height: auto;
@@ -147,8 +147,117 @@
   .aq-icon[data-animate] .tone-1,
   .aq-illustration,
   .aq-illustration[data-animate],
-  .aq-illustration [data-part] {
+  .aq-illustration[data-animate] [data-part],
+  .aq-illustration[data-idle] [data-part] {
     animation: none;
     stroke-dashoffset: 0;
   }
+}
+
+:is(.aq-icon, .aq-illustration)[data-animate="exit"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.aq-icon, .aq-illustration)[data-morph] path {
+    transition: d var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
+  }
+
+  .aq-icon[data-animate="enter"] {
+    animation: aq-icon-morph var(--md-sys-motion-fast-spatial-duration, 200ms) var(--md-sys-motion-fast-spatial-easing, ease) both;
+  }
+
+  :is(.aq-icon, .aq-illustration)[data-animate="exit"] {
+    animation: aq-exit var(--md-sys-motion-fast-effects-duration, 160ms) var(--md-sys-motion-fast-effects-easing, ease) both;
+  }
+
+  :is(.aq-icon, .aq-illustration)[data-hover="self"]:is(:hover, :focus-visible),
+  :is(:hover, :focus-visible) > :is(.aq-icon, .aq-illustration)[data-hover="parent"],
+  :is(:hover, :focus-visible) > * > :is(.aq-icon, .aq-illustration)[data-hover="grandparent"] {
+    --aq-lift: -6%;
+    --aq-meter: 1.22;
+    --aq-turn: 45deg;
+    --aq-sweep: -15%;
+    --aq-band: 0.68;
+  }
+
+  :is(.aq-icon, .aq-illustration)[data-hover] {
+    translate: 0 var(--aq-lift, 0%);
+    transition: translate var(--md-sys-motion-fast-spatial-duration, 200ms) var(--md-sys-motion-fast-spatial-easing, ease);
+  }
+
+  .aq-icon[data-hover] [data-part="dial-index"] {
+    transform-box: view-box;
+    transform-origin: 50% 52.083%;
+    rotate: var(--aq-turn, 0deg);
+    transition: rotate var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
+  }
+
+  .aq-icon[data-hover] [data-part="scan-line"] {
+    transform-box: view-box;
+    translate: 0 var(--aq-sweep, 0%);
+    transition: translate var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
+  }
+
+  .aq-icon[data-hover] [data-part="high-bands"] {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    scale: 1 var(--aq-band, 1);
+    transition: scale var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
+  }
+
+  .aq-icon[data-hover] [data-part="low-bands"],
+  .aq-illustration[data-hover] [data-part="meter"] {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    scale: 1 var(--aq-meter, 1);
+    transition: scale var(--md-sys-motion-default-spatial-duration, 350ms) var(--md-sys-motion-default-spatial-easing, ease);
+  }
+}
+
+@keyframes aq-exit {
+  from { opacity: 1; visibility: visible; scale: 1; }
+  to { opacity: 0; visibility: hidden; scale: 0.92; }
+}
+
+/* Keep the meter and transmitter stationary while their signal changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .aq-icon[data-animate="loop"]:has(> :is([data-part="level-left"], [data-part="broadcast"], [data-part="samples"], [data-part="sync"])) {
+    animation: none;
+  }
+
+  .aq-icon[data-animate="loop"] > :is([data-part="level-left"], [data-part="level-right"]) {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: aq-meter-level var(--md-sys-motion-slow-spatial-duration, 600ms) ease-in-out infinite alternate;
+  }
+
+  .aq-icon[data-animate="loop"] > [data-part="level-right"] {
+    animation-direction: alternate-reverse;
+  }
+
+  .aq-icon[data-animate="loop"] > [data-part="samples"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: aq-meter-level var(--md-sys-motion-slow-spatial-duration, 600ms) ease-in-out infinite alternate;
+  }
+
+  .aq-icon[data-animate="loop"] > [data-part="sync"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: aq-icon-loop calc(3 * var(--md-sys-motion-slow-spatial-duration, 600ms)) linear infinite;
+  }
+
+  .aq-icon[data-animate="loop"] > [data-part="broadcast"] {
+    animation: aq-radio-signal var(--md-sys-motion-slow-effects-duration, 600ms) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes aq-meter-level {
+  to { transform: scaleY(0.57); }
+}
+
+@keyframes aq-radio-signal {
+  to { opacity: 0.25; }
 }

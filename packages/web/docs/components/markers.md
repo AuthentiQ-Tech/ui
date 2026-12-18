@@ -49,7 +49,9 @@ Custom. Buttons are 40 tall, fully round, surface-container, label-large, icon 2
 
 ## Design decisions
 
-The kind selects the icon from the marker set. The label is the accessible name.
+The kind selects the icon from the marker set. The label is the accessible name. Hovering or focusing the button lifts the cue.
+
+Herald Mix Lab uses L for the selected lead channel, B and G for bad and good passages, and N to focus the note field. Enter commits a nonempty note. Keys 1 through 5 mark Worship, Sermon, Prayer, Announcements and Other in order. These shortcuts belong to the product. The library renders jumps and leaves keyboard shortcuts to the host.
 
 ## Replaces in herald-mix-lab
 

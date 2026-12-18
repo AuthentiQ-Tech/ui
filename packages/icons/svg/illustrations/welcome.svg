@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none" data-animate="enter">
-  <path class="tone-1" data-part="ground" d="M48 200H272" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <circle class="tone-1" data-part="body" cx="160" cy="104" r="48" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-  <circle class="tone-2" data-part="idle" cx="160" cy="72" r="14" fill="currentColor" stroke="none" />
+  <path class="tone-2" data-part="body" d="M99 158 L126 136 Q147 175 194 176 L207 194 Q142 227 99 158 Z" fill="currentColor" stroke="none" />
+  <path class="tone-1" data-part="body" d="M108 169 L58 102 Q48 86 63 78 Q73 73 84 88 L112 124 L69 60 Q59 44 74 36 Q86 30 98 49 L136 103 L101 46 Q90 28 107 22 Q121 17 132 36 L162 89 L145 50 Q138 33 154 29 Q167 26 177 46 L206 108 L217 78 Q224 60 240 67 Q253 72 246 91 L222 165 C202 218 145 217 108 169 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="mark" d="M206 108 Q163 114 169 154" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="idle" d="M212 28 L218 43 M244 31 L237 43 M260 53 L277 46" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

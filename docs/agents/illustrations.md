@@ -5,14 +5,24 @@ Read this when you draw or change an illustration. Read [icons.md](icons.md) fir
 ## Rules
 
 - viewBox is `0 0 320 240`.
-- Stroke is 12. Caps and joins are round. Tone-2 is a fill, never a second stroke.
+- Stroke is 10. Caps and joins are round. Tone-2 is a fill, never a second stroke.
 - The drawing must stay readable at 160 px width.
-- Default roles are `primary`, `primary-container`, `surface-container`, `surface-container-high`, and `outline-variant`.
-- Props may switch the accent pair to secondary or tertiary. Surface and outline roles stay.
-- High contrast collapses tone-2 into tone-1. Surface and outline roles stay, because the theme already shifts them.
-- Allowed paint is the two tone classes plus `var(--md-sys-color-*)` for the roles above. No hex. No gradients.
+- Carry the icon family’s rounded outlines into the scene. Set one foreground role. Shade one structural face at 40% of that role. Keep negative space around sockets, handles and other defining features when high contrast merges both tones.
+- Show a specific action on a specific object. For setup-device the incoming arrow crosses the top edge of a two-input interface. The face carries sockets and a level meter. Keep the 48 kHz constraint in the description and product text.
+- Record the use in `packages/icons/meanings.json`. Verify it against the actual screen. Attach hover to the standalone scene, its parent or its grandparent as described in [icons.md](icons.md).
 - Mark staged parts with `data-part`. Every illustration has an `enter` sequence. `hero`, `engine-disconnected`, `setup-record`, and `welcome` also have an opt-in `idle`.
 - `prefers-reduced-motion: reduce` shows the final frame and does not loop.
+
+### Inventory
+
+Use Hero for the design system as a whole, Foundations for design tokens, Icons Header for the glyph library and Illustrations Header for the scene library. Use an even-odd cutout when a detail must remain visible inside the tint after both tones merge.
+
+### Choosing a state
+
+- Follow the wizard sequence in the manifest’s `setupStep` property. Setup Done shows service preset selection. Use Success State for a completed operation.
+- Distinguish an empty collection from a failed request. Keep the object visible and draw the vacant space where its contents would be.
+- Permission Needed shows a pending decision. No Access shows a closed lock. License Expired shows time passing with audio still active. License Inactive shows a key awaiting activation.
+- Verify the design at 160 px with both tones merged. Move the shaded plane if it hides checks, meter lines or other clues. In the illustration gallery, filter by group and select a drawing to replay its entrance.
 
 ## Commands
 

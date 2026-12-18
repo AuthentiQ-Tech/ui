@@ -1,4 +1,4 @@
-import { MuteIcon, SpeakerIcon } from "@authentiq-tech/icons";
+import { SpeakerMuteMorph } from "@authentiq-tech/icons";
 import type { HTMLAttributes } from "react";
 import { cn } from "../lib/cn";
 import { ValueScrubField } from "./value-scrub-field";
@@ -37,7 +37,7 @@ export function MonitorControls({
           onClick={() => onMutedChange(!muted)}
           className="state-layer focus-ring inline-flex size-10 items-center justify-center rounded-full text-on-surface-variant aria-pressed:bg-error-container aria-pressed:text-on-error-container"
         >
-          {muted ? <MuteIcon animate="morph" className="size-6" /> : <SpeakerIcon animate="morph" className="size-6" />}
+          <SpeakerMuteMorph active={muted} hover="parent" className="size-6" />
         </button>
       ) : null}
       {onCalibrate ? (

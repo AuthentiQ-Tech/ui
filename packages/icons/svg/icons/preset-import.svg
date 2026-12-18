@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <path class="tone-1" data-part="panel" d="M13 3 H6 Q3 3 3 6 V18 Q3 21 6 21 H13 Q16 21 16 18 V15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="setting" d="M6.5 16.5 H8 M11 16.5 H12.5 M9.5 15.0 a1.5 1.5 0 1 1 0 3.0 a1.5 1.5 0 1 1 0 -3.0 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="flow" d="M7 9.5 H20.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="tone-1" data-part="arrow" d="M10 6 L7 9 Q6.5 9.5 7 10 L10 12.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
