@@ -6,7 +6,7 @@ Read this before extending a screen, a control or artwork. This guide ships with
 
 Apply this to standalone work, additions to existing controls, product screens, audio UI, icons, morphs and illustrations. The same standard applies inside and outside a redesign. Only a scheduled sweep uses its pair order, rolling handover and approval between pairs.
 
-Start with the [six required checks](review/checklist.md). Use the [mistake gallery](review/gallery.md), [layout helper](review/layout.md) and [independent reviewer brief](review/independent.md). These are the completion requirements. Use the sections below as references for the particular work. For the first comparison, name what carries over and what differs in a brief update before editing.
+Start with the [six required checks](review/checklist.md). Use the [mistake gallery](review/gallery.md), [layout helper](review/layout.md) and [independent reviewer brief](review/independent.md). For changing UI [test the return trip](review/layout.md#check-both-directions) as well as the initial transition. These are the completion requirements. Use the sections below as references for the particular work. For the first comparison, name what carries over and what differs in a brief update before editing.
 
 ### Approved images included in this package
 

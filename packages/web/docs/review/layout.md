@@ -110,3 +110,15 @@ For every distinct integration, write down what the product supplies, what it ow
 In a short viewport, try a second input while the first owns pointer capture. Check that a background update cannot scroll the active target out of view. Record which independent state survives. For example, dropping one output frame should preserve the other output, its history, the last health reading and the current monitor edit.
 
 Check the smallest visible mark in isolation at 1×. Put a single sample between gaps at each end of a graph, pause a morph with just its endpoint visible, or move a scene detail to the edge of a masked panel. Inspect the painted pixels at the narrowest width. An SVG move command can exist without painting a point, and a rounded clip can cut off a correctly positioned stroke. Allow room for the full cap inside the mask.
+
+## Check both directions
+
+List the last confirmed state, the next available action and the visible result of a failed request. Exercise both directions. A rejected start leaves a different action available from a rejected stop. Interrupt the return trip with a disconnect or source change, restore the host and wait past the original reply. Verify that an old reply cannot undo the recovery.
+
+- **Controls.** Tab through the real commands in reading order. At the width where one more action fits, check which actions land together. Remove optional commands and measure the surviving primary target and the next row. For a clock, loop or progress display, cross the endpoint and verify what actually restarts, stops or stays confirmed.
+- **Icons.** Review the accessible name alongside the glyph and the announced state. A toggle such as Loop keeps its name and changes its pressed state. A command such as Play becoming Pause names the next action and omits pressed state. Reverse the morph while the button retains focus. Compare visible ink, center, name and behavior after a rejected change.
+- **Illustrations.** Exercise empty → waiting → ready and ready → waiting → failed. Restore the original content during a retry. Check that a late reply cannot bring back obsolete artwork, a stale caption or a hidden retry target. Verify the focus destination before scrolling.
+
+Record both outcomes with the action and its neighbor visible. For static work without requests, replace the surrounding content and then restore it. Check the same identifying mark in both contexts.
+
+Repeat the check from the opposite end of the screen. At 320×300, focus a setting below the preview and change it with Space. Before moving focus or scrolling, verify that the switch and its consequence are both readable. The switch position alone may not explain which actions are now locked, which icon is active or why a scene disappeared. When the preview is out of view, give the setting a nearby, concise result. Check the longest outcome with the last switch focused.
