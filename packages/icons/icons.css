@@ -1417,3 +1417,7 @@
 /* Receive the offering in the open hand. */
 [data-artwork="offering"] > [data-part="gift"] { --aq-pose: translateY(2.38px); --aq-rebound: translateY(-.54px); }
 [data-artwork="offering"] > [data-part="palm"] { --aq-pose: scaleY(.8); --aq-step: 0.15; --aq-origin: bottom; }
+
+/* Cut across a fading wireless signal. */
+[data-artwork="offline"] > [data-part="signal"] { --aq-step: 0.09; --aq-ink: .38; }
+[data-artwork="offline"] > [data-part="slash"] { --aq-pose: none; --aq-trace: .47; stroke-dasharray: 1; }
