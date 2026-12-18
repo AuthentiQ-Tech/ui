@@ -690,3 +690,8 @@
 /* Pan the balance puck between the two stereo stops. */
 [data-artwork="pan"] > [data-part="stereo"] { --aq-pose: scaleX(.91); --aq-step: 0.09; }
 [data-artwork="pan"] > [data-part="balance"] { --aq-pose: translateX(-2.8px); --aq-rebound: translateX(2.4px); }
+
+/* Sweep the rotary pointer around the dial spindle. */
+[data-artwork="knob"] > [data-part="range"] { --aq-pose: none; --aq-trace: .32; stroke-dasharray: 1; }
+[data-artwork="knob"] > [data-part="dial"] { --aq-pose: scale(.96); --aq-step: 0.08; }
+[data-artwork="knob"] > [data-part="dial-index"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 12px 12.5px; --aq-rebound: rotate(4deg); }
