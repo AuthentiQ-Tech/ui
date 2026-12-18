@@ -1470,3 +1470,7 @@
 /* Enter through the account doorway. */
 [data-artwork="sign-in"] > [data-part="door"] { --aq-pose: translateX(.6px); --aq-step: 0.15; }
 [data-artwork="sign-in"] > [data-part="arrow"] { --aq-pose: translateX(2.71px); --aq-rebound: translateX(-.4px); }
+
+/* Leave the account doorway behind. */
+[data-artwork="sign-out"] > [data-part="door"] { --aq-pose: translateX(.92px); }
+[data-artwork="sign-out"] > [data-part="arrow"] { --aq-pose: translateX(-1.27px); --aq-step: 0.08; --aq-rebound: translateX(.52px); }
