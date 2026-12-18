@@ -623,3 +623,8 @@
 [data-artwork="mute"] > [data-part="cone"] { --aq-pose: scaleX(.88); --aq-origin: right; }
 [data-artwork="mute"] > [data-part="near"] { --aq-pose: rotate(13deg); --aq-box: view-box; --aq-origin: 19px 12px; }
 [data-artwork="mute"] > [data-part="far"] { --aq-pose: rotate(13deg); --aq-box: view-box; --aq-origin: 19px 12px; }
+
+/* Damp the solid cone against the muted mark. */
+[data-artwork="mute.filled"] > [data-part="cone"] { --aq-pose: scaleX(.8); --aq-origin: right; }
+[data-artwork="mute.filled"] > [data-part="near"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 19px 12px; }
+[data-artwork="mute.filled"] > [data-part="far"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 19px 12px; }
