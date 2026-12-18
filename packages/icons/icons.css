@@ -1102,3 +1102,11 @@
 
 /* Seat the selected gear with a backward detent. */
 [data-artwork="settings.filled"] > [data-part="body"] { --aq-pose: rotate(-60deg); --aq-rebound: rotate(4deg); }
+
+/* Counter-slide the two controls while adjusting their rail ends. */
+[data-artwork="tune"] > [data-part="upper-start"] { --aq-pose: scaleX(1.4); --aq-origin: left; }
+[data-artwork="tune"] > [data-part="upper-end"] { --aq-pose: scaleX(.88); --aq-step: 0.01; --aq-origin: right; }
+[data-artwork="tune"] > [data-part="lower-start"] { --aq-pose: scaleX(.88); --aq-step: 0.14; --aq-origin: left; }
+[data-artwork="tune"] > [data-part="lower-end"] { --aq-pose: scaleX(1.4); --aq-step: 0.14; --aq-origin: right; }
+[data-artwork="tune"] > [data-part="upper"] { --aq-pose: translateX(1.2px); }
+[data-artwork="tune"] > [data-part="lower"] { --aq-pose: translateX(-1.2px); --aq-step: 0.14; }
