@@ -87,7 +87,7 @@ export function WaitStudy({loading,...props}:StudyProps & {loading:boolean}) {
     <header className="grid gap-2">
       <p className="text-label-large text-primary">Communication</p>
       <h1 className="wrap-anywhere text-headline-large sm:text-display-large">{name}</h1>
-      <p className={note}>{loading?"Name the wait and clear it when the result arrives.":"Show the last reported value. Leave the percentage out until the task can measure it."}</p>
+      <p className={note}>{loading?"Name the wait and clear it when the result arrives.":"The percentage updates immediately. The fill catches up as the wave travels through it."}</p>
     </header>
     <div className="grid min-w-0 gap-9" data-still={still||undefined} data-density={compact?"compact":"default"}>
       <section aria-label="Playground" className="grid min-w-0 gap-7 lg:grid-cols-2">
@@ -115,7 +115,7 @@ export function WaitStudy({loading,...props}:StudyProps & {loading:boolean}) {
             <Switch checked={rtl} onCheckedChange={setRtl}>Right to left</Switch>
             <Switch checked={still} onCheckedChange={setStill}>Reduced motion</Switch>
           </div>
-          <p className={note}>Tab to Replay wait and press Space. Choose Complete during the loop. Only the controls take focus. Both densities keep the same mark size.</p>
+          <p className={note}>{loading ? "Tab to Replay wait and press Space. Choose Complete during the loop." : "Switch between 38% and 62% mid-flow. Tab to Complete and press Space to settle the wave. Replay wait removes the percentage."} Only the controls take focus. Both densities keep the same mark size.</p>
         </div>
       </section>
       {loading ? <>

@@ -52,7 +52,8 @@ test("wave follows the available width and timeline fractions remain independent
   const study = page.getByRole("region",{name:"Playground"});
   const bar = study.getByRole("progressbar");
   await study.getByRole("button",{name:"Complete"}).click();
-  expect((await bar.locator("svg").boundingBox())?.width).toBe((await bar.boundingBox())?.width);
+  const fullWidth = (await bar.boundingBox())?.width;
+  await expect.poll(async () => (await bar.locator("svg").boundingBox())?.width).toBe(fullWidth);
   await study.getByText("Right to left").click();
   await study.getByRole("button",{name:"38%"}).click();
   const wave = await bar.locator("svg").boundingBox();
@@ -83,3 +84,56 @@ test("ABX cancellation clears the wait and permits another render",async({page})
   await expect(page.getByText("Trial 1 of 16")).toBeVisible();
   await expect(mark).toHaveCount(0);
 });
+
+for (const shape of ["linear", "circular"]) {
+  test(shape + " wave travels within the fill and reverses from the painted value", async ({page}) => {
+    await page.goto("./components/progress/");
+    const study = page.getByRole("region", {name:"Playground"});
+    const bar = study.getByRole("progressbar");
+    const choose = (name:string) => study.getByRole("button", {name, exact:true}).click();
+    await choose(shape);
+    const crest = bar.locator(".aq-progress-flow, .aq-progress-ripple");
+    const frame = (time:number) => crest.evaluate((el, ms) => {
+      const wave = el.getAnimations()[0]!;
+      wave.pause();
+      wave.currentTime = ms;
+      return getComputedStyle(el).transform;
+    }, time);
+    const first = await frame(0);
+    expect(await frame(250)).not.toBe(first);
+    await expect(bar).toHaveAttribute("aria-valuenow","62");
+
+    // Seek inside the transition without depending on the browser's frame rate.
+    const middle = await study.evaluate(el => {
+      const mark = el.querySelector<HTMLElement>('[role="progressbar"]')!;
+      const read = () => Number(getComputedStyle(mark).getPropertyValue("--aq-progress-value"));
+      const press = (label:string) => Array.from(el.querySelectorAll("button")).find(b => b.textContent === label)!.click();
+      press("38%");
+      return new Promise<number[]>(resolve => requestAnimationFrame(() => {
+        const transition = mark.getAnimations()[0]!;
+        transition.pause();
+        transition.currentTime = Number(transition.effect!.getTiming().duration) / 4;
+        const before = read();
+        const reported = Number(mark.getAttribute("aria-valuenow"));
+        press("62%");
+        requestAnimationFrame(() => {
+          const reverse = mark.getAnimations()[0]!;
+          reverse.currentTime = 0;
+          resolve([before, reported, read()]);
+        });
+      }));
+    });
+    expect(middle[0]).toBeGreaterThan(38);
+    expect(middle[0]).toBeLessThan(62);
+    expect(middle[1]).toBe(38);
+    expect(middle[2]).toBeCloseTo(middle[0]!, 0);
+    await expect(bar).toHaveCSS("--aq-progress-value","62");
+    await choose("Complete");
+    await expect(crest).toHaveCSS("animation-play-state","paused");
+    await page.emulateMedia({ reducedMotion:"reduce" });
+    await choose("38%");
+    await expect(bar).toHaveCSS("--aq-progress-value","38");
+    await expect(crest).toHaveCSS("animation-name","none");
+    expect(await bar.evaluate(el => el.getAnimations({subtree:true}).length)).toBe(0);
+  });
+}
