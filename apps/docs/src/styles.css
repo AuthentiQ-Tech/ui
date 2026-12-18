@@ -313,3 +313,4 @@
   --md-sys-motion-default-spatial-duration: 0ms;
   --md-sys-motion-fast-effects-duration: 0ms;
 }
+.gain-frames [data-frame="Focus"] .aq-cue { outline-offset: -3px; }

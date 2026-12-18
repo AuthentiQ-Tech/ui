@@ -6,7 +6,7 @@ The lab lives at `../mix-lab` when both repos are siblings. Components receive p
 
 ## Rules
 
-- Meter frames stay out of React state. Adapt the lab's `shown()` buffer to a `Signal` and pass that signal to `LevelMeter`, `LoudnessMeter`, `EqEditor`, and `Timeline`.
+- Meter frames stay out of React state. Adapt the lab's `shown()` buffer for LevelMeter, LoudnessMeter and EqEditor. Timeline takes normalized playhead positions.
 - `onLive` maps to the lab's `previewParam`. `onCommit` maps to `finishParam` or a one-shot setter.
 - Role, scene, and marker kinds are strings the product owns. Pass labels and color roles in. The library does not import the lab schema.
 
@@ -40,7 +40,9 @@ Lab rows call previewParam then previewParam and finishParam on commit. lib/engi
 
 ### Markers and scenes
 
-`TakeMarker` `{ frame, kind, channel, note }` maps to `Markers` items `{ id, frame, kind, channel, note }`. Kind colors come from a `kindRoles` map the product passes.
+At 5209d94 under ui/src, components/shell/marker-menu.tsx passes recording.markers to components/record/marker-bar.tsx. Map frame, kind and occurrence to a stable ID. Supply kind, a label from note, channel or kind, and formatted time. Keep the original frame by ID. Live input disables jumps even during recording. A file jump calls actions.seek(frame) then closes the menu. Creation and shortcuts are separate.
+
+components/timeline/timeline-panel.tsx paints the store each animation frame. A file click seeks to a rounded nonnegative frame. Drag sets loop bounds. The library offers keyboard jumps to named clip starts only. lib/engine.ts updates transport optimistically and sends seek. No asynchronous acceptance or rollback in this path. CueStudy simulates 48 kHz frames bounded to 0…960000 like mix-console.tsx seekBy. Start again at zero. L switches sources in the demo only. No live engine, zoom, loop editing or marker creation.
 
 At 5209d94, use scene.name for both id and label. Map null activeScene to Base. onSelect requests recall or clear. Store is separate and never recalls. See [SceneBar](../../packages/web/docs/components/scene-bar.md).
 
