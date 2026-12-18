@@ -1371,3 +1371,7 @@
 /* Turn on power before launching the application. */
 [data-artwork="launch-at-login"] > [data-part="boot"] { --aq-pose: rotate(-13deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(3deg); }
 [data-artwork="launch-at-login"] > [data-part="start"] { --aq-pose: translateX(1.2px); --aq-step: 0.13; --aq-rebound: scale(.91); }
+
+/* Engage the license key inside the card. */
+[data-artwork="license"] > [data-part="card"] { --aq-pose: scaleX(.95); --aq-origin: right; }
+[data-artwork="license"] > [data-part="key"] { --aq-pose: translateX(1.2px); --aq-step: 0.08; --aq-rebound: translateX(-.43px); }
