@@ -1288,3 +1288,11 @@
 [data-artwork="bug"] > [data-part="body"] { --aq-pose: translateY(-.73px); }
 [data-artwork="bug"] > [data-part="left-legs"] { --aq-pose: rotate(-7deg); --aq-box: view-box; --aq-origin: 6px 14px; --aq-rebound: rotate(4deg); }
 [data-artwork="bug"] > [data-part="right-legs"] { --aq-pose: rotate(7deg); --aq-step: 0.11; --aq-box: view-box; --aq-origin: 18px 14px; --aq-rebound: rotate(-4deg); }
+
+/* Read the calendar dates across a week boundary. */
+[data-artwork="calendar"] > [data-part="page"] { --aq-pose: scaleY(.95); --aq-origin: top; }
+[data-artwork="calendar"] > [data-part="binding"] { --aq-ink: .87; }
+[data-artwork="calendar"] > [data-part="first"] { --aq-pose: scale(1.43); --aq-step: 0.03; }
+[data-artwork="calendar"] > [data-part="second"] { --aq-pose: scale(1.43); --aq-step: 0.1; }
+[data-artwork="calendar"] > [data-part="third"] { --aq-pose: scale(1.43); --aq-step: 0.17; }
+[data-artwork="calendar"] > [data-part="fourth"] { --aq-pose: scale(1.43); --aq-step: 0.24; }
