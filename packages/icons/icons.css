@@ -216,9 +216,8 @@
   }
 
   .aq-icon[data-animate="loop"] > [data-part="samples"] {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: aq-meter-level var(--md-sys-motion-slow-spatial-duration, 600ms) ease-in-out infinite alternate;
+    animation: aq-gesture calc(2 * var(--aq-beat)) ease-in-out infinite;
+    animation-delay: calc(2 * var(--aq-beat) * var(--aq-step));
   }
 
   .aq-icon[data-animate="loop"] > [data-part="sync"] {
@@ -230,10 +229,6 @@
   .aq-icon[data-animate="loop"] > [data-part="broadcast"] {
     animation: aq-radio-signal var(--md-sys-motion-slow-effects-duration, 600ms) ease-in-out infinite alternate;
   }
-}
-
-@keyframes aq-meter-level {
-  to { transform: scaleY(0.57); }
 }
 
 @keyframes aq-radio-signal {
