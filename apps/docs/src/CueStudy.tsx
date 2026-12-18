@@ -1,5 +1,6 @@
+import { FileTools, MarkerTools } from "./CueTools";
 import { Button, Switch } from "@authentiq-tech/web";
-import { Markers, Timeline } from "@authentiq-tech/web/audio";
+import { Markers, Timeline, type MarkerKind } from "@authentiq-tech/web/audio";
 import { useRef, useState } from "react";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
 import { Scene, Usage } from "./StudySamples";
@@ -11,6 +12,7 @@ const cues = [
   {id:"solo", kind:"lead", label:"Lead vocal", lane:"Soloist", start:0.35, end:0.7},
   {id:"close", kind:"prayer", label:"Closing prayer", lane:"Speech", start:0.8, end:1},
 ] as const;
+const kinds: MarkerKind[] = ["marker","lead","good","bad","worship","sermon","prayer","announcements","other","note"];
 const time = (frame: number) => "0:" + String(Math.floor(frame / rate)).padStart(2,"0");
 
 export function CueStudy({timeline, ...props}: StudyProps & {timeline:boolean}) {
@@ -65,6 +67,7 @@ export function CueStudy({timeline, ...props}: StudyProps & {timeline:boolean}) 
           <p className="text-body-medium text-on-surface-variant">Simulated file positions at 48 kHz. Live input keeps the last file position and locks jumps. No audio plays.</p>
         </section>
       </div>
+      {timeline ? <FileTools/> : <MarkerTools/>}
       <section className="gain-frames grid gap-4">
         <h2 className="text-headline-small">Simulated states</h2>
         <div inert className="grid gap-6 sm:grid-cols-2">
@@ -77,6 +80,23 @@ export function CueStudy({timeline, ...props}: StudyProps & {timeline:boolean}) 
           })}
         </div>
       </section>
+      {timeline ? <section className="grid gap-4" aria-label="Short clips">
+        <h2 className="text-headline-small">Overlapping clips</h2>
+        <p className="text-body-medium text-on-surface-variant">One-frame cues keep a visible dot, even at the file edges. These examples show the playhead over the middle cue.</p>
+        <div inert>
+          <Timeline label="One-frame cues" playhead={0.5} onSelect={()=>{}} clips={[
+            {id:"first",lane:"Room",label:"First frame",start:0,end:1/length},
+            {id:"bed",lane:"Room",label:"Room tone",start:0.2,end:0.7},
+            {id:"middle",lane:"Room",label:"Clap",start:0.5,end:0.5+1/length},
+            {id:"last",lane:"Room",label:"Last frame",start:1-1/length,end:1},
+          ]}/>
+        </div>
+      </section> : <section className="grid gap-4">
+        <h2 className="text-headline-small">Marker kinds</h2>
+        <div inert>
+          <Markers label="Marker kinds" markers={kinds.map(kind=>({kind,id:kind,label:kind[0]!.toUpperCase()+kind.slice(1)}))} onSelect={()=>{}}/>
+        </div>
+      </section>}
       <Usage lines={[timeline ? '<Timeline label="Take" clips={clips} playhead={frame / length}' : '<Markers label="Cues" markers={markers}', '  disabled={live} selectedId={current} onSelect={jump} />']}/>
     </div>
   </StudyLayout>;
