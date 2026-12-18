@@ -992,3 +992,7 @@
 [data-artwork="preset-load"] > [data-part="panel"] { --aq-ink: .93; }
 [data-artwork="preset-load"] > [data-part="setting"] { --aq-pose: translateX(1.14px); --aq-step: 0.02; }
 [data-artwork="preset-load"] > [data-part="apply"] { --aq-pose: none; --aq-step: 0.21; --aq-trace: .74; stroke-dasharray: 1; }
+
+/* Pull a previous revision back into view. */
+[data-artwork="restore"] > [data-part="page"] { --aq-pose: scaleY(.94); --aq-step: 0.13; --aq-origin: bottom; }
+[data-artwork="restore"] > [data-part="return"] { --aq-pose: translateX(-.98px); }
