@@ -601,3 +601,7 @@
 /* Rebound the transport wedge at the start line. */
 [data-artwork="skip-start"] > [data-part="start"] { --aq-pose: scaleX(1.4); --aq-step: 0.13; }
 [data-artwork="skip-start"] > [data-part="play"] { --aq-pose: translateX(-1.65px); --aq-rebound: translateX(.65px); }
+
+/* Follow the upper loop and return below. */
+[data-artwork="loop"] > [data-part="forward"] { --aq-pose: translateX(1.2px); --aq-trace: .28; stroke-dasharray: 1; }
+[data-artwork="loop"] > [data-part="return"] { --aq-pose: translateX(-1.2px); --aq-step: 0.18; --aq-trace: .28; stroke-dasharray: 1; }
