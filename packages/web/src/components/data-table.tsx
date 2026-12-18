@@ -1,3 +1,4 @@
+import { ScrollView } from "./scroll-view";
 import { SortDownIcon, SortUpIcon } from "@authentiq-tech/icons";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import { cn } from "../lib/cn";
@@ -42,7 +43,8 @@ export function DataTable<Row extends { id: string }>({
   emptyMessage, className, ...rest
 }: DataTableProps<Row>) {
   return (
-    <div {...rest} className={cn("aq-table w-full min-w-0 overflow-auto rounded-large bg-surface-container-low", className)}>
+    <ScrollView {...rest} aria-label={rest["aria-label"] ?? label} dir={rest.dir === "rtl" || rest.dir === "ltr" ? rest.dir : undefined}
+      axis="both" contentClassName="w-full" className={cn("aq-table w-full rounded-large bg-surface-container-low", className)}>
       <table className="w-full border-separate border-spacing-0 text-start text-body-medium text-on-surface" aria-label={label}>
         <thead>
           <tr>
@@ -96,6 +98,6 @@ export function DataTable<Row extends { id: string }>({
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollView>
   );
 }

@@ -1,3 +1,4 @@
+import { ScrollView } from "./scroll-view";
 import { useNavigationLayout } from "../lib/use-navigation-layout";
 import type { ReactNode, KeyboardEvent } from "react";
 import { Ripple } from "./ripple";
@@ -52,48 +53,50 @@ export function Tabs({ label, items, value, onValueChange, className }: TabsProp
   }
 
   return (
-    <div
-      ref={list}
-      role="tablist"
-      aria-label={label}
-      aria-orientation="horizontal"
-      className={cn("relative flex min-w-0 overflow-x-auto", className)}
-      onKeyDown={onKeyDown}
-    >
-      {items.map((item) => {
-        const selected = item.value === value && !item.disabled;
-        return (
-          <button
-            key={item.value}
-            type="button"
-            role="tab"
-            data-value={item.value}
-            aria-selected={selected}
-            aria-controls={item.panelId}
-            data-selected={selected ? "" : undefined}
-            data-disabled={item.disabled ? "" : undefined}
-            tabIndex={item === current ? 0 : -1}
-            disabled={item.disabled}
-            className={cn(
-              "aq-tab state-layer focus-ring inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 rounded-small text-title-small",
-              selected ? "text-primary" : "text-on-surface-variant",
-              "disabled:pointer-events-none disabled:text-on-surface/38",
-            )}
-            onClick={() => {
-              if (!item.disabled) onValueChange(item.value);
-            }}
-          >
-            <Ripple disabled={!!item.disabled}/>
-            {item.icon && <span aria-hidden="true" className="shrink-0 [&_svg]:size-6">{item.icon}</span>}
-            <span className="truncate" dir="auto" title={item.label}>{item.label}</span>
-          </button>
-        );
-      })}
-      {current?.value === value && (
-        <span aria-hidden="true" className="aq-tab-line pointer-events-none absolute bottom-1.5">
-          <span className="aq-nav-mark mx-3 block h-full rounded-full bg-primary" />
-        </span>
-      )}
-    </div>
+    <ScrollView.Viewport axis="horizontal">
+      <div
+        ref={list}
+        role="tablist"
+        aria-label={label}
+        aria-orientation="horizontal"
+        className={cn("relative flex min-w-0", className)}
+        onKeyDown={onKeyDown}
+      >
+        {items.map((item) => {
+          const selected = item.value === value && !item.disabled;
+          return (
+            <button
+              key={item.value}
+              type="button"
+              role="tab"
+              data-value={item.value}
+              aria-selected={selected}
+              aria-controls={item.panelId}
+              data-selected={selected ? "" : undefined}
+              data-disabled={item.disabled ? "" : undefined}
+              tabIndex={item === current ? 0 : -1}
+              disabled={item.disabled}
+              className={cn(
+                "aq-tab state-layer focus-ring inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 rounded-small text-title-small",
+                selected ? "text-primary" : "text-on-surface-variant",
+                "disabled:pointer-events-none disabled:text-on-surface/38",
+              )}
+              onClick={() => {
+                if (!item.disabled) onValueChange(item.value);
+              }}
+            >
+              <Ripple disabled={!!item.disabled}/>
+              {item.icon && <span aria-hidden="true" className="shrink-0 [&_svg]:size-6">{item.icon}</span>}
+              <span className="truncate" dir="auto" title={item.label}>{item.label}</span>
+            </button>
+          );
+        })}
+        {current?.value === value && (
+          <span aria-hidden="true" className="aq-tab-line pointer-events-none absolute bottom-1.5">
+            <span className="aq-nav-mark mx-3 block h-full rounded-full bg-primary" />
+          </span>
+        )}
+      </div>
+    </ScrollView.Viewport>
   );
 }

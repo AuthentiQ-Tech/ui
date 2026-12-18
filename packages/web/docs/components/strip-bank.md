@@ -53,6 +53,8 @@ Custom. Groups are separated by an outline-variant rule. The canvas covers the b
 
 ## Design decisions
 
+ScrollView moves the strips and their shared meter canvas together. The horizontal thumb sits below the controls. Channel-name navigation stays on the buttons.
+
 One canvas, clipped to each slot with a translate, reuses `paintLevelMeter`. Arrow keys move between names because the fader already uses arrows for its value.
 
 ## Replaces in herald-mix-lab

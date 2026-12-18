@@ -51,6 +51,8 @@ The element is a navigation landmark named by `label`. The selected destination 
 
 ## Design decisions
 
+ScrollView.Viewport keeps the navigation landmark as the vertical scroll owner. A short rail reveals focused destinations without adding a second tab stop or covering labels with a thumb.
+
 Keep the rail on an opaque page or inside a single paper host. The button owns input across its entire label and the icon pill bounds the ripple, halo and focus ring. Short containers scroll vertically. The header and 64 px destinations keep their size. The rail reveals a newly selected destination and protects keyboard focus during resize. Try Short rail with Search header, then use Replay selection. Long labels truncate. Keep destination names distinct at this width. Compact spacing, motion and disabled handling are AuthentiQ extensions.
 
 ## Replaces in herald-mix-lab

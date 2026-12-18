@@ -51,6 +51,8 @@ Custom. The bar is surface-container, padding 4, fully round. A selected scene i
 
 ## Design decisions
 
+ScrollView.Viewport keeps the group as the horizontal scroll owner. Use the forwarded ref for scroll position. The buttons keep their full targets and the bar reveals keyboard focus independently of recall.
+
 Recall changes the mix. No tab panel opens. Keep the row opaque over live audio and place editing controls outside the group.
 
 ## Replaces in herald-mix-lab

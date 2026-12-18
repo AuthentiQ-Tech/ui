@@ -53,6 +53,8 @@ There is no data-table token. The surface is surface-container, the header is la
 
 ## Design decisions
 
+ScrollView manages both axes inside the table frame. Set a height constraint on the frame for a long table. Use the ref on the viewport to restore position after sorting.
+
 The table does not own sort state. The caller passes `sort` and `onSort`.
 
 ## Replaces in herald-mix-lab

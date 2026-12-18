@@ -1,3 +1,4 @@
+import { ScrollView } from "./scroll-view";
 import type { HTMLAttributes } from "react";
 import { cn } from "../lib/cn";
 import { Checkbox } from "./checkbox";
@@ -20,7 +21,8 @@ export interface RoutingMatrixProps extends Omit<HTMLAttributes<HTMLDivElement>,
 export function RoutingMatrix({ label, sources, destinations, routes, onToggle, className, ...props }: RoutingMatrixProps) {
   const routed = (source: string, destination: string) => routes.some((route) => route.source === source && route.destination === destination);
   return (
-    <div role="group" aria-label={label} className={cn("max-w-xl overflow-x-auto", className)} {...props}>
+    <ScrollView axis="horizontal" role="group" contentClassName="pb-6" className={cn("max-w-xl", className)}
+      {...props} aria-label={props["aria-label"] ?? label} dir={props.dir === "rtl" || props.dir === "ltr" ? props.dir : undefined}>
       <table className="border-separate border-spacing-2">
         <thead>
           <tr>
@@ -50,6 +52,6 @@ export function RoutingMatrix({ label, sources, destinations, routes, onToggle, 
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollView>
   );
 }

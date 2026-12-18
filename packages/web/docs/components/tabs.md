@@ -51,6 +51,8 @@ The container is a tablist. Each item is a tab with `aria-selected`. Only one en
 
 ## Design decisions
 
+ScrollView.Viewport keeps the tablist as the horizontal scroll owner. Arrow keys move focus and reveal the selected tab. The hidden bar leaves the underline and every tab target clear.
+
 Keep the host surface visible between controls. Supply panelId on each item and give its panel the matching id and accessible name. Keep inactive panels hidden. Use stable unique values and choose an enabled value when the set changes. With a missing or disabled value no tab claims selection. The first enabled tab remains reachable without firing a change. The strip reveals the active tab after a resize or label reflow. Unrelated renders preserve manual scrolling. Compact spacing, motion and disabled handling are AuthentiQ extensions.
 
 ## Replaces in herald-mix-lab

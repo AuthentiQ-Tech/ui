@@ -1,3 +1,4 @@
+import { ScrollView } from "./scroll-view";
 import { useEffect, useRef } from "react";
 import { createCanvasTheme, observeCanvasSize, sizeCanvas } from "../audio/canvas-theme";
 import { readSignal, type LevelSource } from "../audio/read-signal";
@@ -137,7 +138,7 @@ export function StripBank({
   }
 
   return (
-    <div role="group" aria-label={label} className={cn("max-w-full overflow-x-auto", className)}>
+    <ScrollView axis="horizontal" role="group" aria-label={label} contentClassName="pb-6" className={cn("max-w-full", className)}>
       <div ref={rootRef} className="relative w-max">
         <div className="flex items-start gap-3">
           {groups.map((group) => (
@@ -179,6 +180,6 @@ export function StripBank({
         </div>
         <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
       </div>
-    </div>
+    </ScrollView>
   );
 }

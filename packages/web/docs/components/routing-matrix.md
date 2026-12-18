@@ -49,6 +49,8 @@ Custom. Cells use Checkbox. Headers are label-small. Source names are label-medi
 
 ## Design decisions
 
+ScrollView keeps wide route grids inside the panel. The horizontal thumb sits below the last row so it cannot intercept a routing change.
+
 The matrix does not own the route list. `onToggle` tells the product the next state.
 
 ## Replaces in herald-mix-lab
