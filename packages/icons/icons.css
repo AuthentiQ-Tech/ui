@@ -1027,3 +1027,7 @@
 [data-artwork="autosave"] > [data-part="disk"] { --aq-ink: .87; }
 [data-artwork="autosave"] > [data-part="clock"] { --aq-ink: .94; }
 [data-artwork="autosave"] > [data-part="hands"] { --aq-pose: rotate(67deg); --aq-step: 0.08; --aq-box: view-box; --aq-origin: 16.5px 16.5px; }
+
+/* Pull the inspector pane inward from the right edge. */
+[data-artwork="inspector"] > [data-part="window"] { --aq-ink: .93; }
+[data-artwork="inspector"] > [data-part="panel"] { --aq-pose: translateX(-2px); --aq-rebound: translateX(.45px); }
