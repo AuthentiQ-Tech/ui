@@ -836,3 +836,8 @@
 [data-artwork="kick"] > [data-part="head"] { --aq-pose: scale(1.06); --aq-step: 0.09; --aq-rebound: scale(.97); }
 [data-artwork="kick"] > [data-part="feet"] { --aq-step: 0.12; --aq-ink: .9; }
 [data-artwork="kick"] > [data-part="pedal"] { --aq-pose: scaleY(.63); --aq-origin: bottom; --aq-rebound: scaleY(1.09); }
+
+/* Alternate stick strikes over the drum skin. */
+[data-artwork="drums"] > [data-part="shell"] { --aq-pose: scaleY(.86); --aq-step: 0.09; --aq-origin: bottom; --aq-rebound: scaleY(1.03); }
+[data-artwork="drums"] > [data-part="left-stick"] { --aq-pose: rotate(22deg); --aq-step: 0.12; --aq-box: view-box; --aq-origin: 4px 3px; }
+[data-artwork="drums"] > [data-part="right-stick"] { --aq-pose: rotate(-22deg); --aq-box: view-box; --aq-origin: 20px 3px; }
