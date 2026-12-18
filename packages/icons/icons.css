@@ -657,3 +657,8 @@
 [data-artwork="unlink"] > [data-part="left"] { --aq-pose: translateX(-.82px); }
 [data-artwork="unlink"] > [data-part="right"] { --aq-pose: translateX(.82px); }
 [data-artwork="unlink"] > [data-part="bridge"] { --aq-pose: scaleX(1.14); --aq-ink: .51; }
+
+/* Hold the peaks while left and right levels alternate. */
+[data-artwork="meter"] > [data-part="peak"] { --aq-pose: translateY(-1.1px); --aq-step: 0.18; }
+[data-artwork="meter"] > [data-part="level-left"] { --aq-pose: scaleY(.57); --aq-origin: bottom; --aq-rebound: scaleY(1.08); }
+[data-artwork="meter"] > [data-part="level-right"] { --aq-pose: scaleY(1.23); --aq-step: 0.12; --aq-origin: bottom; --aq-rebound: scaleY(.62); }
