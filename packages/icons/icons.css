@@ -1384,3 +1384,7 @@
 /* Land the location pin on its center point. */
 [data-artwork="location"] > [data-part="pin"] { --aq-pose: translateY(-1.5px); --aq-rebound: translateY(.48px); }
 [data-artwork="location"] > [data-part="position"] { --aq-pose: scale(.6); --aq-step: 0.1; --aq-rebound: scale(1.12); }
+
+/* Engage the shackle in the lock housing. */
+[data-artwork="lock"] > [data-part="shackle"] { --aq-pose: translateY(-1.71px); }
+[data-artwork="lock"] > [data-part="body"] { --aq-pose: scaleY(.94); --aq-step: 0.13; --aq-origin: bottom; }
