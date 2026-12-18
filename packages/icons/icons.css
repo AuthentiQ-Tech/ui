@@ -1413,3 +1413,7 @@
 [data-artwork="notification.filled"] > [data-part="bell"] { --aq-pose: rotate(13deg); --aq-box: view-box; --aq-origin: 12px 4px; --aq-rebound: rotate(-8deg); }
 [data-artwork="notification.filled"] > [data-part="cap"] { --aq-ink: .85; }
 [data-artwork="notification.filled"] > [data-part="clapper"] { --aq-pose: translateX(-1.38px); --aq-step: 0.06; --aq-rebound: translateX(.82px); }
+
+/* Receive the offering in the open hand. */
+[data-artwork="offering"] > [data-part="gift"] { --aq-pose: translateY(2.38px); --aq-rebound: translateY(-.54px); }
+[data-artwork="offering"] > [data-part="palm"] { --aq-pose: scaleY(.8); --aq-step: 0.15; --aq-origin: bottom; }
