@@ -1006,3 +1006,10 @@
 [data-artwork="device"] > [data-part="socket"] { --aq-pose: scale(.64); }
 [data-artwork="device"] > [data-part="short"] { --aq-pose: scaleY(1.42); --aq-step: 0.13; --aq-origin: bottom; }
 [data-artwork="device"] > [data-part="long"] { --aq-pose: scaleY(.43); --aq-step: 0.22; --aq-origin: bottom; }
+
+/* Read the recorded samples across the folder. */
+[data-artwork="recording-folder"] > [data-part="folder"] { --aq-ink: .93; }
+[data-artwork="recording-folder"] > [data-part="one"] { --aq-pose: scaleY(1.42); }
+[data-artwork="recording-folder"] > [data-part="two"] { --aq-pose: scaleY(.47); --aq-step: 0.1; }
+[data-artwork="recording-folder"] > [data-part="three"] { --aq-pose: scaleY(1.7); --aq-step: 0.2; }
+[data-artwork="recording-folder"] > [data-part="four"] { --aq-pose: scaleY(.57); --aq-step: 0.3; }
