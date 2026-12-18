@@ -715,3 +715,9 @@
 /* Open the gate at the threshold elbow. */
 [data-artwork="gate"] > [data-part="axes"] { --aq-ink: .9; }
 [data-artwork="gate"] > [data-part="threshold"] { --aq-pose: none; --aq-step: 0.06; --aq-trace: .54; stroke-dasharray: 1; }
+
+/* Bring uneven input levels toward the target pair. */
+[data-artwork="leveler"] > [data-part="first"] { --aq-pose: scaleY(.57); }
+[data-artwork="leveler"] > [data-part="second"] { --aq-pose: scaleY(1.27); --aq-step: 0.06; }
+[data-artwork="leveler"] > [data-part="third"] { --aq-pose: scaleY(.47); --aq-step: 0.12; }
+[data-artwork="leveler"] > [data-part="target"] { --aq-pose: scaleY(1.15); --aq-step: 0.19; --aq-rebound: scaleY(.94); }
