@@ -597,3 +597,7 @@
 /* Chase the later chevron from left to right. */
 [data-artwork="seek-forward"] > [data-part="near"] { --aq-pose: translateX(1.7px); }
 [data-artwork="seek-forward"] > [data-part="far"] { --aq-pose: translateX(1.7px); --aq-step: 0.13; }
+
+/* Rebound the transport wedge at the start line. */
+[data-artwork="skip-start"] > [data-part="start"] { --aq-pose: scaleX(1.4); --aq-step: 0.13; }
+[data-artwork="skip-start"] > [data-part="play"] { --aq-pose: translateX(-1.65px); --aq-rebound: translateX(.65px); }
