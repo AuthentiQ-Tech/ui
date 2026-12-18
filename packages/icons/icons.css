@@ -1325,3 +1325,7 @@
 /* Lift the envelope flap from its fold. */
 [data-artwork="email"] > [data-part="envelope"] { --aq-pose: scaleY(.94); --aq-step: 0.09; --aq-origin: bottom; }
 [data-artwork="email"] > [data-part="flap"] { --aq-pose: scaleY(.47); --aq-origin: top; }
+
+/* Refuse the action with a compact horizontal shake. */
+[data-artwork="error"] > [data-part="ring"] { --aq-pose: translateX(-.82px); --aq-rebound: translateX(.82px); }
+[data-artwork="error"] > [data-part="mark"] { --aq-pose: translateX(-.82px); --aq-rebound: translateX(.82px); }
