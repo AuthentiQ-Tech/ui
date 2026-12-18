@@ -7,6 +7,7 @@ function pair<A extends string, B extends string>(a: A, first: string, b: B, sec
 }
 
 export const studies = {
+  "routing-matrix": { label: "RoutingMatrix", peer: "checkbox", peerLabel: "Checkbox" },
   ...pair("timeline", "Timeline", "markers", "Markers"),
   ...pair("transport", "Transport", "record-controls", "RecordControls"),
   ...pair("bus-section", "BusSection", "monitor-controls", "MonitorControls"),

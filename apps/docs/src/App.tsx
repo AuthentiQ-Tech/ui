@@ -44,7 +44,8 @@ import {
   themeAttributes,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
-import { createSignal, DecisionReadout, RecordControls, RoutingMatrix, SceneBar, StripBank, Timeline, Transport, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
+import { RoutingStudy } from "./RoutingStudy";
+import { createSignal, StripBank, type StripChannel } from "@authentiq-tech/web/audio";
 import * as iconModule from "@authentiq-tech/icons";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import * as illustrationModule from "@authentiq-tech/icons/illustrations";
@@ -229,12 +230,13 @@ export function App() {
   const sheets = path === "/components/side-sheet" || path === "/components/bottom-sheet";
   const modals = path === "/components/dialog" || path === "/components/command-palette";
   const waits = path === "/components/progress" || path === "/components/loading-indicator";
+  const routing = path === "/components/routing-matrix" || path === "/showcase";
   const cues = path === "/components/markers" || path === "/components/timeline";
   const playback = path === "/components/transport" || path === "/components/record-controls";
-  if (cues || playback || outputs || dynamics || frequency || strips || controls || balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  if (routing || cues || playback || outputs || dynamics || frequency || strips || controls || balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {cues ? <CueStudy key={path} timeline={path === "/components/timeline"} {...study}/> : playback ? <PlaybackStudy key={path} record={path === "/components/record-controls"} {...study}/> : outputs ? <OutputStudy key={path} monitor={path === "/components/monitor-controls"} {...study}/> : dynamics ? <DynamicsStudy key={path} editor={path === "/components/dynamics-editor"} {...study}/> : frequency ? <FrequencyStudy key={path} eq={path === "/components/eq-editor"} {...study}/> : strips ? <BankStudy key={path} bank={path === "/components/strip-bank"} {...study}/> : controls ? <StripControlStudy key={path} parameter={path === "/components/parameter-row"} {...study}/> : balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {routing ? <RoutingStudy key={path} consoleView={path === "/showcase"} {...study}/> : cues ? <CueStudy key={path} timeline={path === "/components/timeline"} {...study}/> : playback ? <PlaybackStudy key={path} record={path === "/components/record-controls"} {...study}/> : outputs ? <OutputStudy key={path} monitor={path === "/components/monitor-controls"} {...study}/> : dynamics ? <DynamicsStudy key={path} editor={path === "/components/dynamics-editor"} {...study}/> : frequency ? <FrequencyStudy key={path} eq={path === "/components/eq-editor"} {...study}/> : strips ? <BankStudy key={path} bank={path === "/components/strip-bank"} {...study}/> : controls ? <StripControlStudy key={path} parameter={path === "/components/parameter-row"} {...study}/> : balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -366,7 +368,6 @@ function Choice({
 function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/icons") return <Gallery key="icons" scenes={false} />;
   if (path === "/illustrations") return <Gallery key="illustrations" scenes />;
-  if (path === "/showcase") return <ShowcasePage />;
   if (path === "/inventory") return <InventoryPage />;
   if (path === "/foundations/color") return <ColorPage themeKey={themeKey} />;
   if (path === "/foundations/type") return <TypePage />;
@@ -378,7 +379,6 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/theming") return <ThemingPage />;
 
   if (path === "/components/benchmark") return <BenchmarkPage />;
-  if (path === "/components/routing-matrix") return <RoutingPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -779,72 +779,10 @@ function Gallery({ scenes }: { scenes: boolean }) {
   );
 }
 
-function ShowcasePage() {
-  const signals = useMemo(() => [createSignal(-14), createSignal(-20), createSignal(-8), createSignal(-28)], []);
-  const [scene, setScene] = useState("welcome");
-  const [playing, setPlaying] = useState(false);
-  const [recording, setRecording] = useState(false);
-  const channels = signals.map((level, index) => ({
-    id: `ch-${index + 1}`,
-    name: ["Pulpit", "Aisle", "Boom", "Stream"][index] ?? "Channel",
-    level,
-    fader: -6,
-    pan: 0,
-    mute: false,
-    solo: false,
-  }));
-  return (
-    <Section title="Herald Mix">
-      <SceneBar
-        label="Service"
-        selected={scene}
-        onSelect={setScene}
-        scenes={[
-          { id: "welcome", label: "Welcome" },
-          { id: "message", label: "Message" },
-        ]}
-      />
-      <div className="flex flex-wrap items-center gap-3">
-        <Transport label="Session transport" playing={playing} onPlayChange={setPlaying} onStop={() => setPlaying(false)} />
-        <RecordControls label="Take" recording={recording} onRecordChange={setRecording} />
-      </div>
-      <StripBank
-        label="Channels"
-        groups={[{ id: "room", label: "Room", channels }]}
-        onFaderLive={() => undefined}
-        onFaderCommit={() => undefined}
-        onPanLive={() => undefined}
-        onPanCommit={() => undefined}
-        onMuteChange={() => undefined}
-        onSoloChange={() => undefined}
-      />
-      <DecisionReadout label="Decisions" speech="open" duck="music" ride="vocal" />
-      <Timeline label="Session timeline" playhead={0.3} clips={[{ id: "talk", lane: "Talk", label: "Message", start: 0.2, end: 0.7 }]} />
-    </Section>
-  );
-}
-
 function InventoryPage() {
   return (
     <Section title="Inventory" artwork={<illustrationModule.HeroIllustration className="w-40 max-w-1/3 text-primary" animate={false} hover="self" idle />}>
       <pre className="max-w-3xl whitespace-pre-wrap text-body-small text-on-surface">{inventory}</pre>
-    </Section>
-  );
-}
-
-function RoutingPage() {
-  const [routes, setRoutes] = useState<RoutePoint[]>([]);
-  return (
-    <Section title="Routing">
-      <RoutingMatrix
-        label="Routes"
-        sources={["Pulpit"]}
-        destinations={["House"]}
-        routes={routes}
-        onToggle={(source, destination, routed) => {
-          setRoutes((current) => (routed ? [...current, { source, destination }] : current.filter((route) => route.source !== source || route.destination !== destination)));
-        }}
-      />
     </Section>
   );
 }
