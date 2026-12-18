@@ -761,3 +761,9 @@
 [data-artwork="bus"] > [data-part="lower"] { --aq-pose: scaleX(.59); --aq-step: 0.1; --aq-origin: right; }
 [data-artwork="bus"] > [data-part="middle"] { --aq-pose: scaleX(.45); --aq-step: 0.16; --aq-origin: right; }
 [data-artwork="bus"] > [data-part="sum"] { --aq-pose: translateX(1.1px); --aq-step: 0.22; }
+
+/* Fan out one source to the two destinations. */
+[data-artwork="routing"] > [data-part="source"] { --aq-pose: scale(.72); }
+[data-artwork="routing"] > [data-part="paths"] { --aq-pose: none; --aq-step: 0.07; --aq-trace: .53; stroke-dasharray: 1; }
+[data-artwork="routing"] > [data-part="top"] { --aq-pose: scale(.7); --aq-step: 0.17; --aq-rebound: scale(1.09); }
+[data-artwork="routing"] > [data-part="bottom"] { --aq-pose: scale(.7); --aq-step: 0.27; --aq-rebound: scale(1.09); }
