@@ -1099,3 +1099,6 @@
 /* Turn the six-lobed gear by one tooth around the hub. */
 [data-artwork="settings"] > [data-part="gear"] { --aq-pose: rotate(60deg); }
 [data-artwork="settings"] > [data-part="hub"] { --aq-ink: .79; }
+
+/* Seat the selected gear with a backward detent. */
+[data-artwork="settings.filled"] > [data-part="body"] { --aq-pose: rotate(-60deg); --aq-rebound: rotate(4deg); }
