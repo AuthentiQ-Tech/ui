@@ -1433,3 +1433,9 @@
 /* Adjust the lectern microphone on its gooseneck. */
 [data-artwork="pulpit"] > [data-part="lectern"] { --aq-ink: .93; }
 [data-artwork="pulpit"] > [data-part="gooseneck"] { --aq-pose: rotate(-15deg); --aq-box: view-box; --aq-origin: 8px 9px; --aq-rebound: rotate(4deg); }
+
+/* Locate three QR finder corners before resolving the modules. */
+[data-artwork="qr"] > [data-part="first"] { --aq-pose: scale(.71); }
+[data-artwork="qr"] > [data-part="second"] { --aq-pose: scale(.71); --aq-step: 0.09; }
+[data-artwork="qr"] > [data-part="third"] { --aq-pose: scale(.71); --aq-step: 0.18; }
+[data-artwork="qr"] > [data-part="modules"] { --aq-step: 0.27; --aq-ink: .42; }
