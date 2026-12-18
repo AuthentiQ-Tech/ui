@@ -1362,3 +1362,8 @@
 [data-artwork="help"] > [data-part="ring"] { --aq-pose: scale(.97); }
 [data-artwork="help"] > [data-part="hook"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 12px 10px; --aq-rebound: rotate(5deg); }
 [data-artwork="help"] > [data-part="dot"] { --aq-pose: translateY(.96px); --aq-step: 0.12; }
+
+/* Raise the information stem and settle the dot. */
+[data-artwork="info"] > [data-part="ring"] { --aq-ink: .86; }
+[data-artwork="info"] > [data-part="dot"] { --aq-pose: scale(1.56); --aq-step: 0.11; }
+[data-artwork="info"] > [data-part="stem"] { --aq-pose: scaleY(.72); --aq-origin: bottom; }
