@@ -28,11 +28,11 @@ it("clears both ring shapes at zero and drops stale values on an invalid sample"
   for (const wavy of [true, false]) {
     rerender(<Progress shape="circular" wavy={wavy} label="Render" value={-1}/>);
     expect(ring.getAttribute("aria-valuenow")).toBe("0");
-    expect(ring.style.getPropertyValue("--aq-progress-value")).toBe("0");
-    expect(ring.hasAttribute("data-running")).toBe(false);
+    expect(ring.querySelector<HTMLElement>(".aq-progress-measured")?.style.getPropertyValue("--aq-progress-value")).toBe("0");
+    expect(ring.querySelector(".aq-progress-measured")?.hasAttribute("data-running")).toBe(false);
     expect(ring.querySelector("circle.text-secondary-container")).toBeTruthy();
   }
   rerender(<Progress shape="circular" label="Render" value={NaN}/>);
   expect(ring.hasAttribute("aria-valuenow")).toBe(false);
-  expect(ring.classList.contains("aq-progress-spin")).toBe(true);
+  expect(ring.querySelector(".aq-progress-spin")).toBeTruthy();
 });

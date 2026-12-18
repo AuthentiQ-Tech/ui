@@ -24,6 +24,13 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .aq-loading {
+    --aq-loading-paint: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
+    transition: color var(--aq-loading-paint), background-color var(--aq-loading-paint);
+  }
+}
+
 @property --aq-progress-value {
   syntax: "<number>";
   inherits: true;

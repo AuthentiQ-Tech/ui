@@ -1,6 +1,6 @@
 /* The arc and wave are the indicator geometry, not icons. */
 /* eslint-disable @authentiq-tech/no-inline-svg */
-import { type CSSProperties, useId } from "react";
+import { type ComponentPropsWithRef, type CSSProperties, useId } from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -21,12 +21,12 @@ function circularWave() {
     const y = 20 + Math.sin(angle) * radius;
     parts.push(`${step === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)}`);
   }
-  return parts.join(" ");
+  return parts.join(" ") + " Z";
 }
 
 const ringWave = circularWave();
 
-export interface ProgressProps {
+export interface ProgressProps extends Omit<ComponentPropsWithRef<"div">, "children"> {
   /** What is progressing. */
   label: string;
   /** 0 to 100. Omit while the duration is unknown. */
@@ -40,16 +40,16 @@ export interface ProgressProps {
   className?: string;
 }
 
-export function Progress({ label, value, shape = "linear", wavy = false, size = "default", className }: ProgressProps) {
+export function Progress({ label, value, shape = "linear", wavy = false, size = "default", className, ...rest }: ProgressProps) {
   const labelId = useId();
   const determinate = value !== undefined && Number.isFinite(value);
   const clamped = determinate ? Math.min(100, Math.max(0, value)) : undefined;
   const circular = shape === "circular";
   return (
-    <div className={cn("flex min-w-0 w-full flex-col gap-1", className)}>
+    <div {...rest} className={cn("flex min-w-0 w-full flex-col gap-1", className)}>
       <div className="flex items-center justify-between gap-3 text-label-large text-on-surface">
         <span className="wrap-anywhere" id={labelId}>{label}</span>
-        {clamped !== undefined && !circular ? <span className="tabular-nums">{Math.round(clamped)}%</span> : null}
+        {clamped !== undefined && !circular ? <bdi dir="ltr" className="shrink-0 tabular-nums">{Math.round(clamped)}%</bdi> : null}
       </div>
       <div
         role="progressbar"
@@ -57,16 +57,21 @@ export function Progress({ label, value, shape = "linear", wavy = false, size = 
         aria-valuemin={0}
         aria-valuemax={100}
         {...(clamped !== undefined ? { "aria-valuenow": Math.round(clamped) } : {})}
-        style={{ "--aq-progress-value": clamped ?? 35 } as CSSProperties}
-        data-running={clamped !== 0 && clamped !== 100 || undefined}
-        className={cn(
-          "shrink-0",
-          determinate && "aq-progress-measured",
-          circular ? (size === "large" ? "size-12 self-start" : "size-10 self-start") : "relative overflow-hidden",
-          circular && !determinate && "aq-progress-spin",
-        )}
+        className={cn("shrink-0", circular && (size === "large" ? "size-12 self-start" : "size-10 self-start"))}
       >
-        {circular ? <Circular wavy={wavy} /> : <Linear value={clamped} wavy={wavy} large={size === "large"} />}
+        {/* The waiting arc is decorative. Never interpolate a first reading from its 35% span. */}
+        <div
+          key={determinate ? "measured" : "waiting"}
+          style={{ "--aq-progress-value": clamped ?? 35 } as CSSProperties}
+          data-running={(clamped !== 0 && clamped !== 100) || undefined}
+          className={cn(
+            determinate && "aq-progress-measured",
+            circular ? "size-full" : "relative overflow-hidden",
+            circular && !determinate && "aq-progress-spin",
+          )}
+        >
+          {circular ? <Circular wavy={wavy} /> : <Linear value={clamped} wavy={wavy} large={size === "large"} />}
+        </div>
       </div>
     </div>
   );
@@ -82,9 +87,9 @@ function Linear({ value, wavy, large }: Mark & { large: boolean }) {
   return (
     <div aria-hidden="true" style={{ height }} className="flex items-center rtl:flex-row-reverse rtl:-scale-x-100">
       {value !== undefined && (
-        <div className="absolute right-0 flex items-center justify-end overflow-hidden rounded-full bg-secondary-container"
+        <div dir="ltr" className="absolute right-0 flex items-center justify-end overflow-hidden rounded-full bg-secondary-container"
           style={{ height: stroke, left: "calc(var(--aq-progress-value) * 1% + clamp(0px, var(--aq-progress-value) * 4px, 4px))" }}>
-          <span className="size-1 shrink-0 rounded-full bg-primary" />
+          <span className="aq-progress-stop size-1 shrink-0 rounded-full bg-primary" />
         </div>
       )}
       <div className={cn("relative h-full", !wavy && "rounded-full bg-primary", value === undefined && "aq-progress-slide w-1/3")}

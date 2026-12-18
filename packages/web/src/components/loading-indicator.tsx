@@ -1,3 +1,4 @@
+import type { ComponentPropsWithRef } from "react";
 import { SpinnerIcon } from "@authentiq-tech/icons";
 import { cn } from "../lib/cn";
 
@@ -6,7 +7,7 @@ import { cn } from "../lib/cn";
  * primary-container. The shared arc rotates inside a fixed slot.
  */
 
-export interface LoadingIndicatorProps {
+export interface LoadingIndicatorProps extends Omit<ComponentPropsWithRef<"div">, "children"> {
   /** Accessible name. */
   label?: string;
   /** Draws the 48 primary-container disc behind the spinner. */
@@ -14,13 +15,14 @@ export interface LoadingIndicatorProps {
   className?: string;
 }
 
-export function LoadingIndicator({ label = "Loading", contained = false, className }: LoadingIndicatorProps) {
+export function LoadingIndicator({ label = "Loading", contained = false, className, ...rest }: LoadingIndicatorProps) {
   return (
     <div
+      {...rest}
       role="status"
       aria-label={label}
       className={cn(
-        "inline-flex size-12 shrink-0 items-center justify-center rounded-full",
+        "aq-loading inline-flex size-12 shrink-0 items-center justify-center rounded-full",
         contained ? "bg-primary-container text-on-primary-container" : "text-primary",
         className,
       )}
