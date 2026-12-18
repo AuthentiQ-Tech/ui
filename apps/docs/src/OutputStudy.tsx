@@ -1,6 +1,7 @@
 import { Button, Dialog, Switch } from "@authentiq-tech/web";
 import { BusSection, createSignal, MonitorControls } from "@authentiq-tech/web/audio";
 import { useEffect, useRef, useState } from "react";
+import { BroadcastStudy } from "./BroadcastStudy";
 import { StudyLayout, type StudyProps } from "./StudyLayout";
 import { Choose, Scene, Usage } from "./StudySamples";
 
@@ -14,6 +15,7 @@ export function OutputStudy({monitor, ...props}: StudyProps & {monitor: boolean}
   const [lost, lose] = useState(false);
   const [locked, lock] = useState(false);
   const [tap, select] = useState<typeof taps[number]>("Stream");
+  const [cardLevel, setCardLevel] = useState(-20);
   const [level, preview] = useState(-20);
   const [saved, save] = useState(-20);
   const [muted, mute] = useState(false);
@@ -42,6 +44,8 @@ export function OutputStudy({monitor, ...props}: StudyProps & {monitor: boolean}
   }, [live, lost, stream, peak]);
 
   function reveal() {
+    // A second input can toggle telemetry during a captured level edit.
+    if (listening.current?.contains(document.activeElement)) return;
     panel.current?.scrollIntoView({block:"nearest"});
   }
   function clip() {
@@ -98,13 +102,22 @@ export function OutputStudy({monitor, ...props}: StudyProps & {monitor: boolean}
           <p className={note}>{monitor ? "Drag horizontally. Hold Shift for fine control or press Escape to cancel. Arrows save half-decibel steps. Double-click to reset to −20 dB. Mute affects listening only." : "Use Tab and Space to trigger a peak at 0 dBFS. The peak line holds for 1.5 seconds. The red cap stays until you reset it."}</p>
         </div>
       </div>
+      {monitor ? <section className="grid min-w-0 gap-3">
+        <h2 className="text-headline-small">Monitor card</h2>
+        <p className={note}>Drag to preview locally. Release to save or press Escape to keep the previous level.</p>
+        <div className="grid max-w-sm gap-3 rounded-large bg-surface-container-low p-4">
+          <MonitorControls label="Card level" level={cardLevel} defaultLevel={-20} maxLevel={12} levelStep={0.5}
+            onLevelCommit={setCardLevel}/>
+          <p className="text-label-medium text-on-surface-variant tabular-nums">Card saved {cardLevel.toFixed(1)} dB</p>
+        </div>
+      </section> : <BroadcastStudy/>}
       {monitor ? <section className="grid gap-4">
         <h2 className="text-headline-small">Monitor states</h2>
         <div inert className="grid gap-5 md:grid-cols-3">
           {["Hover", "Focus", "Pressed", "Dragging", "Muted", "Disabled"].map(state =>
             <div key={state} data-progress-frame={state} className="grid gap-2">
               <h3 className="text-title-small">{state}</h3>
-              <MonitorControls label={state} level={state === "Dragging" ? -60 : -12} muted={state === "Muted"} disabled={state === "Disabled"} onMutedChange={mute}/>
+              <MonitorControls label={state} level={state === "Dragging" ? -60 : -12} muted={state === "Muted"} onLevelLive={() => {}} disabled={state === "Disabled"} onMutedChange={mute}/>
             </div>)}
         </div>
       </section> : <section className="grid gap-4">
@@ -115,7 +128,7 @@ export function OutputStudy({monitor, ...props}: StudyProps & {monitor: boolean}
       <Dialog solid open={open} onOpenChange={calibrate} title="Calibrate headphones">
         Calibration needs a desktop connection. This simulation sends no audio.
       </Dialog>
-      <Usage lines={monitor ? ['<MonitorControls label="Headphones" level={level}', '  onLevelLive={preview} onLevelCommit={save}', '  muted={muted} onMutedChange={mute} />'] :
+      <Usage lines={monitor ? ['<MonitorControls label="Headphones" level={level}', '  maxLevel={12} levelStep={0.5} defaultLevel={-20}', '  onLevelLive={preview} onLevelCommit={save}', '  muted={muted} onMutedChange={mute} />'] :
         ['<BusSection label="Outputs" buses={[', '  { id: "main", name: "Main", level, peak },', ']} />']}/>
     </div>
   </StudyLayout>;
