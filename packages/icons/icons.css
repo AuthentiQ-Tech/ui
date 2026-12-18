@@ -950,3 +950,7 @@
 [data-artwork="scene"] > [data-part="layer"] { --aq-pose: translateY(-1.43px); }
 [data-artwork="scene"] > [data-part="middle"] { --aq-pose: translateY(-.73px); --aq-step: 0.08; }
 [data-artwork="scene"] > [data-part="bottom"] { --aq-step: 0.16; --aq-ink: .83; }
+
+/* Seat the base scene against the ground line. */
+[data-artwork="scene-base"] > [data-part="base"] { --aq-pose: translateY(2px); --aq-rebound: translateY(-.7px); }
+[data-artwork="scene-base"] > [data-part="ground"] { --aq-pose: scaleX(1.09); --aq-step: 0.12; }
