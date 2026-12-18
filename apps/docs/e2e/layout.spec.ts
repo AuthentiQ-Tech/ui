@@ -24,6 +24,14 @@ for (const { slug } of components) {
           ? [[el.tagName, el.clientWidth, el.scrollWidth]] : []));
       expect(errors, slug + " at " + width).toEqual([]);
       if (width === 320) {
+        // Radix mounts overflow rails after resize. Check the actual rail at
+        // both endpoints before comparing sections that include its gutter.
+        if (slug === "data-table") {
+          await expect.poll(() => main.locator(".aq-table > .aq-scroll-viewport").evaluateAll(views =>
+            views.filter(view => (view.scrollWidth > view.clientWidth) !==
+              !!view.parentElement?.querySelector(':scope > .aq-scroll-rail[data-orientation="horizontal"]')).length
+          )).toBe(0);
+        }
         // Resize the mounted example back to its original width. Measure the
         // sections and stage rather than live ink, which may legitimately move.
         const layout = await main.evaluate(async root => {
