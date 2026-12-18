@@ -1167,3 +1167,7 @@
 /* Peel the duplicate away from the original page. */
 [data-artwork="copy"] > [data-part="original"] { --aq-ink: .74; }
 [data-artwork="copy"] > [data-part="duplicate"] { --aq-pose: translateX(-2.1px) translateY(-2.1px); --aq-step: 0.08; --aq-rebound: translateX(.38px) translateY(.38px); }
+
+/* Hinge the lid open over the bin. */
+[data-artwork="delete"] > [data-part="lid"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 20px 6px; }
+[data-artwork="delete"] > [data-part="bin"] { --aq-pose: scaleY(.94); --aq-step: 0.13; --aq-origin: bottom; }
