@@ -60,3 +60,21 @@ describe("Timeline", () => {
     }
   });
 });
+
+it("keeps ruler commands in frames and preserves focus across a file lock", async () => {
+  const user = userEvent.setup();
+  const onSeek = vi.fn();
+  const onLoopChange = vi.fn();
+  const file = {id:"take",length:960000,sampleRate:48000,onSeek,onLoopChange};
+  const view = (disabled:boolean) => <Timeline clips={[]} playhead={0.25} label="Take" disabled={disabled} file={file}/>;
+  const {rerender} = render(view(false));
+  await user.tab();
+  await user.keyboard("{ArrowRight}{Shift>}{Home}{/Shift}");
+  expect(onSeek).toHaveBeenCalledWith(288000);
+  expect(onLoopChange).toHaveBeenCalledWith([0,240000]);
+  rerender(view(true));
+  await user.keyboard("{End}{Delete}");
+  expect(document.activeElement).toBe(screen.getByRole("slider"));
+  expect(onSeek).toHaveBeenCalledTimes(1);
+  expect(onLoopChange).toHaveBeenCalledTimes(1);
+});

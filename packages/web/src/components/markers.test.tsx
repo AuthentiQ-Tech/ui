@@ -31,3 +31,18 @@ describe("Markers", () => {
     expect(cue.getAttribute("aria-disabled")).toBe("true");
   });
 });
+
+it("accepts live notes independently of seeking and channel selection", async () => {
+  const user = userEvent.setup();
+  const onMark = vi.fn();
+  render(<Markers label="Take" disabled markers={[]} capture={{canMark:true,canLead:false,onMark}}/>);
+  await user.click(screen.getByRole("button",{name:"Lead"}));
+  const note = screen.getByRole("textbox");
+  await user.type(note,"   {Enter}");
+  expect(onMark).not.toHaveBeenCalled();
+  await user.type(note,"choir {Enter}");
+  expect(onMark).toHaveBeenCalledWith("note","choir");
+  await user.click(screen.getByRole("button",{name:"Good"}));
+  expect(onMark).toHaveBeenCalledWith("good");
+  expect(onMark).toHaveBeenCalledTimes(2);
+});

@@ -19,8 +19,9 @@ export { BusSection, type BusSectionProps, type BusChannel } from "../components
 export { DecisionReadout, type DecisionReadoutProps, type DecisionFrame } from "../components/decision-readout";
 export { Transport, type TransportProps } from "../components/transport";
 export { RecordControls, type RecordControlsProps } from "../components/record-controls";
-export { Markers, type MarkersProps, type MarkerItem, type MarkerKind } from "../components/markers";
+export { Markers, type MarkersProps, type MarkerItem, type MarkerKind, type MarkerCapture } from "../components/markers";
 export { SceneBar, type SceneBarProps, type SceneItem } from "../components/scene-bar";
+export type { TimelineFile } from "../components/timeline-ruler";
 export { Timeline, type TimelineProps, type TimelineClip } from "../components/timeline";
 export { MonitorControls, type MonitorControlsProps } from "../components/monitor-controls";
 export { RoutingMatrix, type RoutingMatrixProps, type RoutePoint } from "../components/routing-matrix";
