@@ -649,3 +649,6 @@
 [data-artwork="link"] > [data-part="left"] { --aq-pose: translateX(1.4px); }
 [data-artwork="link"] > [data-part="right"] { --aq-pose: translateX(-1.4px); }
 [data-artwork="link"] > [data-part="bridge"] { --aq-pose: scaleX(.52); --aq-step: 0.12; --aq-rebound: scaleX(1.1); }
+
+/* Tension the solid stereo coupling. */
+[data-artwork="link.filled"] > [data-part="body"] { --aq-pose: scaleX(.88); --aq-rebound: scaleX(1.04); }
