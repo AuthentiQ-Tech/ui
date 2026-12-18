@@ -846,3 +846,7 @@
 [data-artwork="overheads"] > [data-part="pair"] { --aq-pose: translateY(.67px); --aq-step: 0.14; }
 [data-artwork="overheads"] > [data-part="plate"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 12px 17px; --aq-rebound: rotate(5deg); }
 [data-artwork="overheads"] > [data-part="stand"] { --aq-ink: .92; }
+
+/* Spread the room sound toward its boundaries. */
+[data-artwork="ambience"] > [data-part="room"] { --aq-pose: scaleX(.92); --aq-step: 0.13; }
+[data-artwork="ambience"] > [data-part="sound"] { --aq-pose: scale(1.21); --aq-ink: .6; }
