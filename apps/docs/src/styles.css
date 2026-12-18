@@ -202,3 +202,11 @@
   .table-playground .paper-scene { padding: calc(2 * var(--spacing)); }
   .table-playground .aq-paper { padding-inline: calc(1.5 * var(--spacing)); }
 }
+
+.action-study .aq-drop[data-frame="focus"] {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+.action-study .aq-drop[data-frame="hover"]::before { opacity: var(--md-sys-state-hover-opacity); }
+.action-study .aq-drop[data-frame="press"] { border-radius: var(--md-sys-shape-corner-small); }
+.action-study .aq-drop[data-frame="press"]::before { opacity: var(--md-sys-state-pressed-opacity); }

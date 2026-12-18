@@ -1,3 +1,4 @@
+import { IntakeStudy } from "./IntakeStudy";
 import { ListStudy, TableStudy } from "./CollectionStudy";
 import { SliderStudy, StepperStudy } from "./ProgressionStudy";
 import { PickerStudy } from "./PickerStudy";
@@ -19,8 +20,6 @@ import {
   BottomSheet,
   CommandPalette,
   Dialog,
-  EmptyState,
-  FileDrop,
   List,
   ListItem,
   LoadingIndicator,
@@ -202,10 +201,11 @@ export function App() {
   const stepper = path === "/components/stepper";
   const list = path === "/components/list";
   const table = path === "/components/data-table";
-  if (list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  const intake = path === "/components/empty-state" || path === "/components/file-drop";
+  if (intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -355,9 +355,7 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/state") return <StatePage />;
   if (path === "/foundations/realtime") return <RealtimePage />;
   if (path === "/foundations/theming") return <ThemingPage />;
-  if (path === "/components/empty-state") return <EmptyStatePage />;
   if (path === "/components/banner") return <BannerPage />;
-  if (path === "/components/file-drop") return <FileDropPage />;
   if (path === "/components/snackbar") return <SnackbarPage />;
   if (path === "/components/progress") return <ProgressPage />;
   if (path === "/components/loading-indicator") return <LoadingIndicatorPage />;
@@ -605,14 +603,6 @@ function ThemingPage() {
 }
 
 
-function EmptyStatePage() {
-  return (
-    <Section title="Empty state">
-      <EmptyState title="Nothing recorded" supporting="Arm a channel to start." action={<Button>Arm</Button>} />
-    </Section>
-  );
-}
-
 function BannerPage() {
   return (
     <Section title="Banner">
@@ -621,19 +611,6 @@ function BannerPage() {
         <Banner tone="success">The take was saved.</Banner>
         <Banner tone="warning">Autosave is off</Banner>
         <Banner tone="error">The license has expired.</Banner>
-      </div>
-    </Section>
-  );
-}
-
-function FileDropPage() {
-  const [name, setName] = useState("No file yet");
-  return (
-    <Section title="File drop">
-      <div className="max-w-sm">
-        <FileDrop label="Session file" hint="WAV or AIFF" onFiles={(files) => setName(files[0]?.name ?? "No file yet")}>
-          <span className="text-body-small text-on-surface-variant">{name}</span>
-        </FileDrop>
       </div>
     </Section>
   );

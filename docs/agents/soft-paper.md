@@ -126,3 +126,9 @@ Use [ProgressionStudy](../../apps/docs/src/ProgressionStudy.tsx) to inspect limi
 Use [CollectionStudy](../../apps/docs/src/CollectionStudy.tsx) to compare compact and default rows. ListItem owns one action. Keep leading and trailing content passive and reserve the current check even when unselected. Test a long name with a trailing time on a phone. Lock marker seeking during live input.
 
 Use DataTable when the same values line up across rows. Keep sort and selection controlled. Reserve a shared slot for direction glyphs, align numbers at the logical end and isolate signed units in RTL. Test sorting with a selected ID, disabled headers, empty rows and keyboard input inside cells. Update order immediately and animate only the cues. Check the narrowest table at the scroll boundary for clipped rings.
+
+### Empty panels and file intake
+
+Keep EmptyState passive. The illustration owns entry motion and the action owns focus and selection. Replay only the artwork. Check punctuation when a localized message and its panel use different writing directions.
+
+Use [IntakeStudy](../../apps/docs/src/IntakeStudy.tsx) to compare the native picker with drag and drop. Keep focus on the input and draw its ring around the label. Test a rejected drop followed by a retry of the same file, including disabled and reduced motion. The host validates the file and supplies the message. Calibration needs a desktop path, so keep manual path entry available where the browser exposes only a name.
