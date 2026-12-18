@@ -12,7 +12,7 @@ This repo is the design system. Product repos consume it. They never fork compon
 - `apps/docs` — inventory site. Private. Not published.
 - `docs/agents` — how to build components. `docs/decisions` — locked choices. `docs/plan.md` — inventory and batch status.
 
-For the redesign sweep, start with the [rolling handover](docs/agents/soft-paper-handover.md). Follow the [review guide](docs/agents/soft-paper.md) for one pair, commit the work, rewrite and commit the handover, then stop for review.
+For the redesign sweep, start with the [rolling handover](docs/agents/soft-paper-handover.md). Compare the [approved visual references](docs/agents/visual-reference.md) before and after editing. Follow the [review guide](docs/agents/soft-paper.md) for one pair, commit the work, rewrite and commit the handover, then stop for review.
 
 ## Adding a component
 

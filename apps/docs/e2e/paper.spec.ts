@@ -22,3 +22,13 @@ test("paper responds to keyboard, contrast and reduced motion", async ({ page })
   await page.getByRole("button", { name: "Select" }).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+test("the visual reference opens at the live examples", async ({page})=>{
+  await page.goto("./foundations/paper/#visual-reference");
+  const reference = page.locator("#visual-reference");
+  await expect(reference.getByRole("heading", {name:"Visual reference"})).toBeInViewport();
+  await reference.getByText("Arm track").click();
+  await expect(reference.getByRole("checkbox", {name:"Arm track"})).not.toBeChecked();
+  await reference.getByRole("radio", {name:"Mono"}).click();
+  await expect(reference.getByRole("radio", {name:"Mono"})).toBeChecked();
+});

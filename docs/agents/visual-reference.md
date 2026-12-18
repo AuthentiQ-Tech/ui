@@ -1,0 +1,26 @@
+# Visual reference for soft paper
+
+Read this when designing or critiquing a pair. Open `/ui/foundations/paper/#visual-reference` in the built preview. The [live reference](../../apps/docs/src/PaperPage.tsx) renders approved controls with the current tokens. Use the [paper recipe](../../packages/web/docs/foundations/paper.md) for contrast and motion. Keep new studies out of this reference until approved.
+
+## Match an approved interaction
+
+Before editing, inspect at least two close relatives in the browser. Pick one for geometry and one for behavior. Try hover, keyboard and a reversal mid-transition. Identify which details to carry forward and which must differ for the new control.
+
+| Approved specimen | Look closely at | Carry forward |
+| --- | --- | --- |
+| [Button and IconButton](../../apps/docs/src/ActionStudy.tsx) | Hold, release, then switch shape. The silhouette responds while the label stays put. | Animate a real radius from half the height. An oversized radius hides most of the interpolation. |
+| [Checkbox and RadioGroup](../../apps/docs/src/ChoiceStudy.tsx) | Hover over the label, then click. The mark owns the halo even when the label owns input. | Give small marks generous targets. Match halo, ripple and focus to the visible shape. |
+| [Switch and Chip](../../apps/docs/src/ToggleStudy.tsx) | Reverse a toggle before it settles. Watch the icon slot and neighboring labels. | Keep both states mounted. Reserve space for the larger mark. Move the affordance and its feedback together. |
+| [SegmentedButton](../../apps/docs/src/GroupStudy.tsx) | Change selection twice. Follow the boundary shared by two segments. | Design the join separately from the outer curve. Keep intentional gaps transparent on paper. |
+| [Select and Combobox](../../apps/docs/src/PickerStudy.tsx) | Open, arrow away from the saved value, cancel. | Distinguish preview from commitment. Let the primary cue lead, with quieter secondary feedback. Use these pages as the review template. |
+
+## Critique the rendered result
+
+1. **Hierarchy.** Look first at actual size. The current action or value should catch the eye before the illustration, surround or instructions. Remove decoration that competes. Keep blur on one borderless parent. Test the component alone on a plain surface too.
+2. **Geometry.** Inspect joins enlarged, then at actual size. Check equal optical insets, shared axes, the first and last mark, narrow gaps, long labels and the smallest usable width. Look for clipped dots, patches painted over paper, accidental tangencies and asymmetric whitespace.
+3. **Movement.** Describe what initiates the change, what follows and what stays fixed. Check the beginning, middle and end. Reverse direction while moving. Keep semantics immediate, preserve focus and never ease live values. Verify the final frame with reduced motion.
+4. **Second pass.** Compare matching screenshots of the new and approved studies at the same viewport and theme. Exercise both directions, narrow layout, dark and high contrast. Fix discrepancies and inspect again. In the review, name one concrete comparison and any remaining compromise. Passing tests alone cannot establish visual quality.
+
+## Minimum review page
+
+Use [StudyLayout](../../apps/docs/src/StudyLayout.tsx) and [StudySamples](../../apps/docs/src/StudySamples.tsx). Give the live example priority, label related controls, and include a useful initial value. Show every supported variant, size and density. Put representative resting, hover, keyboard focus, press, drag, selection, disabled and error states side by side where applicable. Label simulated frames and reuse production styling. Supply replay and reduced motion, keyboard instructions, realistic product usage, code and the API link. Check each route directly. Never invent variants for a fuller gallery.

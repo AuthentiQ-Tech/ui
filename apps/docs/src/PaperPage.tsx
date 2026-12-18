@@ -1,6 +1,6 @@
 import { BackIcon, CheckIcon } from "@authentiq-tech/icons";
-import { Button, SegmentedButton, Switch, themeAttributes, type ThemeAttributeOptions } from "@authentiq-tech/web";
-import { useState } from "react";
+import { Button, Checkbox, Select, SegmentedButton, Switch, themeAttributes, type ThemeAttributeOptions } from "@authentiq-tech/web";
+import { useEffect, useState } from "react";
 
 interface PaperProps {
   theme: ThemeAttributeOptions;
@@ -19,6 +19,7 @@ export function PaperPage({ theme, setTheme, back }: PaperProps) {
         <nav aria-label="Review" className="flex flex-wrap items-center justify-between gap-3 py-5">
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="text" leadingIcon={<BackIcon />} onClick={back}>AuthentiQ UI</Button>
+            <a className="focus-ring text-label-large text-primary" href="#visual-reference">Visual reference</a>
             <a className="focus-ring text-label-large text-primary" href={import.meta.env.BASE_URL + "components/button/"}>Button</a>
             <a className="focus-ring text-label-large text-primary" href={import.meta.env.BASE_URL + "components/icon-button/"}>IconButton</a>
           </div>
@@ -59,6 +60,7 @@ export function PaperPage({ theme, setTheme, back }: PaperProps) {
             <section><h2 className="text-title-medium">Depth</h2><p className="mt-2 text-body-medium text-on-surface-variant">Raise and lower the sheet. The shadow fades away, leaving a borderless sheet.</p></section>
             <section><h2 className="text-title-medium">Motion</h2><p className="mt-2 text-body-medium text-on-surface-variant">Hold a button, release it, then toggle Select. Try Tab and Space to check keyboard feedback.</p></section>
           </div>
+          <VisualReference/>
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-4">
             <Switch checked={theme.theme === "herald-mix"} onChange={e => setTheme({...theme, theme:e.target.checked ? "herald-mix" : "default"})}>Herald Mix theme</Switch>
             <a className="focus-ring text-label-large text-primary underline" href={import.meta.env.DEV ? new URL("../../../packages/web/docs/foundations/paper.md", import.meta.url).href : import.meta.env.BASE_URL + "foundations/paper/index.md"}>Read the style guide</a>
@@ -67,4 +69,38 @@ export function PaperPage({ theme, setTheme, back }: PaperProps) {
       </div>
     </div>
   );
+}
+
+function VisualReference() {
+  useEffect(() => {
+    if (window.location.hash === "#visual-reference") document.getElementById("visual-reference")?.scrollIntoView();
+  }, []);
+  const [monitor, setMonitor] = useState("stereo");
+  const [armed, setArmed] = useState(true);
+  const [input, setInput] = useState("mic");
+  const [saved, setSaved] = useState(false);
+  const examples = [
+    ["Button", "button", "Hold to change the corners. Release and watch the check appear inside the same width.",
+      <Button variant="tonal" className="w-32" selected={saved} onClick={()=>setSaved(!saved)}
+        leadingIcon={saved ? <CheckIcon/> : undefined}>Save</Button>],
+    ["Checkbox", "checkbox", "Hover over the words. The whole label responds to a click, while the halo stays with the mark.",
+      <Checkbox checked={armed} onChange={e=>setArmed(e.target.checked)}>Arm track</Checkbox>],
+    ["SegmentedButton", "segmented-button", "Switch channels and reverse midway. The ends stay round and the selection travels inside them.",
+      <SegmentedButton aria-label="Channels" selection="single" value={monitor} onValueChange={setMonitor}
+        items={[{value:"mono",label:"Mono"},{value:"stereo",label:"Stereo"}]}/>],
+    ["Select", "select", "Open the list and use the arrows. The saved choice keeps its check until you confirm.",
+      <Select label="Input" value={input} onValueChange={setInput}
+        items={[{value:"mic",label:"Microphone"},{value:"line",label:"Line in"}]}/>],
+  ] as const;
+  return <section id="visual-reference" className="mt-14 scroll-mt-6">
+    <p className="text-label-large text-primary">Approved components</p>
+    <h2 className="mt-2 text-headline-large">Visual reference</h2>
+    <div className="mt-6 grid gap-x-8 gap-y-7 md:grid-cols-2">
+      {examples.map(([name,slug,detail,control])=><article key={slug} className="grid min-w-0 content-start gap-3">
+        <div className="grid min-h-32 place-items-center rounded-extra-large bg-surface-container-low p-5">{control}</div>
+        <h3 className="text-title-medium"><a className="focus-ring text-primary" href={import.meta.env.BASE_URL+"components/"+slug+"/"}>{name} ↗</a></h3>
+        <p className="text-body-medium text-on-surface-variant">{detail}</p>
+      </article>)}
+    </div>
+  </section>;
 }
