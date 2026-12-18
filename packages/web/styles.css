@@ -1246,6 +1246,7 @@
     translate: var(--aq-modal-offset, 0 var(--aq-dialog-travel));
     scale: var(--aq-edge-scale, var(--aq-dialog-scale));
   }
+  .aq-sheet-layout { grid-template-rows: auto minmax(0, 1fr); }
   .aq-dialog[data-edge] {
     /* A spatial spring overshoots the viewport seam. Settle with the fade. */
     --aq-modal-travel: var(--aq-modal-fade);
