@@ -382,3 +382,13 @@
 [data-artwork="setup-soundcheck"] > [data-part="level-three"] { --aq-pose: scaleY(1.42); --aq-step: 0.2; --aq-origin: bottom; --aq-rebound: scaleY(.5); }
 [data-artwork="setup-soundcheck"] > [data-part="level-four"] { --aq-pose: scaleY(1.9); --aq-step: 0.24; --aq-origin: bottom; --aq-rebound: scaleY(.71); }
 [data-artwork="setup-soundcheck"] > [data-part="mark"]:nth-child(8) { --aq-pose: translateY(-7px); --aq-step: 0.32; --aq-rebound: translateY(2px); }
+
+/* Set independent program and broadcast target heights. */
+[data-artwork="setup-target"] > [data-part="program"] { --aq-pose: scaleY(.76); --aq-origin: bottom; }
+[data-artwork="setup-target"] > [data-part="radio"] { --aq-pose: scaleY(1.35); --aq-step: 0.14; --aq-origin: bottom; }
+[data-artwork="setup-target"] > [data-part="body"] { --aq-ink: .94; }
+[data-artwork="setup-target"] > [data-part="program-limit"] { --aq-pose: translateY(17px); }
+[data-artwork="setup-target"] > [data-part="radio-limit"] { --aq-pose: translateY(-15px); --aq-step: 0.14; }
+[data-artwork="setup-target"] > [data-part="ticks"] { --aq-step: 0.09; --aq-ink: .52; }
+[data-artwork="setup-target"] > [data-part="mark"]:nth-child(7) { --aq-pose: translateY(-6px); --aq-step: 0.16; }
+[data-artwork="setup-target"] > [data-part="mark"]:nth-child(8) { --aq-pose: scaleX(1.12); --aq-step: 0.26; }
