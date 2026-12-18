@@ -741,3 +741,7 @@
 [data-artwork="loudness"] > [data-part="scale"] { --aq-step: 0.12; --aq-ink: .9; }
 [data-artwork="loudness"] > [data-part="needle"] { --aq-pose: rotate(-43deg); --aq-box: view-box; --aq-origin: 12px 17.5px; --aq-rebound: rotate(11deg); }
 [data-artwork="loudness"] > [data-part="pivot"] { --aq-pose: scale(1.12); }
+
+/* Send the feed up into the stream display. */
+[data-artwork="stream"] > [data-part="screen"] { --aq-step: 0.17; --aq-ink: .8; }
+[data-artwork="stream"] > [data-part="feed"] { --aq-pose: translateY(-2.4px); --aq-rebound: translateY(.45px); }
