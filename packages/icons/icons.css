@@ -608,3 +608,8 @@
 
 /* Turn both solid loop arrows around their shared center. */
 [data-artwork="loop.filled"] > [data-part="body"] { --aq-pose: rotate(-22deg); --aq-rebound: rotate(3deg); }
+
+/* Propagate sound through the two speaker arcs. */
+[data-artwork="speaker"] > [data-part="cone"] { --aq-pose: scaleX(.92); --aq-origin: right; }
+[data-artwork="speaker"] > [data-part="near"] { --aq-pose: translateX(.7px) scaleY(1.11); --aq-step: 0.06; }
+[data-artwork="speaker"] > [data-part="far"] { --aq-pose: translateX(.8px) scaleY(1.08); --aq-step: 0.16; --aq-ink: .56; }
