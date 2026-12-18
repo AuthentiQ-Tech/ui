@@ -1179,3 +1179,8 @@
 [data-artwork="drag-handle"] > [data-part="d"] { --aq-pose: translateY(1.1px); }
 [data-artwork="drag-handle"] > [data-part="e"] { --aq-pose: translateY(1.1px); --aq-step: 0.06; }
 [data-artwork="drag-handle"] > [data-part="f"] { --aq-pose: translateY(1.1px); --aq-step: 0.12; }
+
+/* Ripple across the three overflow dots. */
+[data-artwork="more"] > [data-part="first"] { --aq-pose: translateY(-1.8px); --aq-rebound: translateY(.52px); }
+[data-artwork="more"] > [data-part="second"] { --aq-pose: translateY(-1.8px); --aq-step: 0.14; --aq-rebound: translateY(.52px); }
+[data-artwork="more"] > [data-part="third"] { --aq-pose: translateY(-1.8px); --aq-step: 0.28; --aq-rebound: translateY(.52px); }
