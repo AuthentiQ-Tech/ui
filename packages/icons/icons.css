@@ -578,3 +578,7 @@
 /* Brake by bringing both pause bars inward. */
 [data-artwork="pause"] > [data-part="tail"] { --aq-pose: translateX(.9px); --aq-rebound: translateX(-.35px); }
 [data-artwork="pause"] > [data-part="tip"] { --aq-pose: translateX(-.9px); --aq-rebound: translateX(.35px); }
+
+/* Light the center before the recording ring expands. */
+[data-artwork="record"] > [data-part="frame"] { --aq-pose: scale(1.06); --aq-step: 0.08; }
+[data-artwork="record"] > [data-part="center"] { --aq-pose: scale(.58); --aq-rebound: scale(1.09); }
