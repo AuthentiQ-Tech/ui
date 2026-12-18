@@ -1238,6 +1238,7 @@
    their full extent and retain their surface tint. Native close retains the top layer where supported. */
 @layer components {
   html:has(.aq-dialog:modal) { overflow: hidden; }
+  html:has(.aq-dialog[data-gutter]:modal) { scrollbar-gutter: stable; }
   .aq-command-list { max-height: var(--aq-command-max); }
   .aq-dialog {
     max-inline-size: min(36rem, 100% - 2rem);
@@ -1409,3 +1410,52 @@
   }
 }
 .aq-scene:focus-visible { outline-offset: -3px; }
+
+/* Overlay rails never change the native viewport width. */
+@layer components {
+  .aq-scroll-viewport {
+    border-radius: inherit;
+    scrollbar-width: none;
+  }
+  .aq-scroll-viewport::-webkit-scrollbar { display: none; }
+  .aq-scroll-view[data-disabled] > .aq-scroll-viewport { overflow: hidden !important; }
+  .aq-scroll-view:is([data-disabled], [data-bars="hidden"]) > .aq-scroll-rail {
+    visibility: hidden;
+  }
+  .aq-scroll-thumb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    @apply rounded-full bg-on-surface-variant;
+    @apply opacity-45;
+  }
+  .aq-scroll-rail[data-orientation="vertical"] .aq-scroll-thumb::before {
+    @apply w-1.5;
+    inset-inline-start: auto;
+    inset-inline-end: calc(1.5 * var(--spacing));
+  }
+  .aq-scroll-rail[data-orientation="horizontal"] .aq-scroll-thumb::before {
+    @apply h-1.5;
+    top: auto;
+    bottom: calc(1.5 * var(--spacing));
+  }
+  :where([data-density="compact"]) .aq-scroll-rail[data-orientation="vertical"] .aq-scroll-thumb::before { @apply w-1; }
+  :where([data-density="compact"]) .aq-scroll-rail[data-orientation="horizontal"] .aq-scroll-thumb::before { @apply h-1; }
+  .aq-scroll-view[data-bars="auto"]:not(:hover, :focus-within) > .aq-scroll-rail:not([data-dragging]) .aq-scroll-thumb::before {
+    @apply opacity-25;
+  }
+  .aq-scroll-rail:is(:hover,[data-dragging]) .aq-scroll-thumb::before {
+    @apply bg-primary opacity-75;
+  }
+  .aq-scroll-rail[data-orientation="vertical"]:is(:hover,[data-dragging]) .aq-scroll-thumb::before { @apply w-2; }
+  .aq-scroll-rail[data-orientation="horizontal"]:is(:hover,[data-dragging]) .aq-scroll-thumb::before { @apply h-2; }
+  .aq-scroll-rail[data-dragging] .aq-scroll-thumb::before { opacity: 1; }
+  [data-contrast="high"] .aq-scroll-view > .aq-scroll-rail .aq-scroll-thumb::before { opacity: 1 !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    .aq-scroll-thumb::before {
+      transition-property: background-color, opacity, width, height;
+      transition-duration: var(--md-sys-motion-default-effects-duration);
+      transition-timing-function: var(--md-sys-motion-default-effects-easing);
+    }
+  }
+}

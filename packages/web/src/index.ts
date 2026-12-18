@@ -18,6 +18,7 @@ export { NavigationRail, type NavigationRailItem, type NavigationRailProps } fro
 export { SplitButton, type SplitButtonProps } from "./components/split-button";
 export { Stepper, type Step, type StepperProps } from "./components/stepper";
 export { Tabs, type TabItem, type TabsProps } from "./components/tabs";
+export { ScrollView, type ScrollViewProps } from "./components/scroll-view";
 export { TopAppBar, type TopAppBarProps } from "./components/top-app-bar";
 export { Combobox, type ComboboxItem, type ComboboxProps } from "./components/combobox";
 export { Select, type SelectItem, type SelectProps } from "./components/select";

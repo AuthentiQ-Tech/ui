@@ -13,6 +13,11 @@ export function useModal(open: boolean, onOpenChange: (open: boolean) => void, e
       // A controlled reopen interrupted the inert phase before native close.
       node.querySelector("button")?.focus();
     } else if (open && !node.open) {
+      // Measure before :modal hides overflow. An unconditional stable gutter
+      // takes space even in a short app shell with no document scrollbar.
+      const doc = node.ownerDocument;
+      const hasGutter = (doc.defaultView?.innerWidth ?? 0) > doc.documentElement.clientWidth;
+      node.toggleAttribute("data-gutter", hasGutter || !!doc.querySelector(".aq-dialog[open][data-gutter]"));
       try {
         node.showModal();
       } catch {

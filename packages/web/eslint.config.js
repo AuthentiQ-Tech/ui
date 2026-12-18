@@ -9,7 +9,7 @@ export default tseslint.config({
   },
   plugins: { "@authentiq-tech": plugin },
   rules: {
-    "@authentiq-tech/no-foreign-ui": ["error", { allow: ["@radix-ui/react-dropdown-menu", "@radix-ui/react-popover", "@radix-ui/react-separator", "@radix-ui/react-slot", "@radix-ui/react-tooltip"] }],
+    "@authentiq-tech/no-foreign-ui": ["error", { allow: ["@radix-ui/react-dropdown-menu", "@radix-ui/react-popover", "@radix-ui/react-scroll-area", "@radix-ui/react-separator", "@radix-ui/react-slot", "@radix-ui/react-tooltip"] }],
     "@authentiq-tech/no-inline-svg": "error",
     "@authentiq-tech/no-raw-design-values": "error",
   },
