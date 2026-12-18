@@ -6,7 +6,7 @@ The lab lives at `../mix-lab` when both repos are siblings. Components receive p
 
 ## Rules
 
-- Meter frames stay out of React state. Adapt the lab's `shown()` buffer to a `Signal` and pass that signal to `LevelMeter`, `LoudnessMeter`, `EqEditor`, `DynamicsEditor`, and `Timeline`.
+- Meter frames stay out of React state. Adapt the lab's `shown()` buffer to a `Signal` and pass that signal to `LevelMeter`, `LoudnessMeter`, `EqEditor`, and `Timeline`.
 - `onLive` maps to the lab's `previewParam`. `onCommit` maps to `finishParam` or a one-shot setter.
 - Role, scene, and marker kinds are strings the product owns. Pass labels and color roles in. The library does not import the lab schema.
 
@@ -30,7 +30,13 @@ Checked Lab `5209d94`, paths under `ui/src`. Feed `shown().stream` and `.radio` 
 
 ### Decisions
 
-Lab `MixDecision` maps to `DecisionReadout`: `speechActive`, `duckDepth`, `vocalRideDb`, `ambienceRideDb`, `vocalLeadDb`, `bandDb`, `leads`.
+At Lab 5209d94, engine/src/mix/graph.rs emits decisions every 2,400 samples (20 Hz at 48 kHz). In ui/src/lib/engine-messages.ts a decisions message with channels updates stores/engine-store.ts via setDecision. components/monitor/monitor-{bar,card}.tsx read speechActive, duckDepth (unitless, two decimals) and vocalRideDb (components/format.ts, signed tenths, −∞ at or below −100). The card includes dB. Other decision fields are outside this display. Missing fields default to idle and zeros. The store retains its last frame between messages. Explicit loss in the study clears all three props, a proposed host policy. No hold, clip, reset, permissions or edits apply. The study steps through snapshots manually.
+
+### Compressor
+
+At the same revision ui/src/components/inspector/{dynamics-panel,fields,param-row} resolve channel overrides before role settings and defaults. For thresholdDb (−60…0 dBFS) and ratio (1…20) use step 0.1. Defaults are 0 and 1. The study uses kneeDb 0 and the hard branch of lib/dynamics-math.ts. Lab also supports 0…24 dB knee, a separate expander and selected spectrum post peak plus compGain for the live dot. None is simulated.
+
+Lab rows call previewParam then previewParam and finishParam on commit. lib/engine.ts delegates to lib/edit-param.ts for store updates, dispatch and history. Clearing sends null via setParam. The proposed editor sends the final preview before commit. Escape replays the original value without a commit. Close any open Lab gesture after restoration in an adapter. Shift, numeric reset and keyboard details are in [DynamicsEditor](../../packages/web/docs/components/dynamics-editor.md). No meter hold, clipping or permission gate applies.
 
 ### Markers and scenes
 

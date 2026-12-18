@@ -1,3 +1,4 @@
+import { DynamicsStudy } from "./DynamicsStudy";
 import { FrequencyStudy } from "./FrequencyStudy";
 import { BankStudy } from "./BankStudy";
 import { StripControlStudy } from "./StripControlStudy";
@@ -40,7 +41,7 @@ import {
   themeAttributes,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
-import { BusSection, createSignal, DecisionReadout, DynamicsEditor, Markers, MonitorControls, RecordControls, RoutingMatrix, SceneBar, StripBank, Timeline, Transport, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
+import { BusSection, createSignal, DecisionReadout, Markers, MonitorControls, RecordControls, RoutingMatrix, SceneBar, StripBank, Timeline, Transport, type RoutePoint, type StripChannel } from "@authentiq-tech/web/audio";
 import * as iconModule from "@authentiq-tech/icons";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import * as illustrationModule from "@authentiq-tech/icons/illustrations";
@@ -211,6 +212,7 @@ export function App() {
   const intake = path === "/components/empty-state" || path === "/components/file-drop";
   const messages = path === "/components/banner" || path === "/components/snackbar";
   const scrollView = path === "/components/scroll-view";
+  const dynamics = path === "/components/dynamics-editor" || path === "/components/decision-readout";
   const frequency = path === "/components/spectrum-analyzer" || path === "/components/eq-editor";
   const strips = path === "/components/channel-strip" || path === "/components/strip-bank";
   const controls = path === "/components/parameter-row" || path === "/components/transport-toggles";
@@ -223,10 +225,10 @@ export function App() {
   const sheets = path === "/components/side-sheet" || path === "/components/bottom-sheet";
   const modals = path === "/components/dialog" || path === "/components/command-palette";
   const waits = path === "/components/progress" || path === "/components/loading-indicator";
-  if (frequency || strips || controls || balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
+  if (dynamics || frequency || strips || controls || balance || gain || readings || meters || scrollView || bars || navigation || sheets || modals || waits || messages || intake || list || table || slider || stepper || pickers || fields || hints || indicators || toggles || choices || containment || menus || grouped || feedback || path === "/components/button" || path === "/components/icon-button") {
     const study = { theme, setTheme, go, search: () => setPalette(true) };
     return <>
-      {frequency ? <FrequencyStudy key={path} eq={path === "/components/eq-editor"} {...study}/> : strips ? <BankStudy key={path} bank={path === "/components/strip-bank"} {...study}/> : controls ? <StripControlStudy key={path} parameter={path === "/components/parameter-row"} {...study}/> : balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
+      {dynamics ? <DynamicsStudy key={path} editor={path === "/components/dynamics-editor"} {...study}/> : frequency ? <FrequencyStudy key={path} eq={path === "/components/eq-editor"} {...study}/> : strips ? <BankStudy key={path} bank={path === "/components/strip-bank"} {...study}/> : controls ? <StripControlStudy key={path} parameter={path === "/components/parameter-row"} {...study}/> : balance ? <BalanceStudy key={path} pan={path === "/components/pan"} {...study}/> : gain ? <GainStudy key={path} fader={path === "/components/fader"} {...study}/> : readings ? <ReadingStudy key={path} bus={path === "/components/loudness-meter"} {...study}/> : meters ? <MeterStudy key={path} gr={path === "/components/gain-reduction-meter"} {...study}/> : scrollView ? <ScrollStudy {...study}/> : bars ? <BarStudy key={path} scene={path === "/components/scene-bar"} {...study}/> : navigation ? <NavigationStudy key={path} rail={path === "/components/navigation-rail"} {...study}/> : sheets ? <SheetStudy key={path} bottom={path === "/components/bottom-sheet"} {...study}/> : modals ? <ModalStudy key={path} palette={path === "/components/command-palette"} {...study}/> : waits ? <WaitStudy key={path} loading={path === "/components/loading-indicator"} {...study}/> : messages ? <MessageStudy key={path} snack={path === "/components/snackbar"} {...study}/> : intake ? <IntakeStudy key={path} drop={path === "/components/file-drop"} {...study}/> : list ? <ListStudy {...study}/> : table ? <TableStudy {...study}/> : slider ? <SliderStudy {...study}/> : stepper ? <StepperStudy {...study}/> : pickers ? <PickerStudy key={path} searchable={path === "/components/combobox"} {...study}/> :
       fields ? <FieldStudy key={path} numeric={path === "/components/number-field"} {...study}/> :
       hints ? <HintStudy key={path} keyboard={path === "/components/kbd"} {...study}/> :
       indicators ? <IndicatorStudy key={path} status={path === "/components/status-indicator"} {...study} /> :
@@ -370,9 +372,7 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/theming") return <ThemingPage />;
 
   if (path === "/components/benchmark") return <BenchmarkPage />;
-  if (path === "/components/dynamics-editor") return <DynamicsPage />;
   if (path === "/components/bus-section") return <BusPage />;
-  if (path === "/components/decision-readout") return <DecisionsPage />;
   if (path === "/components/transport") return <TransportPage />;
   if (path === "/components/record-controls") return <RecordPage />;
   if (path === "/components/markers") return <MarkersPage />;
@@ -642,37 +642,10 @@ function BenchmarkPage() {
   );
 }
 
-function DynamicsPage() {
-  const [threshold, setThreshold] = useState(-18);
-  const [ratio, setRatio] = useState(4);
-  return (
-    <Section title="Dynamics">
-      <DynamicsEditor
-        label="Vocal dynamics"
-        threshold={threshold}
-        ratio={ratio}
-        onThresholdLive={setThreshold}
-        onThresholdCommit={setThreshold}
-        onRatioLive={setRatio}
-        onRatioCommit={setRatio}
-      />
-      <Button variant="tonal" onClick={() => { setThreshold(threshold < -25 ? -18 : -36); setRatio(ratio > 4 ? 4 : 8); }}>Recall dynamics</Button>
-    </Section>
-  );
-}
-
 function BusPage() {
   return (
     <Section title="Bus">
       <BusSection label="Outputs" buses={[{ id: "house", name: "House", level: -12 }, { id: "stream", name: "Stream", level: -18 }]} />
-    </Section>
-  );
-}
-
-function DecisionsPage() {
-  return (
-    <Section title="Decisions">
-      <DecisionReadout label="Decisions" speech="open" duck="music" ride="vocal" />
     </Section>
   );
 }

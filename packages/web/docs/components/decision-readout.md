@@ -32,11 +32,11 @@ related: MonitorControls
 
 ## Variants and states
 
-Speech, duck, and ride each render only when that string is set.
+Speech, Duck and Ride stay mounted. Missing or blank strings read “No data”. Zero is a valid reading. Changes are immediate in every motion mode. The passive rows have no interaction or disabled states.
 
 ## Accessibility
 
-The readout is a status named by `label`. The lines are plain text.
+The readout is a status named by `label`. The lines are plain text. Use aria-live="off" for continuous telemetry and announce meaningful events separately.
 
 ## Do / Don't
 
@@ -45,11 +45,11 @@ The readout is a status named by `label`. The lines are plain text.
 
 ## Spec values used
 
-Custom. Surface-container, padding 12, rounded medium, body-medium.
+Custom. Surface-container, padding 16, rounded medium, body-medium.
 
 ## Design decisions
 
-The three lines are the decisions a monitor operator reads. Empty lines are omitted.
+The three lines are the decisions a monitor operator reads. Each value aligns to the end and wraps inside its row. Keep live values short so the next action stays in place.
 
 ## Replaces in herald-mix-lab
 

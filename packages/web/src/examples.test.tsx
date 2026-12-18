@@ -209,7 +209,7 @@ describe("doc examples", () => {
     expect(screen.getByRole("slider", { name: "Presence" })).toBeTruthy();
     expect(screen.getByRole("slider", { name: "Ratio" }).getAttribute("aria-valuetext")).toBe("4:1");
     expect(screen.getByRole("meter", { name: "House" })).toBeTruthy();
-    expect(screen.getByRole("status", { name: "Decisions" }).textContent).toContain("Speech open");
+    expect(screen.getByRole("status", { name: "Decisions" }).textContent).toContain("Speech Active");
     expect(screen.getByRole("group", { name: "Session transport" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Record" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Sermon start" })).toBeTruthy();

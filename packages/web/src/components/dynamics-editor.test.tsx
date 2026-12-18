@@ -27,3 +27,20 @@ describe("DynamicsEditor", () => {
     expect(onRatio).toHaveBeenCalledWith(5);
   });
 });
+
+it("previews before committing tenths and skips locked controls", async () => {
+  const user = userEvent.setup();
+  const calls: string[] = [];
+  const props = {
+    label: "Vocal", threshold: -18, ratio: 4, step: 0.1 as const,
+    onThresholdLive: (value: number) => calls.push("live " + value),
+    onThresholdCommit: (value: number) => calls.push("commit " + value),
+  };
+  const view = render(<DynamicsEditor {...props}/>);
+  await user.tab();
+  await user.keyboard("{ArrowRight}");
+  view.rerender(<DynamicsEditor {...props} disabled/>);
+  await user.keyboard("{Home}");
+  expect(calls).toEqual(["live -17.9", "commit -17.9"]);
+  expect(screen.getAllByRole("slider").every(el => el.tabIndex === -1)).toBe(true);
+});

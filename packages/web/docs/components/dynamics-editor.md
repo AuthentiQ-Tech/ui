@@ -14,7 +14,7 @@ related: EqEditor, GainReductionMeter
 
 ## When to use / when not to use
 
-- Use DynamicsEditor to set threshold and ratio on the transfer curve.
+- Use DynamicsEditor to set threshold and ratio with a transfer curve.
 - Use GainReductionMeter to show how much the compressor is reducing.
 - Use Fader for the channel level.
 
@@ -32,31 +32,31 @@ related: EqEditor, GainReductionMeter
 
 ## Variants and states
 
-Both handles are enabled and focused from the keyboard. Threshold runs from −60 to 0 dBFS. Ratio runs from 1 to 20.
+Drag the dot horizontally for threshold or use the separate ratio rail. The threshold dot gains a halo on hover and press. The ratio handle uses Slider feedback. Keyboard focus outlines the active mark. Disabled controls stay visible and skip Tab. Selection, error and clipping belong to the host.
 
-Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The curve and both handles share one frame. Direct input and reduced motion remain immediate.
+Preset changes share one expressive slow-effects spring for position and slope. Reversing samples the current frame. Direct edits, reduced motion and accessible values are immediate.
 
 ## Accessibility
 
-The editor is a group. Threshold is a slider in dB. Arrow Left and Arrow Right step it. Ratio is a slider read as `4:1`. Arrow Up and Arrow Down step it.
+The named group contains two horizontal sliders. Arrows step by one or by 0.1 with step={0.1}. Page keys move ten steps. Home and End reach the limits. Shift reduces drag sensitivity. Escape, pointer cancellation or focus loss restore the starting preview without a commit.
 
 ## Data and real-time
 
-The transfer curve is painted each frame from the latest threshold and ratio. The handles stay in the DOM.
+Feed live values back into the controlled props. Release after movement and keyboard changes send live then commit. Alt-click or double-click resets the threshold to 0 dBFS or the ratio to 1. These are numeric resets. The host owns clearing an override.
 
 ## Do / Don't
 
-- Do keep the threshold and the ratio as the two handles.
-- Don't hide the ratio in a canvas pixel. It has to be a slider.
+- Do use a hard knee with this plot.
+- Don't use the point as an instantaneous level meter.
 
 ## Spec values used
 
-Custom. The plot is 192 tall, rounded medium, on surface-container. The curve is a 2px tertiary stroke. The threshold handle is tertiary. The ratio handle is primary. Both are 24 and fully round.
+Custom transfer plot, 192 px high with a 24 px inset around the travel area. A 20 px primary mark has a 44 px target. Ratio reuses SliderTokens.kt geometry through the shared slider track.
 
 ## Design decisions
 
-Output follows the input until the threshold, then rises by `1 / ratio`. The scale is −60 to 0 on both axes so the knee sits on the same map as the meters.
+Both axes span −60 to 0 dBFS. The dashed diagonal is unity. Above threshold the output rises by 1 / ratio. Ratio stays adjustable at 0 dBFS even when the compressed segment has zero length.
 
 ## Replaces in herald-mix-lab
 
-The dynamics panel and its drawn curve.
+The compressor threshold and ratio rows at knee 0. Direct plot editing is a proposed interaction. The expander, soft knee, operating point and history remain outside this example.
