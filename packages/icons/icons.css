@@ -894,3 +894,7 @@
 /* Trace a positive take check inside the marker. */
 [data-artwork="marker-good"] > [data-part="cue"] { --aq-pose: scale(.97); --aq-origin: bottom; }
 [data-artwork="marker-good"] > [data-part="symbol"] { --aq-pose: none; --aq-step: 0.09; --aq-trace: .83; stroke-dasharray: 1; }
+
+/* Reject a take with a restrained cross shake. */
+[data-artwork="marker-bad"] > [data-part="cue"] { --aq-pose: translateX(-.72px); --aq-rebound: translateX(.64px); }
+[data-artwork="marker-bad"] > [data-part="symbol"] { --aq-pose: rotate(-26deg); --aq-step: 0.04; --aq-rebound: scale(1.12); }
