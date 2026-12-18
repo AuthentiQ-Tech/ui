@@ -90,6 +90,8 @@ test("Slider contains outgoing digits when the reading shrinks from 100 to 0", a
   await slider.press("End");
   const bubble = slider.locator(".aq-value");
   await expect(bubble).toHaveCSS("opacity", "1");
+  // The spatial scale settles after the fade. Measure the full footprint.
+  await bubble.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)).then(() => true));
   await expect(bubble.locator("[data-roll]")).toHaveCount(0);
   const width = (await bubble.boundingBox())!.width;
   await slider.press("Home");
