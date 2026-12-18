@@ -1426,3 +1426,6 @@
 [data-artwork="people"] > [data-part="center"] { --aq-pose: translateY(-.71px); --aq-step: 0.1; }
 [data-artwork="people"] > [data-part="left"] { --aq-pose: translateX(.92px); }
 [data-artwork="people"] > [data-part="right"] { --aq-pose: translateX(-.92px); --aq-step: 0.21; }
+
+/* Rock the handset around its midpoint for an incoming call. */
+[data-artwork="phone"] > [data-part="handset"] { --aq-pose: rotate(-9deg); --aq-box: view-box; --aq-origin: 12px 12px; --aq-rebound: rotate(7deg); }
