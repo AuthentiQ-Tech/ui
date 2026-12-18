@@ -975,3 +975,9 @@
 [data-artwork="preset"] > [data-part="bottom-track"] { --aq-pose: translateX(-1.5px); --aq-step: 0.12; }
 [data-artwork="preset"] > [data-part="top-cap"] { --aq-pose: translateX(1.5px); }
 [data-artwork="preset"] > [data-part="bottom-cap"] { --aq-pose: translateX(-1.5px); --aq-step: 0.12; }
+
+/* Pull the configuration into its preset panel. */
+[data-artwork="preset-import"] > [data-part="panel"] { --aq-ink: .94; }
+[data-artwork="preset-import"] > [data-part="setting"] { --aq-pose: translateX(.85px); --aq-step: 0.17; }
+[data-artwork="preset-import"] > [data-part="flow"] { --aq-pose: translateX(-1.8px); }
+[data-artwork="preset-import"] > [data-part="arrow"] { --aq-pose: translateX(-1.8px); }
