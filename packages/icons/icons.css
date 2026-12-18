@@ -1408,3 +1408,8 @@
 [data-artwork="notification"] > [data-part="bell"] { --aq-pose: rotate(-12deg); --aq-box: view-box; --aq-origin: 12px 4px; --aq-rebound: rotate(7deg); }
 [data-artwork="notification"] > [data-part="cap"] { --aq-ink: .89; }
 [data-artwork="notification"] > [data-part="clapper"] { --aq-pose: translateX(1.25px); --aq-step: 0.07; --aq-rebound: translateX(-.62px); }
+
+/* Ring the solid notification bell in the opposite direction. */
+[data-artwork="notification.filled"] > [data-part="bell"] { --aq-pose: rotate(13deg); --aq-box: view-box; --aq-origin: 12px 4px; --aq-rebound: rotate(-8deg); }
+[data-artwork="notification.filled"] > [data-part="cap"] { --aq-ink: .85; }
+[data-artwork="notification.filled"] > [data-part="clapper"] { --aq-pose: translateX(-1.38px); --aq-step: 0.06; --aq-rebound: translateX(.82px); }
