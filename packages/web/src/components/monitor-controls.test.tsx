@@ -22,7 +22,7 @@ describe("MonitorControls", () => {
     const wave = button.querySelector('[data-part="near"]');
     const before = wave?.getAttribute("d");
     rerender(<MonitorControls {...props} muted />);
-    expect(screen.getByRole("button", { name: "Unmute monitor" })).toBe(button);
+    expect(screen.getByRole("button", { name: "Mute monitor", pressed: true })).toBe(button);
     expect(wave?.getAttribute("d")).not.toBe(before);
   });
 });
