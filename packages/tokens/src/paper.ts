@@ -16,7 +16,7 @@ export const paper = {
 } as const;
 
 export const paperCss = `
-.aq-paper, .aq-action, .aq-fab, .aq-card, .aq-chip, .aq-kbd, .aq-tip {
+.aq-paper, .aq-app-bar, .aq-action, .aq-fab, .aq-card, .aq-chip, .aq-kbd, .aq-tip {
   --aq-paper-shadow: ${paper.shadow};
   --aq-paper-contact: ${paper.contact};
 }

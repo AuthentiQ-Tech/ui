@@ -1,7 +1,7 @@
 import { CheckIcon } from "@authentiq-tech/icons";
 import { useImperativeHandle, type ComponentPropsWithRef } from "react";
 import { cn } from "../lib/cn";
-import { useNavigationLayout } from "../lib/use-navigation-layout";
+import { revealInStrip, useNavigationLayout } from "../lib/use-navigation-layout";
 import { Ripple } from "./ripple";
 
 export interface SceneItem {
@@ -35,8 +35,13 @@ export function SceneBar({ label, scenes, selected, onSelect, className, ref, ..
             data-selected={active ? "" : undefined}
             disabled={scene.disabled}
             data-disabled={scene.disabled ? "" : undefined}
+            onFocus={event => {
+              if (host.current) {
+                revealInStrip(host.current, event.currentTarget);
+              }
+            }}
             onClick={() => onSelect?.(scene.id)}
-            className="aq-scene state-layer focus-ring inline-flex h-10 max-w-full shrink-0 scroll-mx-1 cursor-pointer items-center gap-2 rounded-full px-4 text-label-large text-on-surface-variant aria-pressed:bg-secondary-container aria-pressed:text-on-secondary-container disabled:cursor-default disabled:text-on-surface/38!"
+            className="aq-scene state-layer focus-ring inline-flex h-10 shrink-0 scroll-mx-1 cursor-pointer items-center gap-2 compact:gap-1 rounded-full px-4 compact:px-3 text-label-large text-on-surface-variant aria-pressed:bg-secondary-container aria-pressed:text-on-secondary-container disabled:cursor-default disabled:text-on-surface/38!"
           >
             <Ripple disabled={!!scene.disabled}/>
             <CheckIcon aria-hidden="true" animate={false} className="size-4 shrink-0"/>

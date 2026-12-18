@@ -1335,9 +1335,10 @@
 }
 
 @layer components {
-  .aq-tab { @apply max-w-full px-4; }
+  .aq-tab { @apply px-4; }
+  .aq-tab, .aq-scene { @apply max-w-full; }
   /* Leave a neighboring label or icon in view when a title is very long. */
-  .aq-tab:not(:only-of-type) { max-width: max(75%, 100% - 10 * var(--spacing)); }
+  :is(.aq-tab, .aq-scene):not(:only-of-type) { max-width: max(75%, 100% - 10 * var(--spacing)); }
   .aq-rail-item { @apply gap-2; }
   .aq-tab, .aq-rail-item {
     --nav-effects: var(--md-sys-motion-fast-effects-duration) var(--md-sys-motion-fast-effects-easing);
@@ -1389,8 +1390,11 @@
 .aq-tab:focus-visible { outline-offset: -3px; }
 
 @layer components {
-  [data-density="compact"] .aq-app-bar { @apply gap-1; }
-  [data-density="compact"] .aq-scene { @apply gap-1 px-3; }
+  .aq-app-bar[data-scrolled] { box-shadow: var(--aq-paper-shadow); }
+  [data-contrast] .aq-app-bar[data-scrolled] { box-shadow: none; }
+  @media (forced-colors: active), (prefers-contrast: more) {
+    .aq-app-bar[data-scrolled] { box-shadow: none; }
+  }
   .aq-scene:not([data-selected]) > svg { transform: scale(0); opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
     .aq-app-bar, .aq-scene {

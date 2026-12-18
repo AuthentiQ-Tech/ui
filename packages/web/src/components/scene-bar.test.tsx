@@ -28,3 +28,17 @@ describe("SceneBar", () => {
     expect(onSelect).toHaveBeenCalledWith("message");
   });
 });
+
+it("requests Base and repeat recalls without changing the confirmed scene", async () => {
+  const request = vi.fn();
+  const scenes = [{id:"", label:"Base"}, {id:"intro", label:"Intro"}];
+  const user = userEvent.setup();
+  const {rerender} = render(<SceneBar label="Service" scenes={scenes} selected="intro" onSelect={request}/>);
+  const intro = screen.getByRole("button", {name:"Intro"});
+  await user.click(intro);
+  await user.click(screen.getByRole("button", {name:"Base"}));
+  expect(request.mock.calls).toEqual([["intro"], [""]]);
+  expect(intro.getAttribute("aria-pressed")).toBe("true");
+  rerender(<SceneBar label="Service" scenes={scenes} selected="" onSelect={request}/>);
+  expect(screen.getByRole("button", {pressed:true}).textContent).toBe("Base");
+});

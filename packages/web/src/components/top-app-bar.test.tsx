@@ -7,7 +7,7 @@ describe("TopAppBar", () => {
     const { container } = render(<TopAppBar title="Session" subtitle="Sunday" scrolled />);
     expect(screen.getByText("Session")).toBeTruthy();
     expect(screen.getByText("Sunday")).toBeTruthy();
-    expect(container.querySelector("header")?.className.split(" ").includes("shadow-level2")).toBe(true);
+    expect(container.querySelector("header")?.hasAttribute("data-scrolled")).toBe(true);
   });
 });
 

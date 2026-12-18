@@ -1,5 +1,15 @@
 import { useLayoutEffect, useRef } from "react";
 
+/** Keep the complete focus ring inside a scrolling strip, including its end padding. */
+export function revealInStrip(host: HTMLElement, target: HTMLElement) {
+  const bounds = host.getBoundingClientRect();
+  const box = target.getBoundingClientRect();
+  const style = getComputedStyle(host);
+  const left = box.left - bounds.left - parseFloat(style.paddingLeft);
+  const right = box.right - bounds.right + parseFloat(style.paddingRight);
+  host.scrollLeft += Math.min(0, left) + Math.max(0, right);
+}
+
 /** Reveal within the navigation container only. Unrelated renders must not
  * undo a user's scroll while they look for a different destination. */
 export function useNavigationLayout<T extends HTMLElement>(axis: "horizontal" | "vertical", selector?: string) {
@@ -34,13 +44,13 @@ export function useNavigationLayout<T extends HTMLElement>(axis: "horizontal" | 
         line.style.width = size + "px";
       }
       const focused = host.querySelector<HTMLElement>(":focus");
-      const target = (!horizontal || selector) && focused && last?.item === item ? focused : item;
-      const bounds = host.getBoundingClientRect();
-      const box = target.getBoundingClientRect();
       if (horizontal) {
-        const inset = selector ? parseFloat(getComputedStyle(host).paddingInlineStart) : 0;
-        host.scrollLeft += Math.min(0, box.left - bounds.left - inset) + Math.max(0, box.right - bounds.right + inset);
+        // Scene confirmations can arrive after keyboard focus has moved on.
+        revealInStrip(host, selector && focused?.matches(":focus-visible") ? focused : item);
       } else {
+        const target = focused && last?.item === item ? focused : item;
+        const bounds = host.getBoundingClientRect();
+        const box = target.getBoundingClientRect();
         host.scrollTop += Math.min(0, box.top - bounds.top) + Math.max(0, box.bottom - bounds.bottom);
       }
     }
