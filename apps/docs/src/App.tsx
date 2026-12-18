@@ -42,7 +42,7 @@ import {
   toast,
   type ThemeAttributeOptions,
 } from "@authentiq-tech/web";
-import { ChannelStrip, createSignal, DynamicsEditor, EqEditor, Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Pan, ParameterRow, SpectrumAnalyzer, StripBank, TransportToggles, ValueScrubField, type EqBand, type StripChannel } from "@authentiq-tech/web/audio";
+import { BusSection, ChannelStrip, createSignal, DecisionReadout, DynamicsEditor, EqEditor, Fader, GainReductionMeter, Knob, LevelMeter, LevelerReadout, LoudnessMeter, Markers, Pan, ParameterRow, RecordControls, SceneBar, SpectrumAnalyzer, StripBank, Transport, TransportToggles, ValueScrubField, type EqBand, type StripChannel } from "@authentiq-tech/web/audio";
 import { DashboardFilledIcon, DashboardIcon, HomeFilledIcon, HomeIcon, SearchIcon, SettingsFilledIcon, SettingsIcon } from "@authentiq-tech/icons";
 import { SetupDeviceIllustration, SetupNameIllustration, SetupRolesIllustration } from "@authentiq-tech/icons/illustrations";
 import {
@@ -122,6 +122,12 @@ const pages = [
   ["/components/spectrum-analyzer", "Spectrum"],
   ["/components/eq-editor", "EQ"],
   ["/components/dynamics-editor", "Dynamics"],
+  ["/components/bus-section", "Bus"],
+  ["/components/decision-readout", "Decisions"],
+  ["/components/transport", "Transport"],
+  ["/components/record-controls", "Record"],
+  ["/components/markers", "Markers"],
+  ["/components/scene-bar", "Scenes"],
 ] as const;
 
 function sectionFor(path: string): "home" | "foundations" | "components" {
@@ -361,6 +367,12 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/components/spectrum-analyzer") return <SpectrumPage />;
   if (path === "/components/eq-editor") return <EqPage />;
   if (path === "/components/dynamics-editor") return <DynamicsPage />;
+  if (path === "/components/bus-section") return <BusPage />;
+  if (path === "/components/decision-readout") return <DecisionsPage />;
+  if (path === "/components/transport") return <TransportPage />;
+  if (path === "/components/record-controls") return <RecordPage />;
+  if (path === "/components/markers") return <MarkersPage />;
+  if (path === "/components/scene-bar") return <ScenesPage />;
   return (
     <section className="flex flex-col gap-3">
       <h1 className="text-headline-medium">Inventory</h1>
@@ -1348,6 +1360,76 @@ function DynamicsPage() {
         onThresholdCommit={setThreshold}
         onRatioLive={setRatio}
         onRatioCommit={setRatio}
+      />
+    </Section>
+  );
+}
+
+function BusPage() {
+  return (
+    <Section title="Bus">
+      <BusSection label="Outputs" buses={[{ id: "house", name: "House", level: -12 }, { id: "stream", name: "Stream", level: -18 }]} />
+    </Section>
+  );
+}
+
+function DecisionsPage() {
+  return (
+    <Section title="Decisions">
+      <DecisionReadout label="Decisions" speech="open" duck="music" ride="vocal" />
+    </Section>
+  );
+}
+
+function TransportPage() {
+  const [playing, setPlaying] = useState(false);
+  const [looping, setLooping] = useState(false);
+  return (
+    <Section title="Transport">
+      <Transport
+        label="Session transport"
+        playing={playing}
+        looping={looping}
+        onPlayChange={setPlaying}
+        onStop={() => setPlaying(false)}
+        onLoopChange={setLooping}
+        onSeekBack={() => undefined}
+        onSeekForward={() => undefined}
+        onSkipStart={() => undefined}
+      />
+    </Section>
+  );
+}
+
+function RecordPage() {
+  const [recording, setRecording] = useState(false);
+  return (
+    <Section title="Record">
+      <RecordControls label="Take" recording={recording} onRecordChange={setRecording} />
+    </Section>
+  );
+}
+
+function MarkersPage() {
+  return (
+    <Section title="Markers">
+      <Markers label="Cues" markers={[{ id: "sermon", kind: "sermon", label: "Sermon start" }, { id: "prayer", kind: "prayer", label: "Prayer" }]} onSelect={() => undefined} />
+    </Section>
+  );
+}
+
+function ScenesPage() {
+  const [selected, setSelected] = useState("welcome");
+  return (
+    <Section title="Scenes">
+      <SceneBar
+        label="Service"
+        selected={selected}
+        onSelect={setSelected}
+        scenes={[
+          { id: "welcome", label: "Welcome" },
+          { id: "message", label: "Message" },
+        ]}
       />
     </Section>
   );

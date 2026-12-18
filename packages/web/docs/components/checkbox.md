@@ -2,7 +2,7 @@
 name: Checkbox
 import: import { Checkbox } from "@authentiq-tech/web"
 summary: Checkbox with a label, an error color, and an indeterminate dash.
-when: One option that can be on, off, or mixed
+when: On, off, or mixed
 category: inputs
 status: stable
 m3: CheckboxTokens.kt

@@ -2,7 +2,7 @@
 name: StripBank
 import: import { StripBank } from "@authentiq-tech/web/audio"
 summary: A scrolling row of channels. One canvas paints every meter.
-when: Show a row of channels together
+when: A row of channels
 category: audio
 status: stable
 m3: custom

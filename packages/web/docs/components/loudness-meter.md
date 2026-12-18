@@ -2,7 +2,7 @@
 name: LoudnessMeter
 import: import { LoudnessMeter } from "@authentiq-tech/web/audio"
 summary: Momentary, short-term, and integrated loudness.
-when: Show bus loudness in LUFS
+when: Show loudness
 category: audio
 status: stable
 m3: custom

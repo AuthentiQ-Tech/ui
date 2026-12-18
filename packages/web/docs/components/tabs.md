@@ -2,7 +2,7 @@
 name: Tabs
 import: import { Tabs } from "@authentiq-tech/web"
 summary: A row of panels. The selected tab keeps a primary indicator.
-when: Switch a panel without leaving the page
+when: Switch panels in place
 category: navigation
 status: stable
 m3: PrimaryNavigationTabTokens.kt

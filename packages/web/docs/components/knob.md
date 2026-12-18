@@ -2,7 +2,7 @@
 name: Knob
 import: import { Knob } from "@authentiq-tech/web/audio"
 summary: A rotary value. Drag up to increase. The tick sweeps 270 degrees.
-when: Set a parameter by turning
+when: Turn a parameter
 category: audio
 status: stable
 m3: custom

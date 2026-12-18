@@ -34,6 +34,12 @@ import { BasicStripBank } from "../examples/strip-bank/basic";
 import { BasicSpectrumAnalyzer } from "../examples/spectrum-analyzer/basic";
 import { BasicEqEditor } from "../examples/eq-editor/basic";
 import { BasicDynamicsEditor } from "../examples/dynamics-editor/basic";
+import { BasicBusSection } from "../examples/bus-section/basic";
+import { BasicDecisionReadout } from "../examples/decision-readout/basic";
+import { BasicTransport } from "../examples/transport/basic";
+import { BasicRecordControls } from "../examples/record-controls/basic";
+import { BasicMarkers } from "../examples/markers/basic";
+import { BasicSceneBar } from "../examples/scene-bar/basic";
 import { BasicTabs } from "../examples/tabs/basic";
 import { BasicTopAppBar } from "../examples/top-app-bar/basic";
 import { BasicCombobox } from "../examples/combobox/basic";
@@ -125,6 +131,12 @@ describe("doc examples", () => {
         <BasicSpectrumAnalyzer />
         <BasicEqEditor />
         <BasicDynamicsEditor />
+        <BasicBusSection />
+        <BasicDecisionReadout />
+        <BasicTransport />
+        <BasicRecordControls />
+        <BasicMarkers />
+        <BasicSceneBar />
         <BasicIconButton />
         <ToggleIconButton />
       </>,
@@ -190,6 +202,12 @@ describe("doc examples", () => {
     expect(screen.getByRole("img", { name: "Vocal spectrum" })).toBeTruthy();
     expect(screen.getByRole("slider", { name: "Presence" })).toBeTruthy();
     expect(screen.getByRole("slider", { name: "Ratio" }).getAttribute("aria-valuetext")).toBe("4:1");
+    expect(screen.getByRole("meter", { name: "House" })).toBeTruthy();
+    expect(screen.getByRole("status", { name: "Decisions" }).textContent).toContain("Speech open");
+    expect(screen.getByRole("group", { name: "Session transport" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Record" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Sermon start" })).toBeTruthy();
+    expect(screen.getByRole("tab", { name: "Welcome" }).getAttribute("aria-selected")).toBe("true");
     expect(screen.getByLabelText(/Session file/)).toBeTruthy();
   });
 });

@@ -13,6 +13,12 @@ export { StripBank, type StripBankProps, type StripChannel, type StripGroup } fr
 export { SpectrumAnalyzer, type SpectrumAnalyzerProps, type SpectrumBins } from "../components/spectrum-analyzer";
 export { EqEditor, type EqEditorProps, type EqBand } from "../components/eq-editor";
 export { DynamicsEditor, type DynamicsEditorProps } from "../components/dynamics-editor";
+export { BusSection, type BusSectionProps, type BusChannel } from "../components/bus-section";
+export { DecisionReadout, type DecisionReadoutProps } from "../components/decision-readout";
+export { Transport, type TransportProps } from "../components/transport";
+export { RecordControls, type RecordControlsProps } from "../components/record-controls";
+export { Markers, type MarkersProps, type MarkerItem, type MarkerKind } from "../components/markers";
+export { SceneBar, type SceneBarProps, type SceneItem } from "../components/scene-bar";
 export { ParameterRow, type ParameterRowProps } from "../components/parameter-row";
 export { TransportToggles, type TransportTogglesProps } from "../components/transport-toggles";
 export { ValueScrubField, type ValueScrubFieldProps } from "../components/value-scrub-field";

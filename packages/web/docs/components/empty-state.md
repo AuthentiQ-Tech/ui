@@ -2,7 +2,7 @@
 name: EmptyState
 import: import { EmptyState } from "@authentiq-tech/web"
 summary: Title, help, and an action for a panel with nothing in it.
-when: A list or panel is empty
+when: An empty list
 category: containment
 status: stable
 m3: custom

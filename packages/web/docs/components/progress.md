@@ -2,7 +2,7 @@
 name: Progress
 import: import { Progress } from "@authentiq-tech/web"
 summary: A linear or circular indicator for a known percent or an open wait.
-when: Show how far a task has gone
+when: Show task progress
 category: communication
 status: stable
 m3: LinearProgressIndicatorTokens.kt

@@ -2,7 +2,7 @@
 name: SideSheet
 import: import { SideSheet } from "@authentiq-tech/web"
 summary: A modal panel on the end edge of the page.
-when: Show a panel beside the page
+when: A side panel
 category: overlays
 status: stable
 m3: NavigationDrawerTokens.kt

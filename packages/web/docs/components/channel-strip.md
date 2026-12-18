@@ -2,7 +2,7 @@
 name: ChannelStrip
 import: import { ChannelStrip } from "@authentiq-tech/web/audio"
 summary: One channel with a meter, fader, pan, mute, and solo.
-when: Show one channel's level and controls
+when: One channel strip
 category: audio
 status: stable
 m3: custom

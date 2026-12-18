@@ -2,7 +2,7 @@
 name: ParameterRow
 import: import { ParameterRow } from "@authentiq-tech/web/audio"
 summary: A label, a control, and an optional value on one row.
-when: Label a parameter and its value
+when: Label a parameter
 category: audio
 status: stable
 m3: custom

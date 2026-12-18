@@ -2,7 +2,7 @@
 name: TopAppBar
 import: import { TopAppBar } from "@authentiq-tech/web"
 summary: The title bar for a screen, with a leading icon and trailing actions.
-when: Name the screen and hold its actions
+when: Name the screen
 category: navigation
 status: stable
 m3: AppBarSmallTokens.kt

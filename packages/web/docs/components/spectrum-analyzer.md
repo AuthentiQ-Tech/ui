@@ -2,7 +2,7 @@
 name: SpectrumAnalyzer
 import: import { SpectrumAnalyzer } from "@authentiq-tech/web/audio"
 summary: A bar spectrum of one signal. Bins update on a canvas without a React render.
-when: See energy across frequency
+when: See a spectrum
 category: audio
 status: stable
 m3: custom

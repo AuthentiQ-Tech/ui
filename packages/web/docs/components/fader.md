@@ -2,7 +2,7 @@
 name: Fader
 import: import { Fader } from "@authentiq-tech/web/audio"
 summary: A vertical channel fader with a fader taper and a ghost mark at unity.
-when: Set a channel level in dB
+when: Set a level
 category: audio
 status: stable
 m3: custom

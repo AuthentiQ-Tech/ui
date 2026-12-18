@@ -2,7 +2,7 @@
 name: EqEditor
 import: import { EqEditor } from "@authentiq-tech/web/audio"
 summary: An EQ curve with one focusable handle per band. Arrow keys change gain.
-when: Shape a channel with bands
+when: Shape EQ bands
 category: audio
 status: stable
 m3: custom

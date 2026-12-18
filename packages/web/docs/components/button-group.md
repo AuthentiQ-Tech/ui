@@ -2,7 +2,7 @@
 name: ButtonGroup
 import: import { ButtonGroup } from "@authentiq-tech/web"
 summary: Connected or spaced buttons. Connected corners follow the expressive button group.
-when: Actions that belong together
+when: Grouped actions
 category: actions
 status: stable
 m3: ConnectedButtonGroupSmallTokens.kt

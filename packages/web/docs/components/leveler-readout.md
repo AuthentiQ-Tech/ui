@@ -2,7 +2,7 @@
 name: LevelerReadout
 import: import { LevelerReadout } from "@authentiq-tech/web/audio"
 summary: A secondary text readout for a level or a signal.
-when: Show the level as a number
+when: A level number
 category: audio
 status: stable
 m3: custom

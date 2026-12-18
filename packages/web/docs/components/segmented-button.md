@@ -2,7 +2,7 @@
 name: SegmentedButton
 import: import { SegmentedButton } from "@authentiq-tech/web"
 summary: Single or multiple choice in one outlined row. Arrow keys move a single selection.
-when: Choose one or more in a row
+when: Choose in a row
 category: actions
 status: stable
 m3: OutlinedSegmentedButtonTokens.kt

@@ -2,7 +2,7 @@
 name: Stepper
 import: import { Stepper } from "@authentiq-tech/web"
 summary: A short sequence of steps, with the current step marked.
-when: Move through a setup one step at a time
+when: Step through setup
 category: navigation
 status: stable
 m3: custom

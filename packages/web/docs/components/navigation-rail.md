@@ -2,7 +2,7 @@
 name: NavigationRail
 import: import { NavigationRail } from "@authentiq-tech/web"
 summary: A narrow column of destinations. The selected item uses a filled icon.
-when: Switch the main sections of an app
+when: Switch app sections
 category: navigation
 status: stable
 m3: NavigationRailCollapsedTokens.kt

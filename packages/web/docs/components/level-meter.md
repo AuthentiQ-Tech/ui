@@ -2,7 +2,7 @@
 name: LevelMeter
 import: import { LevelMeter } from "@authentiq-tech/web/audio"
 summary: A peak and RMS meter that paints on one animation frame.
-when: Show a channel level without React updates
+when: Show a live level
 category: audio
 status: stable
 m3: custom

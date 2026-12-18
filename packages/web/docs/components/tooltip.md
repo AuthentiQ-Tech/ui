@@ -2,7 +2,7 @@
 name: Tooltip
 import: import { Tooltip } from "@authentiq-tech/web"
 summary: A plain hint or a rich tip with a title on a control.
-when: A short hint on a control
+when: A short hint
 category: selection
 status: stable
 m3: PlainTooltipTokens.kt

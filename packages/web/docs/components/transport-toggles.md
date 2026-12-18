@@ -2,7 +2,7 @@
 name: TransportToggles
 import: import { TransportToggles } from "@authentiq-tech/web/audio"
 summary: Mute, solo, bypass, and link for one channel. Mute and link morph their icons.
-when: Mute, solo, bypass, or link
+when: Mute or solo
 category: audio
 status: stable
 m3: custom

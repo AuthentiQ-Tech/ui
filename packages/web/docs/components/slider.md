@@ -2,7 +2,7 @@
 name: Slider
 import: import { Slider } from "@authentiq-tech/web"
 summary: Expressive slider for one value or a range, with an optional value label.
-when: Set a value along a track
+when: Set a value
 category: inputs
 status: stable
 m3: SliderTokens.kt

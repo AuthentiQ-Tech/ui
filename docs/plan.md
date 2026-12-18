@@ -64,12 +64,12 @@ Status values: `planned`, `beta`, `stable`. Button, IconButton, and Ripple alrea
 | DynamicsEditor | `@authentiq-tech/web/audio` | audio | custom | `dynamics-panel.tsx`, `dynamics-draw.ts` | P0 | stable |
 | SpectrumAnalyzer | `@authentiq-tech/web/audio` | audio | custom | spectrum overlay in `eq-draw.ts` | P0 | stable |
 | ParameterRow | `@authentiq-tech/web/audio` | audio | custom | `param-row.tsx`, `stage-readout.tsx` | P0 | stable |
-| BusSection | `@authentiq-tech/web/audio` | audio | custom | `bus-section.tsx`, `bus-canvas.ts` | P0 | planned |
-| DecisionReadout | `@authentiq-tech/web/audio` | audio | custom | speech, duck, and ride text in `monitor-bar.tsx` | P0 | planned |
-| Transport | `@authentiq-tech/web/audio` | audio | custom | `transport-card.tsx`, transport row in `top-bar.tsx` | P0 | planned |
-| RecordControls | `@authentiq-tech/web/audio` | audio | custom | `record-bar.tsx` | P0 | planned |
-| Markers | `@authentiq-tech/web/audio` | audio | custom | `marker-bar.tsx` | P0 | planned |
-| SceneBar | `@authentiq-tech/web/audio` | audio | custom | `scene-bar.tsx` | P0 | planned |
+| BusSection | `@authentiq-tech/web/audio` | audio | custom | `bus-section.tsx`, `bus-canvas.ts` | P0 | stable |
+| DecisionReadout | `@authentiq-tech/web/audio` | audio | custom | speech, duck, and ride text in `monitor-bar.tsx` | P0 | stable |
+| Transport | `@authentiq-tech/web/audio` | audio | custom | `transport-card.tsx`, transport row in `top-bar.tsx` | P0 | stable |
+| RecordControls | `@authentiq-tech/web/audio` | audio | custom | `record-bar.tsx` | P0 | stable |
+| Markers | `@authentiq-tech/web/audio` | audio | custom | `marker-bar.tsx` | P0 | stable |
+| SceneBar | `@authentiq-tech/web/audio` | audio | custom | `scene-bar.tsx` | P0 | stable |
 | Timeline | `@authentiq-tech/web/audio` | audio | custom | `timeline-panel.tsx`, `draw-lanes.ts` | P0 | planned |
 | MonitorControls | `@authentiq-tech/web/audio` | audio | custom | `monitor-bar.tsx`, `monitor-card.tsx`, calibrate pieces | P0 | planned |
 | RoutingMatrix | `@authentiq-tech/web/audio` | audio | custom | `output-routes.tsx` | P0 | planned |

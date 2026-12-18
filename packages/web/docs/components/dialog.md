@@ -2,7 +2,7 @@
 name: Dialog
 import: import { Dialog } from "@authentiq-tech/web"
 summary: A modal for a title, an explanation, and actions.
-when: Confirm a step that cannot be undone
+when: Confirm an action
 category: overlays
 status: stable
 m3: DialogTokens.kt

@@ -2,7 +2,7 @@
 name: IconButton
 import: import { IconButton } from "@authentiq-tech/web"
 summary: Icon-only button. aria-label is required. selected makes it a toggle.
-when: Icon action or on/off toggle
+when: An icon action
 category: actions
 status: stable
 m3: IconButtonTokens.kt

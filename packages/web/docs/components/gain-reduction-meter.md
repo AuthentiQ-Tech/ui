@@ -2,7 +2,7 @@
 name: GainReductionMeter
 import: import { GainReductionMeter } from "@authentiq-tech/web/audio"
 summary: Gain reduction drawn in tertiary over a quiet meter.
-when: Show how much a compressor is reducing
+when: Show gain reduction
 category: audio
 status: stable
 m3: custom

@@ -2,7 +2,7 @@
 name: DataTable
 import: import { DataTable } from "@authentiq-tech/web"
 summary: A table with optional header sorting.
-when: Compare rows across columns
+when: Compare rows
 category: containment
 status: stable
 m3: custom

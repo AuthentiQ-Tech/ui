@@ -2,7 +2,7 @@
 name: Menu
 import: import { Menu } from "@authentiq-tech/web"
 summary: A short list of actions opened from a button.
-when: Offer a few related actions
+when: A few actions
 category: overlays
 status: stable
 m3: MenuTokens.kt

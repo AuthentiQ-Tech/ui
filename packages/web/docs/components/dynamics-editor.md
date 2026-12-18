@@ -2,7 +2,7 @@
 name: DynamicsEditor
 import: import { DynamicsEditor } from "@authentiq-tech/web/audio"
 summary: A compressor transfer curve with focusable threshold and ratio handles.
-when: Set a compressor by its curve
+when: Set a compressor
 category: audio
 status: stable
 m3: custom

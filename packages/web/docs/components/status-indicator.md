@@ -2,7 +2,7 @@
 name: StatusIndicator
 import: import { StatusIndicator } from "@authentiq-tech/web"
 summary: A colored lamp with a short status label.
-when: A named connection or health state
+when: A connection state
 category: selection
 status: stable
 m3: custom

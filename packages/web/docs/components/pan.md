@@ -2,7 +2,7 @@
 name: Pan
 import: import { Pan } from "@authentiq-tech/web/audio"
 summary: A centered pan slider. Zero speaks as center.
-when: Place a channel left or right
+when: Pan a channel
 category: audio
 status: stable
 m3: custom

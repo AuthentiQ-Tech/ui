@@ -2,7 +2,7 @@
 name: Combobox
 import: import { Combobox } from "@authentiq-tech/web"
 summary: A text field that filters a list of options.
-when: Find one option by typing
+when: Find by typing
 category: inputs
 status: stable
 m3: custom

@@ -2,7 +2,7 @@
 name: List
 import: import { List, ListItem } from "@authentiq-tech/web"
 summary: A vertical list of one-line or two-line rows.
-when: Show a short stack of choices
+when: A short list
 category: containment
 status: stable
 m3: ListTokens.kt

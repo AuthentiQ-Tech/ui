@@ -2,7 +2,7 @@
 name: ValueScrubField
 import: import { ValueScrubField } from "@authentiq-tech/web/audio"
 summary: A number the operator drags. The field shows the value and the unit.
-when: Drag a number to change it
+when: Drag a number
 category: audio
 status: stable
 m3: custom

@@ -2,7 +2,7 @@
 name: Banner
 import: import { Banner } from "@authentiq-tech/web"
 summary: A page-level status in info, success, warning, or error.
-when: A condition the page must show
+when: A page condition
 category: communication
 status: stable
 m3: custom

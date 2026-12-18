@@ -2,7 +2,7 @@
 name: FileDrop
 import: import { FileDrop } from "@authentiq-tech/web"
 summary: A dashed target for a dropped or chosen file.
-when: The operator brings in a file
+when: Bring in a file
 category: inputs
 status: stable
 m3: custom

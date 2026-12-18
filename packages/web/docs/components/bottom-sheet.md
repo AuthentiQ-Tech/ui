@@ -2,7 +2,7 @@
 name: BottomSheet
 import: import { BottomSheet } from "@authentiq-tech/web"
 summary: A modal panel along the bottom of the page.
-when: Show a panel from the bottom
+when: A bottom panel
 category: overlays
 status: stable
 m3: custom

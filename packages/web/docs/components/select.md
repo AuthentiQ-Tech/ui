@@ -2,7 +2,7 @@
 name: Select
 import: import { Select } from "@authentiq-tech/web"
 summary: A labeled list that opens under the field.
-when: One choice from a long list
+when: Pick from a list
 category: inputs
 status: stable
 m3: custom

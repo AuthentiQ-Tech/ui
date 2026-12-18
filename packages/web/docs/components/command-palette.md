@@ -2,7 +2,7 @@
 name: CommandPalette
 import: import { CommandPalette } from "@authentiq-tech/web"
 summary: A dialog that filters a list of commands as the operator types.
-when: Jump to an action by name
+when: Jump by name
 category: overlays
 status: stable
 m3: custom

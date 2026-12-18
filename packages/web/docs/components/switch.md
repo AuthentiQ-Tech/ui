@@ -2,7 +2,7 @@
 name: Switch
 import: import { Switch } from "@authentiq-tech/web"
 summary: Switch that applies a setting as soon as it moves.
-when: A setting that applies immediately
+when: An instant setting
 category: inputs
 status: stable
 m3: SwitchTokens.kt
