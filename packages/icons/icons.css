@@ -711,3 +711,7 @@
 /* Drive the gain curve toward the fixed limit. */
 [data-artwork="limiter"] > [data-part="ceiling"] { --aq-pose: translateY(1.2px); --aq-step: 0.1; --aq-rebound: translateY(-.25px); }
 [data-artwork="limiter"] > [data-part="transfer"] { --aq-pose: scaleY(1.15); --aq-origin: bottom; }
+
+/* Open the gate at the threshold elbow. */
+[data-artwork="gate"] > [data-part="axes"] { --aq-ink: .9; }
+[data-artwork="gate"] > [data-part="threshold"] { --aq-pose: none; --aq-step: 0.06; --aq-trace: .54; stroke-dasharray: 1; }
