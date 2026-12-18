@@ -1091,3 +1091,7 @@
 [data-artwork="fullscreen-exit"] > [data-part="ne"] { --aq-pose: translateX(-1.32px) translateY(1.32px); }
 [data-artwork="fullscreen-exit"] > [data-part="sw"] { --aq-pose: translateX(1.32px) translateY(-1.32px); }
 [data-artwork="fullscreen-exit"] > [data-part="se"] { --aq-pose: translateX(-1.32px) translateY(-1.32px); }
+
+/* Scan along the magnifier handle axis. */
+[data-artwork="search"] > [data-part="lens"] { --aq-pose: translateX(-.9px) translateY(-.9px); --aq-rebound: translateX(.43px) translateY(.43px); }
+[data-artwork="search"] > [data-part="handle"] { --aq-pose: translateX(-.9px) translateY(-.9px); --aq-rebound: translateX(.43px) translateY(.43px); }
