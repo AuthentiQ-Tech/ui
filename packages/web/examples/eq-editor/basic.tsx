@@ -2,21 +2,27 @@ import { useState } from "react";
 import { EqEditor, type EqBand } from "../../src/components/eq-editor";
 
 const initial: EqBand[] = [
-  { id: "Low", frequency: 60, gain: 2 },
-  { id: "Presence", frequency: 62, gain: 3 },
+  { id: "Low", frequency: 60, gain: 3, q: 0.7 },
+  { id: "Body", frequency: 320, gain: -4, q: 1.4 },
+  { id: "Presence", frequency: 4000, gain: 5, q: 2 },
 ];
 
 export function BasicEqEditor() {
-  const [active, select] = useState("Low");
   const [bands, setBands] = useState(initial);
+  const [draft, preview] = useState<EqBand | null>(null);
+  const [cutoff, tune] = useState(80);
   return (
     <EqEditor
       label="Vocal EQ"
-      activeId={active}
-      onFocus={event => select(event.target.getAttribute("aria-label") ?? active)}
-      bands={bands}
-      onBandLive={(id, gain) => setBands((current) => current.map((band) => (band.id === id ? { ...band, gain } : band)))}
-      onBandCommit={(id, gain) => setBands((current) => current.map((band) => (band.id === id ? { ...band, gain } : band)))}
+      bands={bands.map(b => b.id === draft?.id ? draft : b)}
+      highPassHz={cutoff}
+      onHighPassLive={tune}
+      onEditLive={preview}
+      onEditCancel={() => preview(null)}
+      onEditCommit={next => {
+        setBands(list => list.map(b => b.id === next.id ? next : b));
+        preview(null);
+      }}
     />
   );
 }

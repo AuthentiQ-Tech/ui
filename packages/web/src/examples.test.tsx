@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { BasicBadge } from "../examples/badge/basic";
 import { BasicCard } from "../examples/card/basic";
@@ -92,7 +92,7 @@ describe("doc examples", () => {
         <BasicKbd />
         <BasicTextField />
         <ErrorTextField />
-        <BasicNumberField />
+        <div data-testid="number-example"><BasicNumberField /></div>
         <PlainTooltip />
         <RichTooltip />
         <BasicCard />
@@ -168,7 +168,7 @@ describe("doc examples", () => {
     expect(screen.getByText("Shift").tagName).toBe("KBD");
     expect(screen.getByRole("textbox", { name: "Session" })).toHaveProperty("value", "");
     expect(screen.getByText("Name the session")).toBeTruthy();
-    expect(screen.getByRole("textbox", { name: "Gain" })).toHaveProperty("value", "0");
+    expect(within(screen.getByTestId("number-example")).getByRole("textbox", { name: "Gain" })).toHaveProperty("value", "0");
     expect(screen.getByRole("button", { name: "Channel" })).toHaveProperty("disabled", false);
     expect(screen.getByText("Sunday mix")).toBeTruthy();
     expect(screen.getByRole("separator")).toBeTruthy();

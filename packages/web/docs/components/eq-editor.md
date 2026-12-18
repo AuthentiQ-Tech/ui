@@ -1,7 +1,7 @@
 ---
 name: EqEditor
 import: import { EqEditor } from "@authentiq-tech/web/audio"
-summary: An EQ curve with one focusable handle per band. Arrow keys change gain.
+summary: Edit frequency, gain and Q on a 48 kHz parametric EQ response plot.
 when: Shape EQ bands
 category: audio
 status: stable
@@ -32,31 +32,46 @@ related: SpectrumAnalyzer, DynamicsEditor
 
 ## Variants and states
 
-Hover changes the cap to secondary. Press and drag use tertiary. Keyboard focus adds a separate ring. Color changes use fast-effects. Set `activeId` to mark the band described by the host readout. The center dot persists when focus moves to an action. A locked handle mixes its muted tone against the plot surface so the trace cannot show through. Set disabled to lock all handles and remove them from Tab order. The host owns selection and error copy. Gain stays between −12 and 12 dB. Frequency is placed on a log scale from 20 Hz to 20 kHz.
+Pass `onEditLive` to enable the parametric plot, numbered band selectors and three numeric fields. Use stable, unique IDs. Echo the complete band into `bands` on preview. Supply `activeId` with `onActiveChange` to share selection with a host. Without these props the editor manages selection. The center dot marks the active band. Numbered buttons select even exactly coincident bands.
 
-Programmatic changes use [slow-effects motion](../foundations/value-controls.md#presets-and-resets). The curve and handles use the same frame for each band. Keep the band IDs stable. Direct input and reduced motion remain immediate.
+| Parameter | Range | Pointer | Keyboard | Fine step with Shift |
+| --- | --- | --- | --- | --- |
+| Frequency | 20–20,000 Hz | Horizontal, logarithmic | Left / Right, about 5% | 1 Hz |
+| Gain | −12 to +12 dB | Vertical | Down / Up, 1 dB | 0.1 dB |
+| Q | 0.1–10, default 1 | Alt and vertical, or wheel | Page Down / Page Up, 0.1 | 0.01 |
+| High-pass | 10–2,000 Hz, 0 off | Square, horizontal | Left / Right, 1 Hz | 1 Hz |
+
+Shift slows pointer movement tenfold. Double-click a circle for unity gain. Home and End reach the gain limits. Alt-drag doubles Q in 80 px upward. Wheel steps multiply or divide by 1.1. Scrolling elsewhere remains native. Enter or blur applies a field once, Escape discards its draft.
+
+Pass a positive `highPassHz` for a Butterworth high-pass. Add `onHighPassLive` for the square handle in parametric mode. Below 20 Hz it stays on the left edge. Double-click restores 80 Hz. Keep a separate cutoff field and bypass switch in the host.
+
+Existing `onBandLive`, `onBandCommit` and `onBandCancel` clients retain a compact gain-only plot, including Alt-click reset. Nearby caps spread with a connector to their true positions. Use one callback family. The parametric family takes precedence.
 
 ## Accessibility
 
-The editor is a group. Each band is a slider named by its id, with `aria-valuetext` in dB. Arrow Up and Arrow Down step the gain by 1 dB and commit. Shift with arrows steps by 0.1 dB. Home and End reach the limits. Drag vertically in tenths, with Shift for fine travel. Release sends live then commit. Escape, blur or lost capture restores the original live value without committing. After restoring the starting value through `onBandLive`, `onBandCancel` lets the host discard its draft and restore an inherited value. Alt-click or double-click resets to 0 dB.
+Each band is a named vertical gain slider with a frequency and Q description. Provide a visible group name. The fields and band selectors offer a single-pointer alternative to dragging. Focus adds a separate ring. Hover uses secondary, drag uses tertiary and disabled handles remain opaque above the trace. Lock with `disabled` to remove the editor controls from the Tab order.
 
 ## Data and real-time
 
-The curve paints on input, resize, theme changes and each frame of a recall. Painting stops at rest. Keep saved gains by band ID, including when tabbing during a recall. Handles are DOM, so focus and keyboard stay outside the canvas.
+Store changes on `onEditCommit`. A wheel burst finishes after 250 ms of inactivity or on blur. Escape, lost pointer capture and interrupted drags restore the starting band via preview before `onEditCancel`. Keep saved and preview values separate for inherited settings. High-pass callbacks follow the same preview and commit pattern.
+
+The line shows the total filter response. Each dot sets one filter, so the line may miss a dot or exceed its gain. Use `createEqResponse(bands, highPassHz)(hz)` for exact dB readouts. It evaluates every supplied peak. Limit the host to three for Lab. This component does not process audio.
+
+Optional `pre` and `post` overlays take uniformly spaced FFT bins from DC to 24 kHz in dBFS. Use a signal for live frames. Send an empty array on loss or channel mismatch. The overlays span −90 to 0 dBFS independently of the gain grid. Painting stops at rest.
 
 ## Do / Don't
 
-- Do give every band a short id, such as Presence.
-- Don't draw the handles on the canvas. They have to take focus.
+- Do preserve band order when frequencies cross. Keep add, remove and role inheritance in the host.
+- Don't offset filter frequencies to separate overlapping handles.
 
 ## Spec values used
 
-Custom. The plot is 192 tall, rounded medium, on surface-container. The curve is a 2 px primary stroke with an 8% primary fill toward the zero line. Each segment uses horizontal tangents at both ends, keeping it within the gains it joins. Handles are round 20 px primary marks inside 44 px targets. The curve stops 3 px outside the focus ring.
+Custom audio control. The parametric plot is 256 px tall and the gain-only view is 192 px tall. Plot limits are +18 and −24 dB. Use the surface-container role, medium corners, a 2 px primary stroke and an 8% fill to zero. Round 20 px caps have 44 px targets. The fields stack below 352 px of available width.
 
 ## Design decisions
 
-Frequency uses a log map so the low band and the presence band both have room. Gain is linear from −12 to 12, with 0 dB across the middle.
+Programmatic frequency, gain and Q changes share one [slow-effects spring](../foundations/value-controls.md#presets-and-resets) with the response. Frequency and Q interpolate logarithmically. Direct edits and reduced motion are immediate. Sample exact band centers between pixel columns to preserve narrow peaks.
 
 ## Replaces in herald-mix-lab
 
-The gain edit within the EQ panel. This schematic joins handles, without modeling filters. Nearby handles spread in frequency order to reserve 44 px where possible. Allow 44 px per band or offer numeric fields alongside the plot.
+The peaking plot and band fields in the EQ inspector. Map `frequency`, `gain` and `q` to `freqHz`, `gainDb` and `q`. The host owns permissions, role fallback, channel history, high-pass bypass and telemetry selection. The live docs simulate those edits locally.

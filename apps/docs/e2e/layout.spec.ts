@@ -528,7 +528,15 @@ test("adjacent EQ bands stay reachable at both limits and cancel after reversal"
     const before = await action.boundingBox();
     await low.press("End");
     await body.press("End");
-    await expect.poll(async () => (await body.boundingBox())!.x - (await low.boundingBox())!.x).toBeGreaterThanOrEqual(44);
+    // A parametric plot must keep true coordinates, including coincident bands.
+    const selectors = page.getByRole("region", { name: "Playground" });
+    for (const name of ["Low", "Body"]) {
+      await selectors.getByRole("button", { name: "Select " + name }).click();
+      const selected = name === "Low" ? low : body;
+      await expect(selected).toHaveAttribute("data-selected", "true");
+      await selected.click();
+    }
+    expect(Math.abs((await body.boundingBox())!.x - (await low.boundingBox())!.x)).toBeLessThan(2);
     await expect(body).toBeFocused();
     await body.press("Home");
     await expect(body).toHaveAttribute("aria-valuenow", "-12");
@@ -540,16 +548,16 @@ test("adjacent EQ bands stay reachable at both limits and cancel after reversal"
   await page.mouse.move(box.x + 22, box.y - 180);
   await expect(body).toHaveAttribute("aria-valuenow", "12");
   await page.mouse.move(box.x + 22, box.y - 170);
-  await expect(body).toHaveAttribute("aria-valuenow", "10.4");
+  await expect(body).toHaveAttribute("aria-valuenow", "10");
   await page.keyboard.press("Escape");
   await page.mouse.up();
   await expect(body).toHaveAttribute("aria-valuenow", "-12");
   await body.press("Shift+ArrowUp");
-  await expect(page.getByText("Last commit · -11.9 dB")).toBeVisible();
-  await page.getByLabel("Low frequency shelf").press("Home");
+  await expect(page.getByText("Saved gain · -11.9 dB")).toBeVisible();
+  await page.getByLabel("Low peak").press("Home");
   await expect(page.getByText("Channel · -12.0 dB")).toBeVisible();
   await page.getByText("Clear override").click();
-  await expect(page.getByLabel("Low frequency shelf")).toHaveAttribute("aria-valuenow", "2");
+  await expect(page.getByLabel("Low peak")).toHaveAttribute("aria-valuenow", "2");
 });
 
 test("spectrum retains the high end and clears stale bins on loss and channel mismatch", async ({ page }) => {

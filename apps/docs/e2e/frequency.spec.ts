@@ -25,55 +25,85 @@ test("EQ keeps the current band, readout and stored value together", async ({ pa
   const stage = page.locator(".paper-scene");
   const low = stage.getByRole("slider", { name: "Low" });
   const body = stage.getByRole("slider", { name: "Body" });
-  const saved = page.getByText(/^Last commit/);
+  const saved = page.getByText(/^Saved gain/);
   await low.press("End");
   await body.focus();
   await expect(body).toHaveAttribute("data-selected", "true");
-  await expect(saved).toHaveText("Last commit · -4.0 dB");
+  await expect(saved).toHaveText("Saved gain · -4.0 dB");
   await low.focus();
-  await expect(saved).toHaveText("Last commit · 12.0 dB");
+  await expect(saved).toHaveText("Saved gain · 12.0 dB");
   await page.getByRole("switch", { name: "Quarter speed" }).click();
   await low.press("ArrowDown");
-  await expect(stage.locator(".aq-reading-slot")).toHaveText("11.0 dB");
-  await expect(stage.locator('[data-roll="down"]')).toHaveCount(1);
-  await stage.getByRole("button").click();
+  await expect(stage.getByLabel("Gain", { exact: true })).toHaveValue("11");
+  await expect(saved.locator('[data-roll="down"]')).toHaveCount(1);
+  await stage.getByRole("button", { name: "Invert gains" }).click();
   await body.focus();
-  await expect(saved).toHaveText("Last commit · 4.0 dB");
+  await expect(saved).toHaveText("Saved gain · 4.0 dB");
 });
 
-test("the EQ stroke stays within each neighboring pair of gains", async ({ page }) => {
+test("the EQ trace follows the Lab cascade at both ends and inside overlapping peaks", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./components/eq-editor/");
-  const stage = page.locator(".paper-scene");
-  await stage.getByLabel("Low", { exact: true }).press("End");
-  await stage.getByLabel("Body", { exact: true }).press("Home");
-  const result = await stage.evaluate(el => {
-    const canvas = el.querySelector("canvas")!;
-    const { width, height } = canvas;
-    const pixels = canvas.getContext("2d")!.getImageData(0, 0, width, height).data;
-    const box = canvas.getBoundingClientRect();
-    const handles = [...el.querySelectorAll('[role="slider"]')].map(handle => {
-      const r = handle.getBoundingClientRect();
-      return [(r.x + r.width / 2 - box.x) * width / box.width, (r.y + r.height / 2 - box.y) * height / box.height];
-    });
-    const points = [[0, height / 2], ...handles, [width, height / 2]];
-    let overshoot = 0;
-    let ink = 0;
-    for (let i = 1; i < points.length; i++) {
-      const [x1, y1] = points[i - 1]!;
-      const [x2, y2] = points[i]!;
-      for (let x = Math.ceil(x1!); x < x2!; x++) {
-        for (let y = 0; y < height; y++) {
-          if (pixels[4 * (y * width + x) + 3]! < 128) continue;
-          ink++;
-          overshoot = Math.max(overshoot, Math.min(y1!, y2!) - (y + 0.5), y + 0.5 - Math.max(y1!, y2!));
-        }
+  await page.getByRole("switch", { name: "High-pass" }).click();
+  const canvas = page.locator(".paper-scene canvas");
+  const distances = await canvas.evaluate((el: HTMLCanvasElement) => {
+    const box = el.getBoundingClientRect();
+    const scale = el.width / box.width;
+    const ctx = el.getContext("2d")!;
+    return [[20,-23.433], [60,-3.269], [320,-3.791], [1000,-0.14], [4000,4.988], [20000,0.007]].map(([hz, db]) => {
+      const x = (46 + Math.log10(hz! / 20) / 3 * (box.width - 68)) * scale;
+      const y = (22 + (18 - db!) / 42 * (box.height - 44)) * scale;
+      const data = ctx.getImageData(hz === 20000 ? Math.ceil(x) - 1 : Math.floor(x), 0, 1, el.height).data;
+      let nearest = Infinity;
+      for (let i = 0; i < el.height; i++) {
+        if (data[i * 4 + 3]! > 100) nearest = Math.min(nearest, Math.abs(y - i - 0.5));
       }
-    }
-    return { ink, width, overshoot };
+      return nearest / scale;
+    });
   });
-  expect(result.ink).toBeGreaterThan(result.width);
-  expect(result.overshoot).toBeLessThanOrEqual(2);
+  expect(Math.max(...distances)).toBeLessThan(3);
+});
+
+test("EQ edits both axes, cancels Q, and keeps fields aligned through removal", async ({ page }) => {
+  await page.goto("./components/eq-editor/");
+  const stage = page.locator(".paper-scene");
+  const low = stage.getByRole("slider", { name: "Low" });
+  const q = stage.getByLabel("Q", { exact: true });
+  const frequency = stage.getByLabel("Frequency", { exact: true });
+  const gain = stage.getByLabel("Gain", { exact: true });
+  await low.hover();
+  const box = (await low.boundingBox())!;
+  await page.mouse.down();
+  await page.mouse.move(box.x + 62, box.y + 42);
+  await page.mouse.up();
+  expect(Number(await frequency.inputValue())).toBeGreaterThan(60);
+  expect(Number(await gain.inputValue())).toBeLessThan(0);
+  await low.hover();
+  const moved = (await low.boundingBox())!;
+  await page.keyboard.down("Alt");
+  await page.mouse.down();
+  await page.mouse.move(moved.x + 22, moved.y - 58);
+  await expect(q).toHaveValue("1.4");
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await page.keyboard.up("Alt");
+  await expect(q).toHaveValue("0.7");
+  await low.hover();
+  await page.mouse.wheel(0, -10);
+  await expect(q).toHaveValue("0.77");
+  await frequency.fill("30000");
+  await frequency.press("Enter");
+  await expect(frequency).toHaveValue("20000");
+  const remove = stage.getByRole("button", { name: "Remove band" });
+  await remove.evaluate(node => node.scrollIntoView({ block: "center" }));
+  const before = await remove.boundingBox();
+  for (let i = 0; i < 3; i++) await remove.click();
+  expect(await remove.boundingBox()).toEqual(before);
+  await expect(q).toBeDisabled();
+  await stage.getByRole("button", { name: "Add band" }).click();
+  await expect(frequency).toHaveValue("1000");
+  await expect(q).toHaveValue("1");
+  await expect(gain).toHaveValue("0");
 });
 
 for (const slug of ["eq-editor", "spectrum-analyzer"]) {
@@ -98,3 +128,36 @@ for (const slug of ["eq-editor", "spectrum-analyzer"]) {
       el.toDataURL() !== previous, before.image)).toBe(true);
   });
 }
+
+test("EQ high-pass follows its own cutoff, restores it and leaves the peak untouched", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./components/eq-editor/");
+  await page.getByRole("switch", { name: "High-pass" }).click();
+  await page.setViewportSize({ width: 320, height: 800 });
+  const square = page.getByRole("slider", { name: "High-pass cutoff" });
+  await square.hover();
+  const box = (await square.boundingBox())!;
+  await page.mouse.down();
+  await page.mouse.move(box.x + 92, box.y + 22);
+  expect(Number(await square.getAttribute("aria-valuenow"))).toBeGreaterThan(80);
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect(square).toHaveAttribute("aria-valuenow", "80");
+  // At 320 px, 215 Hz is inside Body's visible cap. Re-grabbing the
+  // focused cutoff must continue the same edit until another band is chosen.
+  await square.hover();
+  await page.mouse.down();
+  await page.mouse.move(box.x + 42, box.y + 22);
+  await page.mouse.up();
+  const moved = (await square.boundingBox())!;
+  const first = Number(await square.getAttribute("aria-valuenow"));
+  await page.mouse.move(moved.x + 22, moved.y + 22);
+  await page.mouse.down();
+  await page.mouse.move(moved.x + 2, moved.y + 22);
+  await page.mouse.up();
+  expect(Number(await square.getAttribute("aria-valuenow"))).toBeLessThan(first);
+  await expect(page.getByRole("slider", { name: "Body" })).toHaveAttribute("aria-description", /^320 Hz/);
+  await square.press("End");
+  await expect(page.getByLabel("Cutoff", { exact: true })).toHaveValue("2000");
+  await expect(page.getByLabel("Frequency", { exact: true })).toHaveValue("60");
+});
