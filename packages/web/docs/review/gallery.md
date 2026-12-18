@@ -50,4 +50,10 @@ Compare at 1× before drawing. These are historical implementations rendered in 
 
 **Inspect the finished layers.** At 352 × 192 px, lock a zero-gain band. In `8b30505` the trace is visible through the center even with a clear gap around the handle. The corrected handle mixes its color with the plot surface at full opacity. Both canvases contain the trace. Sample a screenshot across the dot to verify what the user actually sees.
 
+| Earlier | Corrected |
+| --- | --- |
+| ![The focus ring joins the first letter in Live](switchBefore.png) | ![The letter remains separate during focus](switchAfter.png) |
+
+**Include the focus ring in the gap.** In the DynamicsEditor study at 320 px, enable Compact and focus Live by keyboard. The Switch from `8e09c60` left 4 px between track and label. Its 3 px outline plus 2 px offset consumed 5 px. In the same 208 px host, 8 px leaves 3 px clear. Test Loss and reverse the writing direction. See the [measurement procedure](layout.md#measure-the-painted-gap).
+
 For a new recurring failure, capture both versions in the same fixture. Record the source revisions, size, trigger and invariant. Use only public synthetic data. Add a regression test. Keep these examples separate from approval baselines.

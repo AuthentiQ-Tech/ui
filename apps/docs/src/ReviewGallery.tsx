@@ -16,6 +16,9 @@ import bankAfter from "../../../packages/web/docs/review/bankAfter.png";
 import eqBefore from "../../../packages/web/docs/review/eqBefore.png";
 import eqAfter from "../../../packages/web/docs/review/eqAfter.png";
 
+import switchBefore from "../../../packages/web/docs/review/switchBefore.png";
+import switchAfter from "../../../packages/web/docs/review/switchAfter.png";
+
 const cases = [
   ["One reading, one rail", "level-meter", meterBefore, meterAfter, 320, 168,
     "A half cap and two reduction lines", "A full clip cap and one shared rail",
@@ -41,6 +44,9 @@ const cases = [
   ["Check what shows through", "eq-editor", eqBefore, eqAfter, 352, 192,
     "The curve crosses the center of the locked handle", "The locked handle stays solid over the curve",
     "Look inside the gray dot. Lowering its opacity exposed the line underneath. Mixing its color against the plot surface keeps the same quiet tone and hides the line."],
+  ["Leave room for focus", "dynamics-editor", switchBefore, switchAfter, 228, 52,
+    "The focus ring touches the L in Live", "Three pixels separate the ring from the label box",
+    "In Compact, focus Live with the keyboard. The ring extends 5 px beyond the track. A 4 px gap let it touch the label. An 8 px gap keeps the first letter clear."],
 ] as const;
 
 export function ReviewGallery() {

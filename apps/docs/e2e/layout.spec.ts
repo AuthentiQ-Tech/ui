@@ -152,14 +152,14 @@ test("guard detects a moved neighbor even with the same right edge", async ({ pa
   })).rejects.toThrow(/350px.*zero.*top changed/);
 });
 
-test("corrections · all eight pairs load and lead to real examples", async ({ page }) => {
+test("corrections · all nine pairs load and lead to real examples", async ({ page }) => {
   await page.goto("./foundations/paper/#corrections");
   const gallery = page.getByRole("region", { name: "Before and after" });
-  await expect(gallery.getByRole("article")).toHaveCount(8);
+  await expect(gallery.getByRole("article")).toHaveCount(9);
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 760 });
     const pictures = gallery.getByRole("img");
-    await expect(pictures).toHaveCount(16);
+    await expect(pictures).toHaveCount(18);
     for (const image of await pictures.all()) {
       await image.scrollIntoViewIfNeeded();
       const matches = await image.evaluate(async (img: HTMLImageElement) => {
@@ -171,7 +171,7 @@ test("corrections · all eight pairs load and lead to real examples", async ({ p
     }
     expect(await gallery.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
-  for (const slug of ["level-meter", "leveler-readout", "top-app-bar", "empty-state", "pan", "transport-toggles", "strip-bank", "eq-editor"]) {
+  for (const slug of ["level-meter", "leveler-readout", "top-app-bar", "empty-state", "pan", "transport-toggles", "strip-bank", "eq-editor", "dynamics-editor"]) {
     await expect(gallery.locator('a[href$="/components/' + slug + '/"]')).toHaveCount(1);
   }
 });

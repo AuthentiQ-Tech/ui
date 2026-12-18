@@ -82,3 +82,17 @@ Name what must remain opaque and what is intentionally translucent. Place the fa
 | Illustration | Move a background line behind a solid foreground object and a translucent shadow. | Keep the line visible only where intended. Check the mask edge at the narrowest crop and with motion reduced. |
 
 Use canvas samples for data bounds and a browser screenshot for combined DOM, canvas, SVG and CSS. Compare nearby pixels in flat interiors away from antialiased edges. After motion settles, verify idle artwork stops drawing and wakes on resize, theme or input.
+
+## Measure the painted gap
+
+Use the smallest actual slot and the product fonts. Apply compact spacing and keyboard focus together. Capture at 1× after the transition and inspect the first letter, nearest stroke or identifying detail. Repeat at the closest point during motion. If an icon or illustration is passive, focus the adjacent action.
+
+| Host | Include in the measurement | Check through recovery |
+| --- | --- | --- |
+| Labeled control | Subtract the computed outline width and offset from the distance between track and label. Include any larger visible halo. | Tab through the row in both directions. Preserve a visible gap and a complete focus ring. See the [compact Switch](gallery.md). |
+| Icon in a button | Follow the glyph’s outermost stroke, including round caps, through the morph. Check the gap to a badge and the button’s ring. | Reverse the morph while focused. The distinguishing opening must remain clear until its intended closure. |
+| Illustration beside text | Check the visible crop, mask and shadow against the longest copy and the recovery button’s focus ring. | Replay at the wrap boundary. Keep the identifying detail and the full focused action visible together. |
+
+Use the actual painted element as the locator. A generic first SVG can select a hidden switch icon after the example gains controls. Assert the correct role or host, nonzero bounds and a visible change in the expected direction. A screenshot taken after focusing the result can hide an offscreen trigger. Measure both first.
+
+If the product publishes data, compare a real or simulated stream at its normal rate with the static fixture. Interrupt it between updates. Check that old frames cannot overwrite loss, that replacing the source clears stale content and that the selected action keeps focus. Report which parts came from the product and which were simulated.
