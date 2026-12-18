@@ -36,6 +36,8 @@ Place the scene beside the longest supported copy in the smallest scrolling host
 
 Resize a mounted scene while its identifying detail is entering. Change the adjacent copy so it wraps, then expand the panel again. Check the visible silhouette, stable aspect ratio and next action at both sizes. Layout changes should leave the current scene and animation phase intact. Switch the actual state separately to test the intended entrance. See [live resize review](visual-reference.md#resize-a-live-selection).
 
+Include a [wrap threshold](visual-reference.md#test-the-width-where-a-row-wraps) in the smallest host review. Try the longest failure message and retry during entry. Follow the identifying detail and the recovery action through the reply. A late reply must leave focus with the operator and show the correct scene without remnants of the previous state.
+
 ## Commands
 
 - `pnpm --filter @authentiq-tech/icons build`

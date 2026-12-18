@@ -59,6 +59,8 @@ For a glyph at a scroll boundary, focus the control and scroll the content to it
 
 For an outline and filled pair, use the same viewBox and optical center. Compare the ink at both endpoints and halfway through a change inside the actual button. Watch for a doubled edge, a disappearing counter or a shifting baseline. Equal SVG rectangles alone cannot prove alignment. Try the single-glyph fallback as well. See [navigation review](visual-reference.md#resize-a-live-selection).
 
+Review a paired command at the [width where its label wraps](visual-reference.md#test-the-width-where-a-row-wraps). In TopAppBar, one PlayPauseMorph stays mounted beside two labels sharing a grid cell. The wider label reserves space and only the active label is exposed. Check the button row and the center of the ink during reversal.
+
 ## Commands
 
 - `pnpm --filter @authentiq-tech/icons build` validates, optimizes, and generates components.

@@ -70,6 +70,16 @@ Select the last item or start the artwork in a wide host. Narrow it, reduce its 
 
 Keep a browser test for the layout change and an actual-size visual comparison. A bounding box can verify the slot while missing a misplaced drawing inside it.
 
+## Change state where the layout wraps
+
+Find the width at which one more word sends an action to a new row. Try the shortest and longest real states just above and below that width. Compare actual padding and gaps in both densities. Record the measurement that would catch a regression.
+
+| Work | Exercise | Evidence |
+| --- | --- | --- |
+| Component | Request one value, move keyboard focus to another, then deliver the first reply. | The confirmed mark follows the reply. The focused target and its complete ring stay visible inside the scrolling host. SceneBar demonstrates this distinction. |
+| Icon | Switch between two commands with unequal label widths, such as Play and Pause. Reuse a registered morph when available. | The action keeps its row and focus. Compare the ink inside the same SVG slot before, during and after the change. Only the current action supplies the accessible name. |
+| Illustration | Pair the scene with real failure and recovery copy. Wrap the text, then retry halfway through entry. | The distinguishing detail remains legible. The recovery action stays reachable, the final scene matches the reply and no old detail remains after interruption. |
+
 ## Check the actual result
 
 - Start with the real task. Match the data contract in a runnable example and test the failure path. For example, a browser filename cannot fill a desktop calibration path. Preserve manual input, prove which file wins and wait for Measure. Label simulated work and keep the demo local.

@@ -68,3 +68,12 @@ A screenshot at phone width misses failures that only appear after the initial l
 4. Pause a change between unequal labels. Compare the visible cue with its start and destination and reverse before it arrives. Inspect filled and outline silhouettes together at actual size. Check that the fallback glyph stays centered with Filled selection off. Repeat with reduced motion to verify the final cue and accessible state agree immediately.
 
 Check a layout change **during** selection too. With Quarter speed on, switch density before the underline settles. The new width and position must both match the selected tab on the next frame. In CSS, removing a duration can leave an existing transition running on a property whose destination did not change. Use `transition-property: none` for stationary layout and enable only the intended properties during selection. Scope slow previews to that same state.
+
+## Test the width where a row wraps
+
+Find the first width where a real action moves onto a second row. Change the state just above and below that width. A phone and desktop screenshot can both pass while the action jumps at an intermediate width. Use [BarStudy](../../apps/docs/src/BarStudy.tsx) and [bars.spec.ts](../../apps/docs/e2e/bars.spec.ts) as a reproducible example.
+
+1. At 400 px in TopAppBar, enable Long labels and activate Play by keyboard. Compare the header, button and SVG bounds before and after Pause appears. Repeat at 320 px. A second row is fine when space is short. The action must retain its row, focus, accessible name for the current action and optical center throughout each change.
+2. Check the rendered default and compact styles. On TopAppBar the gap goes from 8 to 4 px. SceneBar button padding goes from 16 to 12 px and the check gap from 8 to 4 px. A density attribute alone cannot prove the cascade worked. Keep the same target height.
+3. At 320 px, enable Long labels in SceneBar. Request Welcome, Tab to Music, then deliver the earlier confirmation without moving focus. The check belongs to Welcome. Music must keep its entire focus ring inside the strip. Inspect both edges in RTL too. A successful focus assertion alone can pass for a button with only a few pixels visible.
+4. Repeat with motion reduced. Check the rendered glyph and label together. For illustrated states, swap success and failure copy at the wrap threshold and inspect the next action and identifying detail. Reflow may move content. It must leave the explanation readable and the recovery action reachable.
