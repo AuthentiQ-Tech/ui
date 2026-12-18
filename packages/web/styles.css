@@ -299,13 +299,11 @@
   to { opacity: 0; transform: scale(var(--aq-menu-exit)); }
 }
 @layer components {
+  .aq-menu-scroll { max-height: var(--radix-dropdown-menu-content-available-height); }
   .aq-menu {
     width: max-content;
     min-width: min(var(--aq-menu-min), var(--radix-dropdown-menu-content-available-width));
     max-width: min(var(--aq-menu-max), var(--radix-dropdown-menu-content-available-width));
-    max-height: var(--radix-dropdown-menu-content-available-height);
-    overflow-y: auto;
-    overscroll-behavior: contain;
     transform-origin: var(--radix-dropdown-menu-content-transform-origin);
   }
   .aq-menu[data-state="open"] {
@@ -625,17 +623,19 @@
 }
 
 @layer components {
+  .aq-tip-scroll { max-block-size: calc(var(--radix-popper-available-height, 100dvh) - 2 * var(--aq-tip-pad)); }
   .aq-tip {
+    --aq-tip-pad: var(--spacing);
     max-width: min(calc(80 * var(--spacing)), var(--radix-popper-available-width, 100vw));
     max-block-size: var(--radix-popper-available-height, none);
     overflow-wrap: anywhere;
-    overflow-y: auto;
     transform-origin: var(--radix-popper-transform-origin);
     --aq-tip-space: var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
     --aq-tip-paint: var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
     transition: padding var(--aq-tip-space), border-radius var(--aq-tip-space),
       color var(--aq-tip-paint), background-color var(--aq-tip-paint), box-shadow var(--aq-tip-paint);
   }
+  .aq-tip.aq-paper { --aq-tip-pad: calc(4 * var(--spacing)); }
   .aq-tip:not(.aq-paper), .aq-kbd { box-shadow: var(--aq-paper-contact); }
   .aq-tip[data-state]:not([data-state="closed"]) {
     animation: aq-menu-enter var(--md-sys-motion-default-effects-duration) var(--md-sys-motion-default-effects-easing);
@@ -784,11 +784,9 @@
     transition: rotate var(--field-space), width var(--field-space), height var(--field-space);
   }
   .aq-picker[data-expanded] .aq-picker-chevron { rotate: 180deg; }
+  .aq-options-scroll { max-height: min(calc(64 * var(--spacing)),var(--radix-popover-content-available-height)); }
   .aq-options {
     width: min(var(--radix-popover-trigger-width), var(--radix-popover-content-available-width));
-    max-height: min(calc(64 * var(--spacing)),var(--radix-popover-content-available-height));
-    overflow-y: auto;
-    overscroll-behavior: contain;
     transform-origin: var(--radix-popover-content-transform-origin);
   }
   .aq-options[data-state="open"] {
@@ -1239,6 +1237,7 @@
 @layer components {
   html:has(.aq-dialog:modal) { overflow: hidden; }
   html:has(.aq-dialog[data-gutter]:modal) { scrollbar-gutter: stable; }
+  .aq-dialog-body { max-height: inherit; }
   .aq-command-list { max-height: var(--aq-command-max); }
   .aq-dialog {
     max-inline-size: min(36rem, 100% - 2rem);
@@ -1413,8 +1412,15 @@
 
 /* Overlay rails never change the native viewport width. */
 @layer components {
+  .aq-scroll-view > .aq-scroll-viewport { border-radius: inherit; }
+  /* Leave the entire drag target clear of interactive rows when a rail appears. */
+  :is(.aq-menu-scroll, .aq-options-scroll, .aq-command-list, .aq-tip-scroll, .aq-table):has(> .aq-scroll-rail[data-orientation="vertical"]) > .aq-scroll-viewport {
+    @apply pe-6;
+  }
+  .aq-table:has(> .aq-scroll-rail[data-orientation="horizontal"]) > .aq-scroll-viewport {
+    @apply pb-6;
+  }
   .aq-scroll-viewport {
-    border-radius: inherit;
     scrollbar-width: none;
   }
   .aq-scroll-viewport::-webkit-scrollbar { display: none; }

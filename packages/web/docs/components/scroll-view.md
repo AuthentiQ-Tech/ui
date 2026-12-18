@@ -35,7 +35,7 @@ A viewport-height shell keeps the header stationary and moves page scrolling int
 
 ## Variants and states
 
-Use axis="vertical" for wrapping text, "horizontal" for a row and "both" for a wide canvas or table. Give the frame a height or max-height for vertical scrolling. Horizontal content uses its intrinsic width. Pass dir="rtl" for right-to-left layouts.
+Use axis="vertical" for wrapping text, "horizontal" for a row and "both" for a wide canvas or table. Give the frame a height or max-height for vertical scrolling. Horizontal content uses its intrinsic width. The frame follows the direction of its parent. Pass dir="rtl" to override it.
 
 The auto thumb rests quietly, gains contrast on hover or keyboard focus and grows toward the content when the pointer enters the rail. Press the rail to seek. Dragging strengthens the thumb until release. Default-effects animates width, height, color and opacity and reverses from the current value. Position follows input immediately. Reduced motion removes the decorative transition. Compact density narrows the mark while preserving its target.
 
@@ -43,7 +43,7 @@ Always keeps a stronger idle cue. Hidden removes both visual and pointer control
 
 ## Accessibility
 
-Name the region with aria-label. Tab to it and use arrows, Page Up, Page Down, Home or End as supported by the browser. On a horizontal or two-axis viewport, Left and Right move a tenth of its width. Child controls keep their own keys. The browser owns vertical keys, wheel, touch, inertia and focused-child reveal. The overlay is a pointer affordance for that same region. Keep controls clear of the last 24 px along a scrollable edge. Use visible bars when overflow is otherwise hard to discover.
+Name the region with aria-label. The viewport joins the tab order when it overflows. An explicit tabIndex overrides this behavior. Tab to it and use arrows, Page Up, Page Down, Home or End as supported by the browser. On a horizontal or two-axis viewport, Left and Right move a tenth of its width. Home and End stay within the focused viewport. They use the vertical range first and otherwise move to the horizontal start or end in reading order. Child controls keep their own keys. The browser owns vertical arrows, wheel, touch, inertia and focused-child reveal. The overlay is a pointer affordance for that same region. Keep controls clear of the last 24 px along a scrollable edge. Use visible bars when overflow is otherwise hard to discover.
 
 ## Do / Don't
 
@@ -55,6 +55,10 @@ Name the region with aria-label. Tab to it and use arrows, Page Up, Page Down, H
 Custom. Radix Scroll Area supplies measurement and drag. AuthentiQ uses the spacing scale for a 24 px rail, 8 px end clearance, 6 px thumb, 4 px compact thumb and 8 px hover thumb. Full shape, on-surface-variant and primary roles, default-effects motion and focus-ring come from the shared tokens.
 
 ## Design decisions
+
+Tabs, SceneBar and NavigationRail use `ScrollView.Viewport` around one semantic host. This hidden-bar form keeps direct children, focus and navigation keys on the original element. Passive tooltip text uses the same form. Prefer the full ScrollView for reading regions and for lists that need a draggable cue.
+
+For menus and pickers, preserve the existing menu or listbox role and put one ScrollView inside it with tabIndex={-1}. The composite owns keyboard focus. Use viewportClassName for overscroll containment and contentClassName for padding around interactive rows.
 
 Keep the host surface visible through a transparent track. The thumb moves over the viewport without changing its width. Maintain one native scrolling element per region. The document gutter rule covers Dialog, CommandPalette and sheets independently of whether they contain a ScrollView.
 

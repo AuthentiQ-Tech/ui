@@ -42,3 +42,26 @@ it("moves by a tenth of the viewport without stealing keys from descendants", ()
   fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowLeft" });
   expect(area.scrollLeft).toBe(32);
 });
+
+it("keeps the original composite element and focus owner in viewport mode", () => {
+  const ref = createRef<HTMLElement>();
+  render(<ScrollView.Viewport axis="vertical">
+    <nav ref={ref} aria-label="Tools"><button>Mix</button></nav>
+  </ScrollView.Viewport>);
+  const nav = screen.getByRole("navigation");
+  expect(nav).toBe(ref.current);
+  expect(nav.classList.contains("aq-scroll-viewport")).toBe(true);
+  expect(screen.getByRole("button").parentElement).toBe(nav);
+  expect(nav.hasAttribute("tabindex")).toBe(false);
+});
+
+it("follows changes of the enclosing direction unless explicitly overridden", () => {
+  const view = (dir: "ltr" | "rtl") => <div dir={dir} style={{ direction: dir }}>
+    <ScrollView aria-label="Tracks">One</ScrollView>
+  </div>;
+  const {rerender} = render(view("rtl"));
+  const host = screen.getByRole("region").parentElement!;
+  expect(host.dir).toBe("rtl");
+  rerender(view("ltr"));
+  expect(host.dir).toBe("ltr");
+});

@@ -73,7 +73,7 @@ Give each movement one owner. Let a panel carry its Close glyph and empty scene.
 
 ## Choose the scroll owner
 
-Use [ScrollView](components/scroll-view.md) for bounded panels, strips and two-axis workspaces. Give it a name and a real height constraint. Keep sticky actions outside the moving content when possible. Avoid nesting it around controls that already own keyboard scrolling. Leave the browser in charge of ordinary document reading. For an app shell without a document scrollbar, follow the viewport-height example.
+Use [ScrollView](components/scroll-view.md) for bounded panels, strips and two-axis workspaces. Give it a name and a real height constraint. Keep sticky actions outside the moving content when possible. Use one ScrollView per scrollable area. In a composite, keep keyboard focus on its existing owner. Use ScrollView.Viewport only when the semantic element must stay the direct scroll host without a visible rail, as in Tabs. Avoid adding another scroller around a control that already owns the same axis. Leave the browser in charge of ordinary document reading. For an app shell without a document scrollbar, follow the viewport-height example.
 
 Test with short and overflowing content. Scroll to the middle, open a dialog, scroll inside it and dismiss. Compare the host’s left edge, client width, scroll offset and focused control before, during and after. In headless Chromium run with `ignoreDefaultArgs: ["--hide-scrollbars"]` so classic scrollbars can expose shifts. Never hide native bars globally to mask a layout bug.
 
