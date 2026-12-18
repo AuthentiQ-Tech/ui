@@ -60,7 +60,7 @@ Before coding, describe one transition in a sentence. Name the trigger, the movi
 - **Icon.** Pause a loop at a quarter turn. Switch the container or theme. Confirm the intended path moves, the slot stays put and the loop keeps its phase. Check both sides of the loop seam.
 - **Illustration.** Pause the identifying detail halfway through entry, including its delay. Turn reduced motion on mid-entry. Check that the final cue appears immediately, the action retains focus and the layout stays fixed in the smallest host.
 
-[Follow the action to its result](review/layout.md#follow-the-action-to-its-result) in the product and in any secondary demo. Inspect [both sides of a change](review/layout.md#test-both-sides-of-a-change). Record a distance or visible detail inside the drawing alongside a fixed neighbor. For each relevant case, keep one regression test for the invariant and one visual comparison in the real context. A passing animation-name check alone cannot establish direction, continuity or legibility.
+[Verify the visible result](review/layout.md#verify-the-visible-result) before touching it. [Follow the action to its result](review/layout.md#follow-the-action-to-its-result) in the product and in any secondary demo. Inspect [both sides of a change](review/layout.md#test-both-sides-of-a-change). Record a distance or visible detail inside the drawing alongside a fixed neighbor. For each relevant case, keep one regression test for the invariant and one visual comparison in the real context. A passing animation-name check alone cannot establish direction, continuity or legibility.
 
 ## When the host appears or disappears
 

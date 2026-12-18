@@ -38,4 +38,10 @@ Compare at 1× before drawing. These are historical implementations rendered in 
 
 **Follow the action to its result.** Top shows the mixed pair, bottom shows both channels enabled. These 320 px captures use the same data and reproduce the original layout from `2b5fc36` alongside the correction. Mute and Solo held still in both. Shortening “Muted” to “On” moved the entire message beside the controls and pulled Restore up 84 px. The corrected example reserves space for the longest result. Check the next action again after restoring.
 
+| Earlier | Corrected |
+| --- | --- |
+| ![The clip on Choir is outside the visible bank](bankBefore.png) | ![Choir is revealed and the red cap is visible](bankAfter.png) |
+
+**Verify the visible result.** At 320 px, enable Touch and Compact, then activate Clip input 3. Both crops show the same latched peak. The first reproduces the initial scroll position from `f7f7757` in the corrected fixture. The second reveals Choir while the trigger keeps keyboard focus. Pulpit remains selected. Check the cap before moving to its name. Focusing the name first hides this bug.
+
 For a new recurring failure, capture both versions in the same fixture. Record the source revisions, size, trigger and invariant. Use only public synthetic data. Add a regression test. Keep these examples separate from approval baselines.

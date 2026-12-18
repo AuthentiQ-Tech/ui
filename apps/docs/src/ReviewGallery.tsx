@@ -11,6 +11,8 @@ import panBefore from "../../../packages/web/docs/review/panBefore.png";
 import panAfter from "../../../packages/web/docs/review/panAfter.png";
 import stripBefore from "../../../packages/web/docs/review/stripBefore.png";
 import stripAfter from "../../../packages/web/docs/review/stripAfter.png";
+import bankBefore from "../../../packages/web/docs/review/bankBefore.png";
+import bankAfter from "../../../packages/web/docs/review/bankAfter.png";
 
 const cases = [
   ["One reading, one rail", "level-meter", meterBefore, meterAfter, 320, 168,
@@ -31,6 +33,9 @@ const cases = [
   ["Follow the action to its result", "transport-toggles", stripBefore, stripAfter, 320, 436,
     "Channel status moves from below the controls to beside them", "Both statuses share a column and Restore stays in place",
     "Compare the top and bottom examples in each panel. Unmuting shortened the message and pulled Restore up 84 px. Reserve room for the longest result before the first press."],
+  ["Reveal the affected item", "strip-bank", bankBefore, bankAfter, 216, 196,
+    "Speech stays visible while Choir clips out of view", "Choir is in view with the red cap above its meter",
+    "Clip input 3 at 320 px. Both banks register the same peak. Only the second reveals Choir. The action keeps focus and Pulpit remains selected until you choose a different channel."],
 ] as const;
 
 export function ReviewGallery() {

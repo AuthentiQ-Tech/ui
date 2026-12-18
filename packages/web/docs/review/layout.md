@@ -60,3 +60,13 @@ Measure beyond the changing group. A control can stay perfectly still while its 
 | Control | Mixed pair → both enabled → restored. Missing reading → fallback → first edit. | Restore and the following section. See the [84 px jump](gallery.md). |
 | Icon | Toggle a toolbar glyph with its longest status or tooltip, then reverse. | Adjacent target, status wrap and focused action. |
 | Illustration | Retry from empty through loading and the longest error, then retry again with motion off. | Caption, recovery button and the next panel at the tightest crop. |
+
+## Verify the visible result
+
+A result can exist and still be hidden by a scroll viewport, clipped ancestor or focus ring. At the narrowest size, begin with the affected item out of view. Trigger the real action. Check the result **before** clicking, pressing a key on, hovering over or taking a locator screenshot of that item. These operations can scroll it into view. A DOM visibility assertion alone also accepts offscreen content.
+
+- **Control.** In [StripBank](gallery.md) press Clip input 3, check the meter intersects the viewport, then inspect the painted cap. Assert focus remains on the trigger and selection stays on input 1. Move focus and select as separate steps. Repeat through signal loss. A live update must never pull the user away from their work.
+- **Icon.** Start at a toolbar edge with an adjacent badge. Reverse the glyph with keyboard focus visible. Measure from the outside of the ring, including outline offset, to the badge and clip edge. Inspect the distinguishing stroke at 1×.
+- **Illustration.** Start a retry with the panel partly scrolled. Check the identifying detail and the next action against the visible crop after recovery. Repeat with long copy and reduced motion. If the panel cannot show both, keep focus reachable and provide a visible status near the trigger.
+
+In Playwright, use `expect(target).toBeInViewport({ ratio: 0.99 })` for a result that must fit completely. For larger scenes, measure the actual cue against each clipping edge. Capture the viewport before the element close-up. A full-page capture cannot prove visibility.

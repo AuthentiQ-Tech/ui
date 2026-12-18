@@ -152,14 +152,14 @@ test("guard detects a moved neighbor even with the same right edge", async ({ pa
   })).rejects.toThrow(/350px.*zero.*top changed/);
 });
 
-test("corrections · all six pairs load and lead to real examples", async ({ page }) => {
+test("corrections · all seven pairs load and lead to real examples", async ({ page }) => {
   await page.goto("./foundations/paper/#corrections");
   const gallery = page.getByRole("region", { name: "Before and after" });
-  await expect(gallery.getByRole("article")).toHaveCount(6);
+  await expect(gallery.getByRole("article")).toHaveCount(7);
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 760 });
     const pictures = gallery.getByRole("img");
-    await expect(pictures).toHaveCount(12);
+    await expect(pictures).toHaveCount(14);
     for (const image of await pictures.all()) {
       await image.scrollIntoViewIfNeeded();
       const matches = await image.evaluate(async (img: HTMLImageElement) => {
@@ -171,7 +171,7 @@ test("corrections · all six pairs load and lead to real examples", async ({ pag
     }
     expect(await gallery.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
-  for (const slug of ["level-meter", "leveler-readout", "top-app-bar", "empty-state", "pan", "transport-toggles"]) {
+  for (const slug of ["level-meter", "leveler-readout", "top-app-bar", "empty-state", "pan", "transport-toggles", "strip-bank"]) {
     await expect(gallery.locator('a[href$="/components/' + slug + '/"]')).toHaveCount(1);
   }
 });
@@ -454,3 +454,60 @@ for (const bank of [false, true]) {
     await expect(status).toContainText("Trim -6.0 dB · Pan 0.00");
   });
 }
+
+test("StripBank reveals a requested clip without selecting it or moving focus", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.goto("./components/strip-bank/");
+  for (const name of ["Touch", "Compact", "Long name"]) {
+    await page.getByRole("switch", { name, exact: true }).click();
+  }
+  const scene = page.locator(".paper-scene");
+  const target = scene.getByRole("button", { name: "North balcony choir and orchestra" });
+  const clip = scene.getByRole("button", { name: "Clip input 3" });
+  const first = scene.getByRole("button", { name: "Pulpit" });
+  const lane = scene.getByRole("meter").nth(2);
+  // Assert visibility before focusing anything inside the bank. Playwright
+  // will otherwise scroll the test target into view and conceal the bug.
+  await expect(lane).not.toBeInViewport();
+  await clip.press("Space");
+  await expect(lane).toHaveAttribute("aria-valuetext", /clip latched/);
+  await expect(clip).toBeFocused();
+  await expect(lane).toBeInViewport({ ratio: 0.99 });
+  await expect(first).toHaveAttribute("aria-current", "true");
+  await scene.getByRole("button", { name: "Lectern" }).press("ArrowRight");
+  await expect(target).toBeFocused();
+  await expect(first).toHaveAttribute("aria-current", "true");
+  const gap = await target.evaluate(el => {
+    const style = getComputedStyle(el);
+    const bottom = el.getBoundingClientRect().bottom + parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+    return el.parentElement!.querySelector('[role="meter"]')!.getBoundingClientRect().top - bottom;
+  });
+  expect(gap).toBeGreaterThanOrEqual(3);
+  await target.press("Enter");
+  await expect(target).toHaveAttribute("aria-current", "true");
+  await expect(first).not.toHaveAttribute("aria-current");
+  await expect(lane).not.toHaveAttribute("aria-valuetext", /clip latched/);
+});
+
+test("strip gain rolls on recall and cancels a preview immediately", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./components/channel-strip/");
+  const scene = page.locator(".paper-scene");
+  const reading = scene.locator("[data-gain-reading]");
+  const fader = scene.locator(".aq-fader");
+  await page.getByRole("switch", { name: "Quarter speed" }).click();
+  await fader.press("End");
+  await expect(reading).toHaveText("24.0 dB");
+  const recall = page.getByRole("button", { name: "Recall mix" });
+  await recall.click();
+  await expect(reading.locator('[data-roll="down"]')).toHaveCount(1);
+  await expect(reading).toHaveText("−6.0 dB");
+  await fader.hover();
+  await page.mouse.down();
+  await expect(reading).toHaveText("0.0 dB");
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect(reading).toHaveText("−6.0 dB");
+  await expect(reading.locator("[data-roll]")).toHaveCount(0);
+  await expect(page.getByRole("status")).toContainText("Commits · 0");
+});
