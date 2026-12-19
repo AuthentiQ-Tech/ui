@@ -1,8 +1,6 @@
-// Publishes every public workspace package whose current version is not yet on npm.
-// Packs with pnpm (rewrites workspace: ranges) and publishes the tarball with npm,
-// so npm's OIDC trusted publishing and provenance apply. No npm token is stored anywhere.
+// pnpm pack rewrites workspace ranges. npm stages the exact tarball for maintainer approval.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, existsSync } from "node:fs";
+import { appendFileSync, mkdtempSync, readFileSync, readdirSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,7 +24,7 @@ function isPublished(name, version) {
   }
 }
 
-let published = 0;
+let staged = 0;
 // Publish dependencies before consumers, starting with the new icon package.
 const order = ["icons", "tokens", "eslint-plugin", "web", "ui"];
 for (const dir of readdirSync(packagesDir).sort((a, b) => order.indexOf(a) - order.indexOf(b))) {
@@ -53,14 +51,14 @@ for (const dir of readdirSync(packagesDir).sort((a, b) => order.indexOf(a) - ord
     throw new Error("Invalid packed manifest for " + pkg.name);
   }
 
-  // Provenance needs the CI OIDC token; the very first (manual) publish runs without it.
   const provenance = process.env.GITHUB_ACTIONS === "true" ? ["--provenance"] : [];
-  // Inherit stdio so a manual publish can answer npm's 2FA / web-login prompt.
-  execFileSync("npm", ["publish", tarball, "--access", "public", ...provenance], { cwd: root, stdio: "inherit" });
-  const tag = `${pkg.name}@${pkg.version}`;
-  run("git", ["tag", tag]);
-  console.log(`New tag: ${tag}`);
-  published += 1;
+  execFileSync("npm", ["stage", "publish", tarball, "--access", "public", ...provenance],
+    { cwd: root, stdio: "inherit" });
+  staged += 1;
 }
 
-console.log(`published ${published} package(s)`);
+console.log(`Staged ${staged} package(s). Only approved versions are available to consumers.`);
+if (staged && process.env.GITHUB_STEP_SUMMARY) {
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+    `Approve the ${staged} staged version(s) in npm account settings, then verify the public versions before tagging.\n`);
+}

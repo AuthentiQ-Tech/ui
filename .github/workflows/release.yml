@@ -27,14 +27,14 @@ jobs:
           node-version: 22
           cache: pnpm
           registry-url: https://registry.npmjs.org
-      # Trusted publishing needs npm >= 11.5.1.
-      - run: npm install -g npm@^11.5.1
+      # Staging with provenance uses the GitHub Actions OIDC identity.
+      - run: npm install -g npm@^11.21.3
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - uses: changesets/action@v1
         with:
           version: pnpm changeset version
           publish: node scripts/publish.mjs
-          createGithubReleases: true
+          createGithubReleases: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

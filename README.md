@@ -82,7 +82,7 @@ Open [the local docs](http://127.0.0.1:4173/ui/). Edit `apps/docs` and the sourc
 
 The [Pages workflow](.github/workflows/docs.yml) deploys `apps/docs/dist` under `/ui/` from main. Set the Pages source to **GitHub Actions**. The root `docs/` directory holds maintainer guides.
 
-Run `pnpm changeset` for package changes. The [release workflow](.github/workflows/release.yml) prepares a version PR and publishes unpublished versions after the version changes land on main. Configure npm trusted publishing for each package with this repository and `release.yml`.
+Run `pnpm changeset` for package changes. The [release workflow](.github/workflows/release.yml) prepares a version PR and stages new versions after the version changes land on main. Configure each npm trusted publisher for this repository, `release.yml` and staged publishing. A maintainer reviews and approves the versions in npm before [release verification](docs/agents/verification.md).
 
 ## Distribution
 
