@@ -4,6 +4,13 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    # A docs-only deployment must not submit versions already awaiting approval.
+    paths:
+      - ".changeset/**"
+      - "packages/**"
+      - "scripts/build-docs.ts"
+      - "scripts/docs/**"
+      - "scripts/publish.mjs"
 
 concurrency:
   group: release
