@@ -5,7 +5,7 @@ export default defineConfig({
   format: ["esm"],
   dts: true,
   clean: true,
-  sourcemap: true,
+  sourcemap: false,
   target: "es2022",
   // Bundled on purpose: material-color-utilities 0.4.0 ships extensionless ESM imports
   // that Node cannot resolve. Bundling keeps runtime theming working in SSR and Node.

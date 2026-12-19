@@ -1,10 +1,11 @@
+import { version } from "../package.json";
 import type { ESLint, Linter } from "eslint";
 import { noForeignUi } from "./rules/no-foreign-ui";
 import { noInlineSvg } from "./rules/no-inline-svg";
 import { noRawDesignValues } from "./rules/no-raw-design-values";
 
 const plugin: ESLint.Plugin & { configs: { recommended: Linter.Config } } = {
-  meta: { name: "@authentiq-tech/eslint-plugin", version: "0.0.0" },
+  meta: { name: "@authentiq-tech/eslint-plugin", version },
   rules: {
     "no-foreign-ui": noForeignUi,
     "no-inline-svg": noInlineSvg,

@@ -5,8 +5,9 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const packagesDir = join(root, "packages");
 const outDir = mkdtempSync(join(tmpdir(), "authentiq-publish-"));
 
@@ -16,15 +17,19 @@ function run(cmd, args, cwd = root) {
 
 function isPublished(name, version) {
   try {
-    run("npm", ["view", `${name}@${version}`, "version"]);
-    return true;
-  } catch {
-    return false;
+    const versions = run("npm", ["view", name, "versions", "--json", "--prefer-online"]);
+    return JSON.parse(versions).includes(version);
+  } catch (error) {
+    // Only a missing package can be treated as a first publication.
+    if (error.stdout && /"code"\s*:\s*"E404"/.test(error.stdout)) return false;
+    throw error;
   }
 }
 
 let published = 0;
-for (const dir of readdirSync(packagesDir)) {
+// Publish dependencies before consumers, starting with the new icon package.
+const order = ["icons", "tokens", "eslint-plugin", "web", "ui"];
+for (const dir of readdirSync(packagesDir).sort((a, b) => order.indexOf(a) - order.indexOf(b))) {
   const pkgPath = join(packagesDir, dir, "package.json");
   if (!existsSync(pkgPath)) continue;
   const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
@@ -39,6 +44,14 @@ for (const dir of readdirSync(packagesDir)) {
     .split("\n")
     .at(-1);
   if (!tarball) throw new Error(`pnpm pack produced no tarball for ${pkg.name}`);
+
+  const files = run("tar", ["-tzf", tarball]).split("\n");
+  const extra = files.filter(file => /\.(map|tgz|tsbuildinfo)$|\/(src|test|fixtures|screenshots)\/|dist\/docs\/site.json|package\/docs\/components\//.test(file));
+  if (extra.length) throw new Error("Unexpected release files: " + extra.join(", "));
+  const packed = JSON.parse(run("tar", ["-xOzf", tarball, "package/package.json"]));
+  if (packed.name !== pkg.name || packed.version !== pkg.version || JSON.stringify(packed.dependencies ?? {}).includes("workspace:")) {
+    throw new Error("Invalid packed manifest for " + pkg.name);
+  }
 
   // Provenance needs the CI OIDC token; the very first (manual) publish runs without it.
   const provenance = process.env.GITHUB_ACTIONS === "true" ? ["--provenance"] : [];

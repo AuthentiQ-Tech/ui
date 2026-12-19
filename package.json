@@ -12,10 +12,10 @@
     "test": "pnpm -r run test",
     "docs:lint": "pnpm --filter @authentiq-tech/web exec tsx ../../scripts/docs-lint.ts",
     "check": "pnpm build && pnpm typecheck && pnpm test && pnpm docs:lint && pnpm --filter @authentiq-tech/web lint && pnpm --filter @authentiq-tech/docs lint",
-    "review:layout": "pnpm --filter @authentiq-tech/docs exec playwright test routing.spec.ts cues.spec.ts playback.spec.ts broadcast.spec.ts outputs.spec.ts layout.spec.ts dynamics.spec.ts frequency.spec.ts balance.spec.ts rolling.spec.ts recall.spec.ts gain.spec.ts meters.spec.ts artwork.spec.ts bars.spec.ts --project=chromium --workers=3",
+    "review:layout": "pnpm --filter @authentiq-tech/docs exec playwright test directory.spec.ts routing.spec.ts cues.spec.ts playback.spec.ts broadcast.spec.ts outputs.spec.ts layout.spec.ts dynamics.spec.ts frequency.spec.ts balance.spec.ts rolling.spec.ts recall.spec.ts gain.spec.ts meters.spec.ts artwork.spec.ts bars.spec.ts --project=chromium --workers=3",
     "test:e2e": "pnpm --filter @authentiq-tech/docs test:e2e",
     "changeset": "changeset",
-    "release": "pnpm build && changeset publish"
+    "release": "pnpm check && node scripts/publish.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

@@ -3,7 +3,7 @@ import { defineConfig } from "tsup";
 const shared = {
   format: ["esm" as const],
   dts: true,
-  sourcemap: true,
+  sourcemap: false,
   target: "es2022",
   external: ["react", "react-dom", "@authentiq-tech/tokens", "@authentiq-tech/icons"],
 };
