@@ -133,3 +133,13 @@ Start a press with Space. Remove permission or change the source, restore it whi
 - **Confirmation.** On a 320×300 screen, submit enough items to push the newest result outside the viewport. Measure both the focused field and the confirmation after each submission. Neither may clip. Keep a stable result near the action. Label separate simulations and state which updates they share.
 
 Test the smallest positive value next to zero. Put a one-frame clip under the playhead, a tiny icon detail under a state layer or the edge of an illustration behind a foreground element. Check the painted result at 1×. If a minimum visible size is needed, preserve the actual value and keep the empty case distinct.
+
+## Test first contact
+
+Start with an unfocused target fully visible, while its heading or confirmation is outside a short viewport. Record its center. Press there, measure again before release and release at the original coordinates. Repeat with a touch tap, then with keyboard navigation from another item. Avoid helpers that scroll the target into view between these steps. Check the first activation produces exactly one intended result. A successful second tap can hide a missed first tap.
+
+- **Controls.** Verify the action a second press promises. A checkbox can remove a send. A radio keeps a required assignment until another is selected. Render two groups with matching labels and confirm they stay independent. Check disabled choices, loss of the focused target and the next keyboard destination.
+- **Icons.** Tap the actual mark and then the outer hit area. During a reversal, confirm the same button owns both positions. A focus handler must not scroll a neighbor under a held pointer. A changing glyph must not move its hit area.
+- **Illustrations.** Place the first recovery action below the scene in a short panel. Tap before the art and supporting text finish settling. Check that the artwork never covers or intercepts the action. Repeat while a long caption wraps and while the action is absent.
+
+When part of a view stays pinned, compare the visible rectangle with the entire focused item, its label and its feedback. Check the near and far ends in both directions, then resize with focus still inside. Include odd widths that divide unevenly. Check the smallest width on each side of the actual wrap after changing padding or column count. At 1×, inspect the neighboring label for a stray fragment and measure mid-transition as well as at rest.
