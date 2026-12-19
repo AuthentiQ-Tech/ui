@@ -13,7 +13,7 @@ Read this when a component updates faster than a user click: meters, analyzers, 
 - Respect `prefers-reduced-motion`. Values still update. Decorative motion does not.
 - Performance budget: 48 strips with meters at 30 Hz, median frame under 33 ms. The benchmark page in `apps/docs` reports the number.
 
-The contract is exported from `@authentiq-tech/web/audio`. Consumer instructions also live in `packages/web/docs/foundations/realtime.md` once that page exists, so product repos receive it from `authentiq-ui init`.
+The contract is exported from `@authentiq-tech/web/audio`. Consumer instructions also live in `packages/web/docs/foundations/realtime.md`, so product repos receive it from `authentiq-ui init`.
 
 ## Commands
 

@@ -61,7 +61,7 @@ At 5209d94, use scene.name for both id and label. Map null activeScene to Base. 
 
 ## Commands
 
-- Search from a product repo: `pnpm exec authentiq-ui search meter` once the CLI search command exists.
+- Search from a product repo: `pnpm exec authentiq-ui search meter`.
 - Open the component doc: `pnpm exec authentiq-ui show LevelMeter`.
 
 ## Files

@@ -8,7 +8,7 @@ For any UI change use the [required checklist](../../packages/web/docs/review/ch
 
 A batch is done only when all of these are true:
 
-- `pnpm check` exits 0. That builds every package, type-checks, runs unit tests, builds `apps/docs` once it exists, and runs `pnpm docs:lint` once it exists.
+- `pnpm check` exits 0. That builds every package, type-checks, runs unit tests, checks the static Pages artifact and runs `pnpm docs:lint`.
 - `pnpm test:e2e` exits 0. Playwright visits the foundations, every registered study, icons, illustrations, showcase and inventory in Chromium and WebKit. It checks for console errors and captures light, dark and high-contrast screenshots. Inspect the images and run the live interactions. Capture alone cannot judge visual quality.
 - For visual changes, complete the [shared visual review](../../packages/web/docs/creation.md#visual-review-for-every-change) and show the inspected result, including standalone additions.
 - The inventory page and `docs/plan.md` status column match what shipped.
@@ -16,7 +16,7 @@ A batch is done only when all of these are true:
 - The commit has no AI attribution and no `Co-Authored-By` trailer.
 - For local reviews, commit focused changes and stop for approval. Push or publish only with explicit authorization.
 
-Do not publish to npm by hand. The release workflow publishes packages that already have a trusted publisher.
+Use the [release workflow](../../.github/workflows/release.yml) for packages with a trusted publisher. For a new package, arrange its initial publication with an authorized maintainer and configure npm trust for that workflow. Never store credentials in the repo. Before releasing, inspect the pnpm tarballs and verify the installed CLI, managed instructions, compiled examples, styles, artwork and public entry points in a clean consumer. Confirm versions on npm and open a deep link on Pages after deployment.
 
 The 48-strip benchmark must report a median frame under 33 ms in Chromium and WebKit before the audio strip batch is called done.
 

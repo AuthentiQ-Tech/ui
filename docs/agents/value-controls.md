@@ -19,7 +19,7 @@ Every value control accepts:
 
 EQ and dynamics curves are canvas. Each handle is a real focusable element so the focus ring is CSS.
 
-Consumer instructions ship in `packages/web/docs/foundations/value-controls.md` once that page exists.
+Consumer instructions ship in `packages/web/docs/foundations/value-controls.md`.
 
 ## Commands
 
