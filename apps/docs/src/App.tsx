@@ -1,3 +1,4 @@
+import { catalog, Directory } from "./Directory";
 import { CueStudy } from "./CueStudy";
 import { PlaybackStudy } from "./PlaybackStudy";
 import { OutputStudy } from "./OutputStudy";
@@ -62,7 +63,12 @@ import {
   type ThemeName,
 } from "@authentiq-tech/tokens/meta";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import inventory from "../../../docs/INVENTORY.md?raw";
+function pageLabel(slug: string, name: string) {
+  if (slug === "fab") return "FAB";
+  if (slug === "eq-editor") return "EQ editor";
+  return name.slice(0, 1) + slug.slice(1).replaceAll("-", " ");
+}
+
 
 const pages = [
   ["/", "Home"],
@@ -79,71 +85,8 @@ const pages = [
   ["/foundations/state", "State"],
   ["/foundations/realtime", "Real-time"],
   ["/foundations/theming", "Theming"],
-  ["/components/button", "Button"],
-  ["/components/icon-button", "Icon button"],
-  ["/components/button-group", "Button group"],
-  ["/components/segmented-button", "Segmented button"],
-  ["/components/ripple", "Ripple"],
-  ["/components/fab", "FAB"],
-  ["/components/checkbox", "Checkbox"],
-  ["/components/radio-group", "RadioGroup"],
-  ["/components/switch", "Switch"],
-  ["/components/badge", "Badge"],
-  ["/components/status-indicator", "StatusIndicator"],
-  ["/components/kbd", "Kbd"],
-  ["/components/text-field", "Text field"],
-  ["/components/number-field", "Number field"],
-  ["/components/tooltip", "Tooltip"],
-  ["/components/card", "Card"],
-  ["/components/divider", "Divider"],
-  ["/components/slider", "Slider"],
-  ["/components/select", "Select"],
-  ["/components/combobox", "Combobox"],
-  ["/components/chip", "Chip"],
-  ["/components/list", "List"],
-  ["/components/data-table", "Data table"],
-  ["/components/empty-state", "Empty state"],
-  ["/components/banner", "Banner"],
-  ["/components/file-drop", "File drop"],
-  ["/components/snackbar", "Snackbar"],
-  ["/components/progress", "Progress"],
-  ["/components/loading-indicator", "LoadingIndicator"],
-  ["/components/dialog", "Dialog"],
-  ["/components/menu", "Menu"],
-  ["/components/side-sheet", "Side sheet"],
-  ["/components/bottom-sheet", "Bottom sheet"],
-  ["/components/command-palette", "Commands"],
-  ["/components/split-button", "Split button"],
-  ["/components/tabs", "Tabs"],
-  ["/components/scroll-view", "Scroll view"],
-  ["/components/top-app-bar", "Top app bar"],
-  ["/components/navigation-rail", "Navigation rail"],
-  ["/components/stepper", "Stepper"],
-  ["/components/level-meter", "Level meter"],
-  ["/components/gain-reduction-meter", "Gain reduction meter"],
-  ["/components/leveler-readout", "Leveler readout"],
-  ["/components/loudness-meter", "Loudness meter"],
-  ["/components/fader", "Fader"],
-  ["/components/knob", "Knob"],
-  ["/components/pan", "Pan"],
-  ["/components/value-scrub-field", "Scrub"],
-  ["/components/transport-toggles", "Toggles"],
-  ["/components/parameter-row", "Parameter"],
-  ["/components/channel-strip", "Channel"],
-  ["/components/strip-bank", "Strip bank"],
+  ...catalog.components.map(({slug, name}) => [`/components/${slug}`, pageLabel(slug, name)] as const),
   ["/components/benchmark", "Benchmark"],
-  ["/components/spectrum-analyzer", "Spectrum"],
-  ["/components/eq-editor", "EQ"],
-  ["/components/dynamics-editor", "Dynamics"],
-  ["/components/bus-section", "Bus"],
-  ["/components/decision-readout", "Decisions"],
-  ["/components/transport", "Transport"],
-  ["/components/record-controls", "Record"],
-  ["/components/markers", "Markers"],
-  ["/components/scene-bar", "Scenes"],
-  ["/components/timeline", "Timeline"],
-  ["/components/monitor-controls", "Monitor"],
-  ["/components/routing-matrix", "Routing"],
 ] as const;
 
 function sectionFor(path: string): "home" | "foundations" | "components" {
@@ -182,7 +125,7 @@ function usePath(): [string, (path: string) => void] {
   return [
     path,
     (next) => {
-      const url = `${base}${next}${window.location.search}`;
+      const url = `${base}${next === "/" ? "/" : next + "/"}${window.location.search}`;
       window.history.pushState({}, "", url);
       setPath(next);
     },
@@ -195,6 +138,22 @@ export function App() {
   const [palette, setPalette] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const section = sectionFor(path);
+  useEffect(() => {
+    const title = pages.find(([href]) => href === path)?.[1] ?? "Page not found";
+    document.title = path === "/" ? "AuthentiQ UI" : title + " · AuthentiQ UI";
+  }, [path]);
+  const defaults: Record<string, string> = { mode: "light", contrast: "standard", theme: "default", density: "default", motion: "expressive" };
+  const preview = new URLSearchParams(window.location.search);
+  for (const [key, value] of Object.entries(theme)) {
+    if (defaults[key] === value) preview.delete(key);
+    else preview.set(key, value);
+  }
+  const search = preview.size ? "?" + preview : "";
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.search = search;
+    window.history.replaceState(window.history.state, "", url);
+  }, [search]);
   useEffect(() => {
     listRef.current?.querySelector<HTMLElement>("[aria-current='true']")?.scrollIntoView({ block: "nearest" });
   }, [path]);
@@ -304,13 +263,13 @@ export function App() {
             />
         </ScrollView>
       </div>
-      <nav aria-label="Inventory" className="px-4 md:hidden">
+      <nav aria-label="Inventory" className="px-4 lg:hidden">
         <Select size="compact" label="Page" value={path} onValueChange={go}
           items={pages.map(([value, label]) => ({ value, label }))}/>
       </nav>
       <div className="flex min-h-0 flex-1">
         <NavigationRail
-          label="Inventory" className="hidden md:flex"
+          label="Inventory" className="hidden lg:flex"
           value={section}
           onValueChange={(next) => {
             if (next === section) return;
@@ -324,7 +283,7 @@ export function App() {
             { value: "components", label: "Components", icon: <SettingsIcon />, selectedIcon: <SettingsFilledIcon /> },
           ]}
         />
-        <ScrollView aria-label="Pages" ref={listRef} className="hidden w-56 shrink-0 bg-surface-container-low md:grid" contentClassName="ps-2 pe-6 py-2">
+        <ScrollView aria-label="Pages" ref={listRef} className="hidden w-56 shrink-0 bg-surface-container-low lg:grid" contentClassName="ps-2 pe-6 py-2">
           <List>
             {visible.map(([href, label]) => (
               <ListItem key={href} headline={label} selected={path === href} onClick={() => go(href)} />
@@ -332,8 +291,8 @@ export function App() {
           </List>
         </ScrollView>
         <ScrollView key={path} aria-label="Documentation" axis="both" className="flex-1" contentClassName="w-full">
-          <main className="flex min-w-0 flex-col gap-6 p-6">
-            <Page path={path} themeKey={`${theme.theme}-${theme.mode}-${theme.contrast ?? "standard"}`} />
+          <main className="flex min-w-0 flex-col gap-6 p-4 sm:p-6">
+            <Page search={search} path={path} themeKey={`${theme.theme}-${theme.mode}-${theme.contrast ?? "standard"}`} />
           </main>
         </ScrollView>
       </div>
@@ -365,7 +324,7 @@ function Choice({
   );
 }
 
-function Page({ path, themeKey }: { path: string; themeKey: string }) {
+function Page({ path, themeKey, search }: { path: string; themeKey: string; search: string }) {
   if (path === "/icons") return <Gallery key="icons" scenes={false} />;
   if (path === "/illustrations") return <Gallery key="illustrations" scenes />;
   if (path === "/inventory") return <InventoryPage />;
@@ -379,40 +338,11 @@ function Page({ path, themeKey }: { path: string; themeKey: string }) {
   if (path === "/foundations/theming") return <ThemingPage />;
 
   if (path === "/components/benchmark") return <BenchmarkPage />;
-  return (
-    <section className="flex flex-col gap-3">
-      <h1 className="text-headline-medium">Inventory</h1>
-      <div className="flex flex-wrap gap-4 text-primary underline">
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "foundations/paper/"}>Soft paper</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/scroll-view/"}>ScrollView</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/button/"}>Button</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/icon-button/"}>IconButton</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/ripple/"}>Ripple</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/fab/"}>FAB</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/button-group/"}>ButtonGroup</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/segmented-button/"}>SegmentedButton</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/split-button/"}>SplitButton</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/menu/"}>Menu</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/card/"}>Card</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/divider/"}>Divider</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/checkbox/"}>Checkbox</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/radio-group/"}>RadioGroup</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/switch/"}>Switch</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/chip/"}>Chip</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/badge/"}>Badge</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/status-indicator/"}>StatusIndicator</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/tooltip/"}>Tooltip</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/kbd/"}>Kbd</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/text-field/"}>TextField</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/number-field/"}>NumberField</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/select/"}>Select</a>
-        <a className="focus-ring" href={import.meta.env.BASE_URL + "components/combobox/"}>Combobox</a>
-      </div>
-      <p className="text-body-large max-w-3xl">
-        Every page mounts real components. Foundations show the current theme. Component pages grow as each batch lands.
-      </p>
-    </section>
-  );
+  if (path === "/") return <Directory search={search} />;
+  return <section className="flex flex-col items-start gap-4">
+    <h1 className="text-headline-medium">Page not found</h1>
+    <Button asChild><a href={import.meta.env.BASE_URL}>Browse components</a></Button>
+  </section>;
 }
 
 function Section({ title, children, artwork }: { title: string; children: ReactNode; artwork?: ReactNode }) {
@@ -782,7 +712,18 @@ function Gallery({ scenes }: { scenes: boolean }) {
 function InventoryPage() {
   return (
     <Section title="Inventory" artwork={<illustrationModule.HeroIllustration className="w-40 max-w-1/3 text-primary" animate={false} hover="self" idle />}>
-      <pre className="max-w-3xl whitespace-pre-wrap text-body-small text-on-surface">{inventory}</pre>
+      <p className="text-body-large">Browse the library by export name or download the <a className="focus-ring text-primary underline" href={import.meta.env.BASE_URL + "INVENTORY.md"}>Markdown inventory</a>.</p>
+      <div className="flex flex-wrap gap-3">
+        {["Icons", "Illustrations"].map(label => <Button key={label} asChild variant="tonal">
+          <a href={import.meta.env.BASE_URL + label.toLowerCase() + "/" + window.location.search}>{label}</a>
+        </Button>)}
+      </div>
+      <ul className="grid gap-2 directory-grid">
+        {catalog.components.map(({ name, slug }) => <li key={slug}>
+          <a className="focus-ring state-layer relative block rounded-medium p-3 text-title-small text-primary wrap-anywhere"
+            href={import.meta.env.BASE_URL + "components/" + slug + "/" + window.location.search}>{name}</a>
+        </li>)}
+      </ul>
     </Section>
   );
 }

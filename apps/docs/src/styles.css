@@ -314,3 +314,11 @@
   --md-sys-motion-fast-effects-duration: 0ms;
 }
 .gain-frames [data-frame="Focus"] .aq-cue { outline-offset: -3px; }
+
+.paper-scene.directory-scene {
+  min-height: 0;
+}
+
+.directory-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(56 * var(--spacing))), 1fr));
+}

@@ -67,7 +67,7 @@ export function PaperPage({ theme, setTheme, back }: PaperProps) {
             <ReviewGallery/>
             <footer className="mt-10 flex flex-wrap items-center justify-between gap-4">
               <Switch checked={theme.theme === "herald-mix"} onChange={e => setTheme({...theme, theme:e.target.checked ? "herald-mix" : "default"})}>Herald Mix theme</Switch>
-              <a className="focus-ring text-label-large text-primary underline" href={import.meta.env.DEV ? new URL("../../../packages/web/docs/foundations/paper.md", import.meta.url).href : import.meta.env.BASE_URL + "foundations/paper/index.md"}>Read the style guide</a>
+              <a className="focus-ring text-label-large text-primary underline" href={import.meta.env.BASE_URL + "foundations/paper/index.md"}>Read the style guide</a>
             </footer>
           </main>
         </div>

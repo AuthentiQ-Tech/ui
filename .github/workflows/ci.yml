@@ -26,3 +26,31 @@ jobs:
       - run: pnpm check
       - run: pnpm --filter @authentiq-tech/docs exec playwright install --with-deps chromium
       - run: pnpm review:layout
+
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            os: ubuntu-latest
+          - browser: webkit
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @authentiq-tech/docs exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm --filter @authentiq-tech/docs exec playwright test --project=${{ matrix.browser }} --workers=2 --trace=retain-on-failure
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: docs-${{ matrix.browser }}
+          path: apps/docs/test-results
+          retention-days: 5

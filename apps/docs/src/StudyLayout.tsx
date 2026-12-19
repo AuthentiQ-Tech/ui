@@ -39,7 +39,7 @@ export function StudyLayout({ slug, theme, setTheme, go, search, children }: Stu
             {children}
             <footer className="flex flex-wrap items-center justify-between gap-4">
               <Switch checked={theme.theme === "herald-mix"} onChange={e => setTheme({...theme, theme:e.target.checked ? "herald-mix" : "default"})}>Herald Mix theme</Switch>
-              <a className="focus-ring text-label-large text-primary underline" href={import.meta.env.DEV ? new URL(`../../../packages/web/dist/docs/components/${slug}.md`, import.meta.url).href : import.meta.env.BASE_URL + "components/" + slug + "/index.md"}>Read {name} props and specifications</a>
+              <a className="focus-ring text-label-large text-primary underline" href={import.meta.env.BASE_URL + "components/" + slug + "/index.md"}>Read {name} props and specifications</a>
             </footer>
           </main>
         </div>
