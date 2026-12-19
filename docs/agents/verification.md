@@ -10,7 +10,7 @@ A batch is done only when all of these are true:
 
 - `pnpm check` exits 0. That builds every package, type-checks, runs unit tests, builds `apps/docs` once it exists, and runs `pnpm docs:lint` once it exists.
 - `pnpm test:e2e` exits 0. Playwright visits the foundations, every registered study, icons, illustrations, showcase and inventory in Chromium and WebKit. It checks for console errors and captures light, dark and high-contrast screenshots. Inspect the images and run the live interactions. Capture alone cannot judge visual quality.
-- For visual changes, complete the [shared visual review](../../packages/web/docs/creation.md#visual-review-for-every-change) and show the inspected result, including standalone items outside the sweep.
+- For visual changes, complete the [shared visual review](../../packages/web/docs/creation.md#visual-review-for-every-change) and show the inspected result, including standalone additions.
 - The inventory page and `docs/plan.md` status column match what shipped.
 - `docs/agents/*` and any new ADR are current.
 - The commit has no AI attribution and no `Co-Authored-By` trailer.

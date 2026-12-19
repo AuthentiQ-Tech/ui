@@ -4,7 +4,7 @@ Read this before extending a screen, a control or artwork. This guide ships with
 
 ## Visual review for every change
 
-Apply this to standalone work, additions to existing controls, product screens, audio UI, icons, morphs and illustrations. The same standard applies inside and outside a redesign. Only a scheduled sweep uses its pair order, rolling handover and approval between pairs.
+Apply this to standalone work, additions to existing controls, product screens, audio UI, icons, morphs and illustrations. The same standard applies inside and outside a redesign.
 
 Start with the [six required checks](review/checklist.md). Use the [mistake gallery](review/gallery.md), [layout helper](review/layout.md) and [independent reviewer brief](review/independent.md). For changing UI [test the return trip](review/layout.md#check-both-directions) as well as the initial transition. Check [first contact and selection semantics](review/layout.md#test-first-contact) even on a familiar control. Include [interrupted input and repeated content](review/layout.md#interrupt-held-input) in product and standalone reviews. These are the completion requirements. Use the sections below as references for the particular work. For the first comparison, name what carries over and what differs in a brief update before editing.
 
@@ -19,6 +19,16 @@ These are fixed examples from the approved library at 1×. Use them for visual r
 ![TopAppBar showing icon and label balance in a compact action](approved/approved-top-app-bar.png)
 
 ![EmptyState showing a two-tone illustration, explanation and recovery action](approved/approved-empty-state.png)
+
+## Evidence to leave with a change
+
+Keep one short record per export in the review or pull request. Include the task and source revision, two references and the detail borrowed from each, a link to the live example, and the smallest host screenshot. Describe the failure you provoked, the measured result and the independent verdict. Mark missing evidence pending.
+
+- **Control** — show a press, interruption and retry. Record the focused element, callback count and displacement of the next action.
+- **Icon** — show the closest confusing sibling at actual size. Check the defining gap at rest and halfway through a morph. Verify the host announces the action once.
+- **Illustration** — name the detail that conveys the state. Show it with the longest heading in the smallest slot, then change the state and check the recovery action stays reachable.
+
+After packaging, install the tarballs in a clean fixture or the product. Repeat the smallest case using public imports and the product stylesheet. Run `authentiq-ui check` after refreshing the managed instructions. Report which version the host actually loaded.
 
 ## Establish the need
 
@@ -132,4 +142,4 @@ Make each example independently reproducible. A control named Missing must remov
 - Inspect at rest on a plain surface and in context. Use one borderless paper parent over meaningful overlap. Keep live meters opaque. Use role pairs, soft elevation only for overlap and quarter-speed Ripple on pressable controls.
 - Inspect start, halfway, end and a quick reversal. State which part moves and which stays fixed. For [programmatic changes](foundations/value-controls.md#presets-and-resets), ease all dependent marks from the current painted position. Use [rolling digits](foundations/value-controls.md#rolling-digits) for discrete readouts. Keep direct input, accessible values and live signals immediate. Check keyboard focus, disabled and retry paths, pointer boundaries, long text, mixed writing directions, 320 px, desktop, both densities, light, dark, high contrast and reduced motion where relevant. Compare the same shots again after fixes.
 - For new library work follow the source guides, update public docs, examples or meanings, tests, exports and changeset. Run `pnpm check` and `pnpm test:e2e`. Open the built route directly and verify search. Review the consuming screen with `m3-screen-review` using a compatible package or reversible local preview. Run the product checks. Remove temporary links before committing. After an authorized package upgrade refresh with `pnpm exec authentiq-ui init`.
-- Report the source evidence, two comparisons, smallest rendered example, a tested failure or interruption, rendered evidence, available links, checks and any unverified behavior. Distinguish local preview from released integration. Keep pushes, publication and the next sweep pair subject to explicit approval.
+- Report the source evidence, two comparisons, smallest rendered example, a tested failure or interruption, rendered evidence, available links, checks and any unverified behavior. Distinguish local preview from released integration. Keep pushes and publication subject to explicit approval.

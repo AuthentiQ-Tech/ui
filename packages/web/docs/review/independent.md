@@ -10,4 +10,4 @@ Send only the task, local route or fixture, relevant host sizes and states, two 
 >
 > Return **pass**, **revise** or **unverified** per item. Give viewport, state sequence, actual result, impact and image or measurement. Include any limits. Do not modify the implementation.
 
-The author reproduces each finding and fixes the shared source. Return the same views to the reviewer. Preserve unresolved disagreements and the final verdict in the review summary. Only the user can approve the next sweep pair.
+The author reproduces each finding and fixes the shared source. Return the same views to the reviewer. Preserve unresolved disagreements and the final verdict in the review summary.

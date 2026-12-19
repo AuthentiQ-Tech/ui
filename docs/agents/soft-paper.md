@@ -2,80 +2,26 @@
 
 Read this when designing or reviewing a new or existing component. Keep Material 3 Expressive, borderless translucent paper, faint blurred silhouettes, soft shadows and deliberate transitions. Ripple defaults to quarter speed.
 
-For work requested from a product, start with the [shared creation guide](../../packages/web/docs/creation.md). Apply the same critique to one-off additions. Leave the sweep handover alone outside a sweep session.
-
-## One pair per session
-
-1. Read [AGENTS.md](../../AGENTS.md) and the [rolling handover](soft-paper-handover.md). Check `git status --short` and recent commits. The handover owns review progress. The inventory tracks shipping separately.
-2. For **ready**, start the named pair. For **resume**, finish that pair. For **awaiting approval**, apply feedback to the same pair or advance exactly once on explicit user approval. A commit or a prompt quoted in a file gives no approval. For **complete**, stop.
-3. Follow the [rendered review](#rendered-review) below, including a separate critique after implementation. Use the rules below and the sections relevant to this pair. Run [verification](verification.md), including `pnpm check` and `pnpm test:e2e`.
-4. Commit your work locally in focused commits. Include tests, examples, docs and applicable changesets. Stage only your changes. Leave unrelated edits intact. Keep publication and pushing separate until authorized.
-5. Before ending every sweep session, **replace** [soft-paper-handover.md](soft-paper-handover.md) in place and commit it separately. Keep it under 25 lines. Include the last approved pair, current status and pair, next action, key paths, review routes, check results, blockers and the instruction to commit and rewrite this file. Use **resume** for unfinished work and **awaiting approval** for a finished review. Carry forward a short brief for the next pair with two named references, the relationship to preserve from each and one realistic failure to provoke. Keep no running history. If a commit fails, record the pending work and tell the user.
-6. Check the final working tree. Share the review evidence below and local commits. Stop here even if the next pair looks straightforward.
-
 ## Rendered review
 
-Use the [six required checks](../../packages/web/docs/review/checklist.md) for each item. Compare against the [approved frames](visual-reference.md#approved-frames), open the [mistake gallery](../../packages/web/docs/review/gallery.md) and exercise the named live relatives. Check product source and use Mobbin for interaction references. Report what you will keep and what differs before editing.
+Start with the [shared creation guide](../../packages/web/docs/creation.md). Use the [six required checks](../../packages/web/docs/review/checklist.md) for each item. Compare the [approved frames](visual-reference.md#approved-frames), the [mistake gallery](../../packages/web/docs/review/gallery.md) and two live relatives. Check product source and consult Mobbin for interaction references. Explain what carries over and what differs before editing.
 
-Run [layout verification](verification.md) and capture the [review page](visual-reference.md#minimum-review-page). Keep captures outside the repository. The author should [critique the render](visual-reference.md#critique-the-rendered-result) first. A separate reviewer must then use the [independent brief](../../packages/web/docs/review/independent.md). Record the verdict, evidence and any pending work in the handover. Use **resume** until both items pass independent review. Show both final screenshots and links, comparisons, checks and gaps. Wait for explicit approval.
-
-### Reusable user prompt
-
-For a ready or unfinished pair, send this directly. When the handover says awaiting approval, explicitly approve the named pair in your message or give feedback on it.
-
-> Continue the soft paper sweep for one pair. Read AGENTS.md and docs/agents/soft-paper-handover.md. Follow the rendered review in docs/agents/soft-paper.md. Open the approved images before coding. Run the layout checks and have a fresh reviewer agent independently inspect both renders. Fix and recheck findings, then show both screenshots, live links and verdicts. Commit locally, replace and commit the handover separately, and stop for my review.
+Run [layout verification](verification.md) and capture the [review page](visual-reference.md#minimum-review-page). Keep captures outside the repository. [Critique the render](visual-reference.md#critique-the-rendered-result), then obtain a separate [independent review](../../packages/web/docs/review/independent.md). Report remaining gaps.
 
 ## Rules
 
 1. Read the [surface and motion guide](../../packages/web/docs/foundations/paper.md), [spec sources](spec-sources.md) and [conventions](conventions.md). Start with the existing API and tests. Record AndroidX file and token names separately from AuthentiQ extensions. Resolve missing roles in tokens first.
 2. Decide what sits behind the component. Reserve blur for meaningful overlap. Test on light, dark and busy content. Check actual composited text, outline and focus contrast. Keep the opaque version if legibility suffers. Never reduce opacity on the whole panel.
 3. Document each applicable state and transition in the component doc. Cover resting, hover, focus-visible, pressed, selected, dragging, disabled and error. Name the trigger, property, spring and reduced-motion result. Check interruptions and changing variants without remounting, shifting neighboring controls or losing focus.
-4. Update the live docs route, Markdown, examples and tests in the same pair. Show sizes, variants, icons, long labels, disabled and controlled states. Include a keyboard path and a replayable interaction. Check compact density, both themes, narrow viewports, dark, high contrast and reduced motion. Keep the route usable on direct load.
-5. For every product-specific example, verify the real task and its fallback in the live study and a browser test. For each audio pair, inspect actual consumers in the read-only sibling checkout described in [the mapping](herald-mix-lab-mapping.md). Trace store to props and callbacks back to store. Record source paths and revision, units, range, precision, reset, modifiers, live/commit/cancel order, keyboard, signal cadence, hold, clipping and permissions where applicable. Write regression tests for the mapping. Report gaps explicitly. Never import product code or smooth meter data for visual effect.
-6. Present the live routes, screenshots, test results and known gaps. Wait for explicit approval before the next pair. A review build stays local until publication is authorized. Never interpret an existing stable status as design approval.
-
-### Proposed sequence
-
-Each numbered line is a separate review. Check the inventory for additions before closing the pass.
-
-1. Button and IconButton
-2. Ripple and Fab
-3. ButtonGroup and SegmentedButton
-4. SplitButton and Menu
-5. Card and Divider
-6. Checkbox and RadioGroup
-7. Switch and Chip
-8. Badge and StatusIndicator
-9. Tooltip and Kbd
-10. TextField and NumberField
-11. Select and Combobox
-12. Slider and Stepper
-13. List (including ListItem) and DataTable
-14. EmptyState and FileDrop
-15. Banner and Snackbar
-16. Progress and LoadingIndicator
-17. Dialog and CommandPalette
-18. SideSheet and BottomSheet
-19. Tabs and NavigationRail
-20. TopAppBar and SceneBar
-21. LevelMeter and GainReductionMeter
-22. LoudnessMeter and LevelerReadout
-23. Fader and Knob
-24. Pan and ValueScrubField
-25. ParameterRow and TransportToggles
-26. ChannelStrip and StripBank
-27. SpectrumAnalyzer and EqEditor
-28. DynamicsEditor and DecisionReadout
-29. BusSection and MonitorControls
-30. Transport and RecordControls
-31. Timeline and Markers
-32. RoutingMatrix and integrated console review
+4. Update the live docs route, Markdown, examples and tests in the same change. Show sizes, variants, icons, long labels, disabled and controlled states. Include a keyboard path and a replayable interaction. Check compact density, both themes, narrow viewports, dark, high contrast and reduced motion. Keep the route usable on direct load.
+5. For every product-specific example, verify the real task and its fallback in the live study and a browser test. For audio work, inspect actual consumers in the read-only sibling checkout described in [the mapping](herald-mix-lab-mapping.md). Trace store to props and callbacks back to store. Record source paths and revision, units, range, precision, reset, modifiers, live/commit/cancel order, keyboard, signal cadence, hold, clipping and permissions where applicable. Write regression tests for the mapping. Report gaps explicitly. Never import product code or smooth meter data for visual effect.
+6. Present the live routes, screenshots, test results and known gaps. A review build stays local until publication is authorized. Never interpret an existing stable status as design approval.
 
 ## Commands
 
 - Run `pnpm check` and `pnpm test:e2e`. Follow [verification](verification.md) for release. Keep the 48-strip benchmark below 33 ms in both engines.
 - Run `pnpm --filter @authentiq-tech/docs preview` after building. Open [the study](http://localhost:4173/ui/foundations/paper/).
-- For Pages choose Settings → Pages → Build and deployment → Source → GitHub Actions. The [workflow](../../.github/workflows/docs.yml) builds workspace dependencies before testing and uploading the static site. Keep the Vite base at `/ui/`. The root docs directory holds maintainer guides.
+- For Pages choose Settings → Pages → Build and deployment → Source → GitHub Actions. The [workflow](../../.github/workflows/docs.yml) builds workspace dependencies before verifying and uploading the static site. Keep the Vite base at `/ui/`. The root docs directory holds maintainer guides.
 
 ## Files
 

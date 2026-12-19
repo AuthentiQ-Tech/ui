@@ -57,7 +57,7 @@ Register studies in [studyCatalog](../../apps/docs/src/studyCatalog.ts) so the [
 
 ## Review the unmodified export in context
 
-Use the [product checks](../../packages/web/docs/creation.md) even during a sweep. Compare the live control with its plain example before adding gallery frames. A demo that repairs contrast, radius, clipping or timing with local styles can hide a library defect. Keep simulated frames inert, label them and verify each real interaction in the playground.
+Use the [product checks](../../packages/web/docs/creation.md) for all changes. Compare the live control with its plain example before adding gallery frames. A demo that repairs contrast, radius, clipping or timing with local styles can hide a library defect. Keep simulated frames inert, label them and verify each real interaction in the playground.
 
 Exercise the largest realistic group and the next event. For [messages](../../apps/docs/e2e/messages.spec.ts), compare one alert with five, add a sixth, dismiss a middle ID by keyboard and observe the next focus target. For time-based controls test replacement, backgrounding, interrupted motion and completion independently. Check what stays visible with motion off. When a new icon or scene participates, inspect the smallest host before and after substitution and record the distinguishing detail.
 

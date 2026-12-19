@@ -1,6 +1,6 @@
 # Agent docs
 
-Read this when you are about to add or change a component, token, icon, or doc in this repo. For a sweep, start with the [handover](soft-paper-handover.md) and follow the linked review steps. For a single lookup, read the matching guide. Do not load the whole directory.
+Read this when you are about to add or change a component, token, icon, or doc in this repo. For new UI, start with the [creation guide](../../packages/web/docs/creation.md). For a single lookup, read the matching guide. Do not load the whole directory.
 
 Use the [six required checks](../../packages/web/docs/review/checklist.md) including layout tests and independent review for every change, even a one-off product request.
 
@@ -14,16 +14,16 @@ Use the [six required checks](../../packages/web/docs/review/checklist.md) inclu
 ## Commands
 
 - `pnpm check` builds, type-checks, tests, and lints docs.
-- `pnpm docs:lint` checks templates, links, props, and the agents-block size. It is part of `pnpm check` once batch 1D lands.
+- `pnpm docs:lint` checks templates, links, props, and the agents-block size. It is part of `pnpm check`.
 - `pnpm test:e2e` runs Playwright. It is not part of `pnpm check`.
 
 ## Files
 
 | File | Read this when |
 | --- | --- |
-| [soft-paper-handover.md](soft-paper-handover.md) | You are starting or closing a soft paper session. |
+| [soft-paper-handover.md](soft-paper-handover.md) | You need the final approval record. |
 | [visual-reference.md](visual-reference.md) | You need approved visual examples, a critique checklist and the review page standard. |
-| [soft-paper.md](soft-paper.md) | You are designing a component or reviewing a redesign pair. |
+| [soft-paper.md](soft-paper.md) | You are designing a component or reviewing a redesign. |
 | [spec-sources.md](spec-sources.md) | You need an M3 size, shape, or color and must not guess. |
 | [conventions.md](conventions.md) | You are adding a component, export, doc, or changeset. |
 | [realtime.md](realtime.md) | The component paints at 15 Hz or faster. |
