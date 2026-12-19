@@ -1,5 +1,9 @@
 # @authentiq-tech/eslint-plugin
 
+## 0.2.0
+
+- Adds checks for third-party icon libraries and inline SVG in product code. Use shared icons and illustrations from `@authentiq-tech/icons`.
+
 ## 0.1.2
 
 ### Patch Changes

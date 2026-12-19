@@ -1,5 +1,10 @@
 # @authentiq-tech/ui
 
+## 0.2.0
+
+- Adds search, component details and an MCP server backed by the installed library catalog.
+- Refreshes product guidance and creation skills. Run `authentiq-ui init` after upgrading, then `authentiq-ui check` in CI.
+
 ## 0.1.2
 
 ### Patch Changes

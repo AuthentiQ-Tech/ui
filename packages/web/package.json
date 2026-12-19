@@ -1,6 +1,6 @@
 {
   "name": "@authentiq-tech/web",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Material 3 Expressive React components for AuthentiQ Tech-House products. Internal tooling; no issues or feature requests.",
   "license": "MIT",
   "type": "module",
@@ -34,7 +34,9 @@
   },
   "files": [
     "dist",
+    "!dist/docs/site.json",
     "docs",
+    "!docs/components/**",
     "skills",
     "styles.css"
   ],

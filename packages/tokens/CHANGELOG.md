@@ -1,5 +1,10 @@
 # @authentiq-tech/tokens
 
+## 0.2.0
+
+- Adds soft paper surfaces, compact density and motion roles for expressive controls, overlays and audio displays.
+- Exposes the token catalog for lookup alongside CSS variables and the Tailwind theme.
+
 ## 0.1.2
 
 ### Patch Changes

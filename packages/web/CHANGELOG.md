@@ -1,5 +1,12 @@
 # @authentiq-tech/web
 
+## 0.2.0
+
+- Introduces the audio entry point with metering, faders, EQ, dynamics, routing and transport controls.
+- Adds ScrollView and completes the soft paper treatment across actions, selection, fields, navigation, feedback and overlays.
+- Adds generated props, examples, visual references and a Playwright layout helper at `@authentiq-tech/web/review`.
+- When upgrading, load the icon stylesheet, review controlled value callbacks and run `authentiq-ui init` to refresh product guidance.
+
 ## 0.1.2
 
 ### Patch Changes
