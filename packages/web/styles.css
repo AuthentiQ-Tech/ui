@@ -1635,3 +1635,29 @@
     transition: left var(--md-sys-motion-default-spatial-duration) var(--md-sys-motion-default-spatial-easing);
   }
 }
+
+@layer components {
+  /* Fit whole destinations next to the pinned 6.5rem source. Numbered
+     interface channels can use 4rem slots, named buses need 5rem. */
+  .aq-route-table { --route-slots: 1; --route-min: 5rem; }
+  .aq-route-table[data-numbered] { --route-min: 4rem; }
+  .aq-route-column {
+    width: max(var(--route-min), round(down, (100cqi - 6.5rem) / min(var(--route-slots), var(--route-count)), 1px));
+  }
+  .aq-route-table:not([data-numbered]) .aq-route-column { min-height: 3rem; display: grid; align-items: center; }
+  @container (width >= 14.5rem) { .aq-route-table[data-numbered] { --route-slots: 2; } }
+  @container (width >= 16.5rem) { .aq-route-table { --route-slots: 2; } }
+  @container (width >= 18.5rem) { .aq-route-table[data-numbered] { --route-slots: 3; } }
+  @container (width >= 21.5rem) { .aq-route-table { --route-slots: 3; } }
+  @container (width >= 22.5rem) { .aq-route-table[data-numbered] { --route-slots: 4; } }
+  @container (width >= 26.5rem) {
+    .aq-route-table { --route-slots: 4; }
+    .aq-route-table[data-numbered] { --route-slots: 5; }
+  }
+  @container (width >= 30.5rem) { .aq-route-table[data-numbered] { --route-slots: 6; } }
+  @container (width >= 31.5rem) { .aq-route-table { --route-slots: 5; } }
+  @container (width >= 34.5rem) { .aq-route-table[data-numbered] { --route-slots: 7; } }
+  @container (width >= 36.5rem) { .aq-route-table { --route-slots: 6; } }
+  @container (width >= 38.5rem) { .aq-route-table[data-numbered] { --route-slots: 8; } }
+  @container (width >= 41.5rem) { .aq-route-table { --route-slots: 7; } }
+}

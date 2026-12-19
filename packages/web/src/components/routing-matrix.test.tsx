@@ -42,3 +42,47 @@ it("skips reserved destinations and leaves confirmation to the owner", async () 
   rerender(<RoutingMatrix {...props} />);
   expect(screen.getAllByRole("checkbox").every((box) => box.hasAttribute("disabled"))).toBe(true);
 });
+
+it("keeps exclusive destinations grouped by source and matrix", async () => {
+  const user = userEvent.setup();
+  const onToggle = vi.fn();
+  const props = {
+    selectionMode: "single" as const,
+    sources: ["Left", "Right"],
+    destinations: ["1", "2"],
+    routes: [{ source: "Left", destination: "1" }],
+    onToggle,
+  };
+  render(
+    <>
+      <RoutingMatrix label="Stream" {...props} />
+      <RoutingMatrix label="Radio" {...props} />
+    </>,
+  );
+  const [first, second, other, , sibling] = screen.getAllByRole("radio") as HTMLInputElement[];
+  expect(first?.name).toBe(second?.name);
+  expect(first?.name).not.toBe(other?.name);
+  expect(first?.name).not.toBe(sibling?.name);
+  await user.click(first!);
+  expect(onToggle).not.toHaveBeenCalled();
+  await user.click(second!);
+  expect(onToggle).toHaveBeenCalledWith("Left", "2", true);
+  expect(sibling?.checked).toBe(true);
+});
+
+it("leaves focus in the grid when a route becomes unavailable", () => {
+  const view = (disabled: boolean) => (
+    <RoutingMatrix
+      label="Outputs"
+      disabled={disabled}
+      sources={["Choir"]}
+      destinations={["House"]}
+      routes={[]}
+      onToggle={() => {}}
+    />
+  );
+  const { rerender } = render(view(false));
+  screen.getByRole("checkbox").focus();
+  rerender(view(true));
+  expect(document.activeElement).toBe(screen.getByRole("group"));
+});
