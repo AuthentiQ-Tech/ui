@@ -20,6 +20,10 @@ Use the [release workflow](../../.github/workflows/release.yml) for packages wit
 
 The 48-strip benchmark must report a median frame under 33 ms in Chromium and WebKit before the audio strip batch is called done.
 
+## Cross-platform text
+
+The docs preload Roboto Flex from the app dependency. Before measuring line breaks, wait for `document.fonts.ready` and confirm the intended face actually loaded. Test the consuming product with its own fonts too. Linux and macOS system fallbacks can wrap a value, caption or neighboring action at different widths. Reproduce failures with the exact failing font and widths. Keep the layout assertions.
+
 ## Product discovery
 
 The [product fixture](../../packages/ui/test/product.test.ts) runs in `pnpm check`. It verifies the installed guide, skill links and catalog search from a nested app. For new assets, also verify the exact export and intended meaning in the real product or a compatible preview. A catalog hit alone cannot show that a shape reads correctly in the host.

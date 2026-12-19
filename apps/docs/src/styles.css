@@ -322,3 +322,12 @@
 .directory-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(56 * var(--spacing))), 1fr));
 }
+
+/* Match the token's primary typeface on hosts without Roboto Flex installed. */
+@font-face {
+  font-family: "Roboto Flex";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("@fontsource-variable/roboto-flex/files/roboto-flex-latin-wght-normal.woff2") format("woff2");
+}

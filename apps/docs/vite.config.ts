@@ -49,6 +49,8 @@ function prerenderDocs(): Plugin {
       const shell = readFileSync(resolve(dist, "index.html"), "utf8");
       writeFileSync(resolve(dist, "404.html"), shell);
       writeFileSync(resolve(dist, ".nojekyll"), "");
+      copyFileSync(resolve(dist, "../node_modules/@fontsource-variable/roboto-flex/LICENSE"),
+        resolve(dist, "Roboto-Flex-LICENSE.txt"));
       for (const route of ["icons", "illustrations", "showcase", "components/benchmark"]) {
         mkdirSync(resolve(dist, route), { recursive: true });
         writeFileSync(resolve(dist, route, "index.html"), shell);
