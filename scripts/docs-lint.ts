@@ -109,6 +109,7 @@ for (const file of readdirSync(docsDir).filter((name) => name.endsWith(".md")).s
     const table = renderPropsTable(extractProps(componentFile, fields.name ?? ""));
     const generated = join(root, "packages/web/dist/docs/components", file);
     if (!existsSync(generated)) fail(`${file}: generated doc is missing. Build @authentiq-tech/web.`);
+    else if (/<!-- example:|from "\.\.\/\.\.\/src\//.test(readFileSync(generated, "utf8"))) fail(file + ": example needs public imports and complete code");
     else if (!readFileSync(generated, "utf8").includes(table)) fail(`${file}: generated props drifted. Rebuild @authentiq-tech/web.`);
   } catch (error) {
     fail(`${file}: ${error instanceof Error ? error.message : "props extraction failed"}`);
@@ -140,6 +141,7 @@ function walk(dir: string) {
 
 walk(join(root, "docs"));
 walk(join(root, "packages/web/docs"));
+walk(join(root, "packages/web/dist/docs/components"));
 
 // Follow the same paths available to a product after authentiq-ui init.
 const web = join(root, "packages/web");

@@ -10,7 +10,7 @@ Use the [mandatory checklist](../../docs/review/checklist.md) from [creation.md]
 The product repo only consumes `@authentiq-tech/web`. New components are built in the library so every product gets the same one.
 
 ## 0. Confirm it is really missing
-- Check the component index in AGENTS.md and `node_modules/@authentiq-tech/web/docs/components/`.
+- Check the component index in AGENTS.md and `node_modules/@authentiq-tech/web/dist/docs/components/`.
 - Audio controls (faders, meters, timelines) are library components too. They ship from `@authentiq-tech/web/audio`. Do not build them in the product.
 - If the component is missing, continue. The product only composes library components with its own data and layout.
 

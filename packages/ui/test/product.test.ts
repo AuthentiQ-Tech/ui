@@ -17,7 +17,7 @@ it("a product with only web installed can find its creation guide, components an
         cpSync(join(packages, name, file), join(target, file), { recursive: true });
       }
     }
-    install("web", web, ["docs", "skills", "dist/agents-block.md", "dist/components.json", "dist/llms.txt", "dist/llms-full.txt"]);
+    install("web", web, ["docs/approved", "docs/creation.md", "docs/review", "docs/foundations", "dist/docs/components", "skills", "dist/agents-block.md", "dist/components.json", "dist/llms.txt", "dist/llms-full.txt"]);
     install("tokens", join(web, "node_modules/@authentiq-tech/tokens"), ["dist/tokens.json"]);
     install("icons", join(web, "node_modules/@authentiq-tech/icons"), ["dist/manifest.json"]);
     const result = init(app);
@@ -70,7 +70,11 @@ it("a product with only web installed can find its creation guide, components an
     const catalog = loadInstalledCatalog(app);
     for (const component of catalog.components) {
       expect(block).toContain(`|${component.slug}.md`);
-      expect(readFileSync(join(docs, "components", component.slug + ".md"), "utf8")).toContain(component.name);
+      const markdown = readFileSync(join(web, component.doc), "utf8");
+      expect(markdown).toContain(component.name);
+      expect(markdown).toContain("```tsx");
+      expect(markdown).not.toContain("<!-- example:");
+      expect(markdown).not.toContain("../../src/");
     }
     for (const name of ["Banner", "WarningIcon", "NoRecordingsIllustration"]) {
       expect(JSON.stringify(searchCatalog(catalog, name))).toContain(name);

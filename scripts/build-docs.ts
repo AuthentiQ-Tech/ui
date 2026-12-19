@@ -86,7 +86,15 @@ const components: ComponentRecord[] = readdirSync(join(docsRoot, "components"))
     const slug = file.replace(/\.md$/, "");
     const name = fields.name ?? "";
     const props = extractProps(join(webRoot, "src/components", `${slug}.tsx`), name);
-    const markdown = applyProps(source, renderPropsTable(props));
+    const expanded = source.replace(/<!-- example: ([\w-]+) -->/g, (_, id: string) => {
+      const code = readFileSync(join(webRoot, "examples", slug, id + ".tsx"), "utf8")
+        .replace(/from "\.\.\/\.\.\/src\/components\/([\w-]+)"/g, (_, module: string) => {
+          const doc = readFileSync(join(docsRoot, "components", module + ".md"), "utf8");
+          return /^category: audio$/m.test(doc) ? 'from "@authentiq-tech/web/audio"' : 'from "@authentiq-tech/web"';
+        });
+      return ["```tsx", code.trim(), "```", ""].join("\n");
+    });
+    const markdown = applyProps(expanded, renderPropsTable(props));
     return {
       name,
       slug,
@@ -118,13 +126,13 @@ const foundations: FoundationRecord[] = readdirSync(join(docsRoot, "foundations"
 const version = (JSON.parse(readFileSync(join(webRoot, "package.json"), "utf8")) as { version: string }).version;
 mkdirSync(join(outDir, "components"), { recursive: true });
 for (const component of components) {
-  writeFileSync(join(outDir, "components", `${component.slug}.md`), component.markdown);
+  writeFileSync(join(outDir, "components", `${component.slug}.md`), component.markdown.replaceAll("](../", "](../../../docs/"));
 }
 
 const home = [
   "# AuthentiQ UI",
   "",
-  "Material 3 Expressive components. The text on this page is pre-rendered. The playground hydrates on top.",
+  "Material 3 Expressive for React. Explore controls, audio tools and foundations.",
   "",
   "## Components",
   "",
@@ -164,11 +172,11 @@ const llms = [
   "",
   "## Components",
   "",
-  ...components.map((component) => `- [${component.name}](${component.doc}): ${component.when}`),
+  ...components.map((component) => `- [${component.name}](../${component.doc}): ${component.when}`),
   "",
   "## Foundations",
   "",
-  ...foundations.map((foundation) => `- [${foundation.title}](${foundation.doc})`),
+  ...foundations.map((foundation) => `- [${foundation.title}](../${foundation.doc})`),
   "",
   "Tokens: dist/tokens.json in @authentiq-tech/tokens.",
   "",
@@ -176,8 +184,12 @@ const llms = [
 
 const llmsFull = [
   llms,
-  ...components.map((component) => component.markdown),
-  ...foundations.map((foundation) => foundation.body),
+  ...components.map(({ markdown }) => markdown
+    .replaceAll("](../", "](../docs/")
+    .replace(/\]\(([\w-]+\.md)/g, "](docs/components/$1")),
+  ...foundations.map(({ body }) => body
+    .replaceAll("](../../dist/", "](")
+    .replace(/\]\(([\w-]+\.md)/g, "](../docs/foundations/$1")),
 ].join("\n\n");
 
 writeFileSync(join(webRoot, "dist/llms.txt"), llms);
