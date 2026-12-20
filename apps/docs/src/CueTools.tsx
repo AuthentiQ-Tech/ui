@@ -1,11 +1,35 @@
 import { Button, Switch } from "@authentiq-tech/web";
 import { Markers, Timeline, type MarkerItem } from "@authentiq-tech/web/audio";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const rate = 48000;
 const length = 20 * rate;
 const tools = "grid min-w-0 max-w-xl gap-4";
 const hint = "text-body-medium text-on-surface-variant";
+
+const samples = Array.from({length:8000}, (_, i) =>
+  Math.sin(i*7) * (0.08 + 0.8 * Math.sin(i/540)**2 * Math.cos(i/73)**2));
+
+export function WaveformTools() {
+  useEffect(() => {
+    if (location.hash === "#waveform") document.getElementById("waveform")?.scrollIntoView({block:"center"});
+  }, []);
+  const [frame,seek] = useState(5250);
+  const [loop,change] = useState<readonly [number,number] | null>([3200,9400]);
+  const [locked,lock] = useState(false);
+  const [missing,hide] = useState(false);
+  return <section className={tools} id="waveform" aria-label="Waveform">
+    <h2 className="text-headline-small">Waveform</h2>
+    <p className={hint}>Select part of this simulated take. Tap to seek. Zoom follows the playhead. Press comma or period on the ruler to move the loop by 0.01 s.</p>
+    <Timeline label="Spoken take" clips={[]} playhead={frame/20000} disabled={locked}
+      file={{id:"speech",length:20000,sampleRate:1000,peaks:missing ? [] : samples,loop,onSeek:seek,onLoopChange:change}}/>
+    <div className="flex flex-wrap items-center gap-4">
+      <Switch checked={locked} onCheckedChange={lock}>Lock take</Switch>
+      <Switch checked={missing} onCheckedChange={hide}>Missing peaks</Switch>
+      <Button variant="text" disabled={locked} onClick={()=>{seek(5250);change([3200,9400]);}}>Restore loop</Button>
+    </div>
+  </section>;
+}
 
 export function FileTools() {
   const [frame,seek] = useState(7 * rate);

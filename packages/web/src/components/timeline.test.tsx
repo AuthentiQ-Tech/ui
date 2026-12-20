@@ -78,3 +78,24 @@ it("keeps ruler commands in frames and preserves focus across a file lock", asyn
   expect(onSeek).toHaveBeenCalledTimes(1);
   expect(onLoopChange).toHaveBeenCalledTimes(1);
 });
+
+it("commits one rounded loop edge, rejects reversal and drops drafts on lock", async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  const view = (disabled:boolean) => <Timeline clips={[]} label="Take" disabled={disabled}
+    file={{id:"voice",length:10000,sampleRate:1000,peaks:[],loop:[500,8000],onSeek:vi.fn(),onLoopChange:change}}/>;
+  const {rerender} = render(view(false));
+  const input = screen.getByLabelText(/Loop start/);
+  await user.clear(input);
+  await user.type(input,"1.4556{Enter}");
+  expect(change).toHaveBeenCalledWith([1456,8000]);
+  await user.clear(input);
+  await user.type(input,"8{Enter}");
+  await user.clear(input);
+  await user.type(input,"2");
+  rerender(view(true));
+  expect(screen.getByLabelText(/Loop start/).hasAttribute("disabled")).toBe(true);
+  rerender(view(false));
+  expect((screen.getByLabelText(/Loop start/) as HTMLInputElement).value).toBe("0.5");
+  expect(change).toHaveBeenCalledTimes(1);
+});

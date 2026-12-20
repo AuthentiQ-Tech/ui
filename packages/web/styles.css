@@ -1661,3 +1661,16 @@
   @container (width >= 38.5rem) { .aq-route-table[data-numbered] { --route-slots: 8; } }
   @container (width >= 41.5rem) { .aq-route-table { --route-slots: 7; } }
 }
+
+/* These backgrounds encode positions. Keep the slider and its focus ring native. */
+@media (forced-colors: active) {
+  .aq-file-scale {
+    forced-color-adjust: none;
+    color: CanvasText;
+    --md-sys-color-primary: Highlight;
+    --md-sys-color-on-primary: HighlightText;
+    --md-sys-color-on-surface: CanvasText;
+    --md-sys-color-surface: Canvas;
+    --md-sys-color-surface-container-high: Canvas;
+  }
+}
