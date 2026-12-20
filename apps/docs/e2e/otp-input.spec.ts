@@ -36,3 +36,16 @@ test("one-time code slots keep one tab stop and stable recovery", async ({page})
   await page.getByRole("switch",{name:"Compact"}).click();
   await expect(cells.first()).toHaveCSS("height","44px");
 });
+
+test("high contrast keeps each slot and the insertion point visible", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Chromium emulates Windows forced colors");
+  await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.goto("./components/otp-input/");
+  await page.getByRole("button", { name: "Check length" }).click();
+  const cells = page.locator("form .aq-otp [data-slot]");
+  await expect(cells.first()).toHaveCSS("outline-width", "2px");
+  await expect(cells.last()).toHaveCSS("outline-width", "1px");
+  const background = await cells.first().evaluate(el => getComputedStyle(el).backgroundColor);
+  await expect(cells.first().locator("span")).not.toHaveCSS("background-color", background);
+});

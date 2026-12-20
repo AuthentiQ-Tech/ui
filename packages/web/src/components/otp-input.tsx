@@ -40,7 +40,7 @@ export function OtpInput({
 
   const [start, end] = selection ?? [-1, -1];
   return (
-    <div className={cn("grid min-w-0 gap-2", className)}
+    <div className={cn("aq-otp grid min-w-0 gap-2", className)}
       data-disabled={disabled ? "" : undefined} data-error={error ? "" : undefined}>
       <label htmlFor={id ?? generated} className={cn("text-label-large wrap-anywhere",
         disabled ? "text-on-surface/38" : error ? "text-error" : "text-on-surface-variant")}>{label}</label>
@@ -80,7 +80,7 @@ export function OtpInput({
             const selected = start <= index && index < end;
             const caret = start === end && index === Math.min(start, length - 1);
             const active = selected || caret;
-            return <span key={index} data-slot={index}
+            return <span key={index} data-slot={index} data-active={active || undefined} data-selected={selected || undefined}
               className={cn("relative grid h-14 min-w-0 flex-1 place-items-center rounded-medium text-title-large tabular-nums compact:h-11",
                 disabled ? "bg-on-surface/12 text-on-surface/38" :
                   selected ? "bg-primary-container text-on-primary-container" : "bg-surface text-on-surface",

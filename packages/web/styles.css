@@ -754,6 +754,19 @@
   .aq-field-input[inputmode="decimal"] { font-variant-numeric: tabular-nums; }
   @media (forced-colors: active) {
     .aq-field-box { outline: var(--field-width) solid CanvasText; }
+    /* Windows high contrast suppresses inset rings and solid caret fills. */
+    .aq-otp [data-slot] {
+      forced-color-adjust: none;
+      background: Canvas;
+      color: CanvasText;
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+      box-shadow: none;
+    }
+    .aq-otp [data-active] { outline: 2px solid Highlight; outline-offset: -2px; }
+    .aq-otp [data-selected] { background: Highlight; color: HighlightText; }
+    .aq-otp [data-slot] > span { background: CanvasText; }
+    .aq-otp[data-disabled] [data-slot] { color: GrayText; outline-color: GrayText; }
     .aq-field:focus-within .aq-field-box { outline-color: Highlight; }
     .aq-field[data-disabled] .aq-field-box { outline-color: GrayText; }
   }
