@@ -99,26 +99,43 @@ for (const slug of ["dialog", "command-palette", "side-sheet", "bottom-sheet"]) 
     await page.getByRole("switch", {name:"Quarter speed"}).press("Space");
     const opener = page.getByRole("button", {name:/^Open /});
     const panel = page.locator("main dialog").first();
-    const checkFade = async (closing:boolean) => {
-      // Sample both layers on the same frame. The native open attribute can
-      // already be gone in engines which retain the top layer through exit.
-      await expect.poll(() => panel.evaluate((el, inert) => {
-        const paper = getComputedStyle(el);
-        const scrim = getComputedStyle(el, "::backdrop");
-        const alpha = Number(scrim.opacity);
-        const box = el.getBoundingClientRect();
-        const visible = el.dataset.edge === "end" ? (innerWidth - box.left) / box.width :
-          (innerHeight - box.top) / box.height;
-        const synchronized = el.dataset.edge
-          ? paper.opacity === "1" && Math.abs(visible - alpha) < 0.02
-          : Math.abs(Number(paper.opacity) - alpha) < 0.01;
-        return el.hasAttribute("inert") === inert && paper.display !== "none" &&
-          alpha > 0.03 && alpha < 0.97 && synchronized &&
-          scrim.backdropFilter === "blur(4px)" && scrim.translate === "none";
-      }, closing), {intervals:[20], timeout:2500}).toBe(true);
+    const checkFade = async (closing: boolean, press: () => Promise<void>) => {
+      // Arm the observer before the keypress. A traced WebKit round trip can
+      // outlast the entire fade. Read both layers on the same animation frame.
+      const observation = await panel.evaluateHandle((el, inert) => ({
+        matched: new Promise<boolean>(resolve => {
+          const sample = () => {
+            const paper = getComputedStyle(el);
+            const scrim = getComputedStyle(el, "::backdrop");
+            const alpha = Number(scrim.opacity);
+            const box = el.getBoundingClientRect();
+            const visible = el.dataset.edge === "end" ? (innerWidth - box.left) / box.width :
+              (innerHeight - box.top) / box.height;
+            const synchronized = el.dataset.edge
+              ? paper.opacity === "1" && Math.abs(visible - alpha) < 0.02
+              : Math.abs(Number(paper.opacity) - alpha) < 0.01;
+            if (el.hasAttribute("inert") === inert && paper.display !== "none" &&
+              alpha > 0.03 && alpha < 0.97 && synchronized &&
+              scrim.backdropFilter === "blur(4px)" && scrim.translate === "none") {
+              resolve(true);
+            } else if (performance.now() < deadline) {
+              requestAnimationFrame(sample);
+            } else {
+              resolve(false);
+            }
+          };
+          let deadline: number;
+          document.addEventListener("keydown", () => {
+            deadline = performance.now() + 2500;
+            requestAnimationFrame(sample);
+          }, {capture:true, once:true});
+        }),
+      }), closing);
+      await press();
+      expect(await observation.evaluate(result => result.matched)).toBe(true);
+      await observation.dispose();
     };
-    await opener.press("Space");
-    await checkFade(false);
+    await checkFade(false, () => opener.press("Space"));
     await expect(panel).toHaveCSS("opacity", "1");
     await expect(panel).toHaveCSS("scale", "1");
     await expect(panel).toHaveCSS("translate", /^0px( 0px)?$/);
@@ -143,8 +160,7 @@ for (const slug of ["dialog", "command-palette", "side-sheet", "bottom-sheet"]) 
     await page.mouse.move(5,5);
     await page.mouse.up();
     await expect(panel).toHaveAttribute("open","");
-    await page.keyboard.press("Escape");
-    await checkFade(true);
+    await checkFade(true, () => page.keyboard.press("Escape"));
     await expect(panel).toBeHidden();
     await expect(opener).toBeFocused();
     await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");

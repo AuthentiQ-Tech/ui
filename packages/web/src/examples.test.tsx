@@ -50,6 +50,7 @@ import { BasicSelect } from "../examples/select/basic";
 import { BasicSlider } from "../examples/slider/basic";
 import { BasicDivider } from "../examples/divider/basic";
 import { BasicNumberField } from "../examples/number-field/basic";
+import { BasicOtpInput } from "../examples/otp-input/basic";
 import { BasicTextField } from "../examples/text-field/basic";
 import { ErrorTextField } from "../examples/text-field/error";
 import { PlainTooltip } from "../examples/tooltip/plain";
@@ -90,6 +91,7 @@ describe("doc examples", () => {
         <BasicBadge />
         <BasicStatusIndicator />
         <BasicKbd />
+        <BasicOtpInput />
         <BasicTextField />
         <ErrorTextField />
         <div data-testid="number-example"><BasicNumberField /></div>

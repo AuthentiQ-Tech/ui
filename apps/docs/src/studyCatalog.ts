@@ -30,6 +30,7 @@ export const studies = {
   ...pair("list", "List", "data-table", "DataTable"),
   ...pair("slider", "Slider", "stepper", "Stepper"),
   ...pair("select", "Select", "combobox", "Combobox"),
+  "otp-input": { label: "OtpInput", peer: "text-field", peerLabel: "TextField" },
   ...pair("text-field", "TextField", "number-field", "NumberField"),
   ...pair("tooltip", "Tooltip", "kbd", "Kbd"),
   ...pair("badge", "Badge", "status-indicator", "StatusIndicator"),
