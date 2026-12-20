@@ -1,4 +1,4 @@
-import { FileTools, MarkerTools } from "./CueTools";
+import { FileTools, MarkerTools, WaveformTools } from "./CueTools";
 import { Button, Switch } from "@authentiq-tech/web";
 import { Markers, Timeline, type MarkerKind } from "@authentiq-tech/web/audio";
 import { useRef, useState } from "react";
@@ -67,7 +67,7 @@ export function CueStudy({timeline, ...props}: StudyProps & {timeline:boolean}) 
           <p className="text-body-medium text-on-surface-variant">Simulated file positions at 48 kHz. Live input keeps the last file position and locks jumps. No audio plays.</p>
         </section>
       </div>
-      {timeline ? <FileTools/> : <MarkerTools/>}
+      {timeline ? <><WaveformTools/><FileTools/></> : <MarkerTools/>}
       <section className="gain-frames grid gap-4">
         <h2 className="text-headline-small">Simulated states</h2>
         <div inert className="grid gap-6 sm:grid-cols-2">

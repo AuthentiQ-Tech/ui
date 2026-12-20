@@ -1,7 +1,7 @@
 ---
 name: Timeline
 import: import { Timeline } from "@authentiq-tech/web/audio"
-summary: Jump to clips, seek by frame and set a loop on a file ruler.
+summary: Zoom a waveform, seek by frame and set a loop by touch, keyboard or time.
 when: Show the lanes
 category: audio
 status: stable
@@ -55,6 +55,12 @@ Pass an optional `file` with a stable id, positive length in frames, sampleRate 
 
 Click to seek. Horizontal travel over 4 px previews a loop in either direction. Release commits sorted bounds once. An empty drag, Escape, pointer cancellation, focus loss or a lock leaves the confirmed range intact. Arrows seek one second. Home and End reach the bounds. Hold Shift with these keys for a loop from the current frame. Delete clears the loop. With focus, use + or − to zoom and Page Up or Page Down to pan. Wheel zoom follows the pointer and Shift-wheel pans. The minimum span is one second or the whole file if shorter.
 
+Pass file.peaks to enable a waveform and touch zoom and pan. Supply immutable, evenly spaced signed peaks normalized to −1…1 across the recording. Give a missing envelope an empty array to show a time ruler and keep the controls. A zero array means silence. Each column retains the largest magnitude in its interval. Zoom never creates more timing detail than the source peaks. The host owns decoding and playback.
+
+With peaks and onLoopChange, drag inside the highlight to move the loop at constant length. Drag either handle to trim that edge. Drag outside to draw a new loop. A tap inside seeks. A short loop separates the start grip above the end grip, leaving a center strip for moving. Numeric fields preview the drag. Release commits once. Comma and period move the selection by 0.01 seconds on the focused ruler.
+
+With onLoopChange, enter start or end in seconds. Arrows nudge by 0.01 s. Enter or blur commits once to the nearest frame. Escape, empty, crossed and out-of-file values restore the prior reading. Without a loop the fields initially span the file. A changed bound creates a loop. Change file.id when the source or editing context changes to cancel a pending gesture or field. Keep the file identity stable while playing.
+
 ## Replaces in herald-mix-lab
 
-The ruler follows timeline-panel.tsx seek, zoom, pan and drag behavior. The product owns analysis data, waveforms and transport commands.
+The ruler follows timeline-panel.tsx seek, zoom, pan and drag behavior. The product owns analysis data, peaks and transport commands.
