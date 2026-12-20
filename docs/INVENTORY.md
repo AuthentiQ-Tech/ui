@@ -42,6 +42,7 @@ Generated from `packages/web/dist/components.json` and `packages/icons/dist/mani
 | MonitorControls | audio | Set the monitor |
 | NavigationRail | navigation | Switch app sections |
 | NumberField | inputs | A number with a unit |
+| OtpInput | inputs | A numeric one-time verification code |
 | Pan | audio | Pan a channel |
 | ParameterRow | audio | Label a parameter |
 | Progress | communication | Show task progress |

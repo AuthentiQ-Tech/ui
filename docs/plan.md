@@ -18,6 +18,7 @@ Status values: `planned`, `beta`, `stable`. The [soft paper review](agents/soft-
 | Fab | `@authentiq-tech/web` | actions | `FabTokens.kt` | none yet | P2 | stable |
 | SplitButton | `@authentiq-tech/web` | actions | expressive split button | none yet | P2 | stable |
 | TextField | `@authentiq-tech/web` | inputs | filled and outlined text field tokens | `ui/input.tsx`, `ui/label.tsx`, `ui/field.tsx` | P0 | stable |
+| OtpInput | `@authentiq-tech/web` | inputs | custom, one-time code slots | none | P1 | beta |
 | NumberField | `@authentiq-tech/web` | inputs | custom, text field plus unit | numeric inspector fields | P0 | stable |
 | Select | `@authentiq-tech/web` | inputs | exposed dropdown menu | `ui/select.tsx`, source and route selects | P0 | stable |
 | Combobox | `@authentiq-tech/web` | inputs | searchable listbox | proposed channel role search | P1 | stable |

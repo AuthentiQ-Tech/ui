@@ -26,6 +26,7 @@ export { Select, type SelectItem, type SelectProps } from "./components/select";
 export { Slider, type SliderProps } from "./components/slider";
 export { Divider, type DividerProps } from "./components/divider";
 export { NumberField, type NumberFieldProps } from "./components/number-field";
+export { OtpInput, type OtpInputProps } from "./components/otp-input";
 export { TextField, type TextFieldProps } from "./components/text-field";
 export { Tooltip, tooltipVariants, type TooltipProps } from "./components/tooltip";
 export { Button, buttonVariants, type ButtonProps } from "./components/button";
