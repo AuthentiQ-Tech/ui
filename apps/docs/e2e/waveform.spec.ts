@@ -120,3 +120,26 @@ test("a touch moves the loop and trims each end without seeking", async ({page, 
   expect(Number(await end.inputValue())).toBeGreaterThan(to);
   await expect(wave.getByRole("slider")).toHaveAttribute("aria-valuenow","5250");
 });
+
+test("system colors preserve peaks, playhead and loop grips", async ({page}) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("./components/timeline/#waveform");
+  const slider = page.locator("#waveform").getByRole("slider");
+  test.skip(!await page.evaluate(() => matchMedia("(forced-colors: active)").matches), "Requires forced colors");
+  const scale = slider.locator(":scope > span").first();
+  const ink = await scale.evaluate(el => {
+    const color = (node: Element) => getComputedStyle(node).backgroundColor;
+    const grip = el.querySelector('[data-loop-part="start"] > span')!;
+    return {
+      paper: color(el.parentElement!),
+      peak: color(el.firstElementChild!.firstElementChild!),
+      cursor: color(el.children[2]!),
+      handle: color(grip),
+      mark: color(grip.firstElementChild!),
+    };
+  });
+  expect(ink.peak).not.toBe(ink.paper);
+  expect(ink.cursor).not.toBe(ink.paper);
+  expect(ink.handle).not.toBe(ink.paper);
+  expect(ink.mark).not.toBe(ink.handle);
+});

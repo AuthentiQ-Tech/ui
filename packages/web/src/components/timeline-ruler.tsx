@@ -204,7 +204,7 @@ export function TimelineRuler({ file, playhead, locked }: {
         }
         event.preventDefault();
       }}>
-      <span ref={scale} aria-hidden="true" className="absolute inset-x-1 inset-y-0 flex items-center justify-between">
+      <span ref={scale} aria-hidden="true" className="aq-file-scale absolute inset-x-1 inset-y-0 flex items-center justify-between">
         {peaks?.length ? <PeakEnvelope peaks={peaks} from={start/length} span={span/length}/> :
           Array.from({length:21},(_,i) => <span key={i} className={i%5 ? "h-2 w-px bg-current/40" : "h-5 w-px bg-current"}/>)}
         {right > left && <span data-loop-part={editable ? "move" : undefined}

@@ -36,7 +36,7 @@ Set selectedId to the last accepted jump. Each button reserves a check and expos
 
 ## Accessibility
 
-Use Tab, then Enter or Space. Group clips by lane and provide a readable position beside the timeline. Time runs left to right even in RTL. The track is decorative.
+Use Tab, then Enter or Space. Group clips by lane and provide a readable position beside the timeline. Time runs left to right even in RTL. The track is decorative. In forced colors the file ruler uses system text for peaks and the playhead, with system highlights for loop edges. The position control retains native focus colors.
 
 ## Do / Don't
 
