@@ -72,23 +72,36 @@ for(const slug of ["select","combobox"]) test(slug+" supports compact, RTL, long
   await stage.getByRole("button",{name:"compact",exact:true}).click();
   await stage.getByRole("switch",{name:"Right to left"}).click();
   await stage.getByRole("button",{name:"long",exact:true}).click();
+  // Anchor the study at the Playground boundary before opening. Playwright
+  // scrolls to reveal setup buttons and the selected label reflows at 320.
+  await page.evaluate(async () => { await document.fonts.ready; });
+  await stage.evaluate(el => el.scrollIntoView({block:"start"}));
+  await expect(trigger).toBeInViewport({ratio:1});
   await trigger.click();
   await expect(list).toHaveAttribute("dir","rtl");
   await expect(list).toHaveCSS("animation-name","none");
   await expect(list).toBeInViewport({ratio:0.99});
   await expect(stage.locator(".aq-field-box")).toHaveCSS("height","44px");
   await expect(page.getByRole("option").first()).toHaveCSS("min-height","40px");
-  const study = page.locator(".aq-doc-page");
-  const before = await study.evaluate(el => el.scrollTop);
+  const position = () => trigger.evaluate(el => ({
+    scrollTop: el.closest(".aq-doc-page")!.scrollTop,
+    triggerTop: el.getBoundingClientRect().top,
+  }));
+  const before = await position();
+  expect(before.scrollTop).toBeGreaterThan(0);
   await page.keyboard.press("End");
   const last = page.getByRole("option").last();
   await expect(last).toBeInViewport({ratio:0.98});
   await expect.poll(() => list.locator(".aq-scroll-viewport").evaluate(el => el.scrollTop)).toBeGreaterThan(0);
-  await page.setViewportSize({width:320,height:640});
-  await expect(last).toBeInViewport({ratio:0.98});
-  await page.setViewportSize({width:375,height:812});
-  await expect(last).toBeInViewport({ratio:0.98});
-  expect(await study.evaluate(el => el.scrollTop)).toBe(before);
+  expect(await position()).toEqual(before);
+  for (const viewport of [{width:320,height:640}, {width:375,height:812}]) {
+    await page.setViewportSize(viewport);
+    // Let the popup's ResizeObserver reveal the last option after reflow.
+    await page.evaluate(() => new Promise<void>(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await expect(last).toBeInViewport({ratio:0.98});
+  }
+  await expect.poll(position).toEqual(before);
   await page.keyboard.press("Escape");
   await stage.getByRole("button",{name:"empty",exact:true}).click();
   await trigger.click();
